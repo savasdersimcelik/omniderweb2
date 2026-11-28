@@ -204,6 +204,26 @@ body:has(.ig-page) {
   background: color-mix(in srgb, var(--ig-purple) 3%, white);
 }
 
+.ig-page .wa-notify {
+  --wa-deep: var(--ig-deep);
+  --wa-green: var(--ig-purple);
+  --wa-teal: var(--ig-pink);
+}
+
+.ig-page :is(.wa-notify__board, .wa-notify__points li) {
+  background-color: var(--color-surface-muted);
+}
+
+.ig-page .wa-notify__action-icon {
+  background: color-mix(in srgb, var(--ig-purple) 16%, white);
+  color: var(--ig-deep);
+}
+
+.ig-page .wa-notify__event.is-on {
+  border-color: color-mix(in srgb, var(--ig-pink) 45%, transparent);
+  background: color-mix(in srgb, var(--ig-purple) 10%, white);
+}
+
 .ig-page .wa-chatflow {
   --wa-deep: var(--ig-deep);
   --wa-green: var(--ig-purple);

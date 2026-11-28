@@ -2812,6 +2812,94 @@
         }
       }
     },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment WhatsApp fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound WhatsApp customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send WhatsApp from your own systems",
+      "subtitle": "Use the Omnider REST API to send WhatsApp Business messages from your CRM, ERP or custom app — and track delivery on the same API.",
+      "highlights": {
+        "send": {
+          "title": "Send messages",
+          "body": "POST /conversations/send for text or template outbound."
+        },
+        "auth": {
+          "title": "Secure access",
+          "body": "OAuth / bearer tokens keep tenant isolation intact."
+        },
+        "status": {
+          "title": "Check status",
+          "body": "Fetch sent, delivered and read state by message ID."
+        }
+      },
+      "sample": {
+        "label": "Sample REST request",
+        "kicker": "Omnider REST",
+        "title": "WhatsApp send example",
+        "method": "POST",
+        "responseLabel": "Response",
+        "response": "Returns message_id and send_status; poll /messages/:id/status for delivery."
+      }
+    },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
       "title": "Try WhatsApp Business from your phone now",
@@ -3538,6 +3626,94 @@
             "convert": "29.6%"
           }
         }
+      }
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment personal WhatsApp fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound personal WhatsApp customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send personal WhatsApp from your own systems",
+      "subtitle": "Use the Omnider REST API to send personal WhatsApp messages from your CRM, ERP or custom app — and track delivery on the same API.",
+      "highlights": {
+        "send": {
+          "title": "Send messages",
+          "body": "POST /conversations/send for text or template outbound."
+        },
+        "auth": {
+          "title": "Secure access",
+          "body": "OAuth / bearer tokens keep tenant isolation intact."
+        },
+        "status": {
+          "title": "Check status",
+          "body": "Fetch sent, delivered and read state by message ID."
+        }
+      },
+      "sample": {
+        "label": "Sample REST request",
+        "kicker": "Omnider REST",
+        "title": "WhatsApp Personal send example",
+        "method": "POST",
+        "responseLabel": "Response",
+        "response": "Returns message_id and send_status; poll /messages/:id/status for delivery."
       }
     },
     "try": {
@@ -4276,6 +4452,67 @@
         }
       }
     },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment Instagram fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound Instagram customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
       "title": "Try Instagram DM from your phone now",
@@ -4975,6 +5212,67 @@
             "order": "29.4%"
           }
         }
+      }
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment Messenger fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound Messenger customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
       }
     },
     "try": {
@@ -5795,6 +6093,67 @@
         }
       }
     },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment Telegram fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound Telegram customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
       "title": "Try Telegram from your phone now",
@@ -6434,6 +6793,67 @@
             "order": "29.7%"
           }
         }
+      }
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment LINE fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound LINE customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
       }
     },
     "try": {
@@ -7078,6 +7498,67 @@
           }
         }
       }
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment webchat fires",
+      "subtitle": "Define rules for new messages, assignments, comments or missed calls — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New message",
+          "body": "Every inbound webchat customer message can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "New comment",
+          "body": "Ad or post comments generate a notification for your team."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Missed call",
+          "body": "Missed calls alert your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
     }
   },
   "PlatformEmail": {
@@ -7175,6 +7656,131 @@
         "domain": "Direct domain connection selected",
         "smtp": "SMTP connection selected"
       }
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment email fires",
+      "subtitle": "Define rules for new mail, assignments, replies or bounces — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on email.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "email.received",
+          "label": "New email",
+          "body": "Every inbound email customer email can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a thread is assigned, the right agent gets notified."
+        },
+        "reply": {
+          "code": "email.replied",
+          "label": "Reply received",
+          "body": "Customer replies alert your team immediately."
+        },
+        "bounce": {
+          "code": "email.bounced",
+          "label": "Bounce",
+          "body": "Undeliverable mail raises a bounce alert."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send email from your stack via Email",
+      "subtitle": "Use the Omnider REST API to send email through your Email channel from CRM, ERP or a custom app — and track delivery on the same API.",
+      "highlights": {
+        "send": {
+          "title": "Send email",
+          "body": "POST /emails/send with subject, recipient and HTML body."
+        },
+        "auth": {
+          "title": "Secure access",
+          "body": "OAuth / bearer token keeps tenant isolation intact."
+        },
+        "status": {
+          "title": "Check status",
+          "body": "Fetch sent, delivered or bounce status by email ID."
+        }
+      },
+      "sample": {
+        "label": "Sample REST request",
+        "kicker": "Omnider REST",
+        "title": "Email send example",
+        "method": "POST",
+        "responseLabel": "Response",
+        "response": "Returns message_id and send_status; track delivery via /emails/:id/status."
+      }
+    },
+    "try": {
+      "eyebrow": "Live Demo • 24/7 Active",
+      "title": "Try email right away",
+      "body": "Scan the QR code — on mobile it opens your mail app to info@omnider.com. Or pick a ready message and send in one tap. AI replies; your team can take over when needed.",
+      "cta": "Send email",
+      "promptsLabel": "What do you want to test?",
+      "prefillLabel": "Ready test message",
+      "online": "Online",
+      "trust": {
+        "ai": "Instant AI reply (under 1s)",
+        "handoff": "One-tap live handoff"
+      },
+      "prompts": {
+        "price": {
+          "tab": "Ask price & catalog",
+          "subject": "Omnider pricing info",
+          "message": "Hi, can I get details about your packages and pricing?"
+        },
+        "booking": {
+          "tab": "Book a demo",
+          "subject": "Omnider demo booking",
+          "message": "I'd like to book a demo for tomorrow afternoon."
+        },
+        "order": {
+          "tab": "Track an order",
+          "subject": "Order inquiry",
+          "message": "When will order #4829 be delivered?"
+        }
+      },
+      "account": {
+        "title": "Omnider Support",
+        "handle": "info@omnider.com",
+        "lang": "Turkish & English auto-detect",
+        "ctaTitle": "Email info@omnider.com via email",
+        "imageAlt": "QR code to email info@omnider.com via email"
+      }
     }
   },
   "PlatformGmail": {
@@ -7187,6 +7793,131 @@
       "titleLine1": "Your Gmail,",
       "titleLine2": "one shared inbox",
       "description": "Connect Gmail; customer email lands in Omnider."
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment Gmail fires",
+      "subtitle": "Define rules for new mail, assignments, replies or bounces — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on email.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "email.received",
+          "label": "New email",
+          "body": "Every inbound Gmail customer email can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a thread is assigned, the right agent gets notified."
+        },
+        "reply": {
+          "code": "email.replied",
+          "label": "Reply received",
+          "body": "Customer replies alert your team immediately."
+        },
+        "bounce": {
+          "code": "email.bounced",
+          "label": "Bounce",
+          "body": "Undeliverable mail raises a bounce alert."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send email from your stack via Gmail",
+      "subtitle": "Use the Omnider REST API to send email through your Gmail channel from CRM, ERP or a custom app — and track delivery on the same API.",
+      "highlights": {
+        "send": {
+          "title": "Send email",
+          "body": "POST /emails/send with subject, recipient and HTML body."
+        },
+        "auth": {
+          "title": "Secure access",
+          "body": "OAuth / bearer token keeps tenant isolation intact."
+        },
+        "status": {
+          "title": "Check status",
+          "body": "Fetch sent, delivered or bounce status by email ID."
+        }
+      },
+      "sample": {
+        "label": "Sample REST request",
+        "kicker": "Omnider REST",
+        "title": "Gmail send example",
+        "method": "POST",
+        "responseLabel": "Response",
+        "response": "Returns message_id and send_status; track delivery via /emails/:id/status."
+      }
+    },
+    "try": {
+      "eyebrow": "Live Demo • 24/7 Active",
+      "title": "Try Gmail right away",
+      "body": "Scan the QR code — on mobile it opens your mail app to info@omnider.com. Or pick a ready message and send in one tap. AI replies; your team can take over when needed.",
+      "cta": "Send with Gmail",
+      "promptsLabel": "What do you want to test?",
+      "prefillLabel": "Ready test message",
+      "online": "Online",
+      "trust": {
+        "ai": "Instant AI reply (under 1s)",
+        "handoff": "One-tap live handoff"
+      },
+      "prompts": {
+        "price": {
+          "tab": "Ask price & catalog",
+          "subject": "Omnider pricing info",
+          "message": "Hi, can I get details about your packages and pricing?"
+        },
+        "booking": {
+          "tab": "Book a demo",
+          "subject": "Omnider demo booking",
+          "message": "I'd like to book a demo for tomorrow afternoon."
+        },
+        "order": {
+          "tab": "Track an order",
+          "subject": "Order inquiry",
+          "message": "When will order #4829 be delivered?"
+        }
+      },
+      "account": {
+        "title": "Omnider Support",
+        "handle": "info@omnider.com",
+        "lang": "Turkish & English auto-detect",
+        "ctaTitle": "Email info@omnider.com via Gmail",
+        "imageAlt": "QR code to email info@omnider.com via Gmail"
+      }
     }
   },
   "PlatformOutlook": {
@@ -7199,6 +7930,131 @@
       "titleLine1": "Your Outlook,",
       "titleLine2": "one shared inbox",
       "description": "Connect Outlook or Microsoft 365; customer email lands in Omnider."
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment Outlook fires",
+      "subtitle": "Define rules for new mail, assignments, replies or bounces — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on email.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "email.received",
+          "label": "New email",
+          "body": "Every inbound Outlook customer email can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a thread is assigned, the right agent gets notified."
+        },
+        "reply": {
+          "code": "email.replied",
+          "label": "Reply received",
+          "body": "Customer replies alert your team immediately."
+        },
+        "bounce": {
+          "code": "email.bounced",
+          "label": "Bounce",
+          "body": "Undeliverable mail raises a bounce alert."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send email from your stack via Outlook",
+      "subtitle": "Use the Omnider REST API to send email through your Outlook channel from CRM, ERP or a custom app — and track delivery on the same API.",
+      "highlights": {
+        "send": {
+          "title": "Send email",
+          "body": "POST /emails/send with subject, recipient and HTML body."
+        },
+        "auth": {
+          "title": "Secure access",
+          "body": "OAuth / bearer token keeps tenant isolation intact."
+        },
+        "status": {
+          "title": "Check status",
+          "body": "Fetch sent, delivered or bounce status by email ID."
+        }
+      },
+      "sample": {
+        "label": "Sample REST request",
+        "kicker": "Omnider REST",
+        "title": "Outlook send example",
+        "method": "POST",
+        "responseLabel": "Response",
+        "response": "Returns message_id and send_status; track delivery via /emails/:id/status."
+      }
+    },
+    "try": {
+      "eyebrow": "Live Demo • 24/7 Active",
+      "title": "Try Outlook right away",
+      "body": "Scan the QR code — on mobile it opens your mail app to info@omnider.com. Or pick a ready message and send in one tap. AI replies; your team can take over when needed.",
+      "cta": "Send with Outlook",
+      "promptsLabel": "What do you want to test?",
+      "prefillLabel": "Ready test message",
+      "online": "Online",
+      "trust": {
+        "ai": "Instant AI reply (under 1s)",
+        "handoff": "One-tap live handoff"
+      },
+      "prompts": {
+        "price": {
+          "tab": "Ask price & catalog",
+          "subject": "Omnider pricing info",
+          "message": "Hi, can I get details about your packages and pricing?"
+        },
+        "booking": {
+          "tab": "Book a demo",
+          "subject": "Omnider demo booking",
+          "message": "I'd like to book a demo for tomorrow afternoon."
+        },
+        "order": {
+          "tab": "Track an order",
+          "subject": "Order inquiry",
+          "message": "When will order #4829 be delivered?"
+        }
+      },
+      "account": {
+        "title": "Omnider Support",
+        "handle": "info@omnider.com",
+        "lang": "Turkish & English auto-detect",
+        "ctaTitle": "Email info@omnider.com via Outlook",
+        "imageAlt": "QR code to email info@omnider.com via Outlook"
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -7211,6 +8067,40 @@
       "titleLine1": "Business messages,",
       "titleLine2": "one shared inbox",
       "description": "Connect Google Business Profile; customer messages land in Omnider."
+    },
+    "try": {
+      "eyebrow": "Live Demo • Google Review",
+      "title": "Try our Google Business profile now",
+      "body": "Scan the QR code or open the Google review page in one tap. Pick a sample note and share your experience.",
+      "cta": "Write a Google review",
+      "promptsLabel": "What would you write?",
+      "prefillLabel": "Sample review text",
+      "online": "Open",
+      "trust": {
+        "ai": "Business messages answered in Omnider",
+        "handoff": "Reviews and messages on one profile"
+      },
+      "prompts": {
+        "service": {
+          "tab": "Service quality",
+          "message": "With Omnider our customer messages land in one inbox — response time dropped sharply."
+        },
+        "response": {
+          "tab": "Fast replies",
+          "message": "Google Business messages get an instant AI reply; the team takes over when needed."
+        },
+        "recommend": {
+          "tab": "Recommend",
+          "message": "I’d gladly recommend Omnider to teams that need a shared inbox and automation."
+        }
+      },
+      "account": {
+        "title": "Omnider Google",
+        "handle": "g.page/r/…/review",
+        "lang": "Turkish & English",
+        "ctaTitle": "Open Omnider Google Business review page",
+        "imageAlt": "QR code for Omnider Google Business review page"
+      }
     }
   },
   "PlatformSms": {
@@ -7223,6 +8113,94 @@
       "titleLine1": "Your SMS,",
       "titleLine2": "one shared inbox",
       "description": "Connect SMS; customer texts land in Omnider."
+    },
+    "notifications": {
+      "eyebrow": "Notification rules",
+      "title": "Alert your team the moment SMS fires",
+      "subtitle": "Define rules for new messages, assignments, delivery or failed sends — then act with push, WhatsApp, SMS, email, webhook or Google Sheets.",
+      "points": {
+        "rules": {
+          "title": "Event-based rules",
+          "body": "Trigger on message.received, conversation.assigned and similar events."
+        },
+        "channels": {
+          "title": "Multiple actions",
+          "body": "From one event: push, WhatsApp template, SMS, email, webhook or a Sheet row."
+        },
+        "filters": {
+          "title": "Channel and scope filters",
+          "body": "Narrow by channel, platform and department so the right person gets it."
+        },
+        "delivery": {
+          "title": "Delivery tracking",
+          "body": "Track queued notifications through sent, failed or skipped status."
+        }
+      },
+      "board": {
+        "kicker": "Notification engine",
+        "live": "Live rule",
+        "trigger": "Trigger event",
+        "then": "Then",
+        "actions": "Actions",
+        "caption": "Rules run in the Omnider notification engine; delivery is queued and tracked."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "New SMS",
+          "body": "Every inbound customer SMS can fire a rule."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Conversation assigned",
+          "body": "When a chat is assigned, the right agent gets notified."
+        },
+        "delivered": {
+          "code": "message.delivered",
+          "label": "Delivered",
+          "body": "Successful SMS delivery generates a status notification."
+        },
+        "failed": {
+          "code": "message.failed",
+          "label": "Send failed",
+          "body": "Failed SMS alerts your team immediately."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "Email",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send SMS from your own systems",
+      "subtitle": "Use the Omnider REST API to send SMS from CRM, ERP or a custom app — and track delivery on the same API.",
+      "highlights": {
+        "send": {
+          "title": "Send SMS",
+          "body": "POST /conversations/send with phone and text."
+        },
+        "auth": {
+          "title": "Secure access",
+          "body": "OAuth / bearer token keeps tenant isolation intact."
+        },
+        "status": {
+          "title": "Check status",
+          "body": "Fetch sent, delivered or failed status by message ID."
+        }
+      },
+      "sample": {
+        "label": "Sample REST request",
+        "kicker": "Omnider REST",
+        "title": "SMS send example",
+        "method": "POST",
+        "responseLabel": "Response",
+        "response": "Returns message_id and send_status; track delivery via /messages/:id/status."
+      }
     }
   }
 }

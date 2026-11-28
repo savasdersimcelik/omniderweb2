@@ -2812,6 +2812,94 @@
         }
       }
     },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "WhatsApp olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "WhatsApp’tan gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "WhatsApp mesajını kendi sisteminizden gönderin",
+      "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan WhatsApp Business mesajı gönderin; teslimat durumunu aynı API’den takip edin.",
+      "highlights": {
+        "send": {
+          "title": "Mesaj gönder",
+          "body": "POST /conversations/send ile metin veya şablon mesajı çıkarın."
+        },
+        "auth": {
+          "title": "Güvenli erişim",
+          "body": "OAuth / bearer token ile tenant izolasyonu korunur."
+        },
+        "status": {
+          "title": "Durum sorgula",
+          "body": "Gönderildi, iletildi, okundu durumunu mesaj ID ile alın."
+        }
+      },
+      "sample": {
+        "label": "Örnek REST isteği",
+        "kicker": "Omnider REST",
+        "title": "WhatsApp gönderim örneği",
+        "method": "POST",
+        "responseLabel": "Yanıt",
+        "response": "message_id ve send_status döner; /messages/:id/status ile teslimatı izlersiniz."
+      }
+    },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
       "title": "WhatsApp Business’ı telefondan hemen deneyin",
@@ -3538,6 +3626,94 @@
             "convert": "%29,6"
           }
         }
+      }
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Kişisel WhatsApp olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "Kişisel WhatsApp’tan gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Kişisel WhatsApp mesajını kendi sisteminizden gönderin",
+      "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan kişisel WhatsApp mesajı gönderin; teslimat durumunu aynı API’den takip edin.",
+      "highlights": {
+        "send": {
+          "title": "Mesaj gönder",
+          "body": "POST /conversations/send ile metin veya şablon mesajı çıkarın."
+        },
+        "auth": {
+          "title": "Güvenli erişim",
+          "body": "OAuth / bearer token ile tenant izolasyonu korunur."
+        },
+        "status": {
+          "title": "Durum sorgula",
+          "body": "Gönderildi, iletildi, okundu durumunu mesaj ID ile alın."
+        }
+      },
+      "sample": {
+        "label": "Örnek REST isteği",
+        "kicker": "Omnider REST",
+        "title": "WhatsApp Personal gönderim örneği",
+        "method": "POST",
+        "responseLabel": "Yanıt",
+        "response": "message_id ve send_status döner; /messages/:id/status ile teslimatı izlersiniz."
       }
     },
     "try": {
@@ -4276,6 +4452,67 @@
         }
       }
     },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Instagram olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "Instagram’dan gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
       "title": "Instagram DM’i telefondan hemen deneyin",
@@ -4975,6 +5212,67 @@
             "order": "%29,4"
           }
         }
+      }
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Messenger olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "Messenger’dan gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
       }
     },
     "try": {
@@ -5795,6 +6093,67 @@
         }
       }
     },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Telegram olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "Telegram’dan gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
       "title": "Telegram’ı telefondan hemen deneyin",
@@ -6434,6 +6793,67 @@
             "order": "%29,7"
           }
         }
+      }
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "LINE olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "LINE’dan gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
       }
     },
     "try": {
@@ -7078,6 +7498,67 @@
           }
         }
       }
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Webchat olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, yorum veya cevapsız aramada kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni mesaj",
+          "body": "Webchat’ten gelen her müşteri mesajında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "comment": {
+          "code": "comment.created",
+          "label": "Yeni yorum",
+          "body": "Reklam veya gönderi yorumu geldiğinde bildirim üretilir."
+        },
+        "missed": {
+          "code": "call.missed",
+          "label": "Cevapsız arama",
+          "body": "Kaçırılan aramada ekibinize anında uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
     }
   },
   "PlatformEmail": {
@@ -7175,6 +7656,131 @@
         "domain": "Doğrudan domain bağlama seçildi",
         "smtp": "SMTP ile bağlama seçildi"
       }
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "E-posta olayında ekibinize anında bildirim",
+      "subtitle": "Yeni posta, atama, yanıt veya bounce’ta kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "email.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "email.received",
+          "label": "Yeni e-posta",
+          "body": "E-posta kanalına gelen her müşteri postasında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Konuşma bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "reply": {
+          "code": "email.replied",
+          "label": "Yanıt geldi",
+          "body": "Müşteri yanıt verdiğinde ekibiniz anında haberdar olur."
+        },
+        "bounce": {
+          "code": "email.bounced",
+          "label": "Bounce",
+          "body": "Teslim edilemeyen postada bounce uyarısı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "E-posta ile kendi sisteminizden e-posta gönderin",
+      "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan E-posta kanalı üzerinden e-posta gönderin; teslimat durumunu aynı API’den takip edin.",
+      "highlights": {
+        "send": {
+          "title": "E-posta gönder",
+          "body": "POST /emails/send ile konu, alıcı ve HTML gövde gönderin."
+        },
+        "auth": {
+          "title": "Güvenli erişim",
+          "body": "OAuth / bearer token ile tenant izolasyonu korunur."
+        },
+        "status": {
+          "title": "Durum sorgula",
+          "body": "Gönderildi, iletildi veya bounce durumunu e-posta ID ile alın."
+        }
+      },
+      "sample": {
+        "label": "Örnek REST isteği",
+        "kicker": "Omnider REST",
+        "title": "E-posta gönderim örneği",
+        "method": "POST",
+        "responseLabel": "Yanıt",
+        "response": "message_id ve send_status döner; /emails/:id/status ile teslimatı izlersiniz."
+      }
+    },
+    "try": {
+      "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
+      "title": "E-posta ile hemen deneyin",
+      "body": "QR kodu taratın — mobilde e-posta uygulamanız info@omnider.com ile açılır. Ya da hazır mesajı seçip tek dokunuşla gönderin. Yapay zeka yanıtlar; gerekirse ekip devralır.",
+      "cta": "E-posta Gönder",
+      "promptsLabel": "Ne test etmek istersiniz?",
+      "prefillLabel": "Hazır Test Mesajı",
+      "online": "Çevrimiçi",
+      "trust": {
+        "ai": "Anında AI yanıtı (1 sn altı)",
+        "handoff": "Tek tıkla canlı ekip devri"
+      },
+      "prompts": {
+        "price": {
+          "tab": "Fiyat & Katalog Sor",
+          "subject": "Omnider fiyat bilgisi",
+          "message": "Merhaba, paketleriniz ve fiyatlarınız hakkında bilgi alabilir miyim?"
+        },
+        "booking": {
+          "tab": "Randevu Oluştur",
+          "subject": "Omnider demo randevusu",
+          "message": "Yarın öğleden sonra için demo randevusu oluşturmak istiyorum."
+        },
+        "order": {
+          "tab": "Sipariş Sorgula",
+          "subject": "Sipariş sorgusu",
+          "message": "#4829 numaralı siparişim ne zaman teslim edilir?"
+        }
+      },
+      "account": {
+        "title": "Omnider Destek",
+        "handle": "info@omnider.com",
+        "lang": "Türkçe & İngilizce Otomatik Algılama",
+        "ctaTitle": "info@omnider.com adresine E-posta ile yaz",
+        "imageAlt": "info@omnider.com adresine E-posta ile yazmak için QR kod"
+      }
     }
   },
   "PlatformGmail": {
@@ -7187,6 +7793,131 @@
       "titleLine1": "Gmail’iniz",
       "titleLine2": "tek gelen kutusunda",
       "description": "Gmail hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Gmail olayında ekibinize anında bildirim",
+      "subtitle": "Yeni posta, atama, yanıt veya bounce’ta kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "email.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "email.received",
+          "label": "Yeni e-posta",
+          "body": "Gmail’e gelen her müşteri postasında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Konuşma bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "reply": {
+          "code": "email.replied",
+          "label": "Yanıt geldi",
+          "body": "Müşteri yanıt verdiğinde ekibiniz anında haberdar olur."
+        },
+        "bounce": {
+          "code": "email.bounced",
+          "label": "Bounce",
+          "body": "Teslim edilemeyen postada bounce uyarısı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Gmail ile kendi sisteminizden e-posta gönderin",
+      "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan Gmail kanalı üzerinden e-posta gönderin; teslimat durumunu aynı API’den takip edin.",
+      "highlights": {
+        "send": {
+          "title": "E-posta gönder",
+          "body": "POST /emails/send ile konu, alıcı ve HTML gövde gönderin."
+        },
+        "auth": {
+          "title": "Güvenli erişim",
+          "body": "OAuth / bearer token ile tenant izolasyonu korunur."
+        },
+        "status": {
+          "title": "Durum sorgula",
+          "body": "Gönderildi, iletildi veya bounce durumunu e-posta ID ile alın."
+        }
+      },
+      "sample": {
+        "label": "Örnek REST isteği",
+        "kicker": "Omnider REST",
+        "title": "Gmail gönderim örneği",
+        "method": "POST",
+        "responseLabel": "Yanıt",
+        "response": "message_id ve send_status döner; /emails/:id/status ile teslimatı izlersiniz."
+      }
+    },
+    "try": {
+      "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
+      "title": "Gmail ile hemen deneyin",
+      "body": "QR kodu taratın — mobilde e-posta uygulamanız info@omnider.com ile açılır. Ya da hazır mesajı seçip tek dokunuşla gönderin. Yapay zeka yanıtlar; gerekirse ekip devralır.",
+      "cta": "Gmail ile Gönder",
+      "promptsLabel": "Ne test etmek istersiniz?",
+      "prefillLabel": "Hazır Test Mesajı",
+      "online": "Çevrimiçi",
+      "trust": {
+        "ai": "Anında AI yanıtı (1 sn altı)",
+        "handoff": "Tek tıkla canlı ekip devri"
+      },
+      "prompts": {
+        "price": {
+          "tab": "Fiyat & Katalog Sor",
+          "subject": "Omnider fiyat bilgisi",
+          "message": "Merhaba, paketleriniz ve fiyatlarınız hakkında bilgi alabilir miyim?"
+        },
+        "booking": {
+          "tab": "Randevu Oluştur",
+          "subject": "Omnider demo randevusu",
+          "message": "Yarın öğleden sonra için demo randevusu oluşturmak istiyorum."
+        },
+        "order": {
+          "tab": "Sipariş Sorgula",
+          "subject": "Sipariş sorgusu",
+          "message": "#4829 numaralı siparişim ne zaman teslim edilir?"
+        }
+      },
+      "account": {
+        "title": "Omnider Destek",
+        "handle": "info@omnider.com",
+        "lang": "Türkçe & İngilizce Otomatik Algılama",
+        "ctaTitle": "info@omnider.com adresine Gmail ile yaz",
+        "imageAlt": "info@omnider.com adresine Gmail ile yazmak için QR kod"
+      }
     }
   },
   "PlatformOutlook": {
@@ -7199,6 +7930,131 @@
       "titleLine1": "Outlook’unuz",
       "titleLine2": "tek gelen kutusunda",
       "description": "Outlook veya Microsoft 365 hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "Outlook olayında ekibinize anında bildirim",
+      "subtitle": "Yeni posta, atama, yanıt veya bounce’ta kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "email.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "email.received",
+          "label": "Yeni e-posta",
+          "body": "Outlook’a gelen her müşteri postasında kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Konuşma bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "reply": {
+          "code": "email.replied",
+          "label": "Yanıt geldi",
+          "body": "Müşteri yanıt verdiğinde ekibiniz anında haberdar olur."
+        },
+        "bounce": {
+          "code": "email.bounced",
+          "label": "Bounce",
+          "body": "Teslim edilemeyen postada bounce uyarısı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Outlook ile kendi sisteminizden e-posta gönderin",
+      "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan Outlook kanalı üzerinden e-posta gönderin; teslimat durumunu aynı API’den takip edin.",
+      "highlights": {
+        "send": {
+          "title": "E-posta gönder",
+          "body": "POST /emails/send ile konu, alıcı ve HTML gövde gönderin."
+        },
+        "auth": {
+          "title": "Güvenli erişim",
+          "body": "OAuth / bearer token ile tenant izolasyonu korunur."
+        },
+        "status": {
+          "title": "Durum sorgula",
+          "body": "Gönderildi, iletildi veya bounce durumunu e-posta ID ile alın."
+        }
+      },
+      "sample": {
+        "label": "Örnek REST isteği",
+        "kicker": "Omnider REST",
+        "title": "Outlook gönderim örneği",
+        "method": "POST",
+        "responseLabel": "Yanıt",
+        "response": "message_id ve send_status döner; /emails/:id/status ile teslimatı izlersiniz."
+      }
+    },
+    "try": {
+      "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
+      "title": "Outlook ile hemen deneyin",
+      "body": "QR kodu taratın — mobilde e-posta uygulamanız info@omnider.com ile açılır. Ya da hazır mesajı seçip tek dokunuşla gönderin. Yapay zeka yanıtlar; gerekirse ekip devralır.",
+      "cta": "Outlook ile Gönder",
+      "promptsLabel": "Ne test etmek istersiniz?",
+      "prefillLabel": "Hazır Test Mesajı",
+      "online": "Çevrimiçi",
+      "trust": {
+        "ai": "Anında AI yanıtı (1 sn altı)",
+        "handoff": "Tek tıkla canlı ekip devri"
+      },
+      "prompts": {
+        "price": {
+          "tab": "Fiyat & Katalog Sor",
+          "subject": "Omnider fiyat bilgisi",
+          "message": "Merhaba, paketleriniz ve fiyatlarınız hakkında bilgi alabilir miyim?"
+        },
+        "booking": {
+          "tab": "Randevu Oluştur",
+          "subject": "Omnider demo randevusu",
+          "message": "Yarın öğleden sonra için demo randevusu oluşturmak istiyorum."
+        },
+        "order": {
+          "tab": "Sipariş Sorgula",
+          "subject": "Sipariş sorgusu",
+          "message": "#4829 numaralı siparişim ne zaman teslim edilir?"
+        }
+      },
+      "account": {
+        "title": "Omnider Destek",
+        "handle": "info@omnider.com",
+        "lang": "Türkçe & İngilizce Otomatik Algılama",
+        "ctaTitle": "info@omnider.com adresine Outlook ile yaz",
+        "imageAlt": "info@omnider.com adresine Outlook ile yazmak için QR kod"
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -7211,6 +8067,40 @@
       "titleLine1": "İşletme mesajlarınız",
       "titleLine2": "tek gelen kutusunda",
       "description": "Google Business Profile’ı bağlayın; müşteri mesajları Omnider’da toplanır."
+    },
+    "try": {
+      "eyebrow": "Canlı Deneme • Google İnceleme",
+      "title": "Google Business profilimizi hemen deneyin",
+      "body": "QR kodu taratın veya tek dokunuşla Google inceleme sayfasını açın. Hazır metinlerden birini seçip deneyiminizi paylaşabilirsiniz.",
+      "cta": "Google’da İnceleme Yaz",
+      "promptsLabel": "Ne yazmak istersiniz?",
+      "prefillLabel": "Örnek inceleme metni",
+      "online": "Açık",
+      "trust": {
+        "ai": "İşletme mesajları Omnider’da yanıtlanır",
+        "handoff": "İnceleme ve mesaj aynı profilde"
+      },
+      "prompts": {
+        "service": {
+          "tab": "Hizmet kalitesi",
+          "message": "Omnider ile müşteri mesajlarımız tek kutuda toplandı; yanıt süremiz ciddi şekilde kısaldı."
+        },
+        "response": {
+          "tab": "Hızlı yanıt",
+          "message": "Google Business mesajlarına yapay zeka ile anında dönüş alıyoruz; ekip gerektiğinde devralıyor."
+        },
+        "recommend": {
+          "tab": "Tavsiye",
+          "message": "Ortak gelen kutusu ve otomasyon arayan ekiplere Omnider’ı gönül rahatlığıyla tavsiye ederim."
+        }
+      },
+      "account": {
+        "title": "Omnider Google",
+        "handle": "g.page/r/…/review",
+        "lang": "Türkçe & İngilizce",
+        "ctaTitle": "Omnider Google Business inceleme sayfasını aç",
+        "imageAlt": "Omnider Google Business inceleme sayfası için QR kod"
+      }
     }
   },
   "PlatformSms": {
@@ -7223,6 +8113,94 @@
       "titleLine1": "SMS’leriniz",
       "titleLine2": "tek gelen kutusunda",
       "description": "SMS kanalını bağlayın; müşteri mesajları Omnider’da toplanır."
+    },
+    "notifications": {
+      "eyebrow": "Bildirim kuralları",
+      "title": "SMS olayında ekibinize anında bildirim",
+      "subtitle": "Yeni mesaj, atama, teslimat veya başarısız gönderimde kural tanımlayın; push, WhatsApp, SMS, e-posta, webhook veya Google Sheet ile aksiyon alın.",
+      "points": {
+        "rules": {
+          "title": "Olay bazlı kurallar",
+          "body": "message.received, conversation.assigned ve benzeri olaylara göre tetikleyin."
+        },
+        "channels": {
+          "title": "Çoklu aksiyon",
+          "body": "Aynı olayda push, WhatsApp şablonu, SMS, e-posta, webhook veya Sheet satırı."
+        },
+        "filters": {
+          "title": "Kanal ve kapsam filtresi",
+          "body": "Kanal, platform ve departmana göre kuralı daraltın; doğru kişiye gitsin."
+        },
+        "delivery": {
+          "title": "Teslimat takibi",
+          "body": "Kuyruğa alınan bildirimlerin sent, failed veya skipped durumunu izleyin."
+        }
+      },
+      "board": {
+        "kicker": "Bildirim motoru",
+        "live": "Canlı kural",
+        "trigger": "Tetikleyici olay",
+        "then": "Sonra",
+        "actions": "Aksiyonlar",
+        "caption": "Kurallar Omnider bildirim motorunda çalışır; teslimat kuyruğa alınır ve durum izlenir."
+      },
+      "events": {
+        "message": {
+          "code": "message.received",
+          "label": "Yeni SMS",
+          "body": "Gelen her müşteri SMS’inde kural tetiklenir."
+        },
+        "assigned": {
+          "code": "conversation.assigned",
+          "label": "Sohbet atandı",
+          "body": "Sohbet bir temsilciye atandığında ilgili ekibe haber gider."
+        },
+        "delivered": {
+          "code": "message.delivered",
+          "label": "Teslim edildi",
+          "body": "SMS başarıyla iletildiğinde durum bildirimi üretilir."
+        },
+        "failed": {
+          "code": "message.failed",
+          "label": "Gönderim başarısız",
+          "body": "Teslim edilemeyen SMS’te ekibinize uyarı düşer."
+        }
+      },
+      "actions": {
+        "push": "Push",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "email": "E-posta",
+        "webhook": "Webhook",
+        "sheet": "Google Sheet"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "SMS’i kendi sisteminizden gönderin",
+      "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan SMS gönderin; teslimat durumunu aynı API’den takip edin.",
+      "highlights": {
+        "send": {
+          "title": "SMS gönder",
+          "body": "POST /conversations/send ile telefon ve metin mesajı çıkarın."
+        },
+        "auth": {
+          "title": "Güvenli erişim",
+          "body": "OAuth / bearer token ile tenant izolasyonu korunur."
+        },
+        "status": {
+          "title": "Durum sorgula",
+          "body": "Gönderildi, iletildi veya başarısız durumunu mesaj ID ile alın."
+        }
+      },
+      "sample": {
+        "label": "Örnek REST isteği",
+        "kicker": "Omnider REST",
+        "title": "SMS gönderim örneği",
+        "method": "POST",
+        "responseLabel": "Yanıt",
+        "response": "message_id ve send_status döner; /messages/:id/status ile teslimatı izlersiniz."
+      }
     }
   }
 }

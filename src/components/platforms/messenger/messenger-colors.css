@@ -213,6 +213,26 @@ body:has(.ms-page) {
   background: color-mix(in srgb, var(--ms-primary) 3%, white);
 }
 
+.ms-page .wa-notify {
+  --wa-deep: var(--ms-deep);
+  --wa-green: var(--ms-primary);
+  --wa-teal: var(--ms-hover);
+}
+
+.ms-page :is(.wa-notify__board, .wa-notify__points li) {
+  background-color: var(--color-surface-muted);
+}
+
+.ms-page .wa-notify__action-icon {
+  background: color-mix(in srgb, var(--ms-primary) 16%, white);
+  color: var(--ms-deep);
+}
+
+.ms-page .wa-notify__event.is-on {
+  border-color: color-mix(in srgb, var(--ms-hover) 45%, transparent);
+  background: color-mix(in srgb, var(--ms-primary) 10%, white);
+}
+
 .ms-page .wa-chatflow {
   --wa-deep: var(--ms-deep);
   --wa-green: var(--ms-primary);

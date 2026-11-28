@@ -309,6 +309,26 @@ body:has(.wc-page) .closing-cta__title-accent {
   background: color-mix(in srgb, var(--wc-primary) 3%, white);
 }
 
+.wc-page .wa-notify {
+  --wa-deep: var(--wc-deep);
+  --wa-green: var(--wc-primary);
+  --wa-teal: var(--wc-hover);
+}
+
+.wc-page :is(.wa-notify__board, .wa-notify__points li) {
+  background-color: var(--color-surface-muted);
+}
+
+.wc-page .wa-notify__action-icon {
+  background: color-mix(in srgb, var(--wc-primary) 16%, white);
+  color: var(--wc-deep);
+}
+
+.wc-page .wa-notify__event.is-on {
+  border-color: color-mix(in srgb, var(--wc-hover) 45%, transparent);
+  background: color-mix(in srgb, var(--wc-primary) 10%, white);
+}
+
 .wc-page .wa-chatflow {
   --wa-deep: var(--wc-deep);
   --wa-green: var(--wc-primary);

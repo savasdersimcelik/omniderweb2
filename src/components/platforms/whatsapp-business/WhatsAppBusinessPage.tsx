@@ -8,6 +8,8 @@ import { ChatflowSection } from "./ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { HealthSection } from "./HealthSection";
 import { InteractiveSection } from "./InteractiveSection";
+import { NotificationsSection } from "./NotificationsSection";
+import { RestApiSection } from "./RestApiSection";
 import { TemplatesSection } from "./TemplatesSection";
 import { TrySection } from "./TrySection";
 import { WhatsAppBusinessHero } from "./WhatsAppBusinessHero";
@@ -27,6 +29,8 @@ export async function WhatsAppBusinessPage() {
       <AiAutomationSection />
       <TemplatesSection />
       <AnalyticsSection />
+      <NotificationsSection />
+      <RestApiSection />
       <TrySection />
     </div>
   );

@@ -8,6 +8,7 @@ import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { LineHero } from "./LineHero";
 import { LocationSection } from "./LocationSection";
+import { NotificationsSection } from "./NotificationsSection";
 import { TrySection } from "./TrySection";
 
 export async function LinePage() {
@@ -21,6 +22,7 @@ export async function LinePage() {
       <AiAutomationSection />
       <LocationSection />
       <AnalyticsSection />
+      <NotificationsSection />
       <TrySection />
     </div>
   );

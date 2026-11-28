@@ -112,9 +112,33 @@ body:has(.wa-personal-page) {
   .wa-interactive__preview,
   .wa-analytics__kpi,
   .wa-analytics__panel,
-  .wap-ai__model
+  .wap-ai__model,
+  .wa-notify__board,
+  .wa-notify__points li,
+  .wa-rest__panel,
+  .wa-rest__highlight
 ) {
   background-color: var(--color-surface-muted);
+}
+
+.wa-personal-page .wa-rest__code {
+  border-color: var(--wa-dark-line);
+  background: var(--wa-dark-surface);
+  color: var(--wa-dark-ink);
+}
+
+.wa-personal-page :is(
+  .wa-notify__action-icon,
+  .wa-rest__highlight-icon,
+  .wa-rest__method
+) {
+  background: color-mix(in srgb, var(--wa-green) 16%, white);
+  color: var(--wa-deep);
+}
+
+.wa-personal-page .wa-notify__event.is-on {
+  border-color: color-mix(in srgb, var(--wa-teal) 45%, transparent);
+  background: color-mix(in srgb, var(--wa-green) 10%, white);
 }
 
 .wa-personal-page .wap-chatflow__preview {

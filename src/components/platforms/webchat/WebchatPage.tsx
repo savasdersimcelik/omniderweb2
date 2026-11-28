@@ -6,6 +6,7 @@ import { ChatflowSection } from "./ChatflowSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { InstallSection } from "./InstallSection";
+import { NotificationsSection } from "./NotificationsSection";
 import { SourcePageSection } from "./SourcePageSection";
 import { WidgetDemoSection } from "./WidgetDemoSection";
 import { WebchatHero } from "./WebchatHero";
@@ -22,6 +23,7 @@ export async function WebchatPage() {
       <InteractiveSection />
       <AiAutomationSection />
       <AnalyticsSection />
+      <NotificationsSection />
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { ConnectSection } from "./ConnectSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { ModesSection } from "./ModesSection";
+import { NotificationsSection } from "./NotificationsSection";
 import { TelegramHero } from "./TelegramHero";
 import { TrySection } from "./TrySection";
 
@@ -21,6 +22,7 @@ export async function TelegramPage() {
       <InteractiveSection />
       <AiAutomationSection />
       <AnalyticsSection />
+      <NotificationsSection />
       <TrySection />
     </div>
   );

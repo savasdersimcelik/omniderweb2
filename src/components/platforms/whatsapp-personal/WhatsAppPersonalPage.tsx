@@ -6,6 +6,8 @@ import { AnalyticsSection } from "./AnalyticsSection";
 import { CatalogSection } from "./CatalogSection";
 import { ChatflowSection } from "./ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
+import { NotificationsSection } from "./NotificationsSection";
+import { RestApiSection } from "./RestApiSection";
 import { RichMessagesSection } from "./RichMessagesSection";
 import { TrySection } from "./TrySection";
 import { WhatsAppInboxSection } from "../whatsapp-business/WhatsAppInboxSection";
@@ -25,6 +27,8 @@ export async function WhatsAppPersonalPage() {
       <AiAutomationSection />
       <CatalogSection />
       <AnalyticsSection />
+      <NotificationsSection />
+      <RestApiSection />
       <TrySection />
     </div>
   );

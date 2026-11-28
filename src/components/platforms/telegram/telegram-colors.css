@@ -243,6 +243,26 @@ body:has(.tg-page) {
   background: color-mix(in srgb, var(--tg-primary) 3%, white);
 }
 
+.tg-page .wa-notify {
+  --wa-deep: var(--tg-deep);
+  --wa-green: var(--tg-primary);
+  --wa-teal: var(--tg-hover);
+}
+
+.tg-page :is(.wa-notify__board, .wa-notify__points li) {
+  background-color: var(--color-surface-muted);
+}
+
+.tg-page .wa-notify__action-icon {
+  background: color-mix(in srgb, var(--tg-primary) 16%, white);
+  color: var(--tg-deep);
+}
+
+.tg-page .wa-notify__event.is-on {
+  border-color: color-mix(in srgb, var(--tg-hover) 45%, transparent);
+  background: color-mix(in srgb, var(--tg-primary) 10%, white);
+}
+
 .tg-page .wa-chatflow {
   --wa-deep: var(--tg-deep);
   --wa-green: var(--tg-primary);

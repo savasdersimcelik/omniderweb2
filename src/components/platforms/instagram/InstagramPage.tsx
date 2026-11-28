@@ -8,6 +8,7 @@ import { CommentsSection } from "./CommentsSection";
 import { InboxSection } from "./InboxSection";
 import { InstagramHero } from "./InstagramHero";
 import { InteractiveSection } from "./InteractiveSection";
+import { NotificationsSection } from "./NotificationsSection";
 import { PublishSection } from "./PublishSection";
 import { TrySection } from "./TrySection";
 
@@ -23,6 +24,7 @@ export async function InstagramPage() {
       <AiAutomationSection />
       <PublishSection />
       <AnalyticsSection />
+      <NotificationsSection />
       <TrySection />
     </div>
   );
