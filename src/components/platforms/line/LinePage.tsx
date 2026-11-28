@@ -16,9 +16,9 @@ export async function LinePage() {
       <LineHero />
       <InboxSection />
       <ConnectSection />
+      <ChatflowSection />
       <InteractiveSection />
       <AiAutomationSection />
-      <ChatflowSection />
       <LocationSection />
       <AnalyticsSection />
       <TrySection />

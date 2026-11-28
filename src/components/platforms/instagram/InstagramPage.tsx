@@ -16,12 +16,12 @@ export async function InstagramPage() {
     <div className="ig-page-atmosphere ig-page">
       <InstagramHero />
       <InboxSection />
+      <ChatflowSection />
+      <AdReferralSection />
+      <CommentsSection />
       <InteractiveSection />
       <AiAutomationSection />
-      <ChatflowSection />
-      <CommentsSection />
       <PublishSection />
-      <AdReferralSection />
       <AnalyticsSection />
       <TrySection />
     </div>

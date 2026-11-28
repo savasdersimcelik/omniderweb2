@@ -19,13 +19,13 @@ export async function WhatsAppBusinessPage() {
       <WhatsAppBusinessHero />
       <WhatsAppInboxSection namespace="PlatformWhatsAppBusiness" />
       <ConnectSection />
+      <ChatflowSection />
+      <CampaignsSection />
+      <AdReferralSection />
+      <HealthSection />
       <InteractiveSection />
       <AiAutomationSection />
-      <ChatflowSection />
-      <AdReferralSection />
       <TemplatesSection />
-      <CampaignsSection />
-      <HealthSection />
       <AnalyticsSection />
       <TrySection />
     </div>

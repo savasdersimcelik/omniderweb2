@@ -16,10 +16,10 @@ export async function TelegramPage() {
       <TelegramHero />
       <InboxSection />
       <ConnectSection />
+      <ChatflowSection />
       <ModesSection />
       <InteractiveSection />
       <AiAutomationSection />
-      <ChatflowSection />
       <AnalyticsSection />
       <TrySection />
     </div>

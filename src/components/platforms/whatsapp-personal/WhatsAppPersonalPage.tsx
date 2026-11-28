@@ -20,9 +20,9 @@ export async function WhatsAppPersonalPage() {
         platformIcon="/icons/platforms/whatsapp-personal.png"
       />
       <ConnectSection />
+      <ChatflowSection />
       <RichMessagesSection />
       <AiAutomationSection />
-      <ChatflowSection />
       <CatalogSection />
       <AnalyticsSection />
       <TrySection />

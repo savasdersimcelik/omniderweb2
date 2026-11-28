@@ -16,12 +16,12 @@ export async function MessengerPage() {
     <div className="ms-page-atmosphere ms-page">
       <MessengerHero />
       <InboxSection />
+      <ChatflowSection />
+      <AdReferralSection />
+      <CommentsSection />
       <InteractiveSection />
       <AiAutomationSection />
-      <ChatflowSection />
-      <CommentsSection />
       <PublishSection />
-      <AdReferralSection />
       <AnalyticsSection />
       <TrySection />
     </div>

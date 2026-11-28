@@ -18,9 +18,9 @@ export async function WebchatPage() {
       <WidgetDemoSection />
       <SourcePageSection />
       <InstallSection />
+      <ChatflowSection />
       <InteractiveSection />
       <AiAutomationSection />
-      <ChatflowSection />
       <AnalyticsSection />
     </div>
   );
