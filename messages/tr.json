@@ -7079,5 +7079,150 @@
         }
       }
     }
+  },
+  "PlatformEmail": {
+    "meta": {
+      "title": "E-posta Entegrasyonu — Omnider",
+      "description": "Kurumsal domaininizi veya SMTP hesabınızı Omnider’a bağlayın. Gelen ve giden postaları ortak gelen kutusunda yönetin."
+    },
+    "hero": {
+      "badge": "E-posta",
+      "titleLine1": "Kurumsal postanız",
+      "titleLine2": "tek gelen kutusunda",
+      "description": "Domain doğrulama veya SMTP ile bağlanın; müşteri e-postaları Omnider’da toplanır."
+    },
+    "connect": {
+      "eyebrow": "Bağlantı seçenekleri",
+      "title": "E-postanızı istediğiniz gibi bağlayın",
+      "subtitle": "İster kendi domaininizi doğrudan doğrulayın, ister mevcut posta kutunuzu SMTP ile bağlayın. Omnider her iki yolu da destekler.",
+      "toggleLabel": "Bağlantı tipi",
+      "stepsLabel": "Kurulum adımları",
+      "modes": {
+        "domain": {
+          "label": "Domaini doğrudan bağla",
+          "short": "Domain",
+          "title": "Doğrudan domain"
+        },
+        "smtp": {
+          "label": "SMTP ile bağla",
+          "short": "SMTP",
+          "title": "SMTP / IMAP"
+        }
+      },
+      "steps": {
+        "domain": [
+          {
+            "title": "Domaini ekle",
+            "body": "Kurumsal alan adınızı Omnider’a kaydedin."
+          },
+          {
+            "title": "DNS kayıtlarını doğrula",
+            "body": "Gösterilen SPF, DKIM ve MX kayıtlarını DNS’e ekleyin."
+          },
+          {
+            "title": "Gönderime hazır",
+            "body": "Doğrulama tamamlanınca gelen ve giden posta Omnider’da akar."
+          }
+        ],
+        "smtp": [
+          {
+            "title": "SMTP bilgilerini gir",
+            "body": "Sunucu, port ve kimlik bilgilerinizi girin."
+          },
+          {
+            "title": "Posta kutusunu yetkilendir",
+            "body": "IMAP/SMTP oturumu bağlanır; klasörler senkronlanır."
+          },
+          {
+            "title": "Gelen kutusuna düş",
+            "body": "Mesajlar Omnider ortak gelen kutusunda görünür."
+          }
+        ]
+      },
+      "compare": {
+        "label": "İki yolun farkı",
+        "caption": {
+          "domain": "Kendi alan adınızı doğrularsınız. DNS kayıtları ile gönderim ve alım Omnider üzerinden yürür.",
+          "smtp": "Mevcut posta kutunuzu sunucu bilgileriyle bağlarsınız. DNS değişikliği gerekmez."
+        },
+        "rows": {
+          "dns": {
+            "label": "DNS kaydı",
+            "domain": "Gerekli",
+            "smtp": "Gerekmez"
+          },
+          "mailbox": {
+            "label": "Mevcut kutu",
+            "domain": "Yeni domain kurulumu",
+            "smtp": "Var olan kutuyu kullanır"
+          },
+          "fit": {
+            "label": "Ne zaman",
+            "domain": "Kendi domaininizle gönderim",
+            "smtp": "Hazır SMTP hesabı varken"
+          }
+        }
+      },
+      "visual": {
+        "domain": "yourbrand.com",
+        "dns": "DNS doğrulama",
+        "smtp": "SMTP sunucu",
+        "mailbox": "Posta kutusu",
+        "inbox": "Omnider gelen kutusu",
+        "message": "Siparişimi takip edebilir miyim?"
+      },
+      "status": {
+        "domain": "Doğrudan domain bağlama seçildi",
+        "smtp": "SMTP ile bağlama seçildi"
+      }
+    }
+  },
+  "PlatformGmail": {
+    "meta": {
+      "title": "Gmail Entegrasyonu — Omnider",
+      "description": "Gmail hesabınızı Omnider’a bağlayın; gelen ve giden postaları ortak gelen kutusunda yönetin."
+    },
+    "hero": {
+      "badge": "Gmail",
+      "titleLine1": "Gmail’iniz",
+      "titleLine2": "tek gelen kutusunda",
+      "description": "Gmail hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+    }
+  },
+  "PlatformOutlook": {
+    "meta": {
+      "title": "Outlook Entegrasyonu — Omnider",
+      "description": "Outlook / Microsoft 365 hesabınızı Omnider’a bağlayın; posta akışını ortak gelen kutusunda yönetin."
+    },
+    "hero": {
+      "badge": "Outlook",
+      "titleLine1": "Outlook’unuz",
+      "titleLine2": "tek gelen kutusunda",
+      "description": "Outlook veya Microsoft 365 hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+    }
+  },
+  "PlatformGoogleBusiness": {
+    "meta": {
+      "title": "Google Business Entegrasyonu — Omnider",
+      "description": "Google Business Profile mesajlarını Omnider ortak gelen kutusunda yönetin."
+    },
+    "hero": {
+      "badge": "Google Business",
+      "titleLine1": "İşletme mesajlarınız",
+      "titleLine2": "tek gelen kutusunda",
+      "description": "Google Business Profile’ı bağlayın; müşteri mesajları Omnider’da toplanır."
+    }
+  },
+  "PlatformSms": {
+    "meta": {
+      "title": "SMS Entegrasyonu — Omnider",
+      "description": "SMS kanalını Omnider’a bağlayın; gelen ve giden mesajları ortak gelen kutusunda yönetin."
+    },
+    "hero": {
+      "badge": "SMS",
+      "titleLine1": "SMS’leriniz",
+      "titleLine2": "tek gelen kutusunda",
+      "description": "SMS kanalını bağlayın; müşteri mesajları Omnider’da toplanır."
+    }
   }
 }

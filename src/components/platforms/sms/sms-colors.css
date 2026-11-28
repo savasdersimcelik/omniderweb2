@@ -1,0 +1,176 @@
+body:has(.sms-page) {
+  --sms-primary: #0d9488;
+  --sms-hover: #0f766e;
+  --sms-deep: #115e59;
+  --sms-sky: #2dd4bf;
+  --color-sms: var(--sms-primary);
+  --sms-dark-surface: #0a2422;
+  --sms-dark-raised: #123836;
+  --sms-dark-inset: #061817;
+  --sms-dark-line: #3a6b66;
+  --sms-dark-ink: #f0fdfa;
+  --sms-dark-muted: #b4dfd8;
+  --sms-light-accent: #5eead4;
+}
+
+.sms-page.sms-page-atmosphere {
+  --sms-hero: var(--sms-primary);
+  --sms-hero-deep: var(--sms-hover);
+  --sms-atm-a: var(--sms-hover);
+  --sms-atm-b: var(--sms-primary);
+  --sms-atm-c: var(--sms-sky);
+  --sms-atm-base-0: #ffffff;
+  --sms-atm-base-1: #f4fbfa;
+  --sms-atm-base-2: #ecf8f6;
+  --sms-atm-base-3: #e2f4f1;
+  --sms-atm-base-4: #f3faf9;
+
+  --color-ink: #0f2e2b;
+  --color-ink-muted: #3a635e;
+  --color-ink-subtle: #4a7872;
+  --color-ink-faint: #6b948e;
+  --color-surface: #fff;
+  --color-surface-muted: #f4fbfa;
+  --color-surface-subtle: #e2f4f1;
+  --color-line: #c2e0db;
+  --color-line-subtle: #e0f0ed;
+
+  color: var(--color-ink);
+  background:
+    radial-gradient(
+      ellipse 58% 42% at 8% 12%,
+      color-mix(in srgb, var(--sms-atm-a) 11%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 38% at 92% 28%,
+      color-mix(in srgb, var(--sms-atm-b) 9%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 44% at 70% 72%,
+      color-mix(in srgb, var(--sms-atm-c) 8%, transparent),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 36% at 18% 88%,
+      color-mix(in srgb, var(--sms-atm-a) 7%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      168deg,
+      var(--sms-atm-base-0) 0%,
+      var(--sms-atm-base-1) 28%,
+      var(--sms-atm-base-2) 55%,
+      var(--sms-atm-base-3) 78%,
+      var(--sms-atm-base-4) 100%
+    );
+}
+
+.sms-page .sms-hero {
+  border-color: color-mix(in srgb, var(--sms-hover) 14%, transparent);
+  background:
+    linear-gradient(
+      105deg,
+      #ffffff 0%,
+      #f4fbfa 42%,
+      color-mix(in srgb, var(--sms-primary) 8%, #ecf8f6) 100%
+    );
+}
+
+.sms-page #sms-hero-title span:last-child {
+  color: var(--sms-primary);
+}
+
+.sms-page :is(.heading-section, .meta-tech-provider) {
+  color: var(--sms-deep);
+}
+
+.sms-page .text-body {
+  color: var(--color-ink-muted);
+}
+
+.sms-page .border-line {
+  border-color: var(--color-line);
+}
+
+body:has(.sms-page) .closing-cta {
+  border-color: var(--sms-dark-line);
+  background-color: var(--sms-dark-inset);
+  background-image: radial-gradient(ellipse at 92% 8%, #0d9488, transparent 68%);
+  color: var(--sms-dark-ink);
+}
+
+body:has(.sms-page) .closing-cta__orbit {
+  border-color: color-mix(in srgb, var(--sms-light-accent) 20%, transparent);
+  background: radial-gradient(
+    circle at 40% 40%,
+    color-mix(in srgb, var(--sms-light-accent) 12%, transparent),
+    transparent 62%
+  );
+}
+
+body:has(.sms-page) .closing-cta__eyebrow {
+  border-color: var(--sms-dark-line);
+  background: var(--sms-dark-raised);
+  color: var(--sms-dark-muted);
+}
+
+body:has(.sms-page) .closing-cta :is(button, a):focus-visible {
+  outline-color: var(--sms-light-accent);
+}
+
+body:has(.sms-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+) {
+  background-color: var(--sms-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--sms-primary) 55%, transparent);
+}
+
+body:has(.sms-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+):hover {
+  background-color: var(--sms-hover);
+  filter: none;
+}
+
+body:has(.sms-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+):focus-visible {
+  --tw-ring-color: var(--sms-hover);
+  outline-color: var(--sms-hover);
+}
+
+body:has(.sms-page) .closing-cta__title-accent {
+  background-image: linear-gradient(105deg, var(--sms-light-accent), var(--sms-primary));
+}
+
+body:has(.sms-page) .closing-cta__card {
+  border-color: var(--sms-dark-line);
+  background: linear-gradient(165deg, var(--sms-dark-raised), var(--sms-dark-surface));
+}
+
+body:has(.sms-page) :is(.closing-cta__inbox, .closing-cta__avatar) {
+  border-color: var(--sms-dark-line);
+  background: var(--sms-dark-inset);
+}
+
+body:has(.sms-page) :is(.closing-cta__inbox-logo, .closing-cta__thread.is-active) {
+  background: var(--sms-dark-raised);
+}
+
+body:has(.sms-page) :is(
+  .closing-cta__desc,
+  .closing-cta__trust-text,
+  .closing-cta__card-subtitle,
+  .closing-cta__inbox-live
+) {
+  color: var(--sms-dark-muted);
+}

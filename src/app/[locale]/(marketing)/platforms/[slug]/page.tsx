@@ -1,10 +1,15 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { EmailPage } from "@/components/platforms/email/EmailPage";
+import { GmailPage } from "@/components/platforms/gmail/GmailPage";
+import { GoogleBusinessPage } from "@/components/platforms/google-business/GoogleBusinessPage";
 import { InstagramPage } from "@/components/platforms/instagram/InstagramPage";
 import { MessengerPage } from "@/components/platforms/messenger/MessengerPage";
+import { OutlookPage } from "@/components/platforms/outlook/OutlookPage";
 import { PlatformDetailPage } from "@/components/platforms/PlatformDetailPage";
 import { LinePage } from "@/components/platforms/line/LinePage";
+import { SmsPage } from "@/components/platforms/sms/SmsPage";
 import { TelegramPage } from "@/components/platforms/telegram/TelegramPage";
 import { WebchatPage } from "@/components/platforms/webchat/WebchatPage";
 import { WhatsAppBusinessPage } from "@/components/platforms/whatsapp-business/WhatsAppBusinessPage";
@@ -29,6 +34,11 @@ const dedicatedMetaNamespace: Record<string, string> = {
   telegram: "PlatformTelegram",
   line: "PlatformLine",
   webchat: "PlatformWebchat",
+  email: "PlatformEmail",
+  gmail: "PlatformGmail",
+  outlook: "PlatformOutlook",
+  "google-business": "PlatformGoogleBusiness",
+  sms: "PlatformSms",
 };
 
 export function generateStaticParams() {
@@ -106,6 +116,26 @@ async function PlatformSlugContent({ params }: PlatformSlugPageProps) {
 
   if (slug === "webchat") {
     return <WebchatPage />;
+  }
+
+  if (slug === "email") {
+    return <EmailPage />;
+  }
+
+  if (slug === "gmail") {
+    return <GmailPage />;
+  }
+
+  if (slug === "outlook") {
+    return <OutlookPage />;
+  }
+
+  if (slug === "google-business") {
+    return <GoogleBusinessPage />;
+  }
+
+  if (slug === "sms") {
+    return <SmsPage />;
   }
 
   return <PlatformDetailPage slug={slug} />;

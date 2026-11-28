@@ -7079,5 +7079,150 @@
         }
       }
     }
+  },
+  "PlatformEmail": {
+    "meta": {
+      "title": "Email Integration — Omnider",
+      "description": "Connect your business domain or SMTP mailbox to Omnider. Manage inbound and outbound mail in one shared inbox."
+    },
+    "hero": {
+      "badge": "Email",
+      "titleLine1": "Business email,",
+      "titleLine2": "one shared inbox",
+      "description": "Connect via domain verification or SMTP; customer email lands in Omnider."
+    },
+    "connect": {
+      "eyebrow": "Connection options",
+      "title": "Connect email the way you want",
+      "subtitle": "Verify your own domain directly, or connect an existing mailbox over SMTP. Omnider supports both paths.",
+      "toggleLabel": "Connection type",
+      "stepsLabel": "Setup steps",
+      "modes": {
+        "domain": {
+          "label": "Connect domain directly",
+          "short": "Domain",
+          "title": "Direct domain"
+        },
+        "smtp": {
+          "label": "Connect with SMTP",
+          "short": "SMTP",
+          "title": "SMTP / IMAP"
+        }
+      },
+      "steps": {
+        "domain": [
+          {
+            "title": "Add the domain",
+            "body": "Register your business domain with Omnider."
+          },
+          {
+            "title": "Verify DNS records",
+            "body": "Add the shown SPF, DKIM and MX records to DNS."
+          },
+          {
+            "title": "Ready to send",
+            "body": "Once verified, inbound and outbound mail flow through Omnider."
+          }
+        ],
+        "smtp": [
+          {
+            "title": "Enter SMTP details",
+            "body": "Provide host, port and credentials."
+          },
+          {
+            "title": "Authorize the mailbox",
+            "body": "The IMAP/SMTP session connects and folders sync."
+          },
+          {
+            "title": "Land in the inbox",
+            "body": "Messages appear in the Omnider shared inbox."
+          }
+        ]
+      },
+      "compare": {
+        "label": "What differs",
+        "caption": {
+          "domain": "You verify your own domain. Sending and receiving run through Omnider via DNS records.",
+          "smtp": "You connect an existing mailbox with server credentials. No DNS change required."
+        },
+        "rows": {
+          "dns": {
+            "label": "DNS records",
+            "domain": "Required",
+            "smtp": "Not needed"
+          },
+          "mailbox": {
+            "label": "Existing mailbox",
+            "domain": "New domain setup",
+            "smtp": "Uses the current mailbox"
+          },
+          "fit": {
+            "label": "Best when",
+            "domain": "Sending from your own domain",
+            "smtp": "You already have SMTP"
+          }
+        }
+      },
+      "visual": {
+        "domain": "yourbrand.com",
+        "dns": "DNS verification",
+        "smtp": "SMTP server",
+        "mailbox": "Mailbox",
+        "inbox": "Omnider inbox",
+        "message": "Can I track my order?"
+      },
+      "status": {
+        "domain": "Direct domain connection selected",
+        "smtp": "SMTP connection selected"
+      }
+    }
+  },
+  "PlatformGmail": {
+    "meta": {
+      "title": "Gmail Integration — Omnider",
+      "description": "Connect your Gmail account to Omnider and manage inbound and outbound mail in one shared inbox."
+    },
+    "hero": {
+      "badge": "Gmail",
+      "titleLine1": "Your Gmail,",
+      "titleLine2": "one shared inbox",
+      "description": "Connect Gmail; customer email lands in Omnider."
+    }
+  },
+  "PlatformOutlook": {
+    "meta": {
+      "title": "Outlook Integration — Omnider",
+      "description": "Connect Outlook / Microsoft 365 to Omnider and manage mail in one shared inbox."
+    },
+    "hero": {
+      "badge": "Outlook",
+      "titleLine1": "Your Outlook,",
+      "titleLine2": "one shared inbox",
+      "description": "Connect Outlook or Microsoft 365; customer email lands in Omnider."
+    }
+  },
+  "PlatformGoogleBusiness": {
+    "meta": {
+      "title": "Google Business Integration — Omnider",
+      "description": "Manage Google Business Profile messages in the Omnider shared inbox."
+    },
+    "hero": {
+      "badge": "Google Business",
+      "titleLine1": "Business messages,",
+      "titleLine2": "one shared inbox",
+      "description": "Connect Google Business Profile; customer messages land in Omnider."
+    }
+  },
+  "PlatformSms": {
+    "meta": {
+      "title": "SMS Integration — Omnider",
+      "description": "Connect SMS to Omnider and manage inbound and outbound texts in one shared inbox."
+    },
+    "hero": {
+      "badge": "SMS",
+      "titleLine1": "Your SMS,",
+      "titleLine2": "one shared inbox",
+      "description": "Connect SMS; customer texts land in Omnider."
+    }
   }
 }

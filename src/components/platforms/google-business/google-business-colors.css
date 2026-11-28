@@ -1,0 +1,178 @@
+body:has(.gb-page) {
+  --gb-primary: #1a73e8;
+  --gb-hover: #1557b0;
+  --gb-deep: #0d47a1;
+  --gb-green: #34a853;
+  --gb-yellow: #fbbc04;
+  --gb-red: #ea4335;
+  --color-google-business: var(--gb-primary);
+  --gb-dark-surface: #0a1c33;
+  --gb-dark-raised: #122c4a;
+  --gb-dark-inset: #061222;
+  --gb-dark-line: #3a5f7a;
+  --gb-dark-ink: #f0f6fc;
+  --gb-dark-muted: #b4cde8;
+  --gb-light-accent: #8ab4f8;
+}
+
+.gb-page.gb-page-atmosphere {
+  --gb-hero: var(--gb-primary);
+  --gb-hero-deep: var(--gb-hover);
+  --gb-atm-a: var(--gb-primary);
+  --gb-atm-b: var(--gb-green);
+  --gb-atm-c: var(--gb-yellow);
+  --gb-atm-base-0: #ffffff;
+  --gb-atm-base-1: #f5f8fc;
+  --gb-atm-base-2: #eef4fb;
+  --gb-atm-base-3: #e5eef8;
+  --gb-atm-base-4: #f4f7fb;
+
+  --color-ink: #0f2438;
+  --color-ink-muted: #3a5770;
+  --color-ink-subtle: #4a6880;
+  --color-ink-faint: #6b879c;
+  --color-surface: #fff;
+  --color-surface-muted: #f5f8fc;
+  --color-surface-subtle: #e5eef8;
+  --color-line: #c2d4e6;
+  --color-line-subtle: #e0eaf3;
+
+  color: var(--color-ink);
+  background:
+    radial-gradient(
+      ellipse 58% 42% at 8% 12%,
+      color-mix(in srgb, var(--gb-atm-a) 11%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 38% at 92% 28%,
+      color-mix(in srgb, var(--gb-atm-b) 9%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 44% at 70% 72%,
+      color-mix(in srgb, var(--gb-atm-c) 8%, transparent),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 36% at 18% 88%,
+      color-mix(in srgb, var(--gb-atm-a) 7%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      168deg,
+      var(--gb-atm-base-0) 0%,
+      var(--gb-atm-base-1) 28%,
+      var(--gb-atm-base-2) 55%,
+      var(--gb-atm-base-3) 78%,
+      var(--gb-atm-base-4) 100%
+    );
+}
+
+.gb-page .gb-hero {
+  border-color: color-mix(in srgb, var(--gb-hover) 14%, transparent);
+  background:
+    linear-gradient(
+      105deg,
+      #ffffff 0%,
+      #f5f8fc 42%,
+      color-mix(in srgb, var(--gb-primary) 8%, #eef4fb) 100%
+    );
+}
+
+.gb-page #gb-hero-title span:last-child {
+  color: var(--gb-primary);
+}
+
+.gb-page :is(.heading-section, .meta-tech-provider) {
+  color: var(--gb-deep);
+}
+
+.gb-page .text-body {
+  color: var(--color-ink-muted);
+}
+
+.gb-page .border-line {
+  border-color: var(--color-line);
+}
+
+body:has(.gb-page) .closing-cta {
+  border-color: var(--gb-dark-line);
+  background-color: var(--gb-dark-inset);
+  background-image: radial-gradient(ellipse at 92% 8%, #1a73e8, transparent 68%);
+  color: var(--gb-dark-ink);
+}
+
+body:has(.gb-page) .closing-cta__orbit {
+  border-color: color-mix(in srgb, var(--gb-light-accent) 20%, transparent);
+  background: radial-gradient(
+    circle at 40% 40%,
+    color-mix(in srgb, var(--gb-light-accent) 12%, transparent),
+    transparent 62%
+  );
+}
+
+body:has(.gb-page) .closing-cta__eyebrow {
+  border-color: var(--gb-dark-line);
+  background: var(--gb-dark-raised);
+  color: var(--gb-dark-muted);
+}
+
+body:has(.gb-page) .closing-cta :is(button, a):focus-visible {
+  outline-color: var(--gb-light-accent);
+}
+
+body:has(.gb-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+) {
+  background-color: var(--gb-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--gb-primary) 55%, transparent);
+}
+
+body:has(.gb-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+):hover {
+  background-color: var(--gb-hover);
+  filter: none;
+}
+
+body:has(.gb-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+):focus-visible {
+  --tw-ring-color: var(--gb-hover);
+  outline-color: var(--gb-hover);
+}
+
+body:has(.gb-page) .closing-cta__title-accent {
+  background-image: linear-gradient(105deg, var(--gb-light-accent), var(--gb-primary));
+}
+
+body:has(.gb-page) .closing-cta__card {
+  border-color: var(--gb-dark-line);
+  background: linear-gradient(165deg, var(--gb-dark-raised), var(--gb-dark-surface));
+}
+
+body:has(.gb-page) :is(.closing-cta__inbox, .closing-cta__avatar) {
+  border-color: var(--gb-dark-line);
+  background: var(--gb-dark-inset);
+}
+
+body:has(.gb-page) :is(.closing-cta__inbox-logo, .closing-cta__thread.is-active) {
+  background: var(--gb-dark-raised);
+}
+
+body:has(.gb-page) :is(
+  .closing-cta__desc,
+  .closing-cta__trust-text,
+  .closing-cta__card-subtitle,
+  .closing-cta__inbox-live
+) {
+  color: var(--gb-dark-muted);
+}

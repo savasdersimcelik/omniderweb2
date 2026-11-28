@@ -1,0 +1,178 @@
+body:has(.gm-page) {
+  --gm-primary: #ea4335;
+  --gm-hover: #d33426;
+  --gm-deep: #b3261e;
+  --gm-blue: #4285f4;
+  --gm-yellow: #fbbc04;
+  --gm-green: #34a853;
+  --color-gmail: var(--gm-primary);
+  --gm-dark-surface: #2a0f0c;
+  --gm-dark-raised: #3f1813;
+  --gm-dark-inset: #1a0907;
+  --gm-dark-line: #7a4038;
+  --gm-dark-ink: #fff5f3;
+  --gm-dark-muted: #f9cfc9;
+  --gm-light-accent: #f6aea6;
+}
+
+.gm-page.gm-page-atmosphere {
+  --gm-hero: var(--gm-primary);
+  --gm-hero-deep: var(--gm-hover);
+  --gm-atm-a: var(--gm-primary);
+  --gm-atm-b: var(--gm-blue);
+  --gm-atm-c: var(--gm-yellow);
+  --gm-atm-base-0: #ffffff;
+  --gm-atm-base-1: #fff8f7;
+  --gm-atm-base-2: #fff1ef;
+  --gm-atm-base-3: #ffe8e5;
+  --gm-atm-base-4: #fff9f8;
+
+  --color-ink: #3b1410;
+  --color-ink-muted: #6b3a34;
+  --color-ink-subtle: #7c4a44;
+  --color-ink-faint: #9a6c66;
+  --color-surface: #fff;
+  --color-surface-muted: #fff8f7;
+  --color-surface-subtle: #ffe8e5;
+  --color-line: #f0c8c2;
+  --color-line-subtle: #f8e4e1;
+
+  color: var(--color-ink);
+  background:
+    radial-gradient(
+      ellipse 58% 42% at 8% 12%,
+      color-mix(in srgb, var(--gm-atm-a) 11%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 38% at 92% 28%,
+      color-mix(in srgb, var(--gm-atm-b) 9%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 44% at 70% 72%,
+      color-mix(in srgb, var(--gm-atm-c) 8%, transparent),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 36% at 18% 88%,
+      color-mix(in srgb, var(--gm-green) 7%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      168deg,
+      var(--gm-atm-base-0) 0%,
+      var(--gm-atm-base-1) 28%,
+      var(--gm-atm-base-2) 55%,
+      var(--gm-atm-base-3) 78%,
+      var(--gm-atm-base-4) 100%
+    );
+}
+
+.gm-page .gm-hero {
+  border-color: color-mix(in srgb, var(--gm-hover) 14%, transparent);
+  background:
+    linear-gradient(
+      105deg,
+      #ffffff 0%,
+      #fff8f7 42%,
+      color-mix(in srgb, var(--gm-primary) 8%, #fff1ef) 100%
+    );
+}
+
+.gm-page #gm-hero-title span:last-child {
+  color: var(--gm-primary);
+}
+
+.gm-page :is(.heading-section, .meta-tech-provider) {
+  color: var(--gm-deep);
+}
+
+.gm-page .text-body {
+  color: var(--color-ink-muted);
+}
+
+.gm-page .border-line {
+  border-color: var(--color-line);
+}
+
+body:has(.gm-page) .closing-cta {
+  border-color: var(--gm-dark-line);
+  background-color: var(--gm-dark-inset);
+  background-image: radial-gradient(ellipse at 92% 8%, #ea4335, transparent 68%);
+  color: var(--gm-dark-ink);
+}
+
+body:has(.gm-page) .closing-cta__orbit {
+  border-color: color-mix(in srgb, var(--gm-light-accent) 20%, transparent);
+  background: radial-gradient(
+    circle at 40% 40%,
+    color-mix(in srgb, var(--gm-light-accent) 12%, transparent),
+    transparent 62%
+  );
+}
+
+body:has(.gm-page) .closing-cta__eyebrow {
+  border-color: var(--gm-dark-line);
+  background: var(--gm-dark-raised);
+  color: var(--gm-dark-muted);
+}
+
+body:has(.gm-page) .closing-cta :is(button, a):focus-visible {
+  outline-color: var(--gm-light-accent);
+}
+
+body:has(.gm-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+) {
+  background-color: var(--gm-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--gm-primary) 55%, transparent);
+}
+
+body:has(.gm-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+):hover {
+  background-color: var(--gm-hover);
+  filter: none;
+}
+
+body:has(.gm-page) :is(
+  .header-cta-primary,
+  [data-slot="sheet-content"] [id="cta-register"],
+  .closing-cta__btn-primary
+):focus-visible {
+  --tw-ring-color: var(--gm-hover);
+  outline-color: var(--gm-hover);
+}
+
+body:has(.gm-page) .closing-cta__title-accent {
+  background-image: linear-gradient(105deg, var(--gm-light-accent), var(--gm-primary));
+}
+
+body:has(.gm-page) .closing-cta__card {
+  border-color: var(--gm-dark-line);
+  background: linear-gradient(165deg, var(--gm-dark-raised), var(--gm-dark-surface));
+}
+
+body:has(.gm-page) :is(.closing-cta__inbox, .closing-cta__avatar) {
+  border-color: var(--gm-dark-line);
+  background: var(--gm-dark-inset);
+}
+
+body:has(.gm-page) :is(.closing-cta__inbox-logo, .closing-cta__thread.is-active) {
+  background: var(--gm-dark-raised);
+}
+
+body:has(.gm-page) :is(
+  .closing-cta__desc,
+  .closing-cta__trust-text,
+  .closing-cta__card-subtitle,
+  .closing-cta__inbox-live
+) {
+  color: var(--gm-dark-muted);
+}
