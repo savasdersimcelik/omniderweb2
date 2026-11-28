@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Omnider — Web (Pazarlama Sitesi)
 
-## Getting Started
+Omnider, işletmelerin müşteri iletişimini tek panelden yönetmesini sağlayan çok kanallı bir müşteri deneyimi platformudur. Bu depo, Omnider’ın genel web sitesi / pazarlama arayüzüdür: ürün tanıtımı, çok dilli içerik ve kayıt / iletişim yüzeyleri.
 
-First, run the development server:
+## Omnider nedir?
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Omnider; mesajlaşma, e-posta, sosyal yorumlar, içerik yayını, AI destekli yanıtlar, kampanyalar, abonelik/ödeme ve pazaryeri siparişlerini tek tenant altında birleştirir. Potansiyel müşteriler önce bu site üzerinden ürüne ulaşır; mevcut müşteriler tenant paneline yönlendirilir.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Bu uygulamanın rolü
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+omniderweb2; Omnider markasının kamuya açık vitrinidir. Landing ve pazarlama sayfaları, çok dilli (`next-intl`) içerik, tema desteği ve iletişim formları sunar. Tenant uygulama paneli burada değil `tenantfront` içindedir; bu repo ürünü anlatır ve dönüşüm sağlar.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Öne çıkanlar
 
-## Learn More
+- Pazarlama / landing sayfaları
+- Çok dil desteği
+- Açık / koyu tema
+- İletişim / kayıt yüzeyleri
+- Marka odaklı animasyon ve görsel bileşenler
 
-To learn more about Next.js, take a look at the following resources:
+## Teknolojiler
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Alan | Teknoloji |
+|------|-----------|
+| Framework | Next.js |
+| UI | React, Radix UI, Tailwind |
+| Animasyon | Framer Motion / Motion, Lottie |
+| i18n | next-intl |
+| Tema | next-themes |
+| Veri / form | MongoDB, Nodemailer (iletişim vb.) |
+| Dağıtım | Node / Coolify |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ürün paneli: `tenantfront`. API: `tenantback`. Mobil: `omnidermobil`.
