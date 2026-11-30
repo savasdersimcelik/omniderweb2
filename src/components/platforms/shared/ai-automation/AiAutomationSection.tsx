@@ -109,7 +109,9 @@ export async function AiAutomationSection({
               {t("eyebrow")}
             </p>
             <h2 id={ids.titleId} className="heading-section mt-3 text-balance">
-              {t("title")}
+              {t.rich("title", {
+                highlight: (chunks) => <span>{chunks}</span>,
+              })}
             </h2>
           </div>
           <div>

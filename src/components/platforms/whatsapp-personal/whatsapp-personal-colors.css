@@ -141,7 +141,6 @@ body:has(.wa-personal-page) {
   .wa-interactive__preview,
   .wa-analytics__kpi,
   .wa-analytics__panel,
-  .wa-ai__model,
   .wa-notify__board,
   .wa-notify__points li,
   .wa-rest__panel,
@@ -424,16 +423,14 @@ body:has(.wa-personal-page) :is(
 
 /* Mobile: center section titles / descriptions / eyebrows */
 @media (max-width: 899.98px) {
-  .wa-personal-page :is(.wa-interactive__header, .wa-ai__header) {
+  .wa-personal-page .wa-interactive__header {
     justify-items: center;
     text-align: center;
   }
 
   .wa-personal-page :is(
     .wa-interactive__header .heading-section,
-    .wa-interactive__header .text-body,
-    .wa-ai__header .heading-section,
-    .wa-ai__header .text-body
+    .wa-interactive__header .text-body
   ) {
     max-width: none;
   }

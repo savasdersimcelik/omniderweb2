@@ -119,7 +119,6 @@ body:has(.wa-biz-page) {
   .wa-analytics__kpi,
   .wa-analytics__panel,
   .wa-connect__tab,
-  .wa-ai__model,
   .wa-interactive__preview,
   .wa-notify__board,
   .wa-notify__points li,
@@ -343,7 +342,6 @@ body:has(.wa-biz-page) :is(
 /* Mobile: center section titles / descriptions / eyebrows */
 @media (max-width: 899.98px) {
   .wa-biz-page :is(
-    .wa-ai__header,
     .wa-templates__header,
     .wa-interactive__header
   ) {
@@ -352,8 +350,6 @@ body:has(.wa-biz-page) :is(
   }
 
   .wa-biz-page :is(
-    .wa-ai__header .heading-section,
-    .wa-ai__header .text-body,
     .wa-templates__header .heading-section,
     .wa-templates__header .text-body,
     .wa-interactive__header .heading-section,

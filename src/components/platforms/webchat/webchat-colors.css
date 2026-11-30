@@ -265,69 +265,6 @@ body:has(.wc-page) .closing-cta__title-accent {
   color: var(--wc-primary);
 }
 
-.wc-page .wa-ai__catalog {
-  border-color: color-mix(in srgb, var(--wc-primary) 28%, transparent);
-  background:
-    radial-gradient(
-      ellipse at 100% 0%,
-      color-mix(in srgb, var(--wc-primary) 22%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--wc-primary) 6%, white),
-      color-mix(in srgb, var(--wc-sky) 10%, white)
-    );
-  box-shadow: 0 24px 48px -40px color-mix(in srgb, var(--wc-deep) 58%, transparent);
-}
-
-.wc-page .wa-ai__catalog-header {
-  color: var(--wc-deep);
-}
-
-.wc-page .wa-ai__catalog-header p {
-  color: color-mix(in srgb, var(--wc-deep) 72%, var(--wc-primary));
-}
-
-.wc-page .wa-ai__model {
-  border-color: color-mix(in srgb, var(--wc-primary) 18%, transparent);
-  background: color-mix(in srgb, var(--wc-primary) 3%, white);
-  box-shadow: 0 8px 18px -17px color-mix(in srgb, var(--wc-deep) 42%, transparent);
-}
-
-.wc-page .wa-ai__model[data-model="assist"] {
-  border-color: color-mix(in srgb, var(--wc-primary) 42%, transparent);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--wc-primary) 5%, white),
-    color-mix(in srgb, var(--wc-sky) 12%, white)
-  );
-}
-
-.wc-page .wa-ai__model-header h4 {
-  color: var(--wc-deep);
-}
-
-.wc-page .wa-ai__model-tag {
-  color: var(--wc-primary);
-}
-
-.wc-page .wa-ai__model-icon {
-  border-color: color-mix(in srgb, var(--wc-primary) 22%, transparent);
-  background: color-mix(in srgb, var(--wc-primary) 12%, white);
-  color: var(--wc-deep);
-}
-
-.wc-page .wa-ai__model[data-model="assist"] .wa-ai__model-icon {
-  border-color: var(--wc-deep);
-  background: var(--wc-deep);
-  color: var(--wc-light-accent);
-}
-
-.wc-page .wa-ai__model-description {
-  color: color-mix(in srgb, var(--wc-deep) 68%, #64748b);
-}
-
 .wc-page .wa-analytics {
   --wa-deep: var(--wc-deep);
   --wa-green: var(--wc-primary);
@@ -589,7 +526,6 @@ body:has(.wc-page) .closing-cta__title-accent {
   background: color-mix(in srgb, var(--wc-primary) 8%, white);
   color: var(--wc-deep);
 }
-
 
 .wc-page .wc-inbox {
   border-bottom: 1px solid color-mix(in srgb, var(--wc-hero) 14%, transparent);

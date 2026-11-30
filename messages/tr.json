@@ -2325,7 +2325,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır Omnider AI modelini seçin",
+      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -2362,7 +2362,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "WhatsApp ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -3380,7 +3400,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Personal hattınız için Omnider AI modelini seçin",
+      "title": "Personal hattınız için <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 Omnider AI modelinden birini birincil yanıt motoru yapın. Persona, medya ve etiketlerle kişisel WhatsApp oturumunuzda marka dilinize uygun yanıtlar üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -3417,7 +3437,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu çok adımlı konuşmalar, premium deneyim ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "WhatsApp ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -4246,7 +4286,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır Omnider AI modelini seçin",
+      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -4283,7 +4323,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Instagram ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -5050,7 +5110,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır Omnider AI modelini seçin",
+      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -5087,7 +5147,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Messenger ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -5971,7 +6051,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır Omnider AI modelini seçin",
+      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -6008,7 +6088,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Telegram ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -6657,7 +6757,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır Omnider AI modelini seçin",
+      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -6694,7 +6794,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "LINE ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -7461,7 +7581,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Webchat için hazır Omnider AI modelini seçin",
+      "title": "Webchat için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "Fiyat, stok, kurulum sorularına anında yanıt verir; zorlanınca ekibinize bırakır. 6 modelden birini birincil yanıt motoru yapın.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -7498,7 +7618,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Webchat ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -8199,7 +8339,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "E-posta için hazır Omnider AI modelini seçin",
+      "title": "E-posta için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun E-posta yanıtları üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -8236,7 +8376,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "E-posta ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -8670,7 +8830,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Gmail için hazır Omnider AI modelini seçin",
+      "title": "Gmail için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Gmail yanıtları üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -8707,7 +8867,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Gmail ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -9141,7 +9321,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Outlook için hazır Omnider AI modelini seçin",
+      "title": "Outlook için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Outlook yanıtları üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -9178,7 +9358,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Outlook ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -9521,7 +9721,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Google Business için hazır Omnider AI modelini seçin",
+      "title": "Google Business için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Google Business yanıtları üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -9558,7 +9758,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "Google Business ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
@@ -9955,7 +10175,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "SMS için hazır Omnider AI modelini seçin",
+      "title": "SMS için hazır <highlight>Omnider AI</highlight> modelini seçin",
       "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun SMS yanıtları üretir.",
       "catalogTitle": "Omnider AI Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
@@ -9992,7 +10212,27 @@
           "tag": "En Yüksek",
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Önerilen",
+      "selectModel": "Bu Modeli Seç",
+      "features": {
+        "integration": {
+          "title": "SMS ile Tam Entegrasyon",
+          "description": "Mevcut iş akışınıza sorunsuz uyum"
+        },
+        "security": {
+          "title": "Kurumsal Güvenlik",
+          "description": "Verileriniz her zaman güvende"
+        },
+        "setup": {
+          "title": "Dakikalar İçinde Kurulum",
+          "description": "Hızlıca aktif edin ve kullanmaya başlayın"
+        }
+      },
+      "selected": "Seçildi",
+      "continueCta": "Modeli Seç ve Devam Et",
+      "compareCta": "Modelleri Karşılaştır"
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",

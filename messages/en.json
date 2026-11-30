@@ -2325,7 +2325,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick a ready Omnider AI model for your channel",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for your channel",
       "subtitle": "Activate one of six Omnider AI models as the primary reply engine. With persona, media, and tags, answers stay in your brand voice.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -2362,7 +2362,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full WhatsApp integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -3380,7 +3400,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick an Omnider AI model for your Personal line",
+      "title": "Pick an <highlight>Omnider AI</highlight> model for your Personal line",
       "subtitle": "Activate one of six Omnider AI models as the primary reply engine. With persona, media, and tags, answers stay in your brand voice on WhatsApp Personal sessions.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -3417,7 +3437,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full WhatsApp integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -4246,7 +4286,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick a ready Omnider AI model for your channel",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for your channel",
       "subtitle": "Activate one of six Omnider AI models as the primary reply engine. With persona, media, and tags, answers stay in your brand voice.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -4283,7 +4323,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Instagram integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -5050,7 +5110,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick a ready Omnider AI model for your channel",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for your channel",
       "subtitle": "Activate one of six Omnider AI models as the primary reply engine. With persona, media, and tags, answers stay in your brand voice.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -5087,7 +5147,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Messenger integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -5971,7 +6051,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick a ready Omnider AI model for your channel",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for your channel",
       "subtitle": "Activate one of six Omnider AI models as the primary reply engine. With persona, media, and tags, answers stay in your brand voice.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -6008,7 +6088,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Telegram integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -6657,7 +6757,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick a ready Omnider AI model for your channel",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for your channel",
       "subtitle": "Activate one of six Omnider AI models as the primary reply engine. With persona, media, and tags, answers stay in your brand voice.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -6694,7 +6794,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full LINE integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -7461,7 +7581,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
-      "title": "Pick a ready Omnider AI model for webchat",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for webchat",
       "subtitle": "Answers price, stock, and setup questions instantly — and hands off to your team when needed. Set one of 6 models as the primary reply engine.",
       "catalogTitle": "Omnider AI model catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -7498,7 +7618,27 @@
           "tag": "Highest",
           "description": "The flagship model for hard multi-step conversations, premium experiences, and maximum answer accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Webchat integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -8199,7 +8339,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial Intelligence",
-      "title": "Pick a ready Omnider AI model for email",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for email",
       "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand email replies with persona, media, and tags.",
       "catalogTitle": "Omnider AI Model Catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -8236,7 +8376,27 @@
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Email integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -8670,7 +8830,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial Intelligence",
-      "title": "Pick a ready Omnider AI model for Gmail",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for Gmail",
       "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand Gmail replies with persona, media, and tags.",
       "catalogTitle": "Omnider AI Model Catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -8707,7 +8867,27 @@
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Gmail integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -9141,7 +9321,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial Intelligence",
-      "title": "Pick a ready Omnider AI model for Outlook",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for Outlook",
       "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand Outlook replies with persona, media, and tags.",
       "catalogTitle": "Omnider AI Model Catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -9178,7 +9358,27 @@
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Outlook integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -9521,7 +9721,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial Intelligence",
-      "title": "Pick a ready Omnider AI model for Google Business",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for Google Business",
       "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand Google Business replies with persona, media, and tags.",
       "catalogTitle": "Omnider AI Model Catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -9558,7 +9758,27 @@
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full Google Business integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
@@ -9955,7 +10175,7 @@
     },
     "aiAutomation": {
       "eyebrow": "Artificial Intelligence",
-      "title": "Pick a ready Omnider AI model for SMS",
+      "title": "Pick a ready <highlight>Omnider AI</highlight> model for SMS",
       "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand SMS replies with persona, media, and tags.",
       "catalogTitle": "Omnider AI Model Catalog",
       "catalogBadge": "Persona • Media • Tags",
@@ -9992,7 +10212,27 @@
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
-      }
+      },
+      "badge": "Omnider AI",
+      "recommended": "Recommended",
+      "selectModel": "Select this model",
+      "features": {
+        "integration": {
+          "title": "Full SMS integration",
+          "description": "Fits your existing workflow without friction"
+        },
+        "security": {
+          "title": "Enterprise security",
+          "description": "Your data stays protected end to end"
+        },
+        "setup": {
+          "title": "Live in minutes",
+          "description": "Activate quickly and start answering"
+        }
+      },
+      "selected": "Selected",
+      "continueCta": "Select model and continue",
+      "compareCta": "Compare models"
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
