@@ -15,6 +15,28 @@
   --cf-live: var(--cf-primary);
 }
 
+.wa-chatflow__header {
+  display: grid;
+  align-items: end;
+  gap: 1.25rem 3.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.wa-chatflow__header .heading-section {
+  max-width: 20ch;
+}
+
+.wa-chatflow__header .text-body {
+  max-width: 47ch;
+}
+
+@media (min-width: 900px) {
+  .wa-chatflow__header {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
 .wa-chatflow__showcase {
   --cf-hub-from: color-mix(in srgb, var(--cf-deep) 52%, white);
   --cf-hub-via: var(--cf-deep);

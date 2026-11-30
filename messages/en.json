@@ -2366,7 +2366,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound WhatsApp messages\nwith automation and AI",
+      "title": "Answer inbound messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -3421,7 +3421,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Hand Personal WhatsApp chats\nto automated AI flows",
+      "title": "Answer inbound messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -4287,7 +4287,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Let AI reply to Instagram DMs\nwith your automation rules",
+      "title": "Answer inbound messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -5091,7 +5091,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Run your Messenger inbox\nwith automation and AI replies",
+      "title": "Answer inbound messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -6012,7 +6012,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Connect Telegram chats\nto automation and AI replies",
+      "title": "Answer inbound messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -6698,7 +6698,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Meet LINE messages\nwith automated flows and AI",
+      "title": "Answer inbound messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -7502,8 +7502,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to webchat visitors\ninstantly with automation and AI",
-      "subtitle": "See in 3 clear steps what the bot understands when a visitor writes, what it checks, and when it hands off to your team.",
+      "title": "Answer inbound messages\nwith automation and AI",
+      "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
         "one": {
@@ -8240,7 +8240,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to email threads\ninstantly with automation and AI",
+      "title": "Reply to inbound emails\nwith automation and AI",
       "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -8711,8 +8711,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to Gmail\ninstantly with automation and AI",
-      "subtitle": "See in 3 clear steps what the bot understands when someone emails your Gmail, what it checks, and when it hands off to your team.",
+      "title": "Reply to inbound emails\nwith automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
         "one": {
@@ -9182,8 +9182,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to Outlook mail\ninstantly with automation and AI",
-      "subtitle": "See in 3 clear steps what the bot understands when someone emails Outlook, what it checks, and when it hands off to your team.",
+      "title": "Reply to inbound emails\nwith automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
         "one": {
@@ -9562,8 +9562,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to Google Business messages\ninstantly with automation and AI",
-      "subtitle": "See in 3 clear steps what the bot understands when a Google Business message arrives, what it checks, and when it hands off to your team.",
+      "title": "Answer inbound messages\nwith automation and AI",
+      "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
         "one": {
@@ -9996,8 +9996,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to SMS\ninstantly with automation and AI",
-      "subtitle": "See in 3 clear steps what the bot understands when a customer texts you, what it checks, and when it hands off to your team.",
+      "title": "Answer inbound messages\nwith automation and AI",
+      "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
         "one": {

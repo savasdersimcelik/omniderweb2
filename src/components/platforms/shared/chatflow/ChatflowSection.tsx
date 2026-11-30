@@ -146,74 +146,74 @@ export function ChatflowSection({ namespace }: ChatflowSectionProps) {
       aria-labelledby="wa-chatflow-title"
     >
       <Container className="section">
-        <div className="wa-section-stack">
-          <header className="mx-auto max-w-3xl text-center">
+        <header className="wa-chatflow__header">
+          <div>
             <p className="wa-section-label">
-              <GitBranchIcon />
+              <GitBranchIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
             <h2
               id="wa-chatflow-title"
-              className="heading-section mt-3 whitespace-pre-line text-balance"
+              className="heading-section mt-3 text-balance"
             >
               {t("title")}
             </h2>
-            <p className="text-body mt-4">{t("subtitle")}</p>
-          </header>
-
-          <div className="mt-10 sm:mt-12 lg:mt-14">
-            <ChatflowSolutionShowcase
-              hubLabel={t("showcase.hubLabel")}
-              theme="auto"
-              animateBeams
-              tools={tools}
-              activeTool={tool}
-              onToolSelect={(next) => {
-                if (next && TOOLS.includes(next as ShowcaseToolId)) {
-                  setTool(next as ShowcaseToolId);
-                }
-              }}
-              triggerCopy={{
-                title: t(`scenarios.${tool}.one.title`),
-                body: t(`scenarios.${tool}.one.body`),
-              }}
-              lookupCopy={{
-                title: t(`scenarios.${tool}.two.title`),
-                body: t(`scenarios.${tool}.two.body`),
-              }}
-              replyCopy={{
-                title: t(`scenarios.${tool}.three.title`),
-                body: t(`scenarios.${tool}.three.body`),
-              }}
-              sim={{
-                user: t(`scenarios.${tool}.sim.user`),
-                bot: t(`scenarios.${tool}.sim.bot`),
-                btn1: t(`scenarios.${tool}.sim.btn1`),
-                btn2: t(`scenarios.${tool}.sim.btn2`),
-              }}
-              flowMetrics={flowMetrics}
-              lookupStatuses={lookupStatuses}
-              matchedIntent={t(`showcase.intents.${tool}`)}
-              responseMs={t("showcase.responseMs")}
-              liveLabel={t("preview.live")}
-              previewTime={t("preview.time")}
-              labels={{
-                flowHealth: t("showcase.labels.flowHealth"),
-                matchedIntent: t("showcase.labels.matchedIntent"),
-                avgReply: t("showcase.labels.avgReply"),
-                priority: t("showcase.labels.priority"),
-                assignee: t("showcase.labels.assignee"),
-                lookupSteps: t("showcase.labels.lookupSteps"),
-                preview: t("showcase.labels.preview"),
-                autoResolve: t("showcase.labels.autoResolve"),
-                autoResolveHint: t("showcase.labels.autoResolveHint"),
-                priorityMedium: t("showcase.labels.priorityMedium"),
-                priorityHigh: t("showcase.labels.priorityHigh"),
-              }}
-              className="wa-chatflow__showcase"
-            />
           </div>
-        </div>
+          <div>
+            <p className="text-body text-pretty">{t("subtitle")}</p>
+          </div>
+        </header>
+
+        <ChatflowSolutionShowcase
+          hubLabel={t("showcase.hubLabel")}
+          theme="auto"
+          animateBeams
+          tools={tools}
+          activeTool={tool}
+          onToolSelect={(next) => {
+            if (next && TOOLS.includes(next as ShowcaseToolId)) {
+              setTool(next as ShowcaseToolId);
+            }
+          }}
+          triggerCopy={{
+            title: t(`scenarios.${tool}.one.title`),
+            body: t(`scenarios.${tool}.one.body`),
+          }}
+          lookupCopy={{
+            title: t(`scenarios.${tool}.two.title`),
+            body: t(`scenarios.${tool}.two.body`),
+          }}
+          replyCopy={{
+            title: t(`scenarios.${tool}.three.title`),
+            body: t(`scenarios.${tool}.three.body`),
+          }}
+          sim={{
+            user: t(`scenarios.${tool}.sim.user`),
+            bot: t(`scenarios.${tool}.sim.bot`),
+            btn1: t(`scenarios.${tool}.sim.btn1`),
+            btn2: t(`scenarios.${tool}.sim.btn2`),
+          }}
+          flowMetrics={flowMetrics}
+          lookupStatuses={lookupStatuses}
+          matchedIntent={t(`showcase.intents.${tool}`)}
+          responseMs={t("showcase.responseMs")}
+          liveLabel={t("preview.live")}
+          previewTime={t("preview.time")}
+          labels={{
+            flowHealth: t("showcase.labels.flowHealth"),
+            matchedIntent: t("showcase.labels.matchedIntent"),
+            avgReply: t("showcase.labels.avgReply"),
+            priority: t("showcase.labels.priority"),
+            assignee: t("showcase.labels.assignee"),
+            lookupSteps: t("showcase.labels.lookupSteps"),
+            preview: t("showcase.labels.preview"),
+            autoResolve: t("showcase.labels.autoResolve"),
+            autoResolveHint: t("showcase.labels.autoResolveHint"),
+            priorityMedium: t("showcase.labels.priorityMedium"),
+            priorityHigh: t("showcase.labels.priorityHigh"),
+          }}
+          className="wa-chatflow__showcase"
+        />
       </Container>
     </section>
   );

@@ -2366,7 +2366,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen WhatsApp mesajlarını\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -3421,7 +3421,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Personal WhatsApp mesajlarını\notomatik akışlarla AI’ya devredin",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -4287,7 +4287,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Instagram DM’lerini\notomasyon kurallarıyla AI yanıtlasın",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -5091,7 +5091,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Messenger gelen kutunuzu\notomasyon ve AI ile yönetin",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -6012,7 +6012,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Telegram sohbetlerini\notomasyona bağlayıp AI ile yanıtlayın",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -6698,7 +6698,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "LINE mesajlarını\notomatik akış ve AI ile karşılayın",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -7502,8 +7502,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Webchat ziyaretçilerine\notomasyon ve AI ile anında cevap verin",
-      "subtitle": "Ziyaretçi yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
         "one": {
@@ -8240,7 +8240,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "E-posta yanıtlarını\notomasyon ve AI ile anında verin",
+      "title": "Gelen e-postaları\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri e-posta yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -8711,8 +8711,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gmail yanıtlarını\notomasyon ve AI ile anında verin",
-      "subtitle": "Gmail’e mail geldiğinde botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
+      "title": "Gelen e-postaları\notomasyon ve yapay zeka ile yanıtlayın",
+      "subtitle": "Müşteri e-posta yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
         "one": {
@@ -9182,8 +9182,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Outlook yanıtlarını\notomasyon ve AI ile anında verin",
-      "subtitle": "Outlook’a mail geldiğinde botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
+      "title": "Gelen e-postaları\notomasyon ve yapay zeka ile yanıtlayın",
+      "subtitle": "Müşteri e-posta yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
         "one": {
@@ -9562,8 +9562,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Google Business mesajlarını\notomasyon ve AI ile anında yanıtlayın",
-      "subtitle": "Google Business mesajı geldiğinde botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
         "one": {
@@ -9996,8 +9996,8 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "SMS yanıtlarını\notomasyon ve AI ile anında verin",
-      "subtitle": "Müşteri SMS yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
+      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
         "one": {

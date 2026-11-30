@@ -432,7 +432,7 @@ export const ChatflowSolutionShowcase = React.forwardRef<
       ref={ref}
       aria-labelledby={showHeader ? titleId : undefined}
       className={cn(
-        "relative mx-auto w-full max-w-[1060px] overflow-hidden rounded-[28px] border px-5 py-10 transition-colors duration-200 sm:px-9 sm:py-12 lg:px-14 lg:py-14",
+        "relative w-full overflow-hidden rounded-[28px] border px-5 py-10 transition-colors duration-200 sm:px-9 sm:py-12 lg:px-14 lg:py-14",
         themeClass(
           "bg-[var(--color-surface-muted,#f5fcf7)] border-[var(--color-line,#bddbc8)] text-[var(--color-ink,#133a2b)] shadow-[0_18px_50px_-24px_var(--cf-shadow)]",
           "bg-[#101014] border-zinc-800/90 text-zinc-100 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]",
