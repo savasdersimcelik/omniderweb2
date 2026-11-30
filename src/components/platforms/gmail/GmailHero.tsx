@@ -1,18 +1,45 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
+import { HeroTrust } from "@/components/trust";
+
+/** Mobile: soft top fade into copy only — no bottom blur. */
+const photoMaskMobile: CSSProperties = {
+  WebkitMaskImage:
+    "linear-gradient(180deg, transparent 0%, #000 14%, #000 100%)",
+  maskImage:
+    "linear-gradient(180deg, transparent 0%, #000 14%, #000 100%)",
+};
+
+/** Desktop: left soft fade only — no bottom blur. */
+const photoMask: CSSProperties = {
+  WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 38%, #000 100%)",
+  maskImage: "linear-gradient(90deg, transparent 0%, #000 38%, #000 100%)",
+};
 
 export async function GmailHero() {
   const t = await getTranslations("PlatformGmail");
 
   return (
     <section
-      className="gm-hero relative isolate flex min-h-[calc(70svh-var(--header-height))] w-full items-center overflow-hidden border-b"
+      className="gm-biz-hero gm-biz-hero--photo relative isolate flex h-[calc(100svh-var(--header-height)-1px)] max-h-[calc(100svh-var(--header-height)-1px)] min-h-0 w-full overflow-hidden border-b"
       aria-labelledby="gm-hero-title"
     >
-      <Container className="relative z-10 py-16 lg:py-24">
-        <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:max-w-2xl lg:text-left">
-          <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gm-primary)] lg:mb-5 lg:text-[15px]">
+      <Image
+        src="/images/platforms/gmail/hero-desk.jpg"
+        alt=""
+        width={1800}
+        height={1200}
+        priority
+        unoptimized
+        sizes="65vw"
+        className="pointer-events-none absolute top-0 right-0 bottom-0 z-0 hidden h-full w-auto max-w-none object-cover lg:block"
+        style={photoMask}
+      />
+
+      <div className="relative z-10 mx-auto flex h-full min-h-0 w-full max-w-360 flex-col px-4 py-4 sm:px-6 lg:pointer-events-none lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:px-10 lg:py-0 xl:px-14">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center text-center lg:pointer-events-auto lg:flex-none lg:items-start lg:py-6 lg:pr-6 lg:text-left">
+          <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gm-primary)] lg:mb-5 lg:gap-2.5 lg:text-[15px]">
             <Image
               src="/icons/platforms/gmail.png"
               alt=""
@@ -30,11 +57,29 @@ export async function GmailHero() {
             <span className="block">{t("hero.titleLine1")}</span>
             <span className="block">{t("hero.titleLine2")}</span>
           </h1>
-          <p className="mt-4 max-w-xl text-pretty text-lg leading-snug text-ink-subtle lg:mt-7 lg:text-xl lg:leading-relaxed">
+          <p className="mt-4 line-clamp-2 max-w-lg text-pretty text-lg leading-snug text-ink-subtle lg:mt-7 lg:max-w-xl lg:text-xl lg:leading-relaxed xl:max-w-2xl xl:text-2xl">
             {t("hero.description")}
           </p>
+          <HeroTrust className="home-hero__trust mt-5 max-w-none flex-row flex-nowrap items-center justify-center lg:mt-8 lg:origin-left lg:scale-105 lg:justify-start" />
         </div>
-      </Container>
+
+        <div className="relative mt-2 h-[42%] shrink-0 lg:mt-0 lg:h-full">
+          <div
+            className="absolute inset-0 overflow-hidden lg:hidden"
+            style={photoMaskMobile}
+          >
+            <Image
+              src="/images/platforms/gmail/hero-mobile.jpg"
+              alt=""
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-[50%_18%]"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
