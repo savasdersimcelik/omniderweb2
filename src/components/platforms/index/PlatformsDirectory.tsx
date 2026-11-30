@@ -141,17 +141,10 @@ export function PlatformsDirectory({
                 <div className="platform-block__summary">
                   <p className="platform-block__promise">{item.promise}</p>
                   <p className="platform-block__desc">{item.desc}</p>
-                  <Link
-                    href={`/platforms/${item.slug}`}
-                    className="platform-block__more"
-                  >
-                    {learnMoreLabel}
-                    <ArrowRightIcon size={15} aria-hidden />
-                  </Link>
                 </div>
               </div>
 
-              {/* Center: 2 Dual CTAs */}
+              {/* Center: 3 CTAs */}
               <div className="platform-block__ctas">
                 <Link href="/contact" className="platform-block__cta-secondary">
                   <PhoneCallIcon size={15} aria-hidden />
@@ -159,6 +152,13 @@ export function PlatformsDirectory({
                 </Link>
                 <Link href="/register" className="platform-block__cta-primary">
                   {startFreeLabel}
+                  <ArrowRightIcon size={15} aria-hidden />
+                </Link>
+                <Link
+                  href={`/platforms/${item.slug}`}
+                  className="platform-block__cta-outline"
+                >
+                  {learnMoreLabel}
                   <ArrowRightIcon size={15} aria-hidden />
                 </Link>
               </div>
