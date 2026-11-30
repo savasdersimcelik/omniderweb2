@@ -1,15 +1,15 @@
 import "./webchat-colors.css";
 
-import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { InstallSection } from "./InstallSection";
-import { NotificationsSection } from "./NotificationsSection";
-import { SourcePageSection } from "./SourcePageSection";
 import { WidgetDemoSection } from "./WidgetDemoSection";
 import { WebchatHero } from "./WebchatHero";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { AdReferralSection } from "@/components/platforms/shared/ad-referral/AdReferralSection";
 
 export async function WebchatPage() {
   return (
@@ -17,13 +17,13 @@ export async function WebchatPage() {
       <WebchatHero />
       <InboxSection />
       <WidgetDemoSection />
-      <SourcePageSection />
+      <AdReferralSection namespace="PlatformWebchat" />
       <InstallSection />
       <ChatflowSection namespace="PlatformWebchat" />
       <InteractiveSection />
-      <AiAutomationSection />
+      <AiAutomationSection namespace="PlatformWebchat" />
       <AnalyticsSection namespace="PlatformWebchat" />
-      <NotificationsSection />
+      <NotificationsSection namespace="PlatformWebchat" />
     </div>
   );
 }

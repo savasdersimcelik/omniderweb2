@@ -2,14 +2,16 @@ import "./google-business-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { GoogleBusinessHero } from "./GoogleBusinessHero";
-import { TrySection } from "./TrySection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
 
 export async function GoogleBusinessPage() {
   return (
     <div className="gb-page-atmosphere gb-page">
       <GoogleBusinessHero />
+      <AiAutomationSection namespace="PlatformGoogleBusiness" />
       <AnalyticsSection namespace="PlatformGoogleBusiness" />
-      <TrySection />
+      <TrySection namespace="PlatformGoogleBusiness" />
     </div>
   );
 }

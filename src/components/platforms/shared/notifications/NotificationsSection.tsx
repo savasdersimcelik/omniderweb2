@@ -12,13 +12,20 @@ import {
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
+import "./notifications-theme.css";
 
-const EVENTS = [
-  "message",
-  "assigned",
-  "comment",
-  "missed",
-] as const;
+export type NotificationsNamespace =
+  | "PlatformWhatsAppBusiness"
+  | "PlatformWhatsAppPersonal"
+  | "PlatformInstagram"
+  | "PlatformMessenger"
+  | "PlatformLine"
+  | "PlatformTelegram"
+  | "PlatformWebchat"
+  | "PlatformEmail"
+  | "PlatformGmail"
+  | "PlatformOutlook"
+  | "PlatformSms";
 
 const ACTIONS = [
   { key: "push" as const, Icon: BellIcon },
@@ -29,23 +36,78 @@ const ACTIONS = [
   { key: "sheet" as const, Icon: SheetIcon },
 ] as const;
 
-export function NotificationsSection() {
-  const t = useTranslations("PlatformWhatsAppBusiness.notifications");
+const CONFIG: Record<
+  NotificationsNamespace,
+  { titleId: string; events: readonly string[] }
+> = {
+  PlatformWhatsAppBusiness: {
+    titleId: "wa-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformWhatsAppPersonal: {
+    titleId: "wap-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformInstagram: {
+    titleId: "ig-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformMessenger: {
+    titleId: "ms-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformLine: {
+    titleId: "ln-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformTelegram: {
+    titleId: "tg-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformWebchat: {
+    titleId: "wc-notify-title",
+    events: ["message", "assigned", "comment", "missed"],
+  },
+  PlatformEmail: {
+    titleId: "em-notify-title",
+    events: ["message", "assigned", "reply", "bounce"],
+  },
+  PlatformGmail: {
+    titleId: "gm-notify-title",
+    events: ["message", "assigned", "reply", "bounce"],
+  },
+  PlatformOutlook: {
+    titleId: "ol-notify-title",
+    events: ["message", "assigned", "reply", "bounce"],
+  },
+  PlatformSms: {
+    titleId: "sms-notify-title",
+    events: ["message", "assigned", "delivered", "failed"],
+  },
+};
+
+type NotificationsSectionProps = {
+  namespace: NotificationsNamespace;
+};
+
+export function NotificationsSection({ namespace }: NotificationsSectionProps) {
+  const t = useTranslations(`${namespace}.notifications`);
+  const config = CONFIG[namespace];
   const [eventIndex, setEventIndex] = useState(0);
-  const activeEvent = EVENTS[eventIndex];
+  const activeEvent = config.events[eventIndex] ?? config.events[0];
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setEventIndex((prev) => (prev + 1) % EVENTS.length);
+      setEventIndex((prev) => (prev + 1) % config.events.length);
     }, 2600);
     return () => window.clearInterval(id);
-  }, []);
+  }, [config.events.length]);
 
   return (
     <section
       id="notifications"
       className="wa-notify border-t border-line"
-      aria-labelledby="wa-notify-title"
+      aria-labelledby={config.titleId}
     >
       <Container className="section">
         <div className="wa-notify__layout">
@@ -54,7 +116,10 @@ export function NotificationsSection() {
               <BellIcon />
               {t("eyebrow")}
             </p>
-            <h2 id="wa-notify-title" className="heading-section mt-3 text-balance">
+            <h2
+              id={config.titleId}
+              className="heading-section mt-3 text-balance"
+            >
               {t("title")}
             </h2>
             <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
@@ -82,7 +147,7 @@ export function NotificationsSection() {
               </header>
 
               <div className="wa-notify__events" role="presentation">
-                {EVENTS.map((id, index) => (
+                {config.events.map((id, index) => (
                   <button
                     key={id}
                     type="button"

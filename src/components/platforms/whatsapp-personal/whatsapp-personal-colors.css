@@ -61,6 +61,22 @@ body:has(.wa-personal-page) {
   --an-secondary: var(--wa-teal);
   --an-deep: var(--wa-deep);
 
+  --nt-primary: var(--an-primary);
+  --nt-secondary: var(--an-secondary);
+  --nt-deep: var(--an-deep);
+  --ra-primary: var(--an-primary);
+  --ra-secondary: var(--an-secondary);
+  --ra-deep: var(--an-deep);
+  --aa-primary: var(--an-primary);
+  --aa-secondary: var(--an-secondary);
+  --aa-deep: var(--an-deep);
+  --try-primary: var(--an-primary);
+  --try-secondary: var(--an-secondary);
+  --try-deep: var(--an-deep);
+  --ar-primary: var(--an-primary);
+  --ar-secondary: var(--an-secondary);
+  --ar-deep: var(--an-deep);
+
   color: var(--color-ink);
 }
 
@@ -125,7 +141,7 @@ body:has(.wa-personal-page) {
   .wa-interactive__preview,
   .wa-analytics__kpi,
   .wa-analytics__panel,
-  .wap-ai__model,
+  .wa-ai__model,
   .wa-notify__board,
   .wa-notify__points li,
   .wa-rest__panel,
@@ -408,7 +424,7 @@ body:has(.wa-personal-page) :is(
 
 /* Mobile: center section titles / descriptions / eyebrows */
 @media (max-width: 899.98px) {
-  .wa-personal-page :is(.wa-interactive__header, .wap-ai__header) {
+  .wa-personal-page :is(.wa-interactive__header, .wa-ai__header) {
     justify-items: center;
     text-align: center;
   }
@@ -416,8 +432,8 @@ body:has(.wa-personal-page) :is(
   .wa-personal-page :is(
     .wa-interactive__header .heading-section,
     .wa-interactive__header .text-body,
-    .wap-ai__header .heading-section,
-    .wap-ai__header .text-body
+    .wa-ai__header .heading-section,
+    .wa-ai__header .text-body
   ) {
     max-width: none;
   }

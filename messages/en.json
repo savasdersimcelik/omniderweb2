@@ -7853,6 +7853,31 @@
         "webhook": "Webhook",
         "sheet": "Google Sheet"
       }
+    },
+    "adReferral": {
+      "eyebrow": "Page context",
+      "title": "See which page the customer is writing from",
+      "lead": "The page title and URL where the visitor sent the message appear in the Omnider inbox. Source page, UTM, and campaign context arrive with the chat.",
+      "checks": [
+        "Automatic source-page banner on every message",
+        "Shortened URL when a title is missing",
+        "Opens the UTM-tagged page on click — no extra code"
+      ],
+      "scene": {
+        "brand": "Aura Headphones",
+        "sponsored": "Visitor screen",
+        "send": "Open chat",
+        "headline": "Do you have this headset in another color?",
+        "imageAlt": "Product page preview",
+        "referralBadge": "Message source page",
+        "adId": "utm",
+        "campaign": "Aura Headphones",
+        "source": "shop.example.com/products/aura",
+        "bubble": "Do you have this headset in another color?",
+        "replyRole": "Omnider AI",
+        "reply": "Yes — the black model is also available.",
+        "followUp": "Can I add the black model to my cart?"
+      }
     }
   },
   "PlatformEmail": {
@@ -8171,6 +8196,47 @@
           }
         }
       }
+    },
+    "aiAutomation": {
+      "eyebrow": "Artificial Intelligence",
+      "title": "Pick a ready Omnider AI model for email",
+      "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand email replies with persona, media, and tags.",
+      "catalogTitle": "Omnider AI Model Catalog",
+      "catalogBadge": "Persona • Media • Tags",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Automatic Language Detection",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Default",
+          "description": "Strong, fast default model for daily email support, automated AI replies, and workflow steps."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Sales & FAQ",
+          "description": "High-quality email model for natural customer chats, sales conversations, and FAQ answers."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Live Support",
+          "description": "Optimized for fast, natural conversations with strong instruction following in live support and automation steps."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Multi-step",
+          "description": "Advanced email model for complex questions, multi-step scenarios, and reliable instruction following."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Booking & Pro",
+          "description": "High-quality model for professional support, detailed explanations, and advisory conversations."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "Highest",
+          "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
+        }
+      }
     }
   },
   "PlatformGmail": {
@@ -8402,6 +8468,47 @@
             "lead": "41.5%",
             "order": "27.3%"
           }
+        }
+      }
+    },
+    "aiAutomation": {
+      "eyebrow": "Artificial Intelligence",
+      "title": "Pick a ready Omnider AI model for Gmail",
+      "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand Gmail replies with persona, media, and tags.",
+      "catalogTitle": "Omnider AI Model Catalog",
+      "catalogBadge": "Persona • Media • Tags",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Automatic Language Detection",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Default",
+          "description": "Strong, fast default model for daily Gmail support, automated AI replies, and workflow steps."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Sales & FAQ",
+          "description": "High-quality Gmail model for natural customer chats, sales conversations, and FAQ answers."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Live Support",
+          "description": "Optimized for fast, natural conversations with strong instruction following in live support and automation steps."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Multi-step",
+          "description": "Advanced Gmail model for complex questions, multi-step scenarios, and reliable instruction following."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Booking & Pro",
+          "description": "High-quality model for professional support, detailed explanations, and advisory conversations."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "Highest",
+          "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
       }
     }
@@ -8637,6 +8744,47 @@
           }
         }
       }
+    },
+    "aiAutomation": {
+      "eyebrow": "Artificial Intelligence",
+      "title": "Pick a ready Omnider AI model for Outlook",
+      "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand Outlook replies with persona, media, and tags.",
+      "catalogTitle": "Omnider AI Model Catalog",
+      "catalogBadge": "Persona • Media • Tags",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Automatic Language Detection",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Default",
+          "description": "Strong, fast default model for daily Outlook support, automated AI replies, and workflow steps."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Sales & FAQ",
+          "description": "High-quality Outlook model for natural customer chats, sales conversations, and FAQ answers."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Live Support",
+          "description": "Optimized for fast, natural conversations with strong instruction following in live support and automation steps."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Multi-step",
+          "description": "Advanced Outlook model for complex questions, multi-step scenarios, and reliable instruction following."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Booking & Pro",
+          "description": "High-quality model for professional support, detailed explanations, and advisory conversations."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "Highest",
+          "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
+        }
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -8777,6 +8925,47 @@
             "lead": "42.3%",
             "order": "24.5%"
           }
+        }
+      }
+    },
+    "aiAutomation": {
+      "eyebrow": "Artificial Intelligence",
+      "title": "Pick a ready Omnider AI model for Google Business",
+      "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand Google Business replies with persona, media, and tags.",
+      "catalogTitle": "Omnider AI Model Catalog",
+      "catalogBadge": "Persona • Media • Tags",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Automatic Language Detection",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Default",
+          "description": "Strong, fast default model for daily profile messages, automated AI replies, and workflow steps."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Sales & FAQ",
+          "description": "High-quality Google Business model for natural customer chats, sales conversations, and FAQ answers."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Live Support",
+          "description": "Optimized for fast, natural conversations with strong instruction following in live support and automation steps."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Multi-step",
+          "description": "Advanced Google Business model for complex questions, multi-step scenarios, and reliable instruction following."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Booking & Pro",
+          "description": "High-quality model for professional support, detailed explanations, and advisory conversations."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "Highest",
+          "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
       }
     }
@@ -8973,6 +9162,47 @@
             "lead": "33.2%",
             "order": "19.8%"
           }
+        }
+      }
+    },
+    "aiAutomation": {
+      "eyebrow": "Artificial Intelligence",
+      "title": "Pick a ready Omnider AI model for SMS",
+      "subtitle": "Activate one of 6 Omnider AI models as your primary reply engine. It produces on-brand SMS replies with persona, media, and tags.",
+      "catalogTitle": "Omnider AI Model Catalog",
+      "catalogBadge": "Persona • Media • Tags",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Automatic Language Detection",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Default",
+          "description": "Strong, fast default model for daily SMS support, automated AI replies, and workflow steps."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Sales & FAQ",
+          "description": "High-quality SMS model for natural customer chats, sales conversations, and FAQ answers."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Live Support",
+          "description": "Optimized for fast, natural conversations with strong instruction following in live support and automation steps."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Multi-step",
+          "description": "Advanced SMS model for complex questions, multi-step scenarios, and reliable instruction following."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Booking & Pro",
+          "description": "High-quality model for professional support, detailed explanations, and advisory conversations."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "Highest",
+          "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
       }
     }

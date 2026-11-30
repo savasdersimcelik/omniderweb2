@@ -1,0 +1,12 @@
+/**
+ * Comments section accent tokens.
+ * Platforms set --cm-* on their page root; :root fallbacks apply outside.
+ */
+:root {
+  --cm-primary: #833ab4;
+  --cm-deep: #3a1848;
+}
+
+.pf-cm .pf-cm__eyebrow {
+  color: var(--cm-primary);
+}

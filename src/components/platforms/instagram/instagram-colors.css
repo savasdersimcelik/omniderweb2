@@ -62,6 +62,26 @@ body:has(.ig-page) {
   --an-secondary: var(--ig-pink);
   --an-deep: var(--ig-deep);
 
+  --nt-primary: var(--an-primary);
+  --nt-secondary: var(--an-secondary);
+  --nt-deep: var(--an-deep);
+  --ra-primary: var(--an-primary);
+  --ra-secondary: var(--an-secondary);
+  --ra-deep: var(--an-deep);
+  --aa-primary: var(--an-primary);
+  --aa-secondary: var(--an-secondary);
+  --aa-deep: var(--an-deep);
+  --try-primary: var(--an-primary);
+  --try-secondary: var(--an-secondary);
+  --try-deep: var(--an-deep);
+  --ar-primary: var(--an-primary);
+  --ar-secondary: var(--an-secondary);
+  --ar-deep: var(--an-deep);
+  --cm-primary: var(--ig-primary);
+  --cm-deep: var(--ig-deep);
+  --pub-primary: var(--ig-primary);
+  --pub-deep: var(--ig-deep);
+
   color: var(--color-ink);
   background:
     radial-gradient(

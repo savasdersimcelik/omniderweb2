@@ -1,0 +1,49 @@
+/**
+ * AI automation section tokens.
+ * Platforms set --aa-* on their page root; :root fallbacks apply
+ * when the section is used outside a platform page.
+ */
+:root {
+  --aa-primary: #25d366;
+  --aa-secondary: #087252;
+  --aa-deep: #064936;
+}
+
+.wa-ai .wa-ai__model {
+  border-color: color-mix(in srgb, var(--aa-primary) 28%, #d6e3d8);
+  background: color-mix(in srgb, var(--aa-primary) 3%, #fbfdfa);
+  box-shadow: 0 8px 18px -17px color-mix(in srgb, var(--aa-deep) 42%, transparent);
+}
+
+.wa-ai .wa-ai__model[data-model="assist"] {
+  border-color: color-mix(in srgb, var(--aa-primary) 45%, white);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--aa-primary) 6%, white),
+    color-mix(in srgb, var(--aa-primary) 14%, white)
+  );
+}
+
+.wa-ai .wa-ai__model-header h4 {
+  color: var(--aa-deep);
+}
+
+.wa-ai .wa-ai__model-tag {
+  color: color-mix(in srgb, var(--aa-deep) 70%, #38684f);
+}
+
+.wa-ai .wa-ai__model-icon {
+  border-color: color-mix(in srgb, var(--aa-primary) 30%, #cee2d2);
+  background: color-mix(in srgb, var(--aa-primary) 14%, white);
+  color: var(--aa-deep);
+}
+
+.wa-ai .wa-ai__model[data-model="assist"] .wa-ai__model-icon {
+  border-color: var(--aa-deep);
+  background: var(--aa-deep);
+  color: color-mix(in srgb, var(--aa-primary) 18%, white);
+}
+
+.wa-ai .wa-ai__model-description {
+  color: color-mix(in srgb, var(--aa-deep) 55%, #64748b);
+}

@@ -1,0 +1,34 @@
+/**
+ * Notifications section tokens.
+ * Platforms set --nt-* on their page root; :root fallbacks apply
+ * when the section is used outside a platform page.
+ */
+:root {
+  --nt-primary: #25d366;
+  --nt-secondary: #087252;
+  --nt-deep: #064936;
+}
+
+.wa-notify .wa-notify__live,
+.wa-notify .wa-notify__bridge,
+.wa-notify .wa-notify__action-icon {
+  color: var(--nt-deep);
+}
+
+.wa-notify .wa-notify__live-dot {
+  background: var(--nt-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nt-primary) 22%, transparent);
+}
+
+.wa-notify .wa-notify__event.is-on {
+  border-color: color-mix(in srgb, var(--nt-secondary) 45%, transparent);
+  background: color-mix(in srgb, var(--nt-primary) 10%, white);
+}
+
+.wa-notify .wa-notify__event-code {
+  color: var(--nt-secondary);
+}
+
+.wa-notify .wa-notify__action-icon {
+  background: color-mix(in srgb, var(--nt-primary) 18%, white);
+}

@@ -1,26 +1,26 @@
 /* Personal-only AI + Chatflow styles (independent from business wa-* rules) */
 
-.wap-ai,
+.wa-ai,
 .wap-chatflow {
   background: transparent;
 }
 
-.wap-ai__header {
+.wa-ai__header {
   display: grid;
   align-items: end;
   gap: 1.25rem 3.5rem;
   margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
 }
 
-.wap-ai__header .heading-section {
+.wa-ai__header .heading-section {
   max-width: 20ch;
 }
 
-.wap-ai__header .text-body {
+.wa-ai__header .text-body {
   max-width: 47ch;
 }
 
-.wap-ai__catalog {
+.wa-ai__catalog {
   padding: clamp(0.85rem, 2.5vw, 1.85rem);
   border: 1px solid #c9dcce;
   border-radius: clamp(1.3rem, 2.8vw, 2.15rem);
@@ -30,7 +30,7 @@
   box-shadow: 0 24px 48px -40px rgb(17 56 37 / 0.58);
 }
 
-.wap-ai__catalog-header {
+.wa-ai__catalog-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -40,14 +40,14 @@
   color: #193a2b;
 }
 
-.wap-ai__catalog-header h3 {
+.wa-ai__catalog-header h3 {
   font-size: clamp(1.125rem, 2vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
-.wap-ai__catalog-header p {
+.wa-ai__catalog-header p {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -56,16 +56,16 @@
   font-weight: 600;
 }
 
-.wap-ai__catalog-header svg {
+.wa-ai__catalog-header svg {
   flex: none;
 }
 
-.wap-ai__models {
+.wa-ai__models {
   display: grid;
   gap: clamp(0.5rem, 1.25vw, 0.85rem);
 }
 
-.wap-ai__model {
+.wa-ai__model {
   min-width: 0;
   padding: clamp(0.9rem, 2vw, 1.4rem);
   border: 1px solid #d6e3d8;
@@ -74,19 +74,19 @@
   box-shadow: 0 8px 18px -17px rgb(17 56 37 / 0.42);
 }
 
-.wap-ai__model[data-model="assist"] {
+.wa-ai__model[data-model="assist"] {
   border-color: #9ec7aa;
   background: linear-gradient(145deg, #f6fcf5, #e3f2e6);
 }
 
-.wap-ai__model-header {
+.wa-ai__model-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.6rem;
 }
 
-.wap-ai__model-header h4 {
+.wa-ai__model-header h4 {
   color: #153627;
   font-size: clamp(1.2rem, 2vw, 1.55rem);
   font-weight: 650;
@@ -94,14 +94,14 @@
   line-height: 1.15;
 }
 
-.wap-ai__model-tag {
+.wa-ai__model-tag {
   margin-top: 0.3rem;
   color: #38684f;
   font-size: 0.75rem;
   font-weight: 650;
 }
 
-.wap-ai__model-icon {
+.wa-ai__model-icon {
   display: grid;
   width: clamp(2.4rem, 4vw, 3rem);
   flex: none;
@@ -113,19 +113,19 @@
   color: #275c42;
 }
 
-.wap-ai__model[data-model="assist"] .wap-ai__model-icon {
+.wa-ai__model[data-model="assist"] .wa-ai__model-icon {
   border-color: #22533b;
   background: #22533b;
   color: #dff8e3;
 }
 
-.wap-ai__model-icon svg {
+.wa-ai__model-icon svg {
   width: 1.2rem;
   height: 1.2rem;
   stroke-width: 1.75;
 }
 
-.wap-ai__model-description {
+.wa-ai__model-description {
   margin-top: 0.85rem;
   color: #43594d;
   font-size: 0.875rem;
@@ -134,18 +134,18 @@
 }
 
 @media (min-width: 600px) {
-  .wap-ai__models {
+  .wa-ai__models {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 900px) {
-  .wap-ai__header {
+  .wa-ai__header {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     justify-items: start;
   }
 
-  .wap-ai__models {
+  .wa-ai__models {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

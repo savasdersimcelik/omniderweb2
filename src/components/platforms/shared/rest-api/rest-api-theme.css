@@ -1,0 +1,16 @@
+/**
+ * REST API section tokens.
+ * Platforms set --ra-* on their page root; :root fallbacks apply
+ * when the section is used outside a platform page.
+ */
+:root {
+  --ra-primary: #25d366;
+  --ra-secondary: #087252;
+  --ra-deep: #064936;
+}
+
+.wa-rest .wa-rest__highlight-icon,
+.wa-rest .wa-rest__method {
+  background: color-mix(in srgb, var(--ra-primary) 16%, white);
+  color: var(--ra-deep);
+}

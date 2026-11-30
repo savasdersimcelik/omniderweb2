@@ -1,0 +1,12 @@
+/**
+ * Publish section accent tokens.
+ * Platforms set --pub-* on their page root; :root fallbacks apply outside.
+ */
+:root {
+  --pub-primary: #833ab4;
+  --pub-deep: #3a1848;
+}
+
+.pf-publish .pf-publish__eyebrow {
+  color: var(--pub-primary);
+}

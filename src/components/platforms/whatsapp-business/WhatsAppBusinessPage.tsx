@@ -1,19 +1,19 @@
 import "./whatsapp-business-colors.css";
 
-import { AdReferralSection } from "./AdReferralSection";
-import { AiAutomationSection } from "./AiAutomationSection";
 import { CampaignsSection } from "./CampaignsSection";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { HealthSection } from "./HealthSection";
 import { InteractiveSection } from "./InteractiveSection";
-import { NotificationsSection } from "./NotificationsSection";
-import { RestApiSection } from "./RestApiSection";
 import { TemplatesSection } from "./TemplatesSection";
-import { TrySection } from "./TrySection";
 import { WhatsAppBusinessHero } from "./WhatsAppBusinessHero";
 import { WhatsAppInboxSection } from "./WhatsAppInboxSection";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
+import { AdReferralSection } from "@/components/platforms/shared/ad-referral/AdReferralSection";
 
 export async function WhatsAppBusinessPage() {
   return (
@@ -23,15 +23,15 @@ export async function WhatsAppBusinessPage() {
       <ConnectSection />
       <ChatflowSection namespace="PlatformWhatsAppBusiness" />
       <CampaignsSection />
-      <AdReferralSection />
+      <AdReferralSection namespace="PlatformWhatsAppBusiness" />
       <HealthSection />
       <InteractiveSection />
-      <AiAutomationSection />
+      <AiAutomationSection namespace="PlatformWhatsAppBusiness" />
       <TemplatesSection />
       <AnalyticsSection namespace="PlatformWhatsAppBusiness" />
-      <NotificationsSection />
-      <RestApiSection />
-      <TrySection />
+      <NotificationsSection namespace="PlatformWhatsAppBusiness" />
+      <RestApiSection namespace="PlatformWhatsAppBusiness" />
+      <TrySection namespace="PlatformWhatsAppBusiness" />
     </div>
   );
 }

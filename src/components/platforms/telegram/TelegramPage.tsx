@@ -1,15 +1,15 @@
 import "./telegram-colors.css";
 
-import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { ModesSection } from "./ModesSection";
-import { NotificationsSection } from "./NotificationsSection";
 import { TelegramHero } from "./TelegramHero";
-import { TrySection } from "./TrySection";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
 
 export async function TelegramPage() {
   return (
@@ -20,10 +20,10 @@ export async function TelegramPage() {
       <ChatflowSection namespace="PlatformTelegram" />
       <ModesSection />
       <InteractiveSection />
-      <AiAutomationSection />
+      <AiAutomationSection namespace="PlatformTelegram" />
       <AnalyticsSection namespace="PlatformTelegram" />
-      <NotificationsSection />
-      <TrySection />
+      <NotificationsSection namespace="PlatformTelegram" />
+      <TrySection namespace="PlatformTelegram" />
     </div>
   );
 }

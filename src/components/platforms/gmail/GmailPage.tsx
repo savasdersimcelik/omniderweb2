@@ -2,18 +2,20 @@ import "./gmail-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { GmailHero } from "./GmailHero";
-import { NotificationsSection } from "./NotificationsSection";
-import { RestApiSection } from "./RestApiSection";
-import { TrySection } from "./TrySection";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
 
 export async function GmailPage() {
   return (
     <div className="gm-page-atmosphere gm-page">
       <GmailHero />
+      <AiAutomationSection namespace="PlatformGmail" />
       <AnalyticsSection namespace="PlatformGmail" />
-      <NotificationsSection />
-      <RestApiSection />
-      <TrySection />
+      <NotificationsSection namespace="PlatformGmail" />
+      <RestApiSection namespace="PlatformGmail" />
+      <TrySection namespace="PlatformGmail" />
     </div>
   );
 }

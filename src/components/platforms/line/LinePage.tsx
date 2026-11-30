@@ -1,6 +1,5 @@
 import "./line-colors.css";
 
-import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
@@ -8,8 +7,9 @@ import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { LineHero } from "./LineHero";
 import { LocationSection } from "./LocationSection";
-import { NotificationsSection } from "./NotificationsSection";
-import { TrySection } from "./TrySection";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
 
 export async function LinePage() {
   return (
@@ -19,11 +19,11 @@ export async function LinePage() {
       <ConnectSection />
       <ChatflowSection namespace="PlatformLine" />
       <InteractiveSection />
-      <AiAutomationSection />
+      <AiAutomationSection namespace="PlatformLine" />
       <LocationSection />
       <AnalyticsSection namespace="PlatformLine" />
-      <NotificationsSection />
-      <TrySection />
+      <NotificationsSection namespace="PlatformLine" />
+      <TrySection namespace="PlatformLine" />
     </div>
   );
 }

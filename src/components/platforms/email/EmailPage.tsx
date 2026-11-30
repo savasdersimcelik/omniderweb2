@@ -3,19 +3,21 @@ import "./email-colors.css";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ConnectSection } from "./ConnectSection";
 import { EmailHero } from "./EmailHero";
-import { NotificationsSection } from "./NotificationsSection";
-import { RestApiSection } from "./RestApiSection";
-import { TrySection } from "./TrySection";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
 
 export async function EmailPage() {
   return (
     <div className="em-page-atmosphere em-page">
       <EmailHero />
       <ConnectSection />
+      <AiAutomationSection namespace="PlatformEmail" />
       <AnalyticsSection namespace="PlatformEmail" />
-      <NotificationsSection />
-      <RestApiSection />
-      <TrySection />
+      <NotificationsSection namespace="PlatformEmail" />
+      <RestApiSection namespace="PlatformEmail" />
+      <TrySection namespace="PlatformEmail" />
     </div>
   );
 }

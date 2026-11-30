@@ -1,16 +1,16 @@
 import "./messenger-colors.css";
 
-import { AdReferralSection } from "./AdReferralSection";
-import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
-import { CommentsSection } from "./CommentsSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { MessengerHero } from "./MessengerHero";
-import { NotificationsSection } from "./NotificationsSection";
-import { PublishSection } from "./PublishSection";
-import { TrySection } from "./TrySection";
+import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
+import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { TrySection } from "@/components/platforms/shared/try/TrySection";
+import { AdReferralSection } from "@/components/platforms/shared/ad-referral/AdReferralSection";
+import { CommentsSection } from "@/components/platforms/shared/comments/CommentsSection";
+import { PublishSection } from "@/components/platforms/shared/publish/PublishSection";
 
 export async function MessengerPage() {
   return (
@@ -18,14 +18,14 @@ export async function MessengerPage() {
       <MessengerHero />
       <InboxSection />
       <ChatflowSection namespace="PlatformMessenger" />
-      <AdReferralSection />
-      <CommentsSection />
+      <AdReferralSection namespace="PlatformMessenger" />
+      <CommentsSection namespace="PlatformMessenger" />
       <InteractiveSection />
-      <AiAutomationSection />
-      <PublishSection />
+      <AiAutomationSection namespace="PlatformMessenger" />
+      <PublishSection namespace="PlatformMessenger" />
       <AnalyticsSection namespace="PlatformMessenger" />
-      <NotificationsSection />
-      <TrySection />
+      <NotificationsSection namespace="PlatformMessenger" />
+      <TrySection namespace="PlatformMessenger" />
     </div>
   );
 }

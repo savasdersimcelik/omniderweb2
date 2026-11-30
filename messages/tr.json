@@ -7853,6 +7853,31 @@
         "webhook": "Webhook",
         "sheet": "Google Sheet"
       }
+    },
+    "adReferral": {
+      "eyebrow": "Sayfa bağlamı",
+      "title": "Müşteri hangi sayfadan yazıyor?",
+      "lead": "Ziyaretçinin mesajı gönderdiği sayfanın başlığı ve adresi Omnider gelen kutusunda görünür. Kaynak sayfa, UTM ve kampanya bağlamı sohbetle birlikte gelir.",
+      "checks": [
+        "Her mesajda otomatik kaynak sayfa bandı",
+        "Başlık yoksa kısaltılmış adres görünür",
+        "Tıklayınca UTM’li sayfa açılır — ek kod gerekmez"
+      ],
+      "scene": {
+        "brand": "Aura Kulaklık",
+        "sponsored": "Ziyaretçi ekranı",
+        "send": "Sohbeti aç",
+        "headline": "Bu kulaklığın başka rengi var mı?",
+        "imageAlt": "Ürün sayfası önizlemesi",
+        "referralBadge": "Mesajın kaynak sayfası",
+        "adId": "utm",
+        "campaign": "Aura Kulaklık",
+        "source": "shop.example.com/products/aura",
+        "bubble": "Bu kulaklığın başka rengi var mı?",
+        "replyRole": "Omnider AI",
+        "reply": "Evet, siyah modeli de mevcut.",
+        "followUp": "Siyah modeli sepete ekleyebilir miyim?"
+      }
     }
   },
   "PlatformEmail": {
@@ -8171,6 +8196,47 @@
           }
         }
       }
+    },
+    "aiAutomation": {
+      "eyebrow": "Yapay Zeka",
+      "title": "E-posta için hazır Omnider AI modelini seçin",
+      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun E-posta yanıtları üretir.",
+      "catalogTitle": "Omnider AI Model Kataloğu",
+      "catalogBadge": "Persona • Medya • Etiket",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Otomatik Dil Algılama",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Varsayılan",
+          "description": "Günlük e-posta desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Satış & SSS",
+          "description": "Doğal müşteri konuşmaları, satış görüşmeleri ve SSS yanıtları için yüksek kaliteli E-posta modeli."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Canlı Destek",
+          "description": "Hızlı ve doğal konuşmalar için optimize edilmiş model. Canlı destek ve otomasyon adımlarında güçlü talimat takibi sağlar."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Çok Adımlı",
+          "description": "Karmaşık müşteri soruları, çok adımlı senaryolar ve güvenilir talimat takibi için gelişmiş E-posta modeli."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Randevu & Pro",
+          "description": "Profesyonel müşteri desteği, detaylı açıklamalar ve danışmanlık için yüksek kaliteli model."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "En Yüksek",
+          "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
+        }
+      }
     }
   },
   "PlatformGmail": {
@@ -8402,6 +8468,47 @@
             "lead": "%41,5",
             "order": "%27,3"
           }
+        }
+      }
+    },
+    "aiAutomation": {
+      "eyebrow": "Yapay Zeka",
+      "title": "Gmail için hazır Omnider AI modelini seçin",
+      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Gmail yanıtları üretir.",
+      "catalogTitle": "Omnider AI Model Kataloğu",
+      "catalogBadge": "Persona • Medya • Etiket",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Otomatik Dil Algılama",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Varsayılan",
+          "description": "Günlük Gmail desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Satış & SSS",
+          "description": "Doğal müşteri konuşmaları, satış görüşmeleri ve SSS yanıtları için yüksek kaliteli Gmail modeli."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Canlı Destek",
+          "description": "Hızlı ve doğal konuşmalar için optimize edilmiş model. Canlı destek ve otomasyon adımlarında güçlü talimat takibi sağlar."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Çok Adımlı",
+          "description": "Karmaşık müşteri soruları, çok adımlı senaryolar ve güvenilir talimat takibi için gelişmiş Gmail modeli."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Randevu & Pro",
+          "description": "Profesyonel müşteri desteği, detaylı açıklamalar ve danışmanlık için yüksek kaliteli model."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "En Yüksek",
+          "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       }
     }
@@ -8637,6 +8744,47 @@
           }
         }
       }
+    },
+    "aiAutomation": {
+      "eyebrow": "Yapay Zeka",
+      "title": "Outlook için hazır Omnider AI modelini seçin",
+      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Outlook yanıtları üretir.",
+      "catalogTitle": "Omnider AI Model Kataloğu",
+      "catalogBadge": "Persona • Medya • Etiket",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Otomatik Dil Algılama",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Varsayılan",
+          "description": "Günlük Outlook desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Satış & SSS",
+          "description": "Doğal müşteri konuşmaları, satış görüşmeleri ve SSS yanıtları için yüksek kaliteli Outlook modeli."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Canlı Destek",
+          "description": "Hızlı ve doğal konuşmalar için optimize edilmiş model. Canlı destek ve otomasyon adımlarında güçlü talimat takibi sağlar."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Çok Adımlı",
+          "description": "Karmaşık müşteri soruları, çok adımlı senaryolar ve güvenilir talimat takibi için gelişmiş Outlook modeli."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Randevu & Pro",
+          "description": "Profesyonel müşteri desteği, detaylı açıklamalar ve danışmanlık için yüksek kaliteli model."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "En Yüksek",
+          "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
+        }
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -8777,6 +8925,47 @@
             "lead": "%42,3",
             "order": "%24,5"
           }
+        }
+      }
+    },
+    "aiAutomation": {
+      "eyebrow": "Yapay Zeka",
+      "title": "Google Business için hazır Omnider AI modelini seçin",
+      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Google Business yanıtları üretir.",
+      "catalogTitle": "Omnider AI Model Kataloğu",
+      "catalogBadge": "Persona • Medya • Etiket",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Otomatik Dil Algılama",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Varsayılan",
+          "description": "Günlük profil mesajları, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Satış & SSS",
+          "description": "Doğal müşteri konuşmaları, satış görüşmeleri ve SSS yanıtları için yüksek kaliteli Google Business modeli."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Canlı Destek",
+          "description": "Hızlı ve doğal konuşmalar için optimize edilmiş model. Canlı destek ve otomasyon adımlarında güçlü talimat takibi sağlar."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Çok Adımlı",
+          "description": "Karmaşık müşteri soruları, çok adımlı senaryolar ve güvenilir talimat takibi için gelişmiş Google Business modeli."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Randevu & Pro",
+          "description": "Profesyonel müşteri desteği, detaylı açıklamalar ve danışmanlık için yüksek kaliteli model."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "En Yüksek",
+          "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       }
     }
@@ -8973,6 +9162,47 @@
             "lead": "%33,2",
             "order": "%19,8"
           }
+        }
+      }
+    },
+    "aiAutomation": {
+      "eyebrow": "Yapay Zeka",
+      "title": "SMS için hazır Omnider AI modelini seçin",
+      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun SMS yanıtları üretir.",
+      "catalogTitle": "Omnider AI Model Kataloğu",
+      "catalogBadge": "Persona • Medya • Etiket",
+      "detailTitle": "Omnider {name}",
+      "langDetect": "Otomatik Dil Algılama",
+      "models": {
+        "assist": {
+          "short": "Assist",
+          "tag": "Varsayılan",
+          "description": "Günlük SMS desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+        },
+        "standard": {
+          "short": "Standard",
+          "tag": "Satış & SSS",
+          "description": "Doğal müşteri konuşmaları, satış görüşmeleri ve SSS yanıtları için yüksek kaliteli SMS modeli."
+        },
+        "flow": {
+          "short": "Flow",
+          "tag": "Canlı Destek",
+          "description": "Hızlı ve doğal konuşmalar için optimize edilmiş model. Canlı destek ve otomasyon adımlarında güçlü talimat takibi sağlar."
+        },
+        "advanced": {
+          "short": "Advanced",
+          "tag": "Çok Adımlı",
+          "description": "Karmaşık müşteri soruları, çok adımlı senaryolar ve güvenilir talimat takibi için gelişmiş SMS modeli."
+        },
+        "expert": {
+          "short": "Expert",
+          "tag": "Randevu & Pro",
+          "description": "Profesyonel müşteri desteği, detaylı açıklamalar ve danışmanlık için yüksek kaliteli model."
+        },
+        "ultra": {
+          "short": "Ultra",
+          "tag": "En Yüksek",
+          "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       }
     }

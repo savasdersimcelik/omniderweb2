@@ -6,6 +6,15 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
+import "./rest-api-theme.css";
+
+export type RestApiNamespace =
+  | "PlatformWhatsAppBusiness"
+  | "PlatformWhatsAppPersonal"
+  | "PlatformEmail"
+  | "PlatformGmail"
+  | "PlatformOutlook"
+  | "PlatformSms";
 
 const HIGHLIGHTS = [
   { key: "send" as const, Icon: SendIcon },
@@ -13,7 +22,7 @@ const HIGHLIGHTS = [
   { key: "status" as const, Icon: CheckCircle2Icon },
 ] as const;
 
-const SAMPLE = `POST /v1/emails/send
+const EMAIL_SAMPLE = `POST /v1/emails/send
 Authorization: Bearer {access_token}
 Content-Type: application/json
 
@@ -24,14 +33,59 @@ Content-Type: application/json
   "message": "<p>Merhaba, siparişiniz hazır.</p>"
 }`;
 
-export async function RestApiSection() {
-  const t = await getTranslations("PlatformOutlook.restApi");
+const CONVERSATION_SAMPLE = `POST /v1/conversations/send
+Authorization: Bearer {access_token}
+Content-Type: application/json
+
+{
+  "channel_id": "64f1…",
+  "phone": "+905551112233",
+  "text": "Siparişiniz yola çıktı."
+}`;
+
+const CONFIG: Record<
+  RestApiNamespace,
+  { titleId: string; sample: string }
+> = {
+  PlatformWhatsAppBusiness: {
+    titleId: "wa-rest-title",
+    sample: CONVERSATION_SAMPLE,
+  },
+  PlatformWhatsAppPersonal: {
+    titleId: "wap-rest-title",
+    sample: CONVERSATION_SAMPLE,
+  },
+  PlatformEmail: {
+    titleId: "em-rest-title",
+    sample: EMAIL_SAMPLE,
+  },
+  PlatformGmail: {
+    titleId: "gm-rest-title",
+    sample: EMAIL_SAMPLE,
+  },
+  PlatformOutlook: {
+    titleId: "ol-rest-title",
+    sample: EMAIL_SAMPLE,
+  },
+  PlatformSms: {
+    titleId: "sms-rest-title",
+    sample: CONVERSATION_SAMPLE,
+  },
+};
+
+type RestApiSectionProps = {
+  namespace: RestApiNamespace;
+};
+
+export async function RestApiSection({ namespace }: RestApiSectionProps) {
+  const t = await getTranslations(`${namespace}.restApi`);
+  const config = CONFIG[namespace];
 
   return (
     <section
       id="rest-api"
       className="wa-rest border-t border-line"
-      aria-labelledby="ol-rest-title"
+      aria-labelledby={config.titleId}
     >
       <Container className="section">
         <div className="wa-rest__layout">
@@ -40,7 +94,10 @@ export async function RestApiSection() {
               <Code2Icon />
               {t("eyebrow")}
             </p>
-            <h2 id="ol-rest-title" className="heading-section mt-3 text-balance">
+            <h2
+              id={config.titleId}
+              className="heading-section mt-3 text-balance"
+            >
               {t("title")}
             </h2>
             <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
@@ -69,7 +126,7 @@ export async function RestApiSection() {
               </header>
 
               <pre className="wa-rest__code">
-                <code>{SAMPLE}</code>
+                <code>{config.sample}</code>
               </pre>
 
               <div className="wa-rest__response">
