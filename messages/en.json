@@ -1627,7 +1627,110 @@
   "PlatformsIndexPage": {
     "eyebrow": "Platforms",
     "title": "All platforms",
-    "subtitle": "From WhatsApp to email, SMS to Google Business — every connected channel in one panel."
+    "subtitle": "From WhatsApp to email, SMS to Google Business — every connected channel in one panel.",
+    "heroBadge": "Platforms",
+    "heroLine1": "All your channels",
+    "heroLine2": "in one panel",
+    "heroDescription": "Connect WhatsApp, Instagram, Telegram, Email, SMS and more to Omnider. Communicate with your customers across every channel from a single panel.",
+    "learnMore": "Learn more",
+    "sections": {
+      "whatsapp-business": {
+        "title": "Sales & support with WhatsApp Business API",
+        "desc": "Respond to your customers 24/7 with the official WhatsApp Business API integration. Boost sales with template messages, interactive buttons, and bulk campaigns.",
+        "f1": "Official API",
+        "f2": "Template messages",
+        "f3": "Bulk campaigns",
+        "f4": "Green tick"
+      },
+      "whatsapp-personal": {
+        "title": "Manage your personal WhatsApp as a team",
+        "desc": "Open your personal WhatsApp number to your team. Connect via QR code and let multiple agents respond simultaneously.",
+        "f1": "QR connect",
+        "f2": "Multi-agent",
+        "f3": "Media sharing",
+        "f4": "Session management"
+      },
+      "instagram": {
+        "title": "Instagram DMs, comments & story replies",
+        "desc": "Manage Instagram Direct messages, comments, and story replies from one panel. Never miss a message with AI-powered auto-replies.",
+        "f1": "DM management",
+        "f2": "Comment replies",
+        "f3": "Story mentions",
+        "f4": "Ad referrals"
+      },
+      "messenger": {
+        "title": "Manage Facebook Messenger conversations",
+        "desc": "Reply to Messenger messages from your Facebook page through Omnider. Let chatbot and live support work together.",
+        "f1": "Page integration",
+        "f2": "Chatbot support",
+        "f3": "Ad referrals",
+        "f4": "Comment moderation"
+      },
+      "telegram": {
+        "title": "Telegram bot & group messages",
+        "desc": "Connect your Telegram bot to Omnider. Manage group and individual messages from one panel, set up auto-replies.",
+        "f1": "Bot management",
+        "f2": "Group messages",
+        "f3": "Command support",
+        "f4": "Media sharing"
+      },
+      "line": {
+        "title": "Reach Asian markets with LINE",
+        "desc": "Connect your LINE Official Account to Omnider and reach customers in Japan, Taiwan, and Southeast Asia.",
+        "f1": "Official account",
+        "f2": "Rich menu",
+        "f3": "Location sharing",
+        "f4": "Flex messages"
+      },
+      "webchat": {
+        "title": "Add a live support widget to your site",
+        "desc": "Add the Omnider live support widget to your website with a single line of code. Convert visitors into customers.",
+        "f1": "Easy setup",
+        "f2": "Customization",
+        "f3": "Page tracking",
+        "f4": "AI chatbot"
+      },
+      "email": {
+        "title": "Manage your business mailboxes",
+        "desc": "Connect your corporate email addresses via IMAP/SMTP. Manage incoming and outgoing emails as a team from one panel.",
+        "f1": "IMAP/SMTP",
+        "f2": "Folder routing",
+        "f3": "DNS security",
+        "f4": "Delivery tracking"
+      },
+      "gmail": {
+        "title": "Connect Gmail accounts easily",
+        "desc": "Connect Gmail with one click using your Google account. Two-way synchronization keeps your emails always up to date.",
+        "f1": "OAuth connect",
+        "f2": "Two-way sync",
+        "f3": "Label management",
+        "f4": "Folder routing"
+      },
+      "outlook": {
+        "title": "Outlook & Microsoft 365 integration",
+        "desc": "Connect your Microsoft 365 or Outlook account to Omnider and manage corporate emails as a team.",
+        "f1": "Microsoft 365",
+        "f2": "Two-way sync",
+        "f3": "Calendar support",
+        "f4": "Folder routing"
+      },
+      "google-business": {
+        "title": "Google Business Profile messages",
+        "desc": "Reply to customer messages from Google Maps and Search through Omnider. Keep your business profile more active.",
+        "f1": "Maps messages",
+        "f2": "Review management",
+        "f3": "Location based",
+        "f4": "AI replies"
+      },
+      "sms": {
+        "title": "Bulk and one-to-one SMS",
+        "desc": "Add the SMS channel to Omnider to send bulk or individual SMS to your customers. Ideal for notifications and campaigns.",
+        "f1": "Bulk sending",
+        "f2": "One-to-one SMS",
+        "f3": "Multi-provider",
+        "f4": "Delivery reports"
+      }
+    }
   },
   "MessagingProductPage": {
     "eyebrow": "Products",

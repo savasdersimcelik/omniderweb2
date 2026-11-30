@@ -1627,7 +1627,110 @@
   "PlatformsIndexPage": {
     "eyebrow": "Platformlar",
     "title": "Tüm platformlar",
-    "subtitle": "WhatsApp’tan e-postaya, SMS’ten Google Business’a — bağladığınız her kanal tek panelde."
+    "subtitle": "WhatsApp’tan e-postaya, SMS’ten Google Business’a — bağladığınız her kanal tek panelde.",
+    "heroBadge": "Platformlar",
+    "heroLine1": "Tüm kanallarınız",
+    "heroLine2": "tek panelde",
+    "heroDescription": "WhatsApp, Instagram, Telegram, E-posta, SMS ve daha fazlasını Omnider'a bağlayın. Müşterilerinizle her kanaldan tek bir panelde iletişim kurun.",
+    "learnMore": "Daha fazla bilgi",
+    "sections": {
+      "whatsapp-business": {
+        "title": "WhatsApp Business API ile satış ve destek",
+        "desc": "Resmi WhatsApp Business API entegrasyonu ile müşterilerinize 7/24 yanıt verin. Şablon mesajlar, interaktif butonlar ve toplu kampanyalar ile satışlarınızı artırın.",
+        "f1": "Resmi API",
+        "f2": "Şablon mesajlar",
+        "f3": "Toplu kampanya",
+        "f4": "Yeşil tik"
+      },
+      "whatsapp-personal": {
+        "title": "Kişisel WhatsApp hattınızı ekipçe yönetin",
+        "desc": "Kişisel WhatsApp numaranızı takıma açın. QR kod ile bağlayın, birden fazla temsilci aynı anda yanıt versin.",
+        "f1": "QR bağlantı",
+        "f2": "Çoklu temsilci",
+        "f3": "Medya paylaşımı",
+        "f4": "Oturum yönetimi"
+      },
+      "instagram": {
+        "title": "Instagram DM, yorum ve story yanıtları",
+        "desc": "Instagram Direct mesajlarını, yorumları ve story yanıtlarını tek panelden yönetin. AI destekli otomatik yanıtlar ile hiçbir mesajı kaçırmayın.",
+        "f1": "DM yönetimi",
+        "f2": "Yorum yanıtları",
+        "f3": "Story mentions",
+        "f4": "Reklam yönlendirme"
+      },
+      "messenger": {
+        "title": "Facebook Messenger sohbetlerini yönetin",
+        "desc": "Facebook sayfanıza gelen Messenger mesajlarını Omnider panelinden yanıtlayın. Chatbot ve canlı destek birlikte çalışsın.",
+        "f1": "Sayfa entegrasyonu",
+        "f2": "Chatbot desteği",
+        "f3": "Reklam yönlendirme",
+        "f4": "Yorum moderasyonu"
+      },
+      "telegram": {
+        "title": "Telegram bot ve grup mesajları",
+        "desc": "Telegram botunuzu Omnider'a bağlayın. Grup ve bireysel mesajları tek panelden yönetin, otomatik yanıtlar kurun.",
+        "f1": "Bot yönetimi",
+        "f2": "Grup mesajları",
+        "f3": "Komut desteği",
+        "f4": "Medya paylaşımı"
+      },
+      "line": {
+        "title": "LINE ile Asya pazarlarına ulaşın",
+        "desc": "LINE Official Account'ınızı Omnider'a bağlayarak Japonya, Tayvan ve Güneydoğu Asya'daki müşterilerinize ulaşın.",
+        "f1": "Resmi hesap",
+        "f2": "Rich menü",
+        "f3": "Konum paylaşımı",
+        "f4": "Flex mesajlar"
+      },
+      "webchat": {
+        "title": "Sitenize canlı destek widget'ı ekleyin",
+        "desc": "Web sitenize Omnider canlı destek widget'ını tek satır kod ile ekleyin. Ziyaretçilerinizi müşteriye dönüştürün.",
+        "f1": "Kolay kurulum",
+        "f2": "Özelleştirme",
+        "f3": "Sayfa takibi",
+        "f4": "AI chatbot"
+      },
+      "email": {
+        "title": "Kurumsal e-posta kutularını yönetin",
+        "desc": "IMAP/SMTP ile kurumsal e-posta adreslerinizi bağlayın. Gelen ve giden e-postaları ekipçe tek panelden yönetin.",
+        "f1": "IMAP/SMTP",
+        "f2": "Klasör yönlendirme",
+        "f3": "DNS güvenliği",
+        "f4": "Teslimat takibi"
+      },
+      "gmail": {
+        "title": "Gmail hesaplarını kolayca bağlayın",
+        "desc": "Google hesabınızla tek tıkla Gmail'i bağlayın. İki yönlü senkronizasyon ile e-postalarınız her zaman güncel kalsın.",
+        "f1": "OAuth bağlantı",
+        "f2": "İki yönlü sync",
+        "f3": "Etiket yönetimi",
+        "f4": "Klasör yönlendirme"
+      },
+      "outlook": {
+        "title": "Outlook ve Microsoft 365 entegrasyonu",
+        "desc": "Microsoft 365 veya Outlook hesabınızı Omnider'a bağlayarak kurumsal e-postalarınızı ekipçe yönetin.",
+        "f1": "Microsoft 365",
+        "f2": "İki yönlü sync",
+        "f3": "Takvim desteği",
+        "f4": "Klasör yönlendirme"
+      },
+      "google-business": {
+        "title": "Google İşletme Profili mesajları",
+        "desc": "Google Haritalar ve Arama'dan gelen müşteri mesajlarını Omnider panelinden yanıtlayın. İşletme profilinizi daha aktif yönetin.",
+        "f1": "Harita mesajları",
+        "f2": "Yorum yönetimi",
+        "f3": "Konum bazlı",
+        "f4": "AI yanıtlar"
+      },
+      "sms": {
+        "title": "Toplu ve birebir SMS gönderimi",
+        "desc": "SMS kanalını Omnider'a ekleyerek müşterilerinize toplu veya birebir SMS gönderin. Bildirimler ve kampanyalar için ideal.",
+        "f1": "Toplu gönderim",
+        "f2": "Birebir SMS",
+        "f3": "Çoklu sağlayıcı",
+        "f4": "Teslimat raporu"
+      }
+    }
   },
   "MessagingProductPage": {
     "eyebrow": "Ürünler",
