@@ -8,6 +8,7 @@ import {
   type PlatformPageSlug,
 } from "@/config/platform-pages";
 import { HeroTrust } from "@/components/trust";
+import { DemoRequestButton } from "@/components/demo";
 import {
   PlatformsDirectory,
   type PlatformSectionItem,
@@ -120,10 +121,13 @@ export async function PlatformsIndexPage() {
           </ul>
 
           <div className="platforms-hero__ctas">
-            <Link href="/contact" className="platform-block__cta-secondary">
+            <DemoRequestButton
+              source="platforms-hero"
+              className="platform-block__cta-secondary"
+            >
               <PhoneCallIcon size={15} aria-hidden />
               {tClosing("ctaSecondary")}
-            </Link>
+            </DemoRequestButton>
             <Link href="/register" className="platform-block__cta-primary">
               {tNav("startFree")}
               <ArrowRightIcon size={15} aria-hidden />
