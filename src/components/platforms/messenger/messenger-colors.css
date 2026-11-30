@@ -596,8 +596,8 @@ body:has(.ms-page) :is(
 .ms-formats__grid {
   display: grid;
   gap: 1rem;
-  max-width: 68rem;
-  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 .ms-formats__catalog, .ms-formats__example {
@@ -666,7 +666,7 @@ body:has(.ms-page) :is(
   font-size: .875rem;
 }
 
-.ms-formats__sample small { display: block; margin-top: .65rem; color: #51617a; font-size: .8rem; }
+.ms-formats__confirmation { display: flex; align-items: center; gap: .45rem; margin-top: .8rem; color: var(--ms-deep); font-size: .8rem; }
 .ms-formats__replies, .ms-formats__actions {
   display: flex;
   flex-wrap: wrap;
@@ -694,5 +694,9 @@ body:has(.ms-page) :is(
 
 @media (min-width: 48rem) {
   .ms-formats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ms-formats__catalog { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+  .ms-formats__catalog { grid-row: span 2; align-content: center; gap: 2rem; }
+  .ms-formats__products { grid-template-columns: 1fr; }
+  .ms-formats__products li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .ms-formats__caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .75rem; }
+  .ms-formats__art { padding: .2rem 0; }
 }

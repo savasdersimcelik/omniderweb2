@@ -1,152 +1,69 @@
-import Image from "next/image";
-import {
-  CheckIcon,
-  ImagesIcon,
-  ListChecksIcon,
-  MessageCircleIcon,
-  MousePointerClickIcon,
-} from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { CameraIcon, CheckIcon, HeadphonesIcon, ImagesIcon, MessageCircleIcon, WatchIcon } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 
-const FEATURES = [
-  { id: "menus", icon: MousePointerClickIcon },
-  { id: "polls", icon: ListChecksIcon },
-  { id: "albums", icon: ImagesIcon },
-] as const;
-
-const ALBUM_IMAGES = [
-  "/images/hero/products/aura.jpg",
-  "/images/hero/products/nova.jpg",
-  "/images/hero/products/pulse.jpg",
-] as const;
-
-type PollRow = {
-  title: string;
-  description: string;
-  picked?: boolean;
-};
+const albumTiles = [HeadphonesIcon, WatchIcon, CameraIcon] as const;
+const pollShares = [0.5, 0.3, 0.2] as const;
 
 export async function InteractiveSection() {
   const t = await getTranslations("PlatformTelegram.interactive");
-  const menuOptions = t.raw("menus.options") as string[];
-  const pollRows = (t.raw("polls.rows") as PollRow[]).slice(0, 3);
+  const percent = new Intl.NumberFormat(await getLocale(), { style: "percent" });
 
   return (
-    <section
-      id="interactive"
-      className="wa-interactive border-t border-line"
-      aria-labelledby="tg-interactive-title"
-    >
+    <section id="interactive" className="tg-formats border-t border-line" aria-labelledby="tg-interactive-title">
       <Container className="section">
-        <header className="wa-interactive__header">
-          <div>
-            <p className="wa-section-label">
-              <MessageCircleIcon aria-hidden="true" />
-              {t("eyebrow")}
-            </p>
-            <h2
-              id="tg-interactive-title"
-              className="heading-section mt-3 text-balance"
-            >
-              {t("title")}
-            </h2>
-          </div>
-          <div>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
-          </div>
+        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <p className="wa-section-label"><MessageCircleIcon aria-hidden="true" />{t("eyebrow")}</p>
+          <h2 id="tg-interactive-title" className="heading-section mt-3 text-balance">{t("title")}</h2>
+          <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div className="wa-interactive__grid tg-interactive__grid">
-          {FEATURES.map(({ id, icon: Icon }) => (
-            <article key={id} className="wa-interactive__card">
-              <header className="wa-interactive__card-header">
-                <span className="wa-interactive__icon" aria-hidden="true">
-                  <Icon />
-                </span>
-                <div>
-                  <h3>{t(`tabs.${id}`)}</h3>
-                  <p>{t(`cards.${id}`)}</p>
-                </div>
-              </header>
-
-              <div className="wa-interactive__preview">
-                <p className="wa-interactive__preview-label">{t("preview")}</p>
-
-                {id === "menus" && (
-                  <>
-                    <p className="wa-interactive__message">
-                      {t("menus.prompt")}
-                    </p>
-                    <ul className="wa-interactive__choices">
-                      {menuOptions.map((option, index) => (
-                        <li
-                          key={option}
-                          data-selected={index === 0 || undefined}
-                        >
-                          {option}
-                          {index === 0 && <CheckIcon aria-hidden="true" />}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="wa-interactive__result">
-                      {t("menus.follow")}
-                    </p>
-                  </>
-                )}
-
-                {id === "polls" && (
-                  <>
-                    <p className="wa-interactive__message">
-                      {t("polls.intro")}
-                    </p>
-                    <ul className="wa-interactive__products">
-                      {pollRows.map((row) => (
-                        <li
-                          key={row.title}
-                          data-selected={row.picked || undefined}
-                        >
-                          <span className="wa-interactive__product-name">
-                            {row.picked && <CheckIcon aria-hidden="true" />}
-                            {row.title}
-                          </span>
-                          <span>{row.description}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-
-                {id === "albums" && (
-                  <div className="wa-interactive__tracking">
-                    <div className="tg-interactive__album" aria-hidden>
-                      {ALBUM_IMAGES.map((src) => (
-                        <span key={src} className="relative overflow-hidden">
-                          <Image
-                            src={src}
-                            alt=""
-                            fill
-                            className="object-cover"
-                            sizes="120px"
-                            unoptimized
-                          />
-                        </span>
-                      ))}
-                    </div>
-                    <p className="wa-interactive__message">
-                      {t("albums.title")}
-                    </p>
-                    <p className="tg-interactive__album-caption">
-                      {t("albums.subtitle")}
-                    </p>
-                    <p className="wa-interactive__result">
-                      {t("albums.follow")}
-                    </p>
-                  </div>
-                )}
+        <div className="tg-formats__grid">
+          <article className="tg-formats__album">
+            <h3>{t("tabs.albums")}</h3>
+            <p>{t("cards.albums")}</p>
+            <figure>
+              <div className="tg-formats__mosaic" aria-hidden="true">
+                {albumTiles.map((Icon, index) => (
+                  <span key={index}><Icon strokeWidth={1.3} /></span>
+                ))}
               </div>
-            </article>
-          ))}
+              <figcaption>
+                <ImagesIcon size={20} aria-hidden="true" />
+                <div><strong>{t("albums.title")}</strong><small>{t("albums.subtitle")}</small></div>
+              </figcaption>
+            </figure>
+          </article>
+
+          <article className="tg-formats__example">
+            <h3>{t("tabs.menus")}</h3>
+            <p>{t("cards.menus")}</p>
+            <div className="tg-formats__sample">
+              <strong>{t("menus.prompt")}</strong>
+              <ul className="tg-formats__keys">
+                {([0, 1, 2] as const).map((i) => (
+                  <li key={i}>{i === 0 && <CheckIcon size={14} aria-hidden="true" />}{t(`menus.options.${i}`)}</li>
+                ))}
+              </ul>
+              <p>{t("menus.follow")}</p>
+            </div>
+          </article>
+
+          <article className="tg-formats__example">
+            <h3>{t("tabs.polls")}</h3>
+            <p>{t("cards.polls")}</p>
+            <div className="tg-formats__sample">
+              <strong>{t("polls.intro")}</strong>
+              <ul className="tg-formats__results">
+                {pollShares.map((share, i) => (
+                  <li key={i}>
+                    <span>{t(`polls.days.${i}`)}</span><b>{percent.format(share)}</b>
+                    <div aria-hidden="true"><i style={{ width: `${share * 100}%` }} /></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </div>
       </Container>
     </section>

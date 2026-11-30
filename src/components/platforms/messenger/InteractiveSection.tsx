@@ -1,4 +1,4 @@
-import { CheckIcon, ExternalLinkIcon, MailIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
+import { CalendarCheckIcon, CheckIcon, ExternalLinkIcon, MailIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { ProductArt } from "./ProductArt";
@@ -51,7 +51,9 @@ export async function InteractiveSection() {
                   </li>
                 ))}
               </ul>
-              <small>{t("quick.follow")}</small>
+              <p className="ms-formats__confirmation">
+                <CalendarCheckIcon size={15} aria-hidden="true" />{t("quick.follow")}
+              </p>
             </div>
           </article>
 

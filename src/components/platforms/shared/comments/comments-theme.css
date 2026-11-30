@@ -1,12 +1,91 @@
-/**
- * Comments section accent tokens.
- * Platforms set --cm-* on their page root; :root fallbacks apply outside.
- */
-:root {
-  --cm-primary: #833ab4;
-  --cm-deep: #3a1848;
+.pf-cm {
+  --cm-tint: color-mix(in srgb, var(--cm-deep) 5%, white);
+  background: linear-gradient(180deg, white, var(--cm-tint));
 }
 
-.pf-cm .pf-cm__eyebrow {
-  color: var(--cm-primary);
+.pf-cm__desk {
+  display: grid;
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.4rem;
+  background: var(--color-surface);
+  box-shadow: 0 18px 48px -36px color-mix(in srgb, var(--cm-deep) 35%, transparent);
+}
+
+.pf-cm__desk article { min-width: 0; padding: clamp(1.25rem, 3.5vw, 2.75rem); }
+.pf-cm__desk h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -.025em; }
+.pf-cm__intro { margin-top: .45rem; font-size: .9375rem; line-height: 1.55; }
+.pf-cm__conversation {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  color: white;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cm-deep) 65%, #172034), #171d30);
+}
+
+.pf-cm__conversation .pf-cm__intro { color: #e1e6f0; margin-bottom: 1.5rem; }
+.pf-cm__thread {
+  width: 100%;
+  margin-top: auto;
+  padding: 1.1rem;
+  border-radius: .9rem;
+  background: white;
+  color: var(--color-ink);
+  font-size: .9rem;
+}
+
+.pf-cm__post {
+  padding-bottom: .6rem;
+  margin-bottom: .75rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: .8rem;
+  color: var(--color-ink-muted);
+}
+
+.pf-cm__author { font-weight: 650; }
+.pf-cm__thread blockquote {
+  margin: .9rem 0 0 .5rem;
+  padding: .8rem 1rem;
+  border-inline-start: 2px solid var(--cm-deep);
+  border-radius: 0 .65rem .65rem 0;
+  background: var(--cm-tint);
+}
+
+.pf-cm__thread blockquote span, .pf-cm__actions dt {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 600;
+}
+
+.pf-cm__thread blockquote span { color: var(--cm-deep); font-size: .8rem; margin-bottom: .35rem; }
+.pf-cm__queue .pf-cm__intro, .pf-cm__queue li p, .pf-cm__actions dd { color: var(--color-ink-muted); }
+.pf-cm__queue ul { margin-top: 1.2rem; }
+.pf-cm__queue li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .7rem 0;
+  border-top: 1px solid var(--color-line);
+  font-size: .875rem;
+}
+
+.pf-cm__queue li span { font-size: .8rem; color: var(--cm-deep); }
+.pf-cm__actions {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem clamp(1.25rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface-muted);
+  font-size: .875rem;
+}
+
+.pf-cm__actions dt svg { color: var(--cm-deep); }
+.pf-cm__actions dd { margin: .25rem 0 0 1.5rem; }
+@media (min-width: 48rem) {
+  .pf-cm__desk, .pf-cm__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-cm__actions { grid-column: 1 / -1; }
 }

@@ -4091,12 +4091,12 @@
     },
     "comments": {
       "eyebrow": "Yorumlar & Moderasyon",
-      "title": "Yorumu yanıtla, spam’i temizle",
-      "subtitle": "Gönderi yorumlarını yapay zeka yanıtlar; spam’i gizler veya siler. Uygun konuşmayı Instagram DM’e çeker.",
+      "title": "Instagram yorumlarını tek yerden yönetin",
+      "subtitle": "Fiyat ve stok sorularını gönderinin altında yanıtlayın. Ekibiniz aynı kuyrukta yanıtlanan yorumları görebilir, spam içerikleri gizleyebilir veya silebilir.",
       "tiles": {
         "reply": {
           "eyebrow": "Otomatik yanıt",
-          "title": "Yoruma AI cevap",
+          "title": "Yapay zekâ ile yanıt",
           "desc": "Fiyat, stok ve kargo sorularına anında yanıt; uygunsa DM’e yönlendirir."
         },
         "queue": {
@@ -4970,12 +4970,12 @@
     },
     "comments": {
       "eyebrow": "Sayfa yorumları",
-      "title": "Yorumu yanıtla, aynı kutuda tut",
-      "subtitle": "Facebook gönderilerindeki yorumlar ortak gelen kutusuna düşer. Yapay zeka yanıtlar; spam gizlenir veya silinir.",
+      "title": "Facebook yorumlarını tek yerden yönetin",
+      "subtitle": "Fiyat ve stok sorularını gönderinin altında yanıtlayın. Ekibiniz aynı kuyrukta yanıtlanan yorumları görebilir, spam içerikleri gizleyebilir veya silebilir.",
       "tiles": {
         "reply": {
           "eyebrow": "Otomatik yanıt",
-          "title": "Yoruma yapay zeka cevap",
+          "title": "Yapay zekâ ile yanıt",
           "desc": "Fiyat, stok ve kargo sorularına anında yanıt; uygunsa Messenger yazışmasına çeker."
         },
         "queue": {
@@ -5880,18 +5880,17 @@
     },
     "interactive": {
       "eyebrow": "Telegram Bot etkileşimi",
-      "title": "Yazı yazdırmayın, dokunsun",
-      "subtitle": "Butonlu menüler, anketler ve medya albümleri ile müşteriyi yönlendirin. Omnider Telegram Bot API biçimine çevirir.",
-      "preview": "Örnek sohbet",
+      "title": "Telegram sohbetinde katalog, menü ve anket",
+      "subtitle": "Bir ürün koleksiyonunu albüm olarak paylaşın, menüden gelen soruları yanıtlayın ve müşterilerinizin tercihlerini anketle öğrenin.",
       "tabs": {
         "menus": "Butonlu menüler",
-        "polls": "Anket ve oy",
+        "polls": "Tercih anketi",
         "albums": "Medya albümü"
       },
       "cards": {
-        "menus": "Inline veya reply keyboard. Müşteri yazmak yerine dokunur; seçim akışı sürdürür.",
-        "polls": "Randevu günü, tercih veya memnuniyet sorularını anket olarak gönderin — sonuç sohbette kalır.",
-        "albums": "Tek mesajda 10’a kadar görsel veya belge. Müşteri kaydırır; bot aynı sohbette devam eder."
+        "menus": "Mesajın altında veya sohbet klavyesinde seçenekler sunun. Bot, müşterinin seçimine göre yanıt verir.",
+        "polls": "Ziyaret için hangi günün tercih edildiğini sorun. Oyların dağılımı sohbet içinde görünür.",
+        "albums": "On adede kadar ürün görselini tek albümde paylaşın. Müşteriniz koleksiyonu sohbetten ayrılmadan inceleyebilir."
       },
       "menus": {
         "prompt": "Size nasıl yardımcı olalım?",
@@ -5904,26 +5903,15 @@
       },
       "polls": {
         "intro": "Hangi gün uğramak istersiniz?",
-        "rows": [
-          {
-            "title": "Salı",
-            "description": "Sabah slotları açık",
-            "picked": true
-          },
-          {
-            "title": "Perşembe",
-            "description": "Yalnızca öğleden sonra"
-          },
-          {
-            "title": "Cumartesi",
-            "description": "Hafta sonu ziyareti"
-          }
+        "days": [
+          "Salı",
+          "Perşembe",
+          "Cumartesi"
         ]
       },
       "albums": {
         "title": "Yaz kataloğu",
-        "subtitle": "3 fotoğraf · kaydırarak inceleyin",
-        "follow": "Albüm gönderildi · sohbette devam"
+        "subtitle": "3 ürün görseli"
       }
     },
     "connect": {

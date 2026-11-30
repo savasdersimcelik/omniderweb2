@@ -4091,12 +4091,12 @@
     },
     "comments": {
       "eyebrow": "Comments & moderation",
-      "title": "Reply to comments, clear the spam",
-      "subtitle": "AI answers post comments and hides or deletes spam. When it fits, the chat moves into Instagram DM.",
+      "title": "Manage Instagram comments in one place",
+      "subtitle": "Answer price and stock questions directly under the post. Your team can review replies, hide spam, or remove comments from the same queue.",
       "tiles": {
         "reply": {
           "eyebrow": "Auto-reply",
-          "title": "AI answers comments",
+          "title": "AI-assisted replies",
           "desc": "Instant replies on price, stock, and shipping — then steers into DM when it fits."
         },
         "queue": {
@@ -4970,12 +4970,12 @@
     },
     "comments": {
       "eyebrow": "Page comments",
-      "title": "Reply to comments in the same inbox",
-      "subtitle": "Comments on Facebook posts land in the shared inbox. AI replies, and spam is hidden or deleted.",
+      "title": "Manage Facebook comments in one place",
+      "subtitle": "Answer price and stock questions directly under the post. Your team can review replies, hide spam, or remove comments from the same queue.",
       "tiles": {
         "reply": {
           "eyebrow": "Auto-reply",
-          "title": "AI answers the comment",
+          "title": "AI-assisted replies",
           "desc": "Instant replies on price, stock, and shipping — then the chat can move into Messenger."
         },
         "queue": {
@@ -5880,18 +5880,17 @@
     },
     "interactive": {
       "eyebrow": "Telegram Bot interactions",
-      "title": "Let them tap, not type",
-      "subtitle": "Guide customers with button menus, polls, and media albums. Omnider maps each message to Telegram Bot API formats.",
-      "preview": "Sample chat",
+      "title": "Catalogs, menus, and polls in Telegram chats",
+      "subtitle": "Share a product collection as an album, answer questions through a menu, and use a poll to learn what your customers prefer.",
       "tabs": {
         "menus": "Button menus",
-        "polls": "Polls and votes",
+        "polls": "Preference poll",
         "albums": "Media albums"
       },
       "cards": {
-        "menus": "Inline or reply keyboards. Shoppers tap instead of typing; that choice continues the flow.",
-        "polls": "Booking days, preferences, or satisfaction questions as polls — results stay in the chat.",
-        "albums": "Up to 10 photos or documents in one album. Customers swipe; the bot continues in the same chat."
+        "menus": "Offer choices under a message or on the chat keyboard. The bot replies based on the customer’s selection.",
+        "polls": "Ask which day customers prefer for a visit. The results appear in the conversation.",
+        "albums": "Group up to ten product photos in an album so customers can browse the collection in the chat."
       },
       "menus": {
         "prompt": "How can we help?",
@@ -5904,26 +5903,15 @@
       },
       "polls": {
         "intro": "Which day works for a visit?",
-        "rows": [
-          {
-            "title": "Tuesday",
-            "description": "Morning slots open",
-            "picked": true
-          },
-          {
-            "title": "Thursday",
-            "description": "Afternoon only"
-          },
-          {
-            "title": "Saturday",
-            "description": "Weekend visit"
-          }
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Saturday"
         ]
       },
       "albums": {
         "title": "Summer catalog",
-        "subtitle": "3 photos · swipe to browse",
-        "follow": "Album sent · continue in chat"
+        "subtitle": "3 product images"
       }
     },
     "connect": {
