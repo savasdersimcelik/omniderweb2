@@ -7912,6 +7912,10 @@
     },
     "hero": {
       "badge": "Email",
+      "provider": {
+        "title": "Domain email",
+        "body": "SMTP · IMAP · DKIM"
+      },
       "titleLine1": "Your own domain,",
       "titleLine2": "trusted delivery",
       "description": "DKIM-verified sending, AI folder routing, and domain reputation protection in one inbox."
@@ -8962,6 +8966,10 @@
     },
     "hero": {
       "badge": "Gmail",
+      "provider": {
+        "title": "Gmail",
+        "body": "Official connection"
+      },
       "titleLine1": "Share your Gmail",
       "titleLine2": "in 60 seconds",
       "description": "Connect with zero DNS edits; every reply from Gmail mobile or web stays synced."
@@ -9881,6 +9889,10 @@
     },
     "hero": {
       "badge": "Outlook",
+      "provider": {
+        "title": "Microsoft 365",
+        "body": "Official connection"
+      },
       "titleLine1": "Run Outlook together",
       "titleLine2": "without IT hassle",
       "description": "Link Microsoft 365 in one click; shared queues, CC/BCC rules, and quote tracking."
@@ -10800,6 +10812,10 @@
     },
     "hero": {
       "badge": "Google Business",
+      "provider": {
+        "title": "Google Business",
+        "body": "Official connection"
+      },
       "titleLine1": "Turn Maps searches",
       "titleLine2": "into real customers",
       "description": "Catch every Google Search and Maps inquiry in one inbox—AI replies first, your team closes."
@@ -11200,6 +11216,10 @@
     },
     "hero": {
       "badge": "SMS",
+      "provider": {
+        "title": "SMS",
+        "body": "15 carriers supported"
+      },
       "titleLine1": "15 SMS carriers,",
       "titleLine2": "one smart workspace",
       "description": "Connect Netgsm, Twilio, or 15 providers for branded alerts, OTPs, and live DLR tracking."

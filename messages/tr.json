@@ -7912,6 +7912,10 @@
     },
     "hero": {
       "badge": "E-posta",
+      "provider": {
+        "title": "Domain e-posta",
+        "body": "SMTP · IMAP · DKIM"
+      },
       "titleLine1": "Kendi domaininizle",
       "titleLine2": "güvenle yönetin",
       "description": "DKIM doğrulamalı gönderim, AI klasörleme ve alan adı itibar koruması tek ortak kutuda."
@@ -8962,6 +8966,10 @@
     },
     "hero": {
       "badge": "Gmail",
+      "provider": {
+        "title": "Gmail",
+        "body": "Resmi Bağlantıdır"
+      },
       "titleLine1": "Gmail’inizi 1 dakikada",
       "titleLine2": "ekibe açın",
       "description": "DNS ayarı olmadan bağlanın; cepten attığınız yanıtlar dahil tüm akış senkron kalsın."
@@ -9881,6 +9889,10 @@
     },
     "hero": {
       "badge": "Outlook",
+      "provider": {
+        "title": "Microsoft 365",
+        "body": "Resmi Bağlantıdır"
+      },
       "titleLine1": "Outlook’u ekibinizle",
       "titleLine2": "tek yerden yönetin",
       "description": "IT’yi yormadan Microsoft 365’i bağlayın; ortak kutu, CC/BCC ve teklif takibi tek yerde."
@@ -10800,6 +10812,10 @@
     },
     "hero": {
       "badge": "Google Business",
+      "provider": {
+        "title": "Google Business",
+        "body": "Resmi Bağlantıdır"
+      },
       "titleLine1": "Google Haritalar’dan",
       "titleLine2": "müşteri kaçırmayın",
       "description": "Arama ve Haritalar’dan yazan müşterilere AI anında yanıt versin, ekibiniz devralsın."
@@ -11200,6 +11216,10 @@
     },
     "hero": {
       "badge": "SMS",
+      "provider": {
+        "title": "SMS",
+        "body": "15 sağlayıcı destekli"
+      },
       "titleLine1": "15 SMS firması,",
       "titleLine2": "tek akıllı panel",
       "description": "Netgsm, Twilio ve 15 sağlayıcıdan onaylı başlıklı gönderim, OTP ve teslimat raporları."

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { HeroTrust } from "@/components/trust";
+import { UserTrust } from "@/components/trust";
 
 /** Mobile: soft top fade into copy only — no bottom blur. */
 const photoMaskMobile: CSSProperties = {
@@ -19,6 +19,7 @@ const photoMask: CSSProperties = {
 
 export async function GoogleBusinessHero() {
   const t = await getTranslations("PlatformGoogleBusiness");
+  const tTrust = await getTranslations("Trust");
 
   return (
     <section
@@ -60,7 +61,29 @@ export async function GoogleBusinessHero() {
           <p className="mt-4 line-clamp-2 max-w-lg text-pretty text-lg leading-snug text-ink-subtle lg:mt-7 lg:max-w-xl lg:text-xl lg:leading-relaxed xl:max-w-2xl xl:text-2xl">
             {t("hero.description")}
           </p>
-          <HeroTrust className="home-hero__trust mt-5 max-w-none flex-row flex-nowrap items-center justify-center lg:mt-8 lg:origin-left lg:scale-105 lg:justify-start" />
+
+          <div className="hero-trust home-hero__trust mt-5 max-w-none flex-row flex-nowrap items-center justify-center gap-x-4 lg:mt-8 lg:origin-left lg:scale-105 lg:justify-start">
+            <p className="meta-tech-provider gb-hero__provider">
+              <Image
+                src="/icons/platforms/google-business.png"
+                alt=""
+                width={30}
+                height={30}
+                className="meta-tech-provider__mark object-contain"
+                unoptimized
+              />
+              <span>
+                <strong>{t("hero.provider.title")}</strong>
+                <span>{t("hero.provider.body")}</span>
+              </span>
+            </p>
+            <UserTrust
+              rating={tTrust("rating")}
+              before={tTrust("before")}
+              count={tTrust("count")}
+              after={tTrust("after")}
+            />
+          </div>
         </div>
 
         <div className="relative mt-2 h-[42%] w-[calc(100%+2rem)] shrink-0 -mx-4 sm:-mx-6 sm:w-[calc(100%+3rem)] lg:mx-0 lg:mt-0 lg:h-full lg:w-auto">
