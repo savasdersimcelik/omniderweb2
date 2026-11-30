@@ -1,14 +1,11 @@
-import {
-  CalendarDaysIcon,
-  GitBranchIcon,
-  LanguagesIcon,
-  LifeBuoyIcon,
-  MessageSquareIcon,
-  SparklesIcon,
-  ZapIcon,
-} from "lucide-react";
+import { SparklesIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
+import {
+  CueFlexGrowBenefitsReveal,
+  type FlexGrowBenefitItem,
+} from "@/components/ui/cue-flex-grow-benefits-reveal";
+import type { AiModelPreviewId } from "@/components/ui/ai-model-preview-widgets";
 import "./ai-automation-theme.css";
 
 export type AiAutomationNamespace =
@@ -25,64 +22,27 @@ export type AiAutomationNamespace =
   | "PlatformSms"
   | "PlatformGoogleBusiness";
 
-const MODELS = [
-  { id: "assist", icon: LifeBuoyIcon },
-  { id: "standard", icon: MessageSquareIcon },
-  { id: "flow", icon: ZapIcon },
-  { id: "advanced", icon: GitBranchIcon },
-  { id: "expert", icon: CalendarDaysIcon },
-  { id: "ultra", icon: SparklesIcon },
-] as const;
+/** Four showcase models — fits 2×2 / flex-grow rows without crowding. */
+const MODEL_IDS: AiModelPreviewId[] = [
+  "assist",
+  "standard",
+  "flow",
+  "advanced",
+];
 
-const TITLE_IDS: Record<AiAutomationNamespace, { titleId: string; catalogId: string }> = {
-  PlatformWhatsAppBusiness: {
-    titleId: "wa-ai-title",
-    catalogId: "wa-ai-catalog-title",
-  },
-  PlatformWhatsAppPersonal: {
-    titleId: "wap-ai-title",
-    catalogId: "wap-ai-catalog-title",
-  },
-  PlatformInstagram: {
-    titleId: "ig-ai-title",
-    catalogId: "ig-ai-catalog-title",
-  },
-  PlatformMessenger: {
-    titleId: "ms-ai-title",
-    catalogId: "ms-ai-catalog-title",
-  },
-  PlatformLine: {
-    titleId: "ln-ai-title",
-    catalogId: "ln-ai-catalog-title",
-  },
-  PlatformTelegram: {
-    titleId: "tg-ai-title",
-    catalogId: "tg-ai-catalog-title",
-  },
-  PlatformWebchat: {
-    titleId: "wc-ai-title",
-    catalogId: "wc-ai-catalog-title",
-  },
-  PlatformEmail: {
-    titleId: "em-ai-title",
-    catalogId: "em-ai-catalog-title",
-  },
-  PlatformGmail: {
-    titleId: "gm-ai-title",
-    catalogId: "gm-ai-catalog-title",
-  },
-  PlatformOutlook: {
-    titleId: "ol-ai-title",
-    catalogId: "ol-ai-catalog-title",
-  },
-  PlatformSms: {
-    titleId: "sms-ai-title",
-    catalogId: "sms-ai-catalog-title",
-  },
-  PlatformGoogleBusiness: {
-    titleId: "gb-ai-title",
-    catalogId: "gb-ai-catalog-title",
-  },
+const TITLE_IDS: Record<AiAutomationNamespace, string> = {
+  PlatformWhatsAppBusiness: "wa-ai-title",
+  PlatformWhatsAppPersonal: "wap-ai-title",
+  PlatformInstagram: "ig-ai-title",
+  PlatformMessenger: "ms-ai-title",
+  PlatformLine: "ln-ai-title",
+  PlatformTelegram: "tg-ai-title",
+  PlatformWebchat: "wc-ai-title",
+  PlatformEmail: "em-ai-title",
+  PlatformGmail: "gm-ai-title",
+  PlatformOutlook: "ol-ai-title",
+  PlatformSms: "sms-ai-title",
+  PlatformGoogleBusiness: "gb-ai-title",
 };
 
 type AiAutomationSectionProps = {
@@ -93,13 +53,20 @@ export async function AiAutomationSection({
   namespace,
 }: AiAutomationSectionProps) {
   const t = await getTranslations(`${namespace}.aiAutomation`);
-  const ids = TITLE_IDS[namespace];
+  const titleId = TITLE_IDS[namespace];
+
+  const items: FlexGrowBenefitItem[] = MODEL_IDS.map((id, index) => ({
+    num: `${String(index + 1).padStart(2, "0")}.`,
+    title: t(`models.${id}.short`),
+    desc: t(`models.${id}.description`),
+    preview: id,
+  }));
 
   return (
     <section
       id="ai"
       className="wa-ai border-y border-line"
-      aria-labelledby={ids.titleId}
+      aria-labelledby={titleId}
     >
       <Container className="section">
         <header className="wa-ai__header">
@@ -108,9 +75,11 @@ export async function AiAutomationSection({
               <SparklesIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2 id={ids.titleId} className="heading-section mt-3 text-balance">
+            <h2 id={titleId} className="heading-section mt-3 text-balance">
               {t.rich("title", {
-                highlight: (chunks) => <span>{chunks}</span>,
+                highlight: (chunks) => (
+                  <span className="wa-ai__title-glow">{chunks}</span>
+                ),
               })}
             </h2>
           </div>
@@ -119,34 +88,12 @@ export async function AiAutomationSection({
           </div>
         </header>
 
-        <div className="wa-ai__catalog">
-          <div className="wa-ai__catalog-header">
-            <h3 id={ids.catalogId}>{t("catalogTitle")}</h3>
-            <p>
-              <LanguagesIcon size={17} aria-hidden="true" />
-              {t("langDetect")}
-            </p>
-          </div>
-
-          <ul className="wa-ai__models" aria-labelledby={ids.catalogId}>
-            {MODELS.map(({ id, icon: Icon }) => (
-              <li className="wa-ai__model" data-model={id} key={id}>
-                <div className="wa-ai__model-header">
-                  <div>
-                    <h4>{t(`models.${id}.short`)}</h4>
-                    <p className="wa-ai__model-tag">{t(`models.${id}.tag`)}</p>
-                  </div>
-                  <span className="wa-ai__model-icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                </div>
-                <p className="wa-ai__model-description">
-                  {t(`models.${id}.description`)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <CueFlexGrowBenefitsReveal
+          hideHeader
+          items={items}
+          cardsLabel={t("catalogTitle")}
+          className="wa-ai__reveal"
+        />
       </Container>
     </section>
   );

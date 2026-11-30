@@ -1,7 +1,7 @@
 /**
  * AI automation section.
- * Platforms set --aa-* on their page root; :root falls back to globals.css brand.
- * Layout + color live here so platform pages never inherit WA greens from globals.
+ * Platforms set --aa-* on their page root; :root falls back to brand tokens.
+ * Flex-grow reveal inherits --aa-* via --cb-* aliases on .wa-ai.
  */
 :root {
   --aa-primary: var(--color-brand-600, #4f46e5);
@@ -10,6 +10,16 @@
 }
 
 .wa-ai {
+  /* Quiet neutrals first; platform accent only as a thin signal */
+  --cb-accent: var(--aa-primary);
+  --cb-accent-soft: var(--aa-secondary);
+  --cb-deep: var(--color-ink, #0f172a);
+  --cb-ink: var(--color-ink, #0f172a);
+  --cb-muted: var(--color-ink-muted, #64748b);
+  --cb-surface: var(--color-surface-muted, #f8fafc);
+  --cb-card: var(--color-surface-muted, #f8fafc);
+  --cb-card-hover: var(--color-surface, #fff);
+  --cb-num: color-mix(in srgb, var(--color-ink, #0f172a) 18%, #cbd5e1);
   background: transparent;
 }
 
@@ -21,151 +31,25 @@
 }
 
 .wa-ai__header .heading-section {
-  max-width: 20ch;
+  max-width: 22ch;
 }
 
 .wa-ai__header .text-body {
   max-width: 47ch;
 }
 
-.wa-ai__catalog {
-  padding: clamp(0.85rem, 2.5vw, 1.85rem);
-  border: 1px solid color-mix(in srgb, var(--aa-primary) 28%, var(--color-line, #e2e8f0));
-  border-radius: clamp(1.3rem, 2.8vw, 2.15rem);
-  background:
-    radial-gradient(
-      ellipse at 100% 0%,
-      color-mix(in srgb, var(--aa-primary) 18%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--aa-primary) 5%, var(--color-surface, #fff)),
-      color-mix(in srgb, var(--aa-secondary) 8%, var(--color-surface-muted, #f8fafc))
-    );
-  box-shadow: 0 24px 48px -40px color-mix(in srgb, var(--aa-deep) 58%, transparent);
+.wa-ai__title-glow {
+  color: var(--aa-primary);
 }
 
-.wa-ai__catalog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.2rem;
-  padding: 0.15rem 0.25rem clamp(0.9rem, 2vw, 1.25rem);
-  color: var(--aa-deep);
-}
-
-.wa-ai__catalog-header h3 {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-
-.wa-ai__catalog-header p {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: color-mix(in srgb, var(--aa-deep) 72%, var(--aa-secondary));
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.wa-ai__catalog-header svg {
-  flex: none;
-}
-
-.wa-ai__models {
-  display: grid;
-  gap: clamp(0.5rem, 1.25vw, 0.85rem);
-}
-
-.wa-ai__model {
-  min-width: 0;
-  padding: clamp(0.9rem, 2vw, 1.4rem);
-  border: 1px solid color-mix(in srgb, var(--aa-primary) 22%, var(--color-line, #e2e8f0));
-  border-radius: clamp(0.85rem, 1.6vw, 1.2rem);
-  background: color-mix(in srgb, var(--aa-primary) 3%, var(--color-surface, #fff));
-  box-shadow: 0 8px 18px -17px color-mix(in srgb, var(--aa-deep) 42%, transparent);
-}
-
-.wa-ai__model[data-model="assist"] {
-  border-color: color-mix(in srgb, var(--aa-primary) 45%, white);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--aa-primary) 6%, white),
-    color-mix(in srgb, var(--aa-primary) 14%, white)
-  );
-}
-
-.wa-ai__model-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-
-.wa-ai__model-header h4 {
-  color: var(--aa-deep);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.wa-ai__model-tag {
-  margin-top: 0.3rem;
-  color: color-mix(in srgb, var(--aa-deep) 70%, var(--aa-secondary));
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-
-.wa-ai__model-icon {
-  display: grid;
-  width: clamp(2.4rem, 4vw, 3rem);
-  flex: none;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--aa-primary) 30%, var(--color-line, #e2e8f0));
-  border-radius: 0.8rem;
-  background: color-mix(in srgb, var(--aa-primary) 14%, white);
-  color: var(--aa-deep);
-}
-
-.wa-ai__model[data-model="assist"] .wa-ai__model-icon {
-  border-color: var(--aa-deep);
-  background: var(--aa-deep);
-  color: color-mix(in srgb, var(--aa-primary) 18%, white);
-}
-
-.wa-ai__model-icon svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  stroke-width: 1.75;
-}
-
-.wa-ai__model-description {
-  margin-top: 0.85rem;
-  color: color-mix(in srgb, var(--aa-deep) 55%, var(--color-ink-subtle, #64748b));
-  font-size: 0.875rem;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-@media (min-width: 600px) {
-  .wa-ai__models {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.wa-ai__reveal {
+  width: 100%;
+  max-width: 100%;
 }
 
 @media (min-width: 900px) {
   .wa-ai__header {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     justify-items: start;
-  }
-
-  .wa-ai__models {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
