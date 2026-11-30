@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   ActivityIcon,
+  ChartColumnIcon,
   BadgeCheckIcon,
   BotIcon,
   MailIcon,
@@ -16,7 +17,6 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
-import { cn } from "@/lib/utils";
 import "./analytics-theme.css";
 
 export type AnalyticsNamespace =
@@ -307,7 +307,10 @@ type AnalyticsSectionProps = {
 };
 
 export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
-  const t = await getTranslations(`${namespace}.analytics`);
+  const [t, report] = await Promise.all([
+    getTranslations(`${namespace}.analytics`),
+    getTranslations("PlatformAnalyticsReport"),
+  ]);
   const config = CONFIG[namespace];
 
   return (
@@ -317,142 +320,71 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
       aria-labelledby={config.titleId}
     >
       <Container className="section">
-        <div className="wa-section-stack">
-          <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <p className="wa-section-label">
-              <ActivityIcon />
-              {t("eyebrow")}
-            </p>
-            <h2
-              id={config.titleId}
-              className="heading-section mt-3 text-balance"
-            >
-              {t("title")}
-            </h2>
-            <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
-          </header>
-
-          <div className="wa-analytics__kpis">
-            {config.kpis.map(({ key, Icon, accent }) => (
-              <article key={key} className="wa-analytics__kpi">
-                <div className="wa-analytics__kpi-top">
-                  <span>{t(`kpis.${key}.label`)}</span>
-                  <span className="wa-analytics__kpi-icon" aria-hidden>
-                    <Icon />
-                  </span>
-                </div>
-                <div className="wa-analytics__kpi-value-row">
-                  <span
-                    className={cn(
-                      "wa-analytics__kpi-value",
-                      accent && "is-accent",
-                    )}
-                  >
-                    {t(`kpis.${key}.value`)}
-                  </span>
-                  <span className="wa-analytics__kpi-badge">
-                    {t(`kpis.${key}.badge`)}
-                  </span>
-                </div>
-                <p className="wa-analytics__kpi-sub">{t(`kpis.${key}.sub`)}</p>
-              </article>
-            ))}
+        <header className="analytics-intro">
+          <div>
+            <p className="wa-section-label"><ActivityIcon aria-hidden="true" />{t("eyebrow")}</p>
+            <h2 id={config.titleId} className="heading-section mt-3 text-balance">{t("title")}</h2>
           </div>
+          <p className="text-body text-pretty">{t("subtitle")}</p>
+        </header>
 
-          <div className="wa-analytics__panels">
-            <article className="wa-analytics__panel">
-              <div className="wa-analytics__panel-head">
-                <div>
-                  <h3 className="wa-analytics__panel-title">
-                    {t("funnel.title")}
-                  </h3>
-                  <p className="wa-analytics__panel-sub">{t("funnel.subtitle")}</p>
-                </div>
-                <span className="wa-analytics__roi">{t("funnel.badge")}</span>
+        <div className="analytics-report">
+          <p className="analytics-masthead"><ChartColumnIcon aria-hidden="true" />{report("sample")}</p>
+          <dl className="analytics-metrics">
+            {config.kpis.map(({ key, Icon, accent }) => (
+              <div key={key} className={accent ? "analytics-metric-featured" : undefined}>
+                <dt><Icon aria-hidden="true" />{t(`kpis.${key}.label`)}</dt>
+                <dd>
+                  <strong>{t(`kpis.${key}.value`)}</strong>
+                  <span>{t(`kpis.${key}.badge`)}</span>
+                  <p>{t(`kpis.${key}.sub`)}</p>
+                </dd>
               </div>
+            ))}
+          </dl>
 
-              <div className="wa-analytics__funnel">
-                {config.funnel.map((step) => (
-                  <div key={step.key} className="wa-analytics__step">
-                    <div className="wa-analytics__step-meta">
-                      <span>{t(`funnel.steps.${step.key}.label`)}</span>
-                      <span
-                        className={cn(
-                          "wa-analytics__step-value",
-                          step.tone === "secondary" && "is-accent",
-                        )}
-                      >
-                        {t(`funnel.steps.${step.key}.value`)}
-                      </span>
+          <div className="analytics-detail">
+            <article className="analytics-chart">
+              <h3>{t("funnel.title")}</h3>
+              <p className="analytics-sub">{t("funnel.subtitle")}</p>
+              <ol className="analytics-stages">
+                {config.funnel.map(({ key, width, tone }) => (
+                  <li key={key}>
+                    <div className="analytics-stage-meta">
+                      <span>{t(`funnel.steps.${key}.label`)}</span>
+                      <strong>{t(`funnel.steps.${key}.value`)}</strong>
                     </div>
-                    <div className="wa-analytics__track">
-                      <i
-                        className={cn(
-                          "wa-analytics__bar",
-                          step.tone === "secondary" && "is-secondary",
-                        )}
-                        style={{ width: step.width }}
-                      />
+                    <div className="analytics-track" aria-hidden="true">
+                      <i data-tone={tone} style={{ width }} />
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
-
-              <div className="wa-analytics__aov">
-                <span>{t("funnel.aovLabel")}</span>
-                <strong>{t("funnel.aovValue")}</strong>
-              </div>
+              </ol>
+              <div className="analytics-outcome"><span>{t("funnel.aovLabel")}</span><strong>{t("funnel.aovValue")}</strong></div>
             </article>
 
-            <article className="wa-analytics__panel">
-              <div className="wa-analytics__panel-head">
-                <div>
-                  <h3 className="wa-analytics__panel-title">
-                    {t("sources.title")}
-                  </h3>
-                  <p className="wa-analytics__panel-sub">
-                    {t("sources.subtitle")}
-                  </p>
-                </div>
-              </div>
-
-              <div className="wa-analytics__table-wrap">
-                <table className="wa-analytics__table">
+            <article className="analytics-sources">
+              <h3 id={`${config.titleId}-sources`}>{t("sources.title")}</h3>
+              <p className="analytics-sub">{t("sources.subtitle")}</p>
+              <div className="analytics-table-wrap">
+                <table aria-labelledby={`${config.titleId}-sources`}>
                   <thead>
                     <tr>
-                      <th>{t("sources.columns.source")}</th>
-                      <th>{t("sources.columns.reply")}</th>
-                      <th>{t("sources.columns.lead")}</th>
-                      <th>{t("sources.columns.order")}</th>
+                      {(["source", "reply", "lead", "order"] as const).map((key) => (
+                        <th key={key} scope="col">{t(`sources.columns.${key}`)}</th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {config.sources.map((row) => (
-                      <tr key={row.key}>
-                        <td>
-                          <p className="wa-analytics__source-name">
-                            {t(`sources.rows.${row.key}.name`)}
-                          </p>
-                          <p className="wa-analytics__source-desc">
-                            {t(`sources.rows.${row.key}.desc`)}
-                          </p>
-                        </td>
-                        <td className="wa-analytics__mono">
-                          {t(`sources.rows.${row.key}.reply`)}
-                        </td>
-                        <td className="wa-analytics__mono is-accent">
-                          {t(`sources.rows.${row.key}.lead`)}
-                        </td>
-                        <td className="wa-analytics__order">
-                          <span
-                            className={cn(
-                              "wa-analytics__order-pill",
-                              `is-${row.orderTone}`,
-                            )}
-                          >
-                            {t(`sources.rows.${row.key}.order`)}
-                          </span>
-                        </td>
+                    {config.sources.map(({ key, orderTone }) => (
+                      <tr key={key}>
+                        <th scope="row">
+                          {t(`sources.rows.${key}.name`)}
+                          <small>{t(`sources.rows.${key}.desc`)}</small>
+                        </th>
+                        <td>{t(`sources.rows.${key}.reply`)}</td>
+                        <td>{t(`sources.rows.${key}.lead`)}</td>
+                        <td><strong data-tone={orderTone}>{t(`sources.rows.${key}.order`)}</strong></td>
                       </tr>
                     ))}
                   </tbody>

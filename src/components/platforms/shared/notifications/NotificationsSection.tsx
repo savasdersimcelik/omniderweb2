@@ -1,8 +1,10 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import {
   BellIcon,
+  BatteryFullIcon,
+  InboxIcon,
+  ListFilterIcon,
+  ListChecksIcon,
+  WifiIcon,
   MailIcon,
   MessageSquareIcon,
   SheetIcon,
@@ -11,7 +13,6 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
-import { cn } from "@/lib/utils";
 import "./notifications-theme.css";
 
 export type NotificationsNamespace =
@@ -28,12 +29,12 @@ export type NotificationsNamespace =
   | "PlatformSms";
 
 const ACTIONS = [
-  { key: "push" as const, Icon: BellIcon },
-  { key: "whatsapp" as const, Icon: MessageSquareIcon },
-  { key: "sms" as const, Icon: SmartphoneIcon },
-  { key: "email" as const, Icon: MailIcon },
-  { key: "webhook" as const, Icon: WebhookIcon },
-  { key: "sheet" as const, Icon: SheetIcon },
+  { key: "push", Icon: BellIcon },
+  { key: "whatsapp", Icon: MessageSquareIcon },
+  { key: "sms", Icon: SmartphoneIcon },
+  { key: "email", Icon: MailIcon },
+  { key: "webhook", Icon: WebhookIcon },
+  { key: "sheet", Icon: SheetIcon },
 ] as const;
 
 const CONFIG: Record<
@@ -93,114 +94,61 @@ type NotificationsSectionProps = {
 export function NotificationsSection({ namespace }: NotificationsSectionProps) {
   const t = useTranslations(`${namespace}.notifications`);
   const config = CONFIG[namespace];
-  const [eventIndex, setEventIndex] = useState(0);
-  const activeEvent = config.events[eventIndex] ?? config.events[0];
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setEventIndex((prev) => (prev + 1) % config.events.length);
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, [config.events.length]);
+  const copy = useTranslations("PlatformNotificationPreview");
 
   return (
-    <section
-      id="notifications"
-      className="wa-notify border-t border-line"
-      aria-labelledby={config.titleId}
-    >
+    <section id="notifications" className="wa-notify border-t border-line" aria-labelledby={config.titleId}>
       <Container className="section">
-        <div className="wa-notify__layout">
-          <div className="wa-notify__copy">
-            <p className="wa-section-label">
-              <BellIcon />
-              {t("eyebrow")}
-            </p>
-            <h2
-              id={config.titleId}
-              className="heading-section mt-3 text-balance"
-            >
-              {t("title")}
-            </h2>
-            <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
+        <header className="notify-intro">
+          <div>
+            <p className="wa-section-label"><BellIcon aria-hidden="true" />{t("eyebrow")}</p>
+            <h2 id={config.titleId} className="heading-section mt-3 text-balance">{copy("title")}</h2>
+          </div>
+          <p className="text-body text-pretty">{copy("intro")}</p>
+        </header>
 
-            <ul className="wa-notify__points">
-              {(["rules", "channels", "filters", "delivery"] as const).map(
-                (key) => (
-                  <li key={key}>
-                    <strong>{t(`points.${key}.title`)}</strong>
-                    <span>{t(`points.${key}.body`)}</span>
-                  </li>
-                ),
-              )}
+        <div className="notify-spread">
+          <div className="notify-rule">
+            <h3>{copy("example")}</h3>
+            <ol className="notify-steps">
+              <li>
+                <InboxIcon aria-hidden="true" />
+                <div><strong>{t("events.message.label")}</strong><p>{t("events.message.body")}</p></div>
+              </li>
+              <li><ListFilterIcon aria-hidden="true" /><strong>{copy("scope")}</strong></li>
+              <li><BellIcon aria-hidden="true" /><strong>{copy("send")}</strong></li>
+            </ol>
+            <p className="notify-others">{copy("others")}</p>
+            <ul className="notify-tags">
+              {config.events.slice(1).map((id) => <li key={id}>{t(`events.${id}.label`)}</li>)}
             </ul>
           </div>
 
-          <div className="wa-notify__stage" aria-hidden>
-            <article className="wa-notify__board">
-              <header className="wa-notify__board-head">
-                <p className="wa-notify__kicker">{t("board.kicker")}</p>
-                <p className="wa-notify__live">
-                  <span className="wa-notify__live-dot" />
-                  {t("board.live")}
-                </p>
-              </header>
-
-              <div className="wa-notify__events" role="presentation">
-                {config.events.map((id, index) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={cn(
-                      "wa-notify__event",
-                      index === eventIndex && "is-on",
-                    )}
-                    onClick={() => setEventIndex(index)}
-                  >
-                    <span className="wa-notify__event-code">
-                      {t(`events.${id}.code`)}
-                    </span>
-                    <span className="wa-notify__event-label">
-                      {t(`events.${id}.label`)}
-                    </span>
-                  </button>
-                ))}
+          <figure className="notify-stage">
+            <figcaption>{copy("phone")}</figcaption>
+            <div className="notify-phone">
+              <div className="notify-status" aria-hidden="true">
+                <span>09:41</span><i /><span><WifiIcon /><BatteryFullIcon /></span>
               </div>
-
-              <div className="wa-notify__flow">
-                <div className="wa-notify__trigger">
-                  <p className="wa-notify__flow-label">{t("board.trigger")}</p>
-                  <p className="wa-notify__trigger-title">
-                    {t(`events.${activeEvent}.label`)}
-                  </p>
-                  <p className="wa-notify__trigger-body">
-                    {t(`events.${activeEvent}.body`)}
-                  </p>
-                </div>
-
-                <div className="wa-notify__bridge" aria-hidden>
-                  {t("board.then")}
-                </div>
-
-                <div className="wa-notify__actions">
-                  <p className="wa-notify__flow-label">{t("board.actions")}</p>
-                  <ul>
-                    {ACTIONS.map(({ key, Icon }) => (
-                      <li key={key}>
-                        <span className="wa-notify__action-icon">
-                          <Icon className="h-3.5 w-3.5" />
-                        </span>
-                        <span>{t(`actions.${key}`)}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div className="notify-clock" aria-hidden="true">09:41</div>
+              <div className="notify-alert">
+                <span className="notify-app-icon"><BellIcon aria-hidden="true" /></span>
+                <div>
+                  <div className="notify-app"><strong>Omnider</strong><small>{copy("now")}</small></div>
+                  <strong>{t("events.message.label")}</strong>
+                  <p>{copy("message")}</p>
                 </div>
               </div>
-
-              <p className="wa-notify__caption">{t("board.caption")}</p>
-            </article>
-          </div>
+            </div>
+          </figure>
         </div>
+        <div className="notify-destinations">
+          <h3>{copy("channels")}</h3>
+          <ul>{ACTIONS.map(({ key, Icon }) => (
+            <li key={key}><Icon aria-hidden="true" />{t(`actions.${key}`)}</li>
+          ))}</ul>
+        </div>
+        <p className="notify-tracking"><ListChecksIcon aria-hidden="true" />{copy("tracking")}</p>
       </Container>
     </section>
   );

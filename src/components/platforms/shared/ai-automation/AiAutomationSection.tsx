@@ -1,12 +1,9 @@
-import { SparklesIcon } from "lucide-react";
+import { BookOpenIcon, MessageCircleIcon, SparklesIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
-import {
-  CueFlexGrowBenefitsReveal,
-  type FlexGrowBenefitItem,
-} from "@/components/ui/cue-flex-grow-benefits-reveal";
-import type { AiModelPreviewId } from "@/components/ui/ai-model-preview-widgets";
 import "./ai-automation-theme.css";
+
+const MODELS = ["assist", "standard", "flow", "advanced", "expert", "ultra"] as const;
 
 export type AiAutomationNamespace =
   | "PlatformWhatsAppBusiness"
@@ -21,14 +18,6 @@ export type AiAutomationNamespace =
   | "PlatformOutlook"
   | "PlatformSms"
   | "PlatformGoogleBusiness";
-
-/** Four showcase models — fits 2×2 / flex-grow rows without crowding. */
-const MODEL_IDS: AiModelPreviewId[] = [
-  "assist",
-  "standard",
-  "flow",
-  "advanced",
-];
 
 const TITLE_IDS: Record<AiAutomationNamespace, string> = {
   PlatformWhatsAppBusiness: "wa-ai-title",
@@ -52,48 +41,52 @@ type AiAutomationSectionProps = {
 export async function AiAutomationSection({
   namespace,
 }: AiAutomationSectionProps) {
-  const t = await getTranslations(`${namespace}.aiAutomation`);
-  const titleId = TITLE_IDS[namespace];
-
-  const items: FlexGrowBenefitItem[] = MODEL_IDS.map((id, index) => ({
-    num: `${String(index + 1).padStart(2, "0")}.`,
-    title: t(`models.${id}.short`),
-    desc: t(`models.${id}.description`),
-    preview: id,
-  }));
+  const [platform, t] = await Promise.all([
+    getTranslations(`${namespace}.aiAutomation`),
+    getTranslations("PlatformAiShowcase"),
+  ]);
 
   return (
-    <section
-      id="ai"
-      className="wa-ai border-y border-line"
-      aria-labelledby={titleId}
-    >
+    <section id="ai" className="wa-ai border-y border-line" aria-labelledby={TITLE_IDS[namespace]}>
       <Container className="section">
-        <header className="wa-ai__header">
+        <header className="automation-intro">
           <div>
             <p className="wa-section-label">
               <SparklesIcon aria-hidden="true" />
-              {t("eyebrow")}
+              {platform("badge")}
             </p>
-            <h2 id={titleId} className="heading-section mt-3 text-balance">
-              {t.rich("title", {
-                highlight: (chunks) => (
-                  <span className="wa-ai__title-glow">{chunks}</span>
-                ),
-              })}
-            </h2>
+            <h2 id={TITLE_IDS[namespace]} className="heading-section mt-3 text-balance">{t("title")}</h2>
           </div>
-          <div>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
-          </div>
+          <p className="text-body text-pretty">{t("intro")}</p>
         </header>
 
-        <CueFlexGrowBenefitsReveal
-          hideHeader
-          items={items}
-          cardsLabel={t("catalogTitle")}
-          className="wa-ai__reveal"
-        />
+        <figure className="automation-story">
+          <figcaption className="automation-caption">{t("example")}</figcaption>
+          <div className="automation-dialogue">
+            <div className="automation-question">
+              <span className="automation-speaker"><MessageCircleIcon />{t("customer")}</span>
+              <blockquote>{t("question")}</blockquote>
+            </div>
+            <div className="automation-response">
+              <div className="automation-note">
+                <BookOpenIcon aria-hidden="true" />
+                <div><strong>{t("brief")}</strong><p>{t("context")}</p></div>
+              </div>
+              <span className="automation-speaker"><SparklesIcon />{t("answer")}</span>
+              <blockquote>{t("reply")}</blockquote>
+            </div>
+          </div>
+        </figure>
+
+        <h3 className="automation-guide">{t("guide")}</h3>
+        <dl className="automation-models">
+          {MODELS.map((model) => (
+            <div key={model}>
+              <dt>{platform(`models.${model}.short`)}</dt>
+              <dd>{t(`models.${model}`)}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );

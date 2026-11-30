@@ -2141,6 +2141,42 @@
       "homeLink": "Home"
     }
   },
+  "PlatformAiShowcase": {
+    "title": "When customers ask, Omnider AI answers in your voice",
+    "intro": "Start with the help your customers need most. Choose a model for your channel to answer everyday questions, guide a purchase or walk someone through a support request.",
+    "example": "Example conversation",
+    "customer": "Customer",
+    "question": "It’s my first pottery workshop. Do I need to bring any supplies?",
+    "brief": "Details from the studio",
+    "context": "Clay and tools are included. Beginners are welcome.",
+    "answer": "Omnider AI reply",
+    "reply": "We’d love to welcome you to your first workshop! We’ll have the clay and tools ready for you. Just bring yourself. You don’t need any pottery experience.",
+    "guide": "Which model fits your work?",
+    "models": {
+      "assist": "Answers everyday customer questions.",
+      "standard": "Helps shoppers choose products and answers sales questions.",
+      "flow": "Guides a live support conversation through the steps you set.",
+      "advanced": "Walks customers through requests with several parts.",
+      "expert": "Gives detailed explanations when customers need advice.",
+      "ultra": "Handles related questions across long, complex conversations."
+    }
+  },
+  "PlatformNotificationPreview": {
+    "title": "What should your team hear about?",
+    "intro": "Choose an event and the team it matters to. When your rule matches, Omnider sends a notification through the channel you select.",
+    "example": "Example notification rule",
+    "scope": "Support team inbox",
+    "send": "Notify the team on their phones",
+    "phone": "Notification preview",
+    "now": "now",
+    "message": "A customer message is waiting for a reply in the support inbox.",
+    "others": "Other events you can use in a rule",
+    "channels": "Notification and logging options",
+    "tracking": "Check the delivery record to see which notifications were sent, skipped or failed."
+  },
+  "PlatformAnalyticsReport": {
+    "sample": "Sample performance report"
+  },
   "PlatformWhatsAppBusiness": {
     "meta": {
       "title": "WhatsApp Business API — Shared Inbox, AI & Campaigns — Omnider",

@@ -2141,6 +2141,42 @@
       "homeLink": "Ana sayfa"
     }
   },
+  "PlatformAiShowcase": {
+    "title": "Müşteriniz sorar, Omnider AI sizin dilinizle yanıtlar",
+    "intro": "Müşterilerinizin en sık neye ihtiyaç duyduğunu düşünün. Günlük soruları yanıtlamak, ürün seçiminde yardımcı olmak veya desteği adım adım yürütmek için kanalınıza uygun modeli seçin.",
+    "example": "Örnek konuşma",
+    "customer": "Müşteri",
+    "question": "İlk kez seramik atölyesine geleceğim. Yanımda malzeme getirmem gerekiyor mu?",
+    "brief": "Atölyenin verdiği bilgi",
+    "context": "Kil ve araçlar ücrete dahil. Yeni başlayanlar katılabilir.",
+    "answer": "Omnider AI yanıtı",
+    "reply": "İlk atölyeniz için sizi bekleriz! Kil ve tüm araçları biz hazırlıyoruz. Yanınızda bir şey getirmenize gerek yok, daha önce seramik yapmış olmanız da gerekmiyor.",
+    "guide": "Hangi model hangi işe uygun?",
+    "models": {
+      "assist": "Günlük soruları yanıtlar.",
+      "standard": "Ürün seçimi ve satış sorularında yardımcı olur.",
+      "flow": "Canlı destek görüşmesini belirlediğiniz adımlarla yürütür.",
+      "advanced": "Birden fazla isteği olan müşteriye adım adım yol gösterir.",
+      "expert": "Danışmanlık isteyen müşteriye ayrıntılı açıklamalar sunar.",
+      "ultra": "Uzun ve karmaşık görüşmelerde birbiriyle bağlantılı soruları ele alır."
+    }
+  },
+  "PlatformNotificationPreview": {
+    "title": "Ekibiniz hangi gelişmelerden haberdar olsun?",
+    "intro": "Bir olay seçin, hangi ekibi ilgilendirdiğini belirleyin. Omnider, kuralınız çalıştığında bildirimi seçtiğiniz kanaldan iletir.",
+    "example": "Örnek bildirim kuralı",
+    "scope": "Destek ekibinin gelen kutusu",
+    "send": "Ekibin telefonuna bildirim gönder",
+    "phone": "Bildirim önizlemesi",
+    "now": "şimdi",
+    "message": "Destek gelen kutusunda yanıt bekleyen bir müşteri mesajı var.",
+    "others": "Kural oluşturabileceğiniz diğer olaylar",
+    "channels": "Bildirim ve kayıt seçenekleri",
+    "tracking": "Her bildirimin gönderildiğini, atlandığını veya iletilemediğini teslimat kaydından görebilirsiniz."
+  },
+  "PlatformAnalyticsReport": {
+    "sample": "Örnek performans raporu"
+  },
   "PlatformWhatsAppBusiness": {
     "meta": {
       "title": "WhatsApp Business API — Ortak Gelen Kutusu, Yapay Zeka ve Kampanya — Omnider",
