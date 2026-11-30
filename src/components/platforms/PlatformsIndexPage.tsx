@@ -48,59 +48,59 @@ export async function PlatformsIndexPage() {
   const t = await getTranslations("PlatformsIndexPage");
   const tNav = await getTranslations("Nav");
 
+  const logoSet = (duplicate: boolean) =>
+    orderedSlugs.map((slug) => {
+      const iconSrc = getPlatformIconSrc(iconIdBySlug[slug]);
+      const navKey = platformNavKeyBySlug[slug];
+      return (
+        <li key={`${duplicate ? "b" : "a"}-${slug}`}>
+          <Link
+            href={`/platforms/${slug}`}
+            className="platforms-hero__logo"
+            tabIndex={duplicate ? -1 : undefined}
+          >
+            {iconSrc ? (
+              <Image
+                src={iconSrc}
+                alt=""
+                width={26}
+                height={26}
+                className="platforms-hero__logo-mark"
+                unoptimized
+              />
+            ) : null}
+            <span>{tNav(`items.${navKey}`)}</span>
+          </Link>
+        </li>
+      );
+    });
+
   return (
     <div>
       {/* ─── Hero ─────────────────────────────────────────────────── */}
       <section className="platforms-hero" aria-labelledby="platforms-hero-title">
-        <div className="platforms-hero__orbit" aria-hidden />
+        <div className="platforms-hero__wash" aria-hidden />
 
-        <div className="relative z-10 flex flex-col items-center">
-          <span className="platforms-hero__badge">
-            <Image
-              src="/icons/platforms/webchat.svg"
-              alt=""
-              width={16}
-              height={16}
-              className="h-4 w-4"
-              unoptimized
-            />
-            {t("heroBadge")}
-          </span>
-
+        <div className="platforms-hero__copy">
           <h1 id="platforms-hero-title" className="platforms-hero__title">
             <span>{t("heroLine1")}</span>
-            <span className="accent">{t("heroLine2")}</span>
+            <span className="platforms-hero__title-em">{t("heroLine2")}</span>
           </h1>
 
           <p className="platforms-hero__desc">{t("heroDescription")}</p>
 
-          <div className="platforms-hero__icons">
-            {orderedSlugs.map((slug) => {
-              const iconSrc = getPlatformIconSrc(iconIdBySlug[slug]);
-              const navKey = platformNavKeyBySlug[slug];
-              return (
-                <Link
-                  key={slug}
-                  href={`/platforms/${slug}`}
-                  className="platforms-hero__icon-pill"
-                >
-                  {iconSrc ? (
-                    <Image
-                      src={iconSrc}
-                      alt=""
-                      width={18}
-                      height={18}
-                      className="h-[18px] w-[18px] object-contain"
-                      unoptimized
-                    />
-                  ) : null}
-                  {tNav(`items.${navKey}`)}
-                </Link>
-              );
-            })}
-          </div>
+          <HeroTrust className="platforms-hero__trust" />
+        </div>
 
-          <HeroTrust className="mt-8 max-w-none flex-row flex-nowrap items-center justify-center" />
+        <div className="platforms-hero__rail">
+          <div className="platforms-hero__marquee">
+            <div className="platforms-hero__track">
+              <ul className="platforms-hero__set">{logoSet(false)}</ul>
+              <ul className="platforms-hero__set" aria-hidden inert>
+                {logoSet(true)}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
