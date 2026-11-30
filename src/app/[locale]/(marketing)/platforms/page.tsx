@@ -1,5 +1,5 @@
 import { getLocale } from "next-intl/server";
-import { PlatformsIndexPage } from "@/components/platforms/PlatformsIndexPage";
+import { PlatformsIndexPage } from "@/components/platforms/index/PlatformsIndexPage";
 import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 

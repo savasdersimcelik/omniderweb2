@@ -1,7 +1,5 @@
 import Image from "next/image";
-import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
 import { Link } from "@/i18n/navigation";
 import { getPlatformIconSrc } from "@/config/platforms";
 import {
@@ -9,10 +7,14 @@ import {
   type PlatformPageSlug,
 } from "@/config/platform-pages";
 import { HeroTrust } from "@/components/trust";
+import {
+  PlatformsDirectory,
+  type PlatformSectionItem,
+} from "./PlatformsDirectory";
 
 import "./platforms-index.css";
 
-/** Order for the index grid — matches featuredPlatforms */
+/** Order for the index directory — matches featuredPlatforms */
 const orderedSlugs: PlatformPageSlug[] = [
   "whatsapp-business",
   "whatsapp-personal",
@@ -47,6 +49,21 @@ export async function PlatformsIndexPage() {
   const t = await getTranslations("PlatformsIndexPage");
   const tNav = await getTranslations("Nav");
 
+  const items: PlatformSectionItem[] = orderedSlugs.map((slug) => {
+    const navKey = platformNavKeyBySlug[slug];
+    return {
+      slug,
+      name: tNav(`items.${navKey}`),
+      iconSrc: getPlatformIconSrc(iconIdBySlug[slug]),
+      promise: t(`sections.${slug}.title`),
+      desc: t(`sections.${slug}.desc`),
+      cards: [1, 2, 3, 4].map((n) => ({
+        title: t(`sections.${slug}.c${n}.title`),
+        body: t(`sections.${slug}.c${n}.body`),
+      })),
+    };
+  });
+
   const logoSet = (duplicate: boolean) =>
     orderedSlugs.map((slug) => {
       const iconSrc = getPlatformIconSrc(iconIdBySlug[slug]);
@@ -75,12 +92,13 @@ export async function PlatformsIndexPage() {
     });
 
   return (
-    <div>
+    <div className="platforms-page">
       {/* ─── Hero ─────────────────────────────────────────────────── */}
       <section className="platforms-hero" aria-labelledby="platforms-hero-title">
         <div className="platforms-hero__wash" aria-hidden />
 
         <div className="platforms-hero__copy">
+          <span className="platforms-hero__eyebrow">{t("heroBadge")}</span>
           <h1 id="platforms-hero-title" className="platforms-hero__title">
             <span>{t("heroLine1")}</span>
             <span className="platforms-hero__title-em">{t("heroLine2")}</span>
@@ -103,64 +121,8 @@ export async function PlatformsIndexPage() {
         </div>
       </section>
 
-      {/* ─── Per-platform sections ────────────────────────────────── */}
-      {orderedSlugs.map((slug, idx) => {
-        const navKey = platformNavKeyBySlug[slug];
-        const iconSrc = getPlatformIconSrc(iconIdBySlug[slug]);
-        const name = tNav(`items.${navKey}`);
-        const cards = [1, 2, 3, 4].map((n) => ({
-          title: t(`sections.${slug}.c${n}.title`),
-          body: t(`sections.${slug}.c${n}.body`),
-        }));
-
-        return (
-          <section
-            key={slug}
-            data-platform={slug}
-            className={`platform-section${idx % 2 === 1 ? " is-alt" : ""}`}
-            aria-labelledby={`platform-${slug}`}
-          >
-            <Container className="platform-block">
-              <div className="platform-block__head">
-                <div>
-                  <h2 id={`platform-${slug}`} className="platform-block__title">
-                    {iconSrc ? (
-                      <Image
-                        src={iconSrc}
-                        alt=""
-                        width={28}
-                        height={28}
-                        className="platform-block__mark"
-                        unoptimized
-                      />
-                    ) : null}
-                    {name}
-                  </h2>
-                  <p className="platform-block__promise">
-                    {t(`sections.${slug}.title`)}
-                  </p>
-                  <p className="platform-block__desc">
-                    {t(`sections.${slug}.desc`)}
-                  </p>
-                </div>
-                <Link href={`/platforms/${slug}`} className="platform-block__cta">
-                  {t("learnMore")}
-                  <ArrowRightIcon aria-hidden />
-                </Link>
-              </div>
-
-              <ul className="platform-block__grid">
-                {cards.map((card) => (
-                  <li key={card.title} className="platform-block__card">
-                    <h3>{card.title}</h3>
-                    <p>{card.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </section>
-        );
-      })}
+      {/* ─── 12 Platform Showcase Sections ────────────────────────── */}
+      <PlatformsDirectory items={items} learnMoreLabel={t("learnMore")} />
     </div>
   );
 }

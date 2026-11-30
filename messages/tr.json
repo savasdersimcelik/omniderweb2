@@ -1637,98 +1637,390 @@
       "whatsapp-business": {
         "title": "WhatsApp Business API ile satış ve destek",
         "desc": "Müşterilerinize işletme numaranızdan, gün boyu cevap verin.",
-        "c1": { "title": "Resmi hat", "body": "Mesajlar Meta’nın onayladığı işletme numaranızdan gider. Kişisel WhatsApp’ınızla karışmaz." },
-        "c2": { "title": "Hazır metinler", "body": "Kargo, randevu ve sipariş bildirimini onaylı şablonlarla gönderirsiniz." },
-        "c3": { "title": "Toplu duyuru", "body": "Aynı teklifi seçtiğiniz müşteri listesine bir seferde iletirsiniz." },
-        "c4": { "title": "Yeşil tik", "body": "Doğrulanmış işletme hesabı, müşterinin sahte numara şüphesini azaltır." }
+        "c1": {
+          "title": "Resmi hat",
+          "body": "Mesajlar Meta’nın onayladığı işletme numaranızdan gider. Kişisel WhatsApp’ınızla karışmaz."
+        },
+        "c2": {
+          "title": "Hazır metinler",
+          "body": "Kargo, randevu ve sipariş bildirimini onaylı şablonlarla gönderirsiniz."
+        },
+        "c3": {
+          "title": "Toplu duyuru",
+          "body": "Aynı teklifi seçtiğiniz müşteri listesine bir seferde iletirsiniz."
+        },
+        "c4": {
+          "title": "Yeşil tik",
+          "body": "Doğrulanmış işletme hesabı, müşterinin sahte numara şüphesini azaltır."
+        }
       },
       "whatsapp-personal": {
         "title": "Kişisel WhatsApp hattınızı ekipçe yönetin",
         "desc": "Kullandığınız numarayı ekibe açın. Müşteri yine sizin hattınızı görür.",
-        "c1": { "title": "Karekod ile bağlama", "body": "Telefondaki WhatsApp’ı okutursunuz, ekip aynı numaradan yazmaya başlar." },
-        "c2": { "title": "Birden fazla kişi", "body": "Aynı sohbete birkaç temsilci bakar. Kimin yazdığı panelde belli olur." },
-        "c3": { "title": "Fotoğraf ve dosya", "body": "Müşterinin gönderdiği görsel, ses ve belge sohbetin içinde kalır." },
-        "c4": { "title": "Bağlantı kopunca", "body": "Oturum düşünce yeniden karekod okutursunuz. Konuşmalar durur." }
+        "c1": {
+          "title": "Karekod ile bağlama",
+          "body": "Telefondaki WhatsApp’ı okutursunuz, ekip aynı numaradan yazmaya başlar."
+        },
+        "c2": {
+          "title": "Birden fazla kişi",
+          "body": "Aynı sohbete birkaç temsilci bakar. Kimin yazdığı panelde belli olur."
+        },
+        "c3": {
+          "title": "Fotoğraf ve dosya",
+          "body": "Müşterinin gönderdiği görsel, ses ve belge sohbetin içinde kalır."
+        },
+        "c4": {
+          "title": "Bağlantı kopunca",
+          "body": "Oturum düşünce yeniden karekod okutursunuz. Konuşmalar durur."
+        }
       },
       "instagram": {
         "title": "Instagram DM, yorum ve story yanıtları",
         "desc": "Direct, yorum ve hikaye yanıtlarını uygulamaya girmeden cevaplayın.",
-        "c1": { "title": "Direct mesajlar", "body": "DM’ler gelen kutusuna düşer. Uygulamalar arasında gezmezsiniz." },
-        "c2": { "title": "Yorumlar", "body": "Gönderinin altındaki yoruma panelden cevap verirsiniz." },
-        "c3": { "title": "Hikaye yanıtları", "body": "Hikayeye gelen tepki ve mesaj aynı sohbette görünür." },
-        "c4": { "title": "Reklamdan yazanlar", "body": "Reklama tıklayıp yazan kişinin hangi kampanyadan geldiğini görürsünüz." }
+        "c1": {
+          "title": "Direct mesajlar",
+          "body": "DM’ler gelen kutusuna düşer. Uygulamalar arasında gezmezsiniz."
+        },
+        "c2": {
+          "title": "Yorumlar",
+          "body": "Gönderinin altındaki yoruma panelden cevap verirsiniz."
+        },
+        "c3": {
+          "title": "Hikaye yanıtları",
+          "body": "Hikayeye gelen tepki ve mesaj aynı sohbette görünür."
+        },
+        "c4": {
+          "title": "Reklamdan yazanlar",
+          "body": "Reklama tıklayıp yazan kişinin hangi kampanyadan geldiğini görürsünüz."
+        }
       },
       "messenger": {
         "title": "Facebook Messenger sohbetlerini yönetin",
         "desc": "Sayfanıza yazılanları ekip ve bot birlikte karşılasın.",
-        "c1": { "title": "Sayfa sohbetleri", "body": "Facebook sayfanıza gelen mesajlar Omnider’a düşer." },
-        "c2": { "title": "Önce bot, sonra ekip", "body": "Bot ilk cevabı verir. Müşteri bir insana ihtiyaç duyunca temsilci devralır." },
-        "c3": { "title": "Reklamdan gelenler", "body": "Hangi reklamın sohbeti başlattığını mesajın yanında görürsünüz." },
-        "c4": { "title": "Gönderi yorumları", "body": "Sayfa yorumlarını da aynı yerden okuyup yanıtlarsınız." }
+        "c1": {
+          "title": "Sayfa sohbetleri",
+          "body": "Facebook sayfanıza gelen mesajlar Omnider’a düşer."
+        },
+        "c2": {
+          "title": "Önce bot, sonra ekip",
+          "body": "Bot ilk cevabı verir. Müşteri bir insana ihtiyaç duyunca temsilci devralır."
+        },
+        "c3": {
+          "title": "Reklamdan gelenler",
+          "body": "Hangi reklamın sohbeti başlattığını mesajın yanında görürsünüz."
+        },
+        "c4": {
+          "title": "Gönderi yorumları",
+          "body": "Sayfa yorumlarını da aynı yerden okuyup yanıtlarsınız."
+        }
       },
       "telegram": {
         "title": "Telegram bot ve grup mesajları",
         "desc": "Botunuzu ve gruplarınızı ekibin ortak gelen kutusuna alın.",
-        "c1": { "title": "Mevcut bot", "body": "Kullandığınız botu bağlarsınız. Müşteri aynı bottan yazmaya devam eder." },
-        "c2": { "title": "Gruplar", "body": "Grup mesajları panele düşer, ekip oradan yanıtlar." },
-        "c3": { "title": "Komutlar", "body": "/start gibi komutlara otomatik cevap tanımlarsınız." },
-        "c4": { "title": "Dosyalar", "body": "Fotoğraf, ses ve belge sohbetten kaybolmaz." }
+        "c1": {
+          "title": "Mevcut bot",
+          "body": "Kullandığınız botu bağlarsınız. Müşteri aynı bottan yazmaya devam eder."
+        },
+        "c2": {
+          "title": "Gruplar",
+          "body": "Grup mesajları panele düşer, ekip oradan yanıtlar."
+        },
+        "c3": {
+          "title": "Komutlar",
+          "body": "/start gibi komutlara otomatik cevap tanımlarsınız."
+        },
+        "c4": {
+          "title": "Dosyalar",
+          "body": "Fotoğraf, ses ve belge sohbetten kaybolmaz."
+        }
       },
       "line": {
         "title": "LINE ile Asya pazarlarına ulaşın",
         "desc": "Japonya, Tayvan ve Güneydoğu Asya’daki müşteriye resmi hesabınızdan yazın.",
-        "c1": { "title": "Resmi hesap", "body": "LINE Official Account’ınızı bağlar, o pazardaki müşteriye ulaşırsınız." },
-        "c2": { "title": "Alt menü", "body": "Sohbetin altındaki düğmelerden randevu, katalog veya destek seçtirirsiniz." },
-        "c3": { "title": "Konum", "body": "Müşteri konum paylaşınca ekip bunu sohbette görür." },
-        "c4": { "title": "Kart mesajlar", "body": "Fiyat, görsel ve düğme içeren mesajlar gönderirsiniz." }
+        "c1": {
+          "title": "Resmi hesap",
+          "body": "LINE Official Account’ınızı bağlar, o pazardaki müşteriye ulaşırsınız."
+        },
+        "c2": {
+          "title": "Alt menü",
+          "body": "Sohbetin altındaki düğmelerden randevu, katalog veya destek seçtirirsiniz."
+        },
+        "c3": {
+          "title": "Konum",
+          "body": "Müşteri konum paylaşınca ekip bunu sohbette görür."
+        },
+        "c4": {
+          "title": "Kart mesajlar",
+          "body": "Fiyat, görsel ve düğme içeren mesajlar gönderirsiniz."
+        }
       },
       "webchat": {
         "title": "Sitenize canlı destek balonu ekleyin",
         "desc": "Ziyaretçi sitedeyken yazar, ekip aynı panelden cevaplar.",
-        "c1": { "title": "Siteye ekleme", "body": "Kısa bir kod eklersiniz, köşede sohbet balonu çıkar." },
-        "c2": { "title": "Markanıza göre", "body": "Rengi ve karşılama cümlesini sitenize uydurursunuz." },
-        "c3": { "title": "Hangi sayfada", "body": "Ziyaretçi hangi sayfadayken yazdığını görürsünüz." },
-        "c4": { "title": "Mesai dışı", "body": "Ekip yokken asistan ilk cevabı verir. Sabah konuşma hazır bekler." }
+        "c1": {
+          "title": "Siteye ekleme",
+          "body": "Kısa bir kod eklersiniz, köşede sohbet balonu çıkar."
+        },
+        "c2": {
+          "title": "Markanıza göre",
+          "body": "Rengi ve karşılama cümlesini sitenize uydurursunuz."
+        },
+        "c3": {
+          "title": "Hangi sayfada",
+          "body": "Ziyaretçi hangi sayfadayken yazdığını görürsünüz."
+        },
+        "c4": {
+          "title": "Mesai dışı",
+          "body": "Ekip yokken asistan ilk cevabı verir. Sabah konuşma hazır bekler."
+        }
       },
       "email": {
         "title": "Kurumsal e-posta kutularını yönetin",
         "desc": "info@ ve destek@ gibi adresleri ekipçe tek yerden kullanın.",
-        "c1": { "title": "Kurumsal adres", "body": "Kendi alan adınızdaki adresi bağlar, ekip aynı kutudan yazar." },
-        "c2": { "title": "Klasörler", "body": "Gelen kutusu ve özel klasörler ilgili kişiye düşer." },
-        "c3": { "title": "Sahte posta riski", "body": "Alan adınızdan giden postanın size ait olduğu doğrulanır." },
-        "c4": { "title": "Ulaştı mı", "body": "Gönderdiğiniz postanın iletilip iletilmediğini görürsünüz." }
+        "c1": {
+          "title": "Kurumsal adres",
+          "body": "Kendi alan adınızdaki adresi bağlar, ekip aynı kutudan yazar."
+        },
+        "c2": {
+          "title": "Klasörler",
+          "body": "Gelen kutusu ve özel klasörler ilgili kişiye düşer."
+        },
+        "c3": {
+          "title": "Sahte posta riski",
+          "body": "Alan adınızdan giden postanın size ait olduğu doğrulanır."
+        },
+        "c4": {
+          "title": "Ulaştı mı",
+          "body": "Gönderdiğiniz postanın iletilip iletilmediğini görürsünüz."
+        }
       },
       "gmail": {
         "title": "Gmail hesaplarını kolayca bağlayın",
         "desc": "Google hesabınızla bağlayın. Yazdığınız her yerde görünsün.",
-        "c1": { "title": "Google ile giriş", "body": "Şifre paylaşmadan hesabınızı tek tıkla bağlarsınız." },
-        "c2": { "title": "İki tarafta da durur", "body": "Buradan yazdığınız Gmail’de, Gmail’den yazdığınız burada görünür." },
-        "c3": { "title": "Etiketler", "body": "Gmail’de kullandığınız etiketler ekibin ekranında da durur." },
-        "c4": { "title": "Doğru ekibe", "body": "Belirli etiketleri satışa veya desteğe yönlendirirsiniz." }
+        "c1": {
+          "title": "Google ile giriş",
+          "body": "Şifre paylaşmadan hesabınızı tek tıkla bağlarsınız."
+        },
+        "c2": {
+          "title": "İki tarafta da durur",
+          "body": "Buradan yazdığınız Gmail’de, Gmail’den yazdığınız burada görünür."
+        },
+        "c3": {
+          "title": "Etiketler",
+          "body": "Gmail’de kullandığınız etiketler ekibin ekranında da durur."
+        },
+        "c4": {
+          "title": "Doğru ekibe",
+          "body": "Belirli etiketleri satışa veya desteğe yönlendirirsiniz."
+        }
       },
       "outlook": {
         "title": "Outlook ve Microsoft 365",
         "desc": "İş e-postanızı ekibe açın, cevaplar Outlook’ta da dursun.",
-        "c1": { "title": "İş hesabı", "body": "Microsoft 365 veya Outlook adresinizi ekibe açarsınız." },
-        "c2": { "title": "İki tarafta da durur", "body": "Panelden giden yanıt Outlook’ta da durur." },
-        "c3": { "title": "Toplantılar", "body": "Randevu ve toplantı mailleri ekibin gözünden kaçmaz." },
-        "c4": { "title": "Klasör kuralları", "body": "Gelen kutusu kurallarınız mesajı doğru kişiye düşürür." }
+        "c1": {
+          "title": "İş hesabı",
+          "body": "Microsoft 365 veya Outlook adresinizi ekibe açarsınız."
+        },
+        "c2": {
+          "title": "İki tarafta da durur",
+          "body": "Panelden giden yanıt Outlook’ta da durur."
+        },
+        "c3": {
+          "title": "Toplantılar",
+          "body": "Randevu ve toplantı mailleri ekibin gözünden kaçmaz."
+        },
+        "c4": {
+          "title": "Klasör kuralları",
+          "body": "Gelen kutusu kurallarınız mesajı doğru kişiye düşürür."
+        }
       },
       "google-business": {
         "title": "Google İşletme Profili mesajları",
         "desc": "Haritalar ve Arama’dan yazan müşteriye panelden cevap verin.",
-        "c1": { "title": "Haritalar’dan yazanlar", "body": "Google Haritalar ve Arama’dan gelen mesaj panele düşer." },
-        "c2": { "title": "Yorumlar", "body": "İşletme yorumunu okuyup aynı yerden yanıtlarsınız." },
-        "c3": { "title": "Hangi şube", "body": "Birden fazla konumunuz varsa mesajın hangi şubeden geldiği belli olur." },
-        "c4": { "title": "Taslak cevap", "body": "Asistan bir cevap taslağı yazar. Siz kontrol edip gönderirsiniz." }
+        "c1": {
+          "title": "Haritalar’dan yazanlar",
+          "body": "Google Haritalar ve Arama’dan gelen mesaj panele düşer."
+        },
+        "c2": {
+          "title": "Yorumlar",
+          "body": "İşletme yorumunu okuyup aynı yerden yanıtlarsınız."
+        },
+        "c3": {
+          "title": "Hangi şube",
+          "body": "Birden fazla konumunuz varsa mesajın hangi şubeden geldiği belli olur."
+        },
+        "c4": {
+          "title": "Taslak cevap",
+          "body": "Asistan bir cevap taslağı yazar. Siz kontrol edip gönderirsiniz."
+        }
       },
       "sms": {
         "title": "Toplu ve birebir SMS",
         "desc": "Duyuru, kod ve hatırlatmayı müşterinin telefonuna gönderin.",
-        "c1": { "title": "Herkese aynı duyuru", "body": "Kampanya veya hatırlatmayı bir listeye aynı anda gönderirsiniz." },
-        "c2": { "title": "Tek kişiye", "body": "Sipariş, kod veya randevu mesajını tek numaraya yazarsınız." },
-        "c3": { "title": "Kendi sağlayıcınız", "body": "Çalıştığınız SMS firmasını seçersiniz. Numara sizde kalır." },
-        "c4": { "title": "İletim sonucu", "body": "Mesaj iletildi mi, bekliyor mu, hata mı verdi, tek tek görürsünüz." }
+        "c1": {
+          "title": "Herkese aynı duyuru",
+          "body": "Kampanya veya hatırlatmayı bir listeye aynı anda gönderirsiniz."
+        },
+        "c2": {
+          "title": "Tek kişiye",
+          "body": "Sipariş, kod veya randevu mesajını tek numaraya yazarsınız."
+        },
+        "c3": {
+          "title": "Kendi sağlayıcınız",
+          "body": "Çalıştığınız SMS firmasını seçersiniz. Numara sizde kalır."
+        },
+        "c4": {
+          "title": "İletim sonucu",
+          "body": "Mesaj iletildi mi, bekliyor mu, hata mı verdi, tek tek görürsünüz."
+        }
+      }
+    },
+    "quickNavLabel": "Platformlara hızlı geçiş",
+    "categories": {
+      "all": "Tümü (12)",
+      "messaging": "Mesajlaşma",
+      "social": "Sosyal Medya",
+      "webBusiness": "Web & İşletme",
+      "emailSms": "E-posta & SMS"
+    },
+    "ctaBanner": {
+      "eyebrow": "Tek Gelen Kutusu · Yapay Zeka Destekli",
+      "title": "Tüm kanallarınızı tek akıllı panelde birleştirin",
+      "desc": "Müşteriniz hangi uygulamadan yazarsa yazsın, Omnider yapay zeka asistanı ve ekibiniz aynı bağlamdan devam eder.",
+      "primary": "Demo ve İletişim",
+      "secondary": "Planları İncele"
+    },
+    "widgets": {
+      "whatsapp-business": {
+        "badge": "Resmi Meta API",
+        "status": "Yeşil Tik Doğrulandı",
+        "bizName": "Omnider Store",
+        "msgIn": "Merhaba, #4821 numaralı siparişim ne zaman kargoya verilir?",
+        "msgBot": "Siparişiniz hazırlandı ve bugün 16:30 kargosuna teslim ediliyor. Canlı takip veya destek için seçin:",
+        "btn1": "Kargomu Takip Et",
+        "btn2": "Fatura İndir",
+        "btn3": "Temsilciye Bağlan",
+        "footerLeft": "Şablon: APPROVED",
+        "footerRight": "%98.6 okunma"
+      },
+      "whatsapp-personal": {
+        "badge": "QR Çoklu Oturum",
+        "status": "Bağlı · 24ms",
+        "lineLabel": "+90 532 ••• 48 19",
+        "agentsLabel": "Aktif Ekip (3)",
+        "msgIn": "Yarın saat 14:00 için randevuyu güncelleyebilir miyiz?",
+        "note": "İç Not (Selin): VIP müşteri, öncelikli onay verildi.",
+        "msgOut": "Elbette, yarın 14:00 olarak güncelledik. Görüşmek üzere!",
+        "footerLeft": "Ortak Hat · Ekip Modu",
+        "footerRight": "Kesintisiz senkron"
+      },
+      "instagram": {
+        "badge": "DM + Hikaye + Yorum",
+        "status": "Otomasyon Aktif",
+        "adTag": "Reklam: Yaz Koleksiyonu #12",
+        "commentUser": "@elif_k",
+        "commentText": "Bunun M bedeni ve fiyatı nedir? 😍",
+        "autoDm": "Merhaba Elif! M beden stokta, fiyatı 1.490 TL. Sepet linkini aşağıya bıraktım 👇",
+        "storyReply": "Hikayenize yanıt verdi 🔥",
+        "footerLeft": "Yorumdan DM’e: 0.8 sn",
+        "footerRight": "Meta Graph API"
+      },
+      "messenger": {
+        "badge": "Bot → Ekip Devri",
+        "status": "Sayfa Bağlı",
+        "pageName": "Omnider Kurumsal",
+        "adTag": "Click-to-Messenger Reklamı",
+        "msgIn": "Kurumsal paketlerde yıllık indirim oranı nedir?",
+        "botReply": "Yıllık planlarda %20 avantaj sunuyoruz. Teklif için ekip arkadaşımıza aktarıyorum.",
+        "handoff": "AI Bot → Canlı Temsilci (Mert) devraldı",
+        "footerLeft": "İlk yanıt: 1.2 sn",
+        "footerRight": "Sayfa & Yorumlar"
+      },
+      "telegram": {
+        "badge": "Bot & Grup Yönetimi",
+        "status": "@OmniderBot Çevrimiçi",
+        "cmd1": "/start",
+        "cmd2": "/siparis",
+        "cmd3": "/destek",
+        "msgIn": "/siparis #TR-904",
+        "botReply": "Sipariş #TR-904 şu an dağıtım merkezinde. Tahmini teslimat: Bugün 17:00.",
+        "groupBadge": "Grup: Teknik Destek TR",
+        "footerLeft": "Inline Butonlar + Webhook",
+        "footerRight": "Sınırsız dosya"
+      },
+      "line": {
+        "badge": "LINE Official Account",
+        "status": "Rich Menu Aktif",
+        "accountName": "Omnider Global",
+        "msgIn": "Mağaza çalışma saatlerinizi öğrenebilir miyim?",
+        "botReply": "Hafta içi ve Cumartesi 09:00–21:00 arası açığız. Aşağıdaki menüden işlem seçebilirsiniz.",
+        "menu1": "Randevu Al",
+        "menu2": "Siparişlerim",
+        "menu3": "Konum",
+        "menu4": "Canlı Destek",
+        "footerLeft": "2x2 Rich Menu",
+        "footerRight": "Sticker & Medya"
+      },
+      "webchat": {
+        "badge": "Canlı Site Widget",
+        "status": "Sayfa: /pricing",
+        "siteTitle": "omnider.com",
+        "msgIn": "10 kişilik ekip için hangi plan uygun?",
+        "botReply": "Growth planı 10 temsilciye kadar tüm kanalları kapsar. 14 gün ücretsiz başlatabilirsiniz.",
+        "ctaBtn": "Ücretsiz Denemeyi Başlat",
+        "footerLeft": "28 KB hafif script",
+        "footerRight": "Özel marka rengi"
+      },
+      "email": {
+        "badge": "IMAP / SMTP Birleşik",
+        "status": "SLA: 12 dk kaldı",
+        "subject": "Re: Kurumsal API Entegrasyon Talebi",
+        "from": "ahmet@lojistik.com.tr",
+        "snippet": "Merhaba, ERP sistemimizi webhook üzerinden bağlamak istiyoruz...",
+        "aiDraft": "AI Taslak Hazır: Teknik dokümantasyon ve sandbox anahtarları eklendi.",
+        "footerLeft": "Tek thread görünümü",
+        "footerRight": "Otomatik etiketleme"
+      },
+      "gmail": {
+        "badge": "Google OAuth 2.0",
+        "status": "Anlık Senkron",
+        "mailbox": "destek@markanız.com",
+        "label1": "Destek → Teknik",
+        "label2": "Faturalama → Finans",
+        "subject": "Fatura düzeltme talebi #INV-2026",
+        "preview": "Gelen kutunuzdaki etiketler Omnider departmanlarına otomatik yönlenir.",
+        "footerLeft": "Şifresiz OAuth2",
+        "footerRight": "2-yönlü senkron"
+      },
+      "outlook": {
+        "badge": "Microsoft 365 Graph",
+        "status": "Paylaşımlı Kutu",
+        "mailbox": "kurumsal@sirket.com",
+        "rule1": "Klasör: VIP Müşteriler → Öncelik 1",
+        "rule2": "Klasör: İhaleler → Satış Ekibi",
+        "preview": "Exchange & Outlook kuralları bozulmadan ekip içi görev dağılımı.",
+        "footerLeft": "Enterprise SSO",
+        "footerRight": "Klasör yönlendirme"
+      },
+      "google-business": {
+        "badge": "Haritalar & Yorumlar",
+        "status": "4.9 ★ (342 Yorum)",
+        "placeName": "Omnider Merkez Ofis",
+        "reviewUser": "Burak T.",
+        "reviewText": "Hızlı dönüş ve ilgili ekip, kesinlikle tavsiye ederim.",
+        "aiReply": "Güzel yorumunuz için teşekkürler Burak Bey! Her zaman bekleriz.",
+        "footerLeft": "Maps Mesaj + Yorum",
+        "footerRight": "Çoklu şube desteği"
+      },
+      "sms": {
+        "badge": "Çift Yönlü SMS & OTP",
+        "status": "%99.4 İletim",
+        "senderId": "OMNIDER",
+        "msgOut": "Randevunuz yarın 11:00 için onaylandı. Değişiklik için YANITLA yazın.",
+        "msgIn": "14:00 uygun mu?",
+        "autoConfirm": "Güncellendi: Yarın 14:00. İyi günler dileriz!",
+        "footerLeft": "Alfanümerik Başlık",
+        "footerRight": "Anlık teslim raporu"
       }
     }
   },
