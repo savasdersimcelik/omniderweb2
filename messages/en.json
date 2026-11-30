@@ -2279,38 +2279,39 @@
       "eyebrow": "Meta templates",
       "titleLine1": "Manage your WhatsApp templates",
       "titleLine2": "in one place.",
-      "subtitle": "Omnider pulls templates from Meta, drafts them, and submits them for review—so you can track approval, rejection, and quality in one list.",
-      "cards": {
-        "sync": {
-          "label": "Sync with Meta",
-          "field": "Cloud API account",
-          "meta": "WABA · en",
-          "description": "Import existing templates from your Meta account into Omnider."
+      "subtitle": "Import templates from your Meta account, draft new ones, and submit them for review. Track review results and quality ratings in one place.",
+      "library": "Sample template library",
+      "libraryDescription": "Each category describes the purpose of a message. The review status shows whether the template is ready to send.",
+      "sync": "Sync with Meta",
+      "categories": {
+        "utility": "Utility",
+        "marketing": "Marketing",
+        "auth": "Authentication"
+      },
+      "status": {
+        "approved": "Approved",
+        "pending": "Pending",
+        "quality": "High quality"
+      },
+      "examples": {
+        "utility": {
+          "name": "Shipping update",
+          "message": "Your order has shipped. Your tracking number is 48216."
         },
-        "types": {
-          "label": "Template category",
-          "description": "Choose the Meta category that matches the purpose of your message.",
-          "options": {
-            "utility": "Utility",
-            "marketing": "Marketing",
-            "auth": "Authentication"
-          }
+        "marketing": {
+          "name": "Seasonal collection",
+          "message": "Our spring collection is here. Explore the new arrivals in our catalog."
         },
-        "status": {
-          "label": "Status and quality",
-          "description": "Track review and quality status for your templates.",
-          "pills": {
-            "approved": "Approved",
-            "pending": "Pending",
-            "quality": "High quality"
-          }
+        "auth": {
+          "name": "Sign-in code",
+          "message": "Your verification code is 482160. Do not share this code."
         }
       }
     },
     "interactive": {
       "eyebrow": "Cloud API",
       "title": "Make the next step easy in WhatsApp.",
-      "subtitle": "Guide customers to the next step with reply buttons, product lists, links, and WhatsApp forms. Their choice stays in the chat so your bot or team can continue from there. Order tracking and appointments can finish without leaving WhatsApp.",
+      "subtitle": "Let customers choose a product, book an appointment, or open their order tracking page from a conversation. Use quick replies to follow up on their choice.",
       "cards": {
         "buttons": "The customer picks a quick reply and the bot continues the conversation based on their choice.",
         "list": "Show products and prices in one list. The customer's selection appears in the chat.",
@@ -2326,46 +2327,14 @@
         ],
         "follow": "Send your address and we’ll ship it."
       },
-      "list": {
-        "body": "I found products that fit.",
-        "rows": [
-          {
-            "title": "Yellow headphones",
-            "description": "1,249 TL"
-          },
-          {
-            "title": "Pulse Smart Watch",
-            "description": "2,450 TL"
-          },
-          {
-            "title": "Nova Mini Speaker",
-            "description": "$49"
-          }
-        ]
-      },
-      "link": {
-        "body": "You can track your order from here.",
-        "previewTitle": "Order tracking",
-        "previewUrl": "omnider.app/track",
-        "status": "The sample order has been shipped."
-      },
       "preview": "Sample conversation",
-      "form": {
-        "body": "Choose a time that works for your appointment.",
-        "chooseTime": "Appointment time",
-        "times": [
-          "10:00 AM",
-          "1:30 PM",
-          "4:00 PM"
-        ],
-        "success": "Your sample appointment is confirmed for {time}."
-      },
       "labels": {
         "buttons": "Reply buttons",
         "list": "Product list",
         "link": "Link button",
         "form": "WhatsApp form"
-      }
+      },
+      "business": "Omnider Store"
     },
     "aiAutomation": {
       "eyebrow": "Artificial intelligence",
@@ -3325,21 +3294,21 @@
       "demoNote": "The account and numbers in the preview are examples."
     },
     "richMessages": {
-      "eyebrow": "More than plain text",
+      "eyebrow": "Message formats",
       "title": "Send buttons, files, and locations",
-      "subtitle": "Don’t make customers type the options — let them tap. Every button, location, edit or emoji reaction shows up correctly in the panel.",
+      "subtitle": "Offer quick replies, share a PDF menu, or send your address with a location card. Your team can follow the replies in the same conversation.",
       "preview": "Sample chat",
       "labels": {
-        "text": "Text",
-        "button": "Button",
-        "document": "File",
-        "location": "Location"
+        "text": "Text and reactions",
+        "button": "Quick replies",
+        "document": "Document sharing",
+        "location": "Location card"
       },
       "cards": {
-        "text": "Bubbles, edited labels, and emoji reactions show correctly in the chat.",
-        "button": "Up to three buttons; the choice continues the right flow branch.",
-        "document": "PDFs and documents go out as chat cards.",
-        "location": "Map pin and address open as a native location card."
+        "text": "See message edits and customer reactions in the conversation.",
+        "button": "Offer up to three choices. The customer’s reply determines what happens next.",
+        "document": "Send a menu or a quote with the file name, type, and size visible in the chat.",
+        "location": "Share your business name, street address, and map pin in one card."
       },
       "text": {
         "body": "Hi, how can I help?",
@@ -3370,36 +3339,30 @@
     },
     "catalog": {
       "eyebrow": "Product catalog",
-      "title": "Send the catalog in chat",
-      "subtitle": "Omnider products sync to the WhatsApp catalog. One item is a native card; several become an order summary.",
-      "bridge": "or multi-item order",
+      "title": "Share your product catalog in chat",
+      "subtitle": "Show a product in WhatsApp or share an itemized summary of the products your customer has selected.",
       "items": {
         "sync": {
           "title": "Catalog sync",
-          "body": "Products are written to the account or imported from it."
+          "body": "Send products from Omnider to your WhatsApp catalog or import your existing catalog."
         },
         "product": {
           "title": "Single product card",
-          "body": "Image, price and title open as a native card."
+          "body": "The product name, image, and price appear together on a card in the chat."
         },
         "order": {
           "title": "Multi-item order",
-          "body": "Selected products go out as one order summary."
+          "body": "Show quantities, line amounts, and the order total in one message."
         }
       },
       "widget": {
-        "title": "Catalog preview",
         "productName": "Yellow headphones",
         "price": "$49",
         "stock": "In stock",
-        "cta": "Add to cart",
-        "synced": "Synced",
         "orderTitle": "Order summary",
         "orderRef": "#4821",
-        "orderCount": "2 items",
         "orderTotalLabel": "Total",
         "orderTotal": "$198",
-        "orderCta": "Confirm order",
         "orderLines": [
           {
             "name": "Yellow headphones",
@@ -3413,7 +3376,7 @@
           }
         ]
       },
-      "note": "Without sync, a plain card or buttons are used instead."
+      "note": "Without catalog sync, products can be shared as standard cards or buttons."
     },
     "session": {
       "eyebrow": "Session status",
@@ -4172,57 +4135,34 @@
     },
     "interactive": {
       "eyebrow": "Interactive DM",
-      "title": "Quick replies, ice breakers, and product cards",
-      "subtitle": "Bot replies go out as Instagram’s own quick replies, ice breakers, and product cards—customers tap, the choice lands in the panel, and the next message continues the flow.",
+      "title": "From a question to a product in Instagram DMs",
+      "subtitle": "Customers can start a chat with a suggested question. Use their replies to share a relevant product, its price, and a link in the same conversation.",
       "preview": "Sample chat",
       "tabs": {
-        "quick": "Quick reply",
-        "ice": "Ice breaker",
+        "quick": "Quick replies",
+        "ice": "Conversation starters",
         "card": "Product card"
       },
       "cards": {
-        "quick": "Chips under the message. Shoppers tap instead of typing; that choice continues the flow.",
-        "ice": "Starter questions when the chat opens. You steer the first message; the picked row lands in the panel.",
-        "card": "Image + title + buttons. Link or postback into catalog and cart."
+        "quick": "Offer short choices below a message. Omnider receives the selection and uses it to determine the next reply.",
+        "ice": "Show common questions when a chat opens. The question a customer picks becomes their first message.",
+        "card": "Share the product image, name, and price in one card. Its link takes the customer to the product page."
       },
       "quick": {
-        "prompt": "How can we help?",
+        "prompt": "Of course. What would you like to know?",
         "options": [
           "Price",
           "Stock",
           "Store"
-        ],
-        "follow": "Headphones 1,249 TRY · in stock. Reply for details."
+        ]
       },
       "ice": {
-        "intro": "Hi! Pick a question to get started.",
-        "cta": "Questions",
-        "sheet": "Choose a question",
-        "rows": [
-          {
-            "title": "See products",
-            "description": "Featured picks",
-            "picked": true
-          },
-          {
-            "title": "Shipping time",
-            "description": "1–3 business days"
-          },
-          {
-            "title": "Talk to agent",
-            "description": "Live support"
-          }
-        ]
+        "question": "Can you tell me about the headphones?"
       },
       "card": {
         "title": "Yellow headphones",
         "subtitle": "1,249 TRY · in stock",
-        "buttons": [
-          "Open site",
-          "Ask in DM"
-        ],
-        "previewTitle": "Product page",
-        "previewUrl": "omnider.app/shop/headphones"
+        "previewTitle": "Product page"
       }
     },
     "moderation": {
@@ -4970,25 +4910,22 @@
     },
     "interactive": {
       "eyebrow": "Interactive Messenger",
-      "title": "Let them tap, not type",
-      "subtitle": "Show products as cards, choices as chips, and links or calls as buttons. Omnider turns each message into the format Messenger understands.",
-      "preview": "Sample chat",
+      "title": "Show products and choices in Messenger",
+      "subtitle": "Customers can compare products, choose a day to visit, and find ways to contact your store in the same conversation.",
       "tabs": {
         "cards": "Product cards",
         "quick": "Quick replies",
-        "actions": "Buttons"
+        "actions": "Contact options"
       },
       "cards": {
-        "cards": "Image, name, and price. Up to 10 cards — the tap returns to the flow.",
-        "quick": "Choices become chips. Shoppers tap instead of typing; that choice continues the flow.",
-        "actions": "Link, call, or email as buttons. Up to 3 actions under the message."
+        "cards": "Show up to ten products in a single message. Customers can browse each product’s image, name, and price.",
+        "quick": "Offer short replies below a message. Omnider receives the customer’s selection and uses it to continue the conversation.",
+        "actions": "Include up to three options in a message. Customers can open a product page, call the store, or write an email."
       },
       "products": {
-        "view": "View product",
-        "follow": "Black leather bag selected",
         "items": [
           {
-            "name": "Black leather bag",
+            "name": "Leather handbag",
             "price": "1,890 TRY",
             "tone": "bag"
           },

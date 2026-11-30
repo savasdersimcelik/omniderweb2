@@ -2279,38 +2279,39 @@
       "eyebrow": "Meta şablonları",
       "titleLine1": "WhatsApp şablonlarınızı",
       "titleLine2": "tek yerden yönetin.",
-      "subtitle": "Omnider şablonları Meta’dan çeker, taslak yazar ve onaya gönderir; onay, red ve kalite durumunu tek listede takip edersiniz.",
-      "cards": {
-        "sync": {
-          "label": "Meta ile senkronizasyon",
-          "field": "Cloud API hesabı",
-          "meta": "WABA · tr",
-          "description": "Meta hesabınızdaki mevcut şablonları Omnider’a aktarın."
+      "subtitle": "Meta hesabınızdaki şablonları Omnider’a aktarın. Yeni şablonlar hazırlayıp onaya gönderin, inceleme sonuçlarını ve kalite durumunu aynı yerde takip edin.",
+      "library": "Örnek şablon kütüphanesi",
+      "libraryDescription": "Her şablonun kategorisi, mesajın amacını gösterir. İnceleme durumu ise şablonun gönderime hazır olup olmadığını belirtir.",
+      "sync": "Meta ile senkronizasyon",
+      "categories": {
+        "utility": "Bildirim",
+        "marketing": "Pazarlama",
+        "auth": "Doğrulama"
+      },
+      "status": {
+        "approved": "Onaylı",
+        "pending": "İncelemede",
+        "quality": "Yüksek kalite"
+      },
+      "examples": {
+        "utility": {
+          "name": "Sipariş bildirimi",
+          "message": "Siparişiniz kargoya verildi. Takip numaranız: 48216."
         },
-        "types": {
-          "label": "Şablon kategorisi",
-          "description": "Mesajınızın amacına uygun Meta kategorisini seçin.",
-          "options": {
-            "utility": "Bildirim",
-            "marketing": "Pazarlama",
-            "auth": "Doğrulama"
-          }
+        "marketing": {
+          "name": "Sezon duyurusu",
+          "message": "Bahar koleksiyonumuz geldi. Yeni ürünleri kataloğumuzda keşfedin."
         },
-        "status": {
-          "label": "Durum ve kalite",
-          "description": "Şablonlarınızın inceleme ve kalite durumunu takip edin.",
-          "pills": {
-            "approved": "Onaylı",
-            "pending": "İncelemede",
-            "quality": "Yüksek kalite"
-          }
+        "auth": {
+          "name": "Giriş kodu",
+          "message": "Doğrulama kodunuz 482160. Bu kodu kimseyle paylaşmayın."
         }
       }
     },
     "interactive": {
       "eyebrow": "Cloud API",
       "title": "WhatsApp’ta bir sonraki adımı kolaylaştırın.",
-      "subtitle": "Hızlı yanıt butonları, ürün listeleri, bağlantılar ve WhatsApp formlarıyla müşteriye bir sonraki adımı gösterin. Seçim sohbette kalır; bot veya ekibiniz konuşmayı oradan sürdürür. Sipariş takibi ve randevu gibi işlemler WhatsApp’tan çıkmadan tamamlanır.",
+      "subtitle": "Müşterileriniz sohbette ürün seçebilir, randevu alabilir veya sipariş takip sayfasına geçebilir. Hazır yanıtlarla konuşmayı seçimlerine göre sürdürebilirsiniz.",
       "cards": {
         "buttons": "Müşteri hazır bir yanıt seçer, bot konuşmayı o seçime göre sürdürür.",
         "list": "Ürünleri ve fiyatları tek listede gösterin. Müşterinin seçtiği ürün sohbete gelir.",
@@ -2326,46 +2327,14 @@
         ],
         "follow": "Adresinizi yazın, hazırlayıp gönderelim."
       },
-      "list": {
-        "body": "Size uygun ürünler buldum.",
-        "rows": [
-          {
-            "title": "Sarı kulaklık",
-            "description": "1.249 TL"
-          },
-          {
-            "title": "Pulse Akıllı Saat",
-            "description": "2.450 TL"
-          },
-          {
-            "title": "Nova Mini Hoparlör",
-            "description": "890 TL"
-          }
-        ]
-      },
-      "link": {
-        "body": "Siparişinizi buradan takip edebilirsiniz.",
-        "previewTitle": "Sipariş takibi",
-        "previewUrl": "omnider.app/track",
-        "status": "Örnek sipariş kargoya verildi."
-      },
       "preview": "Örnek sohbet",
-      "form": {
-        "body": "Görüşme için size uygun saati seçebilirsiniz.",
-        "chooseTime": "Randevu saati",
-        "times": [
-          "10:00",
-          "13:30",
-          "16:00"
-        ],
-        "success": "{time} için örnek randevunuz onaylandı."
-      },
       "labels": {
-        "buttons": "Cevap butonları",
+        "buttons": "Hızlı yanıt butonları",
         "list": "Ürün listesi",
-        "link": "Link butonu",
+        "link": "Bağlantı butonu",
         "form": "WhatsApp formu"
-      }
+      },
+      "business": "Omnider Mağaza"
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
@@ -3325,21 +3294,21 @@
       "demoNote": "Görseldeki hesap ve sayılar örnektir."
     },
     "richMessages": {
-      "eyebrow": "Düz metinden fazlası",
+      "eyebrow": "Mesaj türleri",
       "title": "Buton, dosya ve konum gönderin",
-      "subtitle": "Müşteriye seçenekleri yazdırmayın, dokundurun. Butona bastığı, konum attığı, mesajını düzelttiği ya da emojiyle tepki verdiği her şey panelde doğru görünür.",
+      "subtitle": "Bir soruyu hızlı yanıtlarla karşılayın, menünüzü PDF olarak paylaşın veya adresinizi konum kartıyla gönderin. Ekibiniz tüm yanıtları aynı sohbetten takip edebilir.",
       "preview": "Örnek sohbet",
       "labels": {
-        "text": "Metin",
-        "button": "Buton",
-        "document": "Dosya",
-        "location": "Konum"
+        "text": "Metin ve tepkiler",
+        "button": "Hızlı yanıtlar",
+        "document": "Belge paylaşımı",
+        "location": "Konum kartı"
       },
       "cards": {
-        "text": "Mesaj balonu, düzenlendi etiketi ve emoji tepkisi sohbette doğru görünür.",
-        "button": "En fazla üç buton; seçim akışı doğru dala taşır.",
-        "document": "PDF ve belgeler sohbette kart olarak gider.",
-        "location": "Harita pini ve adres native konum kartında açılır."
+        "text": "Düzenlenen mesajları ve müşterinin bıraktığı emoji tepkilerini sohbet içinde görün.",
+        "button": "Üç seçeneğe kadar sunun. Müşterinin yanıtı konuşmanın sonraki adımını belirler.",
+        "document": "Menü veya teklif gönderirken müşteri dosyanın adını, türünü ve boyutunu görebilir.",
+        "location": "İşletmenizin adını, açık adresini ve harita pinini tek kartta paylaşın."
       },
       "text": {
         "body": "Merhaba, nasıl yardımcı olabilirim?",
@@ -3370,36 +3339,30 @@
     },
     "catalog": {
       "eyebrow": "Ürün kataloğu",
-      "title": "Katalogu sohbete gönderin",
-      "subtitle": "Omnider ürünleri WhatsApp kataloğuyla senkronlanır. Tek ürün native kart, birden fazlası sipariş özeti olur.",
-      "bridge": "veya çoklu sipariş",
+      "title": "Ürün kataloğunuzu sohbette paylaşın",
+      "subtitle": "WhatsApp’ta tek bir ürünü tanıtın veya müşterinizin seçtiği ürünleri fiyatlarıyla birlikte bir sipariş özetinde paylaşın.",
       "items": {
         "sync": {
           "title": "Katalog senkronu",
-          "body": "Ürünler hesaba yazılır veya hesaptan içeri alınır."
+          "body": "Ürünleri Omnider’dan WhatsApp kataloğuna aktarabilir veya mevcut kataloğunuzu içe alabilirsiniz."
         },
         "product": {
           "title": "Tek ürün kartı",
-          "body": "Görsel, fiyat ve başlık native kartta açılır."
+          "body": "Ürün adı, görseli ve fiyatı sohbette aynı kartta görünür."
         },
         "order": {
-          "title": "Çoklu sipariş",
-          "body": "Seçilen ürünler tek sipariş özeti olarak gider."
+          "title": "Çok ürünlü sipariş",
+          "body": "Her ürünün adedini, tutarını ve sipariş toplamını tek mesajda gösterin."
         }
       },
       "widget": {
-        "title": "Katalog önizleme",
         "productName": "Sarı kulaklık",
         "price": "1.249 TL",
         "stock": "Stokta",
-        "cta": "Sepete ekle",
-        "synced": "Senkron",
         "orderTitle": "Sipariş özeti",
         "orderRef": "#4821",
-        "orderCount": "2 ürün",
         "orderTotalLabel": "Toplam",
         "orderTotal": "3.699 TL",
-        "orderCta": "Siparişi onayla",
         "orderLines": [
           {
             "name": "Sarı kulaklık",
@@ -3413,7 +3376,7 @@
           }
         ]
       },
-      "note": "Senkron yoksa düz kart veya butonla gönderilir."
+      "note": "Katalog bağlı değilse ürünü standart kart veya butonla paylaşabilirsiniz."
     },
     "session": {
       "eyebrow": "Oturum durumu",
@@ -4172,57 +4135,34 @@
     },
     "interactive": {
       "eyebrow": "Etkileşimli DM",
-      "title": "Hızlı cevap, ice breaker ve ürün kartı",
-      "subtitle": "Bot cevabı Instagram’ın kendi hızlı cevapları, ice breaker’ı ve ürün kartıyla gider; müşteri dokunur, seçim panele düşer ve akış bir sonraki mesaja göre devam eder.",
+      "title": "Instagram DM’de sorudan ürüne",
+      "subtitle": "Müşteriniz hazır bir soruyla sohbeti başlatır. Verdiği yanıta göre ilgili ürünü fiyatı ve bağlantısıyla aynı konuşmada paylaşabilirsiniz.",
       "preview": "Örnek sohbet",
       "tabs": {
-        "quick": "Hızlı cevap",
-        "ice": "Ice breaker",
+        "quick": "Hızlı yanıtlar",
+        "ice": "Sohbet başlatıcıları",
         "card": "Ürün kartı"
       },
       "cards": {
-        "quick": "Mesaj altında chip’ler. Müşteri yazmadan dokunur; seçim akışı o adımla sürdürür.",
-        "ice": "Sohbet açılışında hazır sorular. İlk mesajı siz yönlendirirsiniz; seçilen satır panele düşer.",
-        "card": "Görsel + başlık + buton. Link veya postback ile katalog ve sepete bağlanır."
+        "quick": "Mesajın altında kısa seçenekler sunun. Müşterinin seçimi Omnider’a iletilir ve sonraki yanıtı belirler.",
+        "ice": "Sık sorulan soruları sohbet açılışında gösterin. Müşteri birini seçtiğinde soru ilk mesaj olarak gelir.",
+        "card": "Ürünün görselini, adını ve fiyatını tek kartta paylaşın. Karttaki bağlantı müşteriyi ürün sayfasına götürür."
       },
       "quick": {
-        "prompt": "Nasıl yardımcı olalım?",
+        "prompt": "Elbette. Neyi öğrenmek istersiniz?",
         "options": [
           "Fiyat",
           "Stok",
           "Mağaza"
-        ],
-        "follow": "Kulaklık 1.249 TL · stokta. Detay için yazabilirsiniz."
+        ]
       },
       "ice": {
-        "intro": "Merhaba! Başlamak için bir soru seçin.",
-        "cta": "Sorular",
-        "sheet": "Bir soru seçin",
-        "rows": [
-          {
-            "title": "Ürünleri gör",
-            "description": "Öne çıkanlar",
-            "picked": true
-          },
-          {
-            "title": "Kargo süresi",
-            "description": "1–3 iş günü"
-          },
-          {
-            "title": "Temsilciye bağlan",
-            "description": "Canlı destek"
-          }
-        ]
+        "question": "Kulaklık hakkında bilgi alabilir miyim?"
       },
       "card": {
         "title": "Sarı kulaklık",
         "subtitle": "1.249 TL · stokta",
-        "buttons": [
-          "Siteye git",
-          "DM’den sor"
-        ],
-        "previewTitle": "Ürün sayfası",
-        "previewUrl": "omnider.app/shop/headphones"
+        "previewTitle": "Ürün sayfası"
       }
     },
     "moderation": {
@@ -4970,25 +4910,22 @@
     },
     "interactive": {
       "eyebrow": "Messenger’da etkileşimli mesaj",
-      "title": "Yazı yazdırmayın, dokunsun",
-      "subtitle": "Ürünlerinizi kart olarak gösterin, seçenekleri balon olarak sunun, linki ve telefonu butona koyun. Omnider her mesajı Messenger’ın anladığı biçime kendisi çevirir.",
-      "preview": "Örnek sohbet",
+      "title": "Messenger’da ürünleri ve seçenekleri bir arada sunun",
+      "subtitle": "Müşteriniz aynı sohbette ürünleri karşılaştırabilir, ziyaret için gün seçebilir veya mağazanıza nasıl ulaşacağını görebilir.",
       "tabs": {
         "cards": "Ürün kartları",
         "quick": "Hızlı cevaplar",
-        "actions": "Butonlar"
+        "actions": "İletişim seçenekleri"
       },
       "cards": {
-        "cards": "Görsel, ad ve fiyat. En fazla 10 kart — dokunuş akışa geri döner.",
-        "quick": "Seçenekler balon olur. Müşteri yazmak yerine dokunur; seçim akışı sürdürür.",
-        "actions": "Link, arama veya e-posta buton olarak. Mesajın altında en fazla 3 aksiyon."
+        "cards": "Tek mesajda on ürüne kadar sergileyin. Müşteriniz kartlar arasında gezinirken her ürünün görselini, adını ve fiyatını görür.",
+        "quick": "Mesajın altında kısa yanıtlar sunun. Müşterinin seçimi Omnider’a iletilir ve konuşma o yanıtla devam eder.",
+        "actions": "Bir mesaja en fazla üç seçenek ekleyin. Müşteri ürün sayfasını açabilir, mağazayı arayabilir veya e-posta yazabilir."
       },
       "products": {
-        "view": "Ürünü incele",
-        "follow": "Siyah deri çanta seçildi",
         "items": [
           {
-            "name": "Siyah deri çanta",
+            "name": "Deri el çantası",
             "price": "1.890 TL",
             "tone": "bag"
           },

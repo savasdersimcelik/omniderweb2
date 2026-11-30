@@ -584,3 +584,114 @@ body:has(.ig-page) :is(
     justify-content: center;
   }
 }
+
+.ig-direct {
+  background: linear-gradient(180deg, #fff, #f8f6f9);
+}
+
+.ig-direct__layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.ig-direct__formats > div {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.ig-direct__formats dt {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.ig-direct__formats dt svg { flex: none; color: var(--ig-purple); }
+.ig-direct__formats dd { margin: .5rem 0 0 2.1rem; color: var(--color-ink-muted); line-height: 1.6; }
+
+.ig-direct__stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 105% 105%, #874a55, transparent 56%),
+    linear-gradient(120deg, var(--ig-dark-inset), var(--ig-dark-raised));
+}
+
+.ig-direct__chat {
+  width: min(100%, 24rem);
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--color-surface);
+  box-shadow: 0 16px 48px #1a0d243b;
+}
+
+.ig-direct__chat figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ig-direct__chat figcaption svg { color: var(--ig-purple); }
+.ig-direct__chat figcaption span { margin-left: auto; font-size: .75rem; color: var(--color-ink-muted); }
+
+.ig-direct__thread {
+  display: grid;
+  gap: .7rem;
+  padding: 1.15rem;
+  font-size: .875rem;
+}
+
+.ig-direct__message, .ig-direct__customer {
+  max-width: 90%;
+  padding: .55rem .85rem;
+  border-radius: 1rem;
+}
+
+.ig-direct__message { justify-self: start; background: #f1eef4; }
+.ig-direct__customer { justify-self: end; background: var(--ig-hover); color: white; }
+.ig-direct__options { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ig-direct__options li {
+  border: 1px solid #dcd1e4;
+  border-radius: 2rem;
+  padding: .2rem .65rem;
+  color: var(--ig-deep);
+  font-size: .8rem;
+}
+
+.ig-direct__product {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .6rem .85rem .6rem .6rem;
+  border: 1px solid var(--color-line);
+  border-radius: .85rem;
+}
+
+.ig-direct__product-media {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  min-height: 4.5rem;
+  border-radius: .55rem;
+  background: linear-gradient(145deg, #fff2c9, #edd29c);
+  color: #745220;
+}
+
+.ig-direct__product p, .ig-direct__product small { font-size: .78rem; color: var(--color-ink-muted); }
+.ig-direct__product small { display: flex; align-items: center; gap: .25rem; margin-top: .35rem; }
+
+@media (min-width: 52rem) {
+  .ig-direct__layout { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+}

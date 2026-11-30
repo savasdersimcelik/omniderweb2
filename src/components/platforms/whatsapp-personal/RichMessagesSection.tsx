@@ -1,121 +1,72 @@
-import {
-  CheckIcon,
-  FileTextIcon,
-  LayersIcon,
-  MapPinIcon,
-  MessageCircleIcon,
-  MousePointerClickIcon,
-} from "lucide-react";
+import { CheckCheckIcon, CheckIcon, FileTextIcon, LayersIcon, MapPinIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
-
-const FEATURES = [
-  { id: "text", icon: MessageCircleIcon },
-  { id: "button", icon: MousePointerClickIcon },
-  { id: "document", icon: FileTextIcon },
-  { id: "location", icon: MapPinIcon },
-] as const;
-
-const OPTIONS = [0, 1, 2] as const;
 
 export async function RichMessagesSection() {
   const t = await getTranslations("PlatformWhatsAppPersonal.richMessages");
 
+  const examples = [
+    {
+      id: "text",
+      preview: (
+        <div className="wap-rich__bubble">
+          <p>{t("text.body")}</p>
+          <small>{t("text.edited")} <CheckCheckIcon size={15} aria-hidden="true" /></small>
+          <span className="wap-rich__reaction">{t("text.reaction")}</span>
+        </div>
+      ),
+    },
+    {
+      id: "button",
+      preview: (
+        <div className="wap-rich__reply">
+          <p>{t("button.body")}</p>
+          <ul>
+            {([0, 1, 2] as const).map((i) => (
+              <li key={i}>
+                {i === 0 && <CheckIcon size={14} aria-hidden="true" />}
+                {t(`button.options.${i}`)}
+              </li>
+            ))}
+          </ul>
+          <small>{t("button.follow")}</small>
+        </div>
+      ),
+    },
+    {
+      id: "document",
+      preview: (
+        <div className="wap-rich__attachment">
+          <FileTextIcon className="wap-rich__file" size={28} aria-hidden="true" />
+          <div><strong>{t("document.fileName")}</strong><small>{t("document.fileMeta")}</small></div>
+        </div>
+      ),
+    },
+    {
+      id: "location",
+      preview: (
+        <div className="wap-rich__attachment">
+          <span className="wap-rich__map" aria-hidden="true"><MapPinIcon size={26} /></span>
+          <div><strong>{t("location.title")}</strong><small>{t("location.address")}</small></div>
+        </div>
+      ),
+    },
+  ] as const;
+
   return (
-    <section
-      id="rich-messages"
-      className="wa-interactive border-t border-line"
-      aria-labelledby="wap-rich-title"
-    >
+    <section id="rich-messages" className="wap-rich border-t border-line" aria-labelledby="wap-rich-title">
       <Container className="section">
-        <header className="wa-interactive__header">
-          <div>
-            <p className="wa-section-label">
-              <LayersIcon aria-hidden="true" />
-              {t("eyebrow")}
-            </p>
-            <h2 id="wap-rich-title" className="heading-section mt-3 text-balance">
-              {t("title")}
-            </h2>
-          </div>
-          <div>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
-          </div>
+        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <p className="wa-section-label"><LayersIcon aria-hidden="true" />{t("eyebrow")}</p>
+          <h2 id="wap-rich-title" className="heading-section mt-3 text-balance">{t("title")}</h2>
+          <p className="text-body mt-3 text-pretty">{t("subtitle")}</p>
         </header>
-
-        <div className="wa-interactive__grid">
-          {FEATURES.map(({ id, icon: Icon }) => (
-            <article key={id} className="wa-interactive__card">
-              <header className="wa-interactive__card-header">
-                <span className="wa-interactive__icon" aria-hidden="true">
-                  <Icon />
-                </span>
-                <div>
-                  <h3>{t(`labels.${id}`)}</h3>
-                  <p>{t(`cards.${id}`)}</p>
-                </div>
-              </header>
-
-              <div className="wa-interactive__preview">
-                <p className="wa-interactive__preview-label">{t("preview")}</p>
-                <p className="wa-interactive__message">{t(`${id}.body`)}</p>
-
-                {id === "text" && (
-                  <p className="wa-interactive__result">
-                    {t("text.edited")} · {t("text.reaction")}
-                  </p>
-                )}
-
-                {id === "button" && (
-                  <>
-                    <ul className="wa-interactive__choices">
-                      {OPTIONS.map((option) => (
-                        <li key={option} data-selected={option === 0 || undefined}>
-                          {t(`button.options.${option}`)}
-                          {option === 0 && <CheckIcon aria-hidden="true" />}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="wa-interactive__result">{t("button.follow")}</p>
-                  </>
-                )}
-
-                {id === "document" && (
-                  <div className="wa-interactive__tracking">
-                    <div className="wa-interactive__destination">
-                      <span className="wa-interactive__target-icon" aria-hidden="true">
-                        <FileTextIcon />
-                      </span>
-                      <div>
-                        <p>{t("document.fileName")}</p>
-                        <p>{t("document.fileMeta")}</p>
-                      </div>
-                    </div>
-                    <p className="wa-interactive__result">
-                      <CheckIcon aria-hidden="true" />
-                      {t("document.status")}
-                    </p>
-                  </div>
-                )}
-
-                {id === "location" && (
-                  <div className="wa-interactive__tracking">
-                    <div className="wa-interactive__destination">
-                      <span className="wa-interactive__target-icon" aria-hidden="true">
-                        <MapPinIcon />
-                      </span>
-                      <div>
-                        <p>{t("location.title")}</p>
-                        <p>{t("location.address")}</p>
-                      </div>
-                    </div>
-                    <p className="wa-interactive__result">
-                      <MapPinIcon aria-hidden="true" />
-                      {t("location.status")}
-                    </p>
-                  </div>
-                )}
-              </div>
+        <div className="wap-rich__grid">
+          {examples.map(({ id, preview }) => (
+            <article key={id} className="wap-rich__card" data-format={id}>
+              <h3>{t(`labels.${id}`)}</h3>
+              <p>{t(`cards.${id}`)}</p>
+              <div className="wap-rich__sample">{preview}</div>
             </article>
           ))}
         </div>
