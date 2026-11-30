@@ -1,12 +1,106 @@
-/**
- * Publish section accent tokens.
- * Platforms set --pub-* on their page root; :root fallbacks apply outside.
- */
-:root {
-  --pub-primary: #833ab4;
-  --pub-deep: #3a1848;
+.pf-publish {
+  --publish-tint: color-mix(in srgb, var(--pub-deep) 5%, white);
+  background: linear-gradient(180deg, var(--color-surface), var(--publish-tint));
 }
 
-.pf-publish .pf-publish__eyebrow {
-  color: var(--pub-primary);
+.pf-publish__panel {
+  display: grid;
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 20px 48px -38px color-mix(in srgb, var(--pub-deep) 45%, transparent);
+}
+
+.pf-publish__features {
+  display: grid;
+  align-content: center;
+  padding: .6rem clamp(1.25rem, 3.5vw, 2.75rem);
+  color: white;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--pub-deep) 75%, #182238), #161e30);
+}
+
+.pf-publish__features > div { padding: 1.25rem 0; }
+.pf-publish__features > div + div { border-top: 1px solid #ffffff32; }
+.pf-publish__features dt { display: flex; align-items: center; gap: .7rem; font-weight: 650; }
+.pf-publish__features dd {
+  margin: .35rem 0 0 1.9rem;
+  color: #e2e8f0;
+  font-size: .9375rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.pf-publish__planner { min-width: 0; padding: clamp(1rem, 3vw, 2.25rem); }
+.pf-publish__month { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.pf-publish__month h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -.025em; }
+.pf-publish__month > span {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--color-ink-muted);
+  font-size: .8rem;
+}
+
+.pf-publish__month > span::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: .2rem;
+  background: var(--pub-deep);
+}
+
+.pf-publish__planner table {
+  width: 100%;
+  margin: 1rem 0;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-publish__planner th {
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.pf-publish__planner td { padding: .18rem 0; font-size: .875rem; }
+.pf-publish__planner td > span {
+  display: inline-grid;
+  place-items: center;
+  width: min(100%, 2rem);
+  height: 2rem;
+  border-radius: .55rem;
+}
+
+.pf-publish__planner [data-scheduled] { background: var(--pub-deep); color: white; font-weight: 650; }
+.pf-publish__draft {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .8rem;
+  border-radius: .85rem;
+  background: var(--publish-tint);
+}
+
+.pf-publish__thumbnail {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: .55rem;
+  color: var(--pub-deep);
+  background: linear-gradient(145deg, white, color-mix(in srgb, var(--pub-primary) 20%, white));
+}
+
+.pf-publish__draft small, .pf-publish__draft strong { display: block; }
+.pf-publish__draft small { font-size: .75rem; color: var(--color-ink-muted); }
+.pf-publish__draft strong { font-size: .9375rem; }
+@media (min-width: 48rem) {
+  .pf-publish__panel { grid-template-columns: 4fr 5fr; }
 }
