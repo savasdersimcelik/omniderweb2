@@ -294,7 +294,7 @@ export function TrySection({ namespace }: TrySectionProps) {
   return (
     <section
       id={config.sectionId}
-      className="closing-cta"
+      className="closing-cta try-section"
       aria-labelledby={config.titleId}
     >
       <div className="closing-cta__orbit" aria-hidden />

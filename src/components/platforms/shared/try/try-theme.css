@@ -1,6 +1,7 @@
 /**
  * Try / closing-CTA section tokens.
  * Platforms set --try-* on their page root; :root falls back to globals.css brand.
+ * The section itself stays on the same light page surface as the sections above it.
  */
 :root {
   --try-primary: var(--color-brand-600, #4f46e5);
@@ -8,25 +9,108 @@
   --try-deep: var(--color-brand-800, #3730a3);
 }
 
-.closing-cta .wa-biz-try__prompt.is-on,
-.closing-cta .wa-biz-try__cta {
-  background: var(--try-primary);
-  color: #fff;
+body:has(.try-section) section.try-section.closing-cta {
+  background: transparent;
+  background-image: none;
+  border-color: transparent;
+  color: var(--color-ink, #172033);
 }
 
-.closing-cta .wa-biz-try__prompt.is-on {
+section.try-section .closing-cta__orbit {
+  display: none;
+}
+
+body:has(.try-section) section.try-section .closing-cta__eyebrow {
+  border: 0;
+  background: transparent;
+  color: var(--try-secondary);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+section.try-section :is(
+  .wa-biz-try__title,
+  .wa-biz-try__prompts-label,
+  .wa-biz-try__region span:first-child,
+  .wa-biz-try__panel-head h3,
+  .wa-biz-try__prefill p
+) {
+  color: var(--color-ink, #172033);
+}
+
+section.try-section :is(
+  .wa-biz-try__body,
+  .wa-biz-try__trust-item,
+  .wa-biz-try__region span:last-child,
+  .wa-biz-try__panel-head p,
+  .wa-biz-try__prefill span,
+  .wa-biz-try__qr span
+) {
+  color: var(--color-ink-muted, #64748b);
+}
+
+section.try-section :is(
+  .wa-biz-try__prompt,
+  .wa-biz-try__region,
+  .wa-biz-try__card
+) {
+  border-color: var(--color-line, #e2e8f0);
+  background: var(--color-surface, #fff);
+  color: var(--color-ink-muted, #64748b);
+  box-shadow: none;
+}
+
+section.try-section .wa-biz-try__card {
+  box-shadow: 0 18px 40px -32px rgb(15 23 42 / 0.28);
+}
+
+section.try-section :is(
+  .wa-biz-try__prompt:hover,
+  .wa-biz-try__region:hover
+) {
+  border-color: color-mix(in srgb, var(--try-primary) 42%, var(--color-line, #e2e8f0));
+  color: var(--color-ink, #172033);
+}
+
+section.try-section .wa-biz-try__prompt.is-on,
+section.try-section .wa-biz-try__cta {
+  background: var(--try-primary);
   border-color: transparent;
   color: #fff;
 }
 
-.closing-cta .wa-biz-try__region.is-on {
-  border-color: color-mix(in srgb, var(--try-primary) 45%, transparent);
+section.try-section .wa-biz-try__cta:hover {
+  background: var(--try-secondary);
 }
 
-.closing-cta .wa-biz-try__online {
+section.try-section .wa-biz-try__region.is-on {
+  border-color: color-mix(in srgb, var(--try-primary) 50%, transparent);
+  background: color-mix(in srgb, var(--try-primary) 8%, white);
+}
+
+section.try-section :is(
+  .wa-biz-try__region.is-on span:last-child,
+  .wa-biz-try__trust-item svg,
+  .wa-biz-try__online
+) {
   color: var(--try-deep);
 }
 
-.closing-cta .wa-biz-try__trust-item svg {
-  color: var(--try-secondary);
+section.try-section .wa-biz-try__online {
+  background: color-mix(in srgb, var(--try-primary) 14%, white);
+}
+
+section.try-section :is(.wa-biz-try__trust, .wa-biz-try__prefill) {
+  border-color: var(--color-line, #e2e8f0);
+}
+
+section.try-section .wa-biz-try__prefill {
+  background: var(--color-surface-muted, #f8fafc);
+}
+
+section.try-section .wa-biz-try__qr {
+  border-color: var(--color-line, #e2e8f0);
+  background: #fff;
 }
