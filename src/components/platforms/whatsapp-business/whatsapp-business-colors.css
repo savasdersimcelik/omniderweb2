@@ -45,6 +45,15 @@ body:has(.wa-biz-page) {
   --color-line: #bddbc8;
   --color-line-subtle: #daece0;
 
+  --cf-primary: var(--wa-green);
+  --cf-secondary: var(--wa-teal);
+  --cf-tertiary: #53bdeb;
+  --cf-quaternary: #f59e0b;
+  --cf-deep: var(--wa-deep);
+  --cf-wallpaper: var(--wa-wallpaper);
+  --cf-bubble-out: var(--wa-bubble-out);
+  --cf-live: var(--wa-teal);
+
   color: var(--color-ink);
 }
 

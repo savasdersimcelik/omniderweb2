@@ -2,7 +2,7 @@ import "./line-colors.css";
 
 import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "./AnalyticsSection";
-import { ChatflowSection } from "./ChatflowSection";
+import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
@@ -17,7 +17,7 @@ export async function LinePage() {
       <LineHero />
       <InboxSection />
       <ConnectSection />
-      <ChatflowSection />
+      <ChatflowSection namespace="PlatformLine" />
       <InteractiveSection />
       <AiAutomationSection />
       <LocationSection />

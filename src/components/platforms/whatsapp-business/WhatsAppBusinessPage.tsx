@@ -4,7 +4,7 @@ import { AdReferralSection } from "./AdReferralSection";
 import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "./AnalyticsSection";
 import { CampaignsSection } from "./CampaignsSection";
-import { ChatflowSection } from "./ChatflowSection";
+import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { HealthSection } from "./HealthSection";
 import { InteractiveSection } from "./InteractiveSection";
@@ -21,7 +21,7 @@ export async function WhatsAppBusinessPage() {
       <WhatsAppBusinessHero />
       <WhatsAppInboxSection namespace="PlatformWhatsAppBusiness" />
       <ConnectSection />
-      <ChatflowSection />
+      <ChatflowSection namespace="PlatformWhatsAppBusiness" />
       <CampaignsSection />
       <AdReferralSection />
       <HealthSection />

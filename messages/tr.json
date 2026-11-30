@@ -2366,7 +2366,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan, tek cümleyle WhatsApp iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle WhatsApp iş akışı kurun",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -2516,6 +2516,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "WhatsApp önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },
@@ -3379,7 +3421,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Personal WhatsApp’ta kod yazmadan iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle Personal WhatsApp iş akışı kurun",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -3529,6 +3571,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "WhatsApp önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },
@@ -4203,7 +4287,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan, tek cümleyle Instagram iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle Instagram iş akışı kurun",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -4353,6 +4437,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "Instagram önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },
@@ -4965,7 +5091,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan, tek cümleyle Messenger iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle Messenger iş akışı kurun",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -5115,6 +5241,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "Messenger önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },
@@ -5844,7 +6012,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan, tek cümleyle Telegram iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle Telegram iş akışı kurun",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -5994,6 +6162,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "Telegram önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },
@@ -6488,7 +6698,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan, tek cümleyle LINE iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle LINE iş akışı kurun",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -6638,6 +6848,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "LINE önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },
@@ -7250,7 +7502,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan, tek cümleyle webchat iş akışı kurun",
+      "title": "Kod yazmadan,\ntek cümleyle webchat iş akışı kurun",
       "subtitle": "Ziyaretçi yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -7400,6 +7652,48 @@
             "btn1": "Bahçe Masası",
             "btn2": "Salon Masası"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Kod yazmadan WhatsApp iş akışı\nkurun, senaryoyu seçin",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8 sn",
+        "tools": {
+          "ecommerce": "Sipariş",
+          "booking": "Randevu",
+          "lead": "Lead",
+          "restaurant": "Menü"
+        },
+        "intents": {
+          "ecommerce": "kargo_durumu",
+          "booking": "randevu_talebi",
+          "lead": "reklam_lead",
+          "restaurant": "masa_rezervasyon"
+        },
+        "metrics": {
+          "matched": "Eşleşen",
+          "routed": "Yönlenen",
+          "auto": "Otomatik",
+          "handoff": "Devredilen"
+        },
+        "lookup": {
+          "crm": "CRM kontrolü",
+          "stock": "Canlı stok",
+          "policy": "Kural seti",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Sorgu adımları",
+          "preview": "Webchat önizleme",
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
         }
       }
     },

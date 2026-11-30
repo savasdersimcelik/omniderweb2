@@ -3,7 +3,7 @@ import "./messenger-colors.css";
 import { AdReferralSection } from "./AdReferralSection";
 import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "./AnalyticsSection";
-import { ChatflowSection } from "./ChatflowSection";
+import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
 import { CommentsSection } from "./CommentsSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
@@ -17,7 +17,7 @@ export async function MessengerPage() {
     <div className="ms-page-atmosphere ms-page">
       <MessengerHero />
       <InboxSection />
-      <ChatflowSection />
+      <ChatflowSection namespace="PlatformMessenger" />
       <AdReferralSection />
       <CommentsSection />
       <InteractiveSection />

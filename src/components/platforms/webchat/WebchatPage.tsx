@@ -2,7 +2,7 @@ import "./webchat-colors.css";
 
 import { AiAutomationSection } from "./AiAutomationSection";
 import { AnalyticsSection } from "./AnalyticsSection";
-import { ChatflowSection } from "./ChatflowSection";
+import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { InstallSection } from "./InstallSection";
@@ -19,7 +19,7 @@ export async function WebchatPage() {
       <WidgetDemoSection />
       <SourcePageSection />
       <InstallSection />
-      <ChatflowSection />
+      <ChatflowSection namespace="PlatformWebchat" />
       <InteractiveSection />
       <AiAutomationSection />
       <AnalyticsSection />

@@ -48,6 +48,15 @@ body:has(.wa-personal-page) {
   --wa-section-title-size: clamp(1.7rem, 2.85vw, 2.35rem);
   --wa-section-title-leading: 1.15;
 
+  --cf-primary: var(--wa-green);
+  --cf-secondary: var(--wa-teal);
+  --cf-tertiary: #53bdeb;
+  --cf-quaternary: #f59e0b;
+  --cf-deep: var(--wa-deep);
+  --cf-wallpaper: var(--wa-wallpaper);
+  --cf-bubble-out: var(--wa-bubble-out);
+  --cf-live: var(--wa-teal);
+
   color: var(--color-ink);
 }
 

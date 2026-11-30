@@ -47,6 +47,15 @@ body:has(.ln-page) {
   --ln-section-title-size: clamp(1.7rem, 2.85vw, 2.35rem);
   --ln-section-title-leading: 1.15;
 
+  --cf-primary: var(--ln-primary);
+  --cf-secondary: var(--ln-hover);
+  --cf-tertiary: #2dd46a;
+  --cf-quaternary: var(--ln-light-accent);
+  --cf-deep: var(--ln-deep);
+  --cf-wallpaper: var(--ln-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--ln-primary) 14%, white);
+  --cf-live: var(--ln-primary);
+
   color: var(--color-ink);
   background:
     radial-gradient(

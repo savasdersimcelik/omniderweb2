@@ -48,6 +48,15 @@ body:has(.tg-page) {
   --tg-section-title-size: clamp(1.7rem, 2.85vw, 2.35rem);
   --tg-section-title-leading: 1.15;
 
+  --cf-primary: var(--tg-primary);
+  --cf-secondary: var(--tg-hover);
+  --cf-tertiary: var(--tg-sky);
+  --cf-quaternary: var(--tg-light-accent);
+  --cf-deep: var(--tg-deep);
+  --cf-wallpaper: var(--tg-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--tg-primary) 12%, white);
+  --cf-live: var(--tg-primary);
+
   color: var(--color-ink);
   background:
     radial-gradient(

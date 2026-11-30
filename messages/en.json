@@ -2366,7 +2366,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build WhatsApp workflows in plain language — no code",
+      "title": "Build WhatsApp workflows in plain language\n— no code",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -2516,6 +2516,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "WhatsApp preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },
@@ -3379,7 +3421,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Personal WhatsApp workflows in plain language — no code",
+      "title": "Build Personal WhatsApp workflows in plain language\n— no code",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -3529,6 +3571,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "WhatsApp preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },
@@ -4203,7 +4287,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Instagram workflows in plain language — no code",
+      "title": "Build Instagram workflows in plain language\n— no code",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -4353,6 +4437,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Instagram preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },
@@ -4965,7 +5091,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Messenger workflows in plain language — no code",
+      "title": "Build Messenger workflows in plain language\n— no code",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -5115,6 +5241,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Messenger preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },
@@ -5844,7 +6012,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Telegram workflows in plain language — no code",
+      "title": "Build Telegram workflows in plain language\n— no code",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -5994,6 +6162,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Telegram preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },
@@ -6488,7 +6698,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build LINE workflows in plain language — no code",
+      "title": "Build LINE workflows in plain language\n— no code",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -6638,6 +6848,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "LINE preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },
@@ -7250,7 +7502,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build a webchat workflow in plain language — no code",
+      "title": "Build a webchat workflow in plain language\n— no code",
       "subtitle": "See in 3 clear steps what the bot understands when a visitor writes, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -7400,6 +7652,48 @@
             "btn1": "Garden table",
             "btn2": "Indoor table"
           }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Webchat preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     },

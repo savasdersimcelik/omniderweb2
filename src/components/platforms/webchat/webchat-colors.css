@@ -38,6 +38,15 @@ body:has(.wc-page) {
   --wc-section-title-size: clamp(1.7rem, 2.85vw, 2.35rem);
   --wc-section-title-leading: 1.15;
 
+  --cf-primary: var(--wc-primary);
+  --cf-secondary: var(--wc-hover);
+  --cf-tertiary: var(--wc-sky);
+  --cf-quaternary: var(--wc-light-accent);
+  --cf-deep: var(--wc-deep);
+  --cf-wallpaper: var(--wc-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--wc-primary) 12%, white);
+  --cf-live: var(--wc-primary);
+
   color: var(--color-ink);
   background:
     radial-gradient(
