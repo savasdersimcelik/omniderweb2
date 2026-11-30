@@ -8717,6 +8717,84 @@
           "priorityHigh": "High"
         }
       }
+    },
+    "inbox": {
+      "titleLine1": "Every mailbox,",
+      "titleLine2": "one inbox",
+      "description": "IMAP and SMTP mail lands in the Omnider inbox. AI drafts the first reply, and your team takes over when it matters.",
+      "demo": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "Mail inbox",
+        "searchPlaceholder": "Search mail",
+        "backLabel": "All mail",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Lina · Support",
+        "toLabel": "To",
+        "draftLabel": "AI draft",
+        "replyCta": "Send reply",
+        "assignCta": "Assign to me",
+        "messages": [
+          {
+            "id": "demo",
+            "from": "Ayşe Kaya",
+            "email": "ayse@clinic.com",
+            "subject": "Can we schedule a product demo?",
+            "preview": "We’re evaluating Omnider for our clinic team next week…",
+            "time": "10:24",
+            "unread": true,
+            "body": [
+              "Hi team,",
+              "We’re evaluating Omnider for our clinic. Could we book a short demo next week?",
+              "Best regards,\nAyşe"
+            ],
+            "aiDraft": "Hi Ayşe — happy to help. Tuesday or Wednesday afternoon works well on our side. Which fits you better?"
+          },
+          {
+            "id": "invoice",
+            "from": "Vendor Billing",
+            "email": "billing@vendor.com",
+            "subject": "Invoice INV-2041 is ready",
+            "preview": "Amount due and payment details for April services…",
+            "time": "09:12",
+            "unread": true,
+            "body": [
+              "Hello,",
+              "Invoice INV-2041 for April services is attached. Payment is due within 14 days.",
+              "Thanks,\nAccounts"
+            ],
+            "aiDraft": "Thanks — we’ve logged INV-2041 and will confirm payment once finance completes the review."
+          },
+          {
+            "id": "ship",
+            "from": "Store Shipping",
+            "email": "shipping@store.com",
+            "subject": "Your order #4829 has shipped",
+            "preview": "Tracking link and estimated delivery for package #4829…",
+            "time": "Yesterday",
+            "unread": false,
+            "body": [
+              "Good news — order #4829 is on the way.",
+              "Tracking: TRK-88291 · ETA Friday.",
+              "Store Shipping"
+            ],
+            "aiDraft": "Thanks for the update. We’ll notify the customer and mark the ticket as shipped."
+          },
+          {
+            "id": "code",
+            "from": "Secure App",
+            "email": "noreply@secure.app",
+            "subject": "Your one-time code is 482191",
+            "preview": "Use this code to confirm your sign-in. Expires in 10 minutes…",
+            "time": "Mon",
+            "unread": false,
+            "body": [
+              "Your one-time code is 482191.",
+              "It expires in 10 minutes. If you didn’t request this, you can ignore the email."
+            ],
+            "aiDraft": "This looks like an automated verification message — no reply needed unless the customer asks."
+          }
+        ]
+      }
     }
   },
   "PlatformGmail": {
@@ -9287,6 +9365,84 @@
           "priorityHigh": "High"
         }
       }
+    },
+    "inbox": {
+      "titleLine1": "Gmail threads,",
+      "titleLine2": "one inbox",
+      "description": "Gmail conversations land in the Omnider inbox. AI drafts the first reply, and your team takes over when it matters.",
+      "demo": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "Gmail inbox",
+        "searchPlaceholder": "Search mail",
+        "backLabel": "All mail",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Lina · Support",
+        "toLabel": "To",
+        "draftLabel": "AI draft",
+        "replyCta": "Send reply",
+        "assignCta": "Assign to me",
+        "messages": [
+          {
+            "id": "demo",
+            "from": "Ayşe Kaya",
+            "email": "ayse@clinic.com",
+            "subject": "Can we schedule a product demo?",
+            "preview": "We’re evaluating Omnider for our clinic team next week…",
+            "time": "10:24",
+            "unread": true,
+            "body": [
+              "Hi team,",
+              "We’re evaluating Omnider for our clinic. Could we book a short demo next week?",
+              "Best regards,\nAyşe"
+            ],
+            "aiDraft": "Hi Ayşe — happy to help. Tuesday or Wednesday afternoon works well on our side. Which fits you better?"
+          },
+          {
+            "id": "invoice",
+            "from": "Vendor Billing",
+            "email": "billing@vendor.com",
+            "subject": "Invoice INV-2041 is ready",
+            "preview": "Amount due and payment details for April services…",
+            "time": "09:12",
+            "unread": true,
+            "body": [
+              "Hello,",
+              "Invoice INV-2041 for April services is attached. Payment is due within 14 days.",
+              "Thanks,\nAccounts"
+            ],
+            "aiDraft": "Thanks — we’ve logged INV-2041 and will confirm payment once finance completes the review."
+          },
+          {
+            "id": "ship",
+            "from": "Store Shipping",
+            "email": "shipping@store.com",
+            "subject": "Your order #4829 has shipped",
+            "preview": "Tracking link and estimated delivery for package #4829…",
+            "time": "Yesterday",
+            "unread": false,
+            "body": [
+              "Good news — order #4829 is on the way.",
+              "Tracking: TRK-88291 · ETA Friday.",
+              "Store Shipping"
+            ],
+            "aiDraft": "Thanks for the update. We’ll notify the customer and mark the ticket as shipped."
+          },
+          {
+            "id": "code",
+            "from": "Secure App",
+            "email": "noreply@secure.app",
+            "subject": "Your one-time code is 482191",
+            "preview": "Use this code to confirm your sign-in. Expires in 10 minutes…",
+            "time": "Mon",
+            "unread": false,
+            "body": [
+              "Your one-time code is 482191.",
+              "It expires in 10 minutes. If you didn’t request this, you can ignore the email."
+            ],
+            "aiDraft": "This looks like an automated verification message — no reply needed unless the customer asks."
+          }
+        ]
+      }
     }
   },
   "PlatformOutlook": {
@@ -9856,6 +10012,84 @@
           "priorityMedium": "Medium",
           "priorityHigh": "High"
         }
+      }
+    },
+    "inbox": {
+      "titleLine1": "Outlook mail,",
+      "titleLine2": "one inbox",
+      "description": "Outlook messages land in the Omnider inbox. AI drafts the first reply, and your team takes over when it matters.",
+      "demo": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "Outlook inbox",
+        "searchPlaceholder": "Search mail",
+        "backLabel": "All mail",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Lina · Support",
+        "toLabel": "To",
+        "draftLabel": "AI draft",
+        "replyCta": "Send reply",
+        "assignCta": "Assign to me",
+        "messages": [
+          {
+            "id": "demo",
+            "from": "Ayşe Kaya",
+            "email": "ayse@clinic.com",
+            "subject": "Can we schedule a product demo?",
+            "preview": "We’re evaluating Omnider for our clinic team next week…",
+            "time": "10:24",
+            "unread": true,
+            "body": [
+              "Hi team,",
+              "We’re evaluating Omnider for our clinic. Could we book a short demo next week?",
+              "Best regards,\nAyşe"
+            ],
+            "aiDraft": "Hi Ayşe — happy to help. Tuesday or Wednesday afternoon works well on our side. Which fits you better?"
+          },
+          {
+            "id": "invoice",
+            "from": "Vendor Billing",
+            "email": "billing@vendor.com",
+            "subject": "Invoice INV-2041 is ready",
+            "preview": "Amount due and payment details for April services…",
+            "time": "09:12",
+            "unread": true,
+            "body": [
+              "Hello,",
+              "Invoice INV-2041 for April services is attached. Payment is due within 14 days.",
+              "Thanks,\nAccounts"
+            ],
+            "aiDraft": "Thanks — we’ve logged INV-2041 and will confirm payment once finance completes the review."
+          },
+          {
+            "id": "ship",
+            "from": "Store Shipping",
+            "email": "shipping@store.com",
+            "subject": "Your order #4829 has shipped",
+            "preview": "Tracking link and estimated delivery for package #4829…",
+            "time": "Yesterday",
+            "unread": false,
+            "body": [
+              "Good news — order #4829 is on the way.",
+              "Tracking: TRK-88291 · ETA Friday.",
+              "Store Shipping"
+            ],
+            "aiDraft": "Thanks for the update. We’ll notify the customer and mark the ticket as shipped."
+          },
+          {
+            "id": "code",
+            "from": "Secure App",
+            "email": "noreply@secure.app",
+            "subject": "Your one-time code is 482191",
+            "preview": "Use this code to confirm your sign-in. Expires in 10 minutes…",
+            "time": "Mon",
+            "unread": false,
+            "body": [
+              "Your one-time code is 482191.",
+              "It expires in 10 minutes. If you didn’t request this, you can ignore the email."
+            ],
+            "aiDraft": "This looks like an automated verification message — no reply needed unless the customer asks."
+          }
+        ]
       }
     }
   },
@@ -10710,6 +10944,141 @@
           "priorityMedium": "Medium",
           "priorityHigh": "High"
         }
+      }
+    },
+    "inbox": {
+      "titleLine1": "SMS messages,",
+      "titleLine2": "one inbox",
+      "description": "Incoming SMS land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "cta": "We'll call you",
+      "chat": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "SMS inbox",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Emma · Sales",
+        "customerName": "Maya Rivera",
+        "deptName": "Sales",
+        "transferLabel": "Transferred to sales",
+        "typingLabel": "Writing a reply",
+        "inStockLabel": "In stock",
+        "outOfStockLabel": "Sold out",
+        "viewProductLabel": "View product",
+        "carouselHint": "{count} products · swipe to browse",
+        "products": [
+          {
+            "id": "aura",
+            "name": "Yellow headphones",
+            "price": "$89",
+            "listPrice": "$119",
+            "sku": "AUR-42",
+            "inStock": true,
+            "image": "/images/hero/products/aura.jpg",
+            "description": "Active noise canceling, 36-hour battery, and fast charge.",
+            "features": [
+              {
+                "key": "Color",
+                "value": "Yellow"
+              },
+              {
+                "key": "Connect",
+                "value": "Bluetooth 5.3"
+              },
+              {
+                "key": "Warranty",
+                "value": "2 years"
+              }
+            ]
+          },
+          {
+            "id": "pulse",
+            "name": "Pulse Smartwatch",
+            "price": "$149",
+            "sku": "PLS-11",
+            "inStock": true,
+            "image": "/images/hero/products/pulse.jpg",
+            "description": "Heart rate, sleep, and GPS tracking."
+          },
+          {
+            "id": "nova",
+            "name": "Nova Mini Speaker",
+            "price": "$59",
+            "sku": "NVA-08",
+            "inStock": false,
+            "image": "/images/hero/products/nova.jpg",
+            "description": "Waterproof, 12 hours of playback."
+          }
+        ],
+        "sidebar": [
+          {
+            "name": "Maya Rivera",
+            "preview": "Can you send the price?",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "James Cole",
+            "preview": "Book an appointment",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Sara Lee",
+            "preview": "Group: Orders",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Ava Quinn",
+            "preview": "In stock?",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Noah Blake",
+            "preview": "Bot menu",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Lina Ortiz",
+            "preview": "Order #4821",
+            "platform": "sms",
+            "channel": "SMS"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "customer",
+            "text": "Hi, are the yellow headphones in stock?"
+          },
+          {
+            "kind": "product_list",
+            "text": "Yes — here are the featured ones:",
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
+          },
+          {
+            "kind": "customer",
+            "text": "Can you show the yellow headphones in detail?"
+          },
+          {
+            "kind": "product_detail",
+            "text": "Here’s the yellow pair in detail:",
+            "productId": "aura"
+          },
+          {
+            "kind": "buttons",
+            "text": "How would you like to continue?",
+            "buttons": [
+              "Buy in Telegram",
+              "Another color",
+              "Ask price"
+            ]
+          }
+        ]
       }
     }
   }

@@ -7295,7 +7295,7 @@
 
 /* Unified section titles (hero excluded) */
 .wa-biz-page .heading-section,
-.wa-biz-page .wa-inbox .home-hero__title,
+.wa-biz-page .wa-inbox .inbox-section__title,
 .wa-biz-page .wa-biz-try__title {
   font-size: var(--wa-section-title-size);
   font-weight: 650;
@@ -7304,14 +7304,14 @@
 }
 
 @media (min-width: 40rem) {
-  .wa-biz-page .wa-inbox .home-hero__title {
+  .wa-biz-page .wa-inbox .inbox-section__title {
     font-size: var(--wa-section-title-size);
     line-height: var(--wa-section-title-leading);
   }
 }
 
 @media (max-width: 39.99rem) {
-  .wa-biz-page .wa-inbox .home-hero__title {
+  .wa-biz-page .wa-inbox .inbox-section__title {
     font-size: clamp(1.45rem, 5.2vw, 1.7rem);
     line-height: 1.18;
   }
@@ -7627,12 +7627,12 @@
   filter: brightness(1.06);
 }
 
-.tg-inbox .home-hero {
+.tg-inbox .inbox-section__inner {
   height: min(48rem, 92svh);
   min-height: 38rem;
 }
 
-.tg-inbox .hero-chat-shell {
+.tg-inbox .inbox-section__shell {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -7645,14 +7645,14 @@
   border-bottom: 1px solid color-mix(in srgb, var(--ln-hero) 14%, transparent);
 }
 
-.ln-inbox .home-hero {
+.ln-inbox .inbox-section__inner {
   height: min(48rem, 92svh);
   min-height: 38rem;
   max-height: min(48rem, 92svh);
   overflow: hidden;
 }
 
-.ln-inbox .hero-chat-shell {
+.ln-inbox .inbox-section__shell {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -7660,33 +7660,33 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
-.ln-inbox .hero-chat {
+.ln-inbox .inbox-chat {
   flex: 1 1 0%;
   min-height: 0;
   height: 100%;
   max-height: 100%;
 }
 
-.ln-inbox .hero-chat__phone .hero-chat__thread {
+.ln-inbox .inbox-chat__phone .inbox-chat__thread {
   flex: 1 1 0%;
   min-height: 0;
 }
 
 @media (min-width: 40rem) {
-  .ln-inbox .hero-chat-shell {
+  .ln-inbox .inbox-section__shell {
     margin-top: 2rem;
   }
 }
 
 /* Webchat inbox — same fixed shell; messages scroll inside the thread */
-.wc-inbox .home-hero {
+.wc-inbox .inbox-section__inner {
   height: min(48rem, 92svh);
   min-height: 38rem;
   max-height: min(48rem, 92svh);
   overflow: hidden;
 }
 
-.wc-inbox .hero-chat-shell {
+.wc-inbox .inbox-section__shell {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -7694,21 +7694,21 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
-.wc-inbox .hero-chat {
+.wc-inbox .inbox-chat {
   flex: 1 1 0%;
   min-height: 0;
   height: 100%;
   max-height: 100%;
 }
 
-.wc-inbox .hero-chat__phone .hero-chat__thread,
-.wc-inbox .hero-chat__main .hero-chat__thread {
+.wc-inbox .inbox-chat__phone .inbox-chat__thread,
+.wc-inbox .inbox-chat__main .inbox-chat__thread {
   flex: 1 1 0%;
   min-height: 0;
 }
 
 @media (min-width: 40rem) {
-  .wc-inbox .hero-chat-shell {
+  .wc-inbox .inbox-section__shell {
     margin-top: 2rem;
   }
 }
@@ -10763,12 +10763,12 @@ a.tg-modes__pick-card:hover {
   border-bottom: 1px solid color-mix(in srgb, var(--wa-deep, #026450) 14%, transparent);
 }
 
-.wa-inbox .home-hero {
+.wa-inbox .inbox-section__inner {
   height: min(48rem, 92svh);
   min-height: 38rem;
 }
 
-.wa-inbox .hero-chat-shell {
+.wa-inbox .inbox-section__shell {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -10777,7 +10777,7 @@ a.tg-modes__pick-card:hover {
 }
 
 @media (min-width: 40rem) {
-  .wa-inbox .hero-chat-shell {
+  .wa-inbox .inbox-section__shell {
     margin-top: 2rem;
   }
 }
@@ -10789,14 +10789,14 @@ a.tg-modes__pick-card:hover {
   border-bottom: 1px solid var(--color-line, #e2e8f0);
 }
 
-.ig-inbox .home-hero,
-.ms-inbox .home-hero {
+.ig-inbox .inbox-section__inner,
+.ms-inbox .inbox-section__inner {
   height: min(48rem, 92svh);
   min-height: 38rem;
 }
 
-.ig-inbox .hero-chat-shell,
-.ms-inbox .hero-chat-shell {
+.ig-inbox .inbox-section__shell,
+.ms-inbox .inbox-section__shell {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -10805,8 +10805,8 @@ a.tg-modes__pick-card:hover {
 }
 
 @media (min-width: 40rem) {
-  .ig-inbox .hero-chat-shell,
-  .ms-inbox .hero-chat-shell {
+  .ig-inbox .inbox-section__shell,
+  .ms-inbox .inbox-section__shell {
     margin-top: 2rem;
   }
 }

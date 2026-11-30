@@ -8,7 +8,7 @@ import { HealthSection } from "./HealthSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { TemplatesSection } from "./TemplatesSection";
 import { WhatsAppBusinessHero } from "./WhatsAppBusinessHero";
-import { WhatsAppInboxSection } from "./WhatsAppInboxSection";
+import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
 import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
@@ -19,7 +19,7 @@ export async function WhatsAppBusinessPage() {
   return (
     <div className="wa-page-atmosphere wa-biz-page">
       <WhatsAppBusinessHero />
-      <WhatsAppInboxSection namespace="PlatformWhatsAppBusiness" />
+      <InboxSection namespace="PlatformWhatsAppBusiness" />
       <ConnectSection />
       <ChatflowSection namespace="PlatformWhatsAppBusiness" />
       <CampaignsSection />

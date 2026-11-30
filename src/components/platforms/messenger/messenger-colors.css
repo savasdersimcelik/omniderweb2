@@ -72,6 +72,7 @@ body:has(.ms-page) {
   --aa-secondary: var(--an-secondary);
   --aa-deep: var(--an-deep);
   --try-primary: var(--an-primary);
+  --inbox-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);
   --try-deep: var(--an-deep);
   --ar-primary: var(--an-primary);
@@ -101,13 +102,13 @@ body:has(.ms-page) {
 
 .ms-page :is(
   .heading-section,
-  .ms-inbox .home-hero__title,
+  .ms-inbox .inbox-section__title,
   .user-trust__rating strong
 ) {
   color: var(--color-ink);
 }
 
-.ms-page :is(.heading-section, .ms-inbox .home-hero__title) {
+.ms-page :is(.heading-section, .ms-inbox .inbox-section__title) {
   font-size: var(--ms-section-title-size);
   font-weight: 650;
   letter-spacing: -0.03em;
@@ -115,14 +116,14 @@ body:has(.ms-page) {
 }
 
 @media (min-width: 40rem) {
-  .ms-page .ms-inbox .home-hero__title {
+  .ms-page .ms-inbox .inbox-section__title {
     font-size: var(--ms-section-title-size);
     line-height: var(--ms-section-title-leading);
   }
 }
 
 @media (max-width: 39.99rem) {
-  .ms-page .ms-inbox .home-hero__title {
+  .ms-page .ms-inbox .inbox-section__title {
     font-size: clamp(1.45rem, 5.2vw, 1.7rem);
     line-height: 1.18;
   }
@@ -130,7 +131,7 @@ body:has(.ms-page) {
 
 .ms-page :is(
   .text-body,
-  .ms-inbox .home-hero__desc,
+  .ms-inbox .inbox-section__desc,
   .user-trust__stars span,
   .user-trust__rating p
 ) {
@@ -357,8 +358,7 @@ body:has(.ms-page) {
   color: var(--ms-primary);
 }
 
-.ms-page .ms-inbox .hero-chat__desktop,
-.ms-page .ms-inbox .wa-hero-chat__desktop {
+.ms-page .ms-inbox .inbox-chat__browser {
   border-color: var(--color-line);
   box-shadow: 0 28px 60px -28px color-mix(in srgb, var(--ms-deep) 38%, transparent);
 }

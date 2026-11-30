@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/graphify-out/
 
 # local design / product docs (not versioned)
 /docs

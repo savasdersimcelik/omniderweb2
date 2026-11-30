@@ -8717,6 +8717,84 @@
           "priorityHigh": "Yüksek"
         }
       }
+    },
+    "inbox": {
+      "titleLine1": "Her posta kutusu,",
+      "titleLine2": "tek gelen kutusu",
+      "description": "IMAP ve SMTP mailleri Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
+      "demo": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "Mail gelen kutusu",
+        "searchPlaceholder": "Mail ara",
+        "backLabel": "Tüm mailler",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Lina · Destek",
+        "toLabel": "Kime",
+        "draftLabel": "AI taslağı",
+        "replyCta": "Yanıtı gönder",
+        "assignCta": "Bana ata",
+        "messages": [
+          {
+            "id": "demo",
+            "from": "Ayşe Kaya",
+            "email": "ayse@clinic.com",
+            "subject": "Ürün demosu planlayabilir miyiz?",
+            "preview": "Klinik ekibimiz için Omnider’ı değerlendiriyoruz…",
+            "time": "10:24",
+            "unread": true,
+            "body": [
+              "Merhaba,",
+              "Klinik ekibimiz için Omnider’ı değerlendiriyoruz. Gelecek hafta kısa bir demo ayarlayabilir miyiz?",
+              "Sevgiler,\nAyşe"
+            ],
+            "aiDraft": "Merhaba Ayşe — memnuniyetle. Salı veya Çarşamba öğleden sonra uygun. Hangisi size uyar?"
+          },
+          {
+            "id": "invoice",
+            "from": "Vendor Billing",
+            "email": "billing@vendor.com",
+            "subject": "INV-2041 faturası hazır",
+            "preview": "Nisan hizmetleri için tutar ve ödeme detayları…",
+            "time": "09:12",
+            "unread": true,
+            "body": [
+              "Merhaba,",
+              "Nisan hizmetleri için INV-2041 faturası ektedir. Ödeme 14 gün içindedir.",
+              "Teşekkürler,\nMuhasebe"
+            ],
+            "aiDraft": "Teşekkürler — INV-2041 kaydedildi. Finans incelemesi bitince ödemeyi teyit ederiz."
+          },
+          {
+            "id": "ship",
+            "from": "Store Shipping",
+            "email": "shipping@store.com",
+            "subject": "#4829 siparişiniz kargoya verildi",
+            "preview": "Takip linki ve tahmini teslimat…",
+            "time": "Dün",
+            "unread": false,
+            "body": [
+              "İyi haber — #4829 siparişi yola çıktı.",
+              "Takip: TRK-88291 · Tahmini teslimat Cuma.",
+              "Store Shipping"
+            ],
+            "aiDraft": "Teşekkürler. Müşteriyi bilgilendirip kaydı kargoya verildi olarak işaretleyeceğiz."
+          },
+          {
+            "id": "code",
+            "from": "Secure App",
+            "email": "noreply@secure.app",
+            "subject": "Tek kullanımlık kodunuz: 482191",
+            "preview": "Girişi doğrulamak için bu kodu kullanın. 10 dakika geçerli…",
+            "time": "Pzt",
+            "unread": false,
+            "body": [
+              "Tek kullanımlık kodunuz: 482191.",
+              "10 dakika içinde geçerliliğini yitirir. Siz talep etmediyseniz bu maili yok sayabilirsiniz."
+            ],
+            "aiDraft": "Bu otomatik bir doğrulama maili — müşteri sormadıkça yanıt gerekmez."
+          }
+        ]
+      }
     }
   },
   "PlatformGmail": {
@@ -9287,6 +9365,84 @@
           "priorityHigh": "Yüksek"
         }
       }
+    },
+    "inbox": {
+      "titleLine1": "Gmail yazışmaları,",
+      "titleLine2": "tek gelen kutusu",
+      "description": "Gmail konuşmaları Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
+      "demo": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "Gmail gelen kutusu",
+        "searchPlaceholder": "Mail ara",
+        "backLabel": "Tüm mailler",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Lina · Destek",
+        "toLabel": "Kime",
+        "draftLabel": "AI taslağı",
+        "replyCta": "Yanıtı gönder",
+        "assignCta": "Bana ata",
+        "messages": [
+          {
+            "id": "demo",
+            "from": "Ayşe Kaya",
+            "email": "ayse@clinic.com",
+            "subject": "Ürün demosu planlayabilir miyiz?",
+            "preview": "Klinik ekibimiz için Omnider’ı değerlendiriyoruz…",
+            "time": "10:24",
+            "unread": true,
+            "body": [
+              "Merhaba,",
+              "Klinik ekibimiz için Omnider’ı değerlendiriyoruz. Gelecek hafta kısa bir demo ayarlayabilir miyiz?",
+              "Sevgiler,\nAyşe"
+            ],
+            "aiDraft": "Merhaba Ayşe — memnuniyetle. Salı veya Çarşamba öğleden sonra uygun. Hangisi size uyar?"
+          },
+          {
+            "id": "invoice",
+            "from": "Vendor Billing",
+            "email": "billing@vendor.com",
+            "subject": "INV-2041 faturası hazır",
+            "preview": "Nisan hizmetleri için tutar ve ödeme detayları…",
+            "time": "09:12",
+            "unread": true,
+            "body": [
+              "Merhaba,",
+              "Nisan hizmetleri için INV-2041 faturası ektedir. Ödeme 14 gün içindedir.",
+              "Teşekkürler,\nMuhasebe"
+            ],
+            "aiDraft": "Teşekkürler — INV-2041 kaydedildi. Finans incelemesi bitince ödemeyi teyit ederiz."
+          },
+          {
+            "id": "ship",
+            "from": "Store Shipping",
+            "email": "shipping@store.com",
+            "subject": "#4829 siparişiniz kargoya verildi",
+            "preview": "Takip linki ve tahmini teslimat…",
+            "time": "Dün",
+            "unread": false,
+            "body": [
+              "İyi haber — #4829 siparişi yola çıktı.",
+              "Takip: TRK-88291 · Tahmini teslimat Cuma.",
+              "Store Shipping"
+            ],
+            "aiDraft": "Teşekkürler. Müşteriyi bilgilendirip kaydı kargoya verildi olarak işaretleyeceğiz."
+          },
+          {
+            "id": "code",
+            "from": "Secure App",
+            "email": "noreply@secure.app",
+            "subject": "Tek kullanımlık kodunuz: 482191",
+            "preview": "Girişi doğrulamak için bu kodu kullanın. 10 dakika geçerli…",
+            "time": "Pzt",
+            "unread": false,
+            "body": [
+              "Tek kullanımlık kodunuz: 482191.",
+              "10 dakika içinde geçerliliğini yitirir. Siz talep etmediyseniz bu maili yok sayabilirsiniz."
+            ],
+            "aiDraft": "Bu otomatik bir doğrulama maili — müşteri sormadıkça yanıt gerekmez."
+          }
+        ]
+      }
     }
   },
   "PlatformOutlook": {
@@ -9856,6 +10012,84 @@
           "priorityMedium": "Orta",
           "priorityHigh": "Yüksek"
         }
+      }
+    },
+    "inbox": {
+      "titleLine1": "Outlook mailleri,",
+      "titleLine2": "tek gelen kutusu",
+      "description": "Outlook mesajları Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
+      "demo": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "Outlook gelen kutusu",
+        "searchPlaceholder": "Mail ara",
+        "backLabel": "Tüm mailler",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Lina · Destek",
+        "toLabel": "Kime",
+        "draftLabel": "AI taslağı",
+        "replyCta": "Yanıtı gönder",
+        "assignCta": "Bana ata",
+        "messages": [
+          {
+            "id": "demo",
+            "from": "Ayşe Kaya",
+            "email": "ayse@clinic.com",
+            "subject": "Ürün demosu planlayabilir miyiz?",
+            "preview": "Klinik ekibimiz için Omnider’ı değerlendiriyoruz…",
+            "time": "10:24",
+            "unread": true,
+            "body": [
+              "Merhaba,",
+              "Klinik ekibimiz için Omnider’ı değerlendiriyoruz. Gelecek hafta kısa bir demo ayarlayabilir miyiz?",
+              "Sevgiler,\nAyşe"
+            ],
+            "aiDraft": "Merhaba Ayşe — memnuniyetle. Salı veya Çarşamba öğleden sonra uygun. Hangisi size uyar?"
+          },
+          {
+            "id": "invoice",
+            "from": "Vendor Billing",
+            "email": "billing@vendor.com",
+            "subject": "INV-2041 faturası hazır",
+            "preview": "Nisan hizmetleri için tutar ve ödeme detayları…",
+            "time": "09:12",
+            "unread": true,
+            "body": [
+              "Merhaba,",
+              "Nisan hizmetleri için INV-2041 faturası ektedir. Ödeme 14 gün içindedir.",
+              "Teşekkürler,\nMuhasebe"
+            ],
+            "aiDraft": "Teşekkürler — INV-2041 kaydedildi. Finans incelemesi bitince ödemeyi teyit ederiz."
+          },
+          {
+            "id": "ship",
+            "from": "Store Shipping",
+            "email": "shipping@store.com",
+            "subject": "#4829 siparişiniz kargoya verildi",
+            "preview": "Takip linki ve tahmini teslimat…",
+            "time": "Dün",
+            "unread": false,
+            "body": [
+              "İyi haber — #4829 siparişi yola çıktı.",
+              "Takip: TRK-88291 · Tahmini teslimat Cuma.",
+              "Store Shipping"
+            ],
+            "aiDraft": "Teşekkürler. Müşteriyi bilgilendirip kaydı kargoya verildi olarak işaretleyeceğiz."
+          },
+          {
+            "id": "code",
+            "from": "Secure App",
+            "email": "noreply@secure.app",
+            "subject": "Tek kullanımlık kodunuz: 482191",
+            "preview": "Girişi doğrulamak için bu kodu kullanın. 10 dakika geçerli…",
+            "time": "Pzt",
+            "unread": false,
+            "body": [
+              "Tek kullanımlık kodunuz: 482191.",
+              "10 dakika içinde geçerliliğini yitirir. Siz talep etmediyseniz bu maili yok sayabilirsiniz."
+            ],
+            "aiDraft": "Bu otomatik bir doğrulama maili — müşteri sormadıkça yanıt gerekmez."
+          }
+        ]
       }
     }
   },
@@ -10710,6 +10944,141 @@
           "priorityMedium": "Orta",
           "priorityHigh": "Yüksek"
         }
+      }
+    },
+    "inbox": {
+      "titleLine1": "SMS mesajları,",
+      "titleLine2": "tek gelen kutusu",
+      "description": "Gelen SMS’ler Omnider gelen kutusuna düşer. İlk yanıtı AI gönderir, kritik yerde ekibiniz devralır.",
+      "cta": "Sizi arayalım",
+      "chat": {
+        "browserUrl": "app.omnider.com/inbox",
+        "inboxTitle": "SMS gelen kutusu",
+        "aiLabel": "Omnider AI",
+        "agentLabel": "Ayşe · Satış",
+        "customerName": "Ayşe Yılmaz",
+        "deptName": "Satış",
+        "transferLabel": "Satışa aktarıldı",
+        "typingLabel": "Yanıt yazılıyor",
+        "inStockLabel": "Stokta",
+        "outOfStockLabel": "Tükendi",
+        "viewProductLabel": "Ürünü görüntüle",
+        "carouselHint": "{count} ürün · kaydırarak inceleyin",
+        "products": [
+          {
+            "id": "aura",
+            "name": "Sarı kulaklık",
+            "price": "1.249 ₺",
+            "listPrice": "1.599 ₺",
+            "sku": "AUR-42",
+            "inStock": true,
+            "image": "/images/hero/products/aura.jpg",
+            "description": "Aktif gürültü engelleme, 36 saat pil ve hızlı şarj.",
+            "features": [
+              {
+                "key": "Renk",
+                "value": "Sarı"
+              },
+              {
+                "key": "Bağlantı",
+                "value": "Bluetooth 5.3"
+              },
+              {
+                "key": "Garanti",
+                "value": "2 yıl"
+              }
+            ]
+          },
+          {
+            "id": "pulse",
+            "name": "Pulse Akıllı Saat",
+            "price": "2.450 ₺",
+            "sku": "PLS-11",
+            "inStock": true,
+            "image": "/images/hero/products/pulse.jpg",
+            "description": "Kalp ritmi, uyku ve GPS takip."
+          },
+          {
+            "id": "nova",
+            "name": "Nova Mini Hoparlör",
+            "price": "890 ₺",
+            "sku": "NVA-08",
+            "inStock": false,
+            "image": "/images/hero/products/nova.jpg",
+            "description": "Su geçirmez, 12 saat çalma süresi."
+          }
+        ],
+        "sidebar": [
+          {
+            "name": "Ayşe Yılmaz",
+            "preview": "Fiyatı yazar mısınız?",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Can Demir",
+            "preview": "Randevu istiyorum",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Elif Kara",
+            "preview": "Grup: Siparişler",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Zeynep Akar",
+            "preview": "Stok var mı?",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Mert Kaya",
+            "preview": "Bot menüsü",
+            "platform": "sms",
+            "channel": "SMS"
+          },
+          {
+            "name": "Selin Arı",
+            "preview": "Sipariş #4821",
+            "platform": "sms",
+            "channel": "SMS"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "customer",
+            "text": "Merhaba, sarı kulaklık stokta mı?"
+          },
+          {
+            "kind": "product_list",
+            "text": "Evet, öne çıkanlar burada:",
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
+          },
+          {
+            "kind": "customer",
+            "text": "Sarı kulaklığın detayına bakar mısın?"
+          },
+          {
+            "kind": "product_detail",
+            "text": "Sarı kulaklığın detayları:",
+            "productId": "aura"
+          },
+          {
+            "kind": "buttons",
+            "text": "Nasıl devam edelim?",
+            "buttons": [
+              "Telegram’dan al",
+              "Başka renk",
+              "Fiyat sor"
+            ]
+          }
+        ]
       }
     }
   }

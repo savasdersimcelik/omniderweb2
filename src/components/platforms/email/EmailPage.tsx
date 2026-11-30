@@ -4,6 +4,7 @@ import { AnalyticsSection } from "@/components/platforms/shared/analytics/Analyt
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { EmailHero } from "./EmailHero";
+import { EmailInboxSection } from "@/components/platforms/shared/email-inbox/EmailInboxSection";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
 import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
@@ -14,6 +15,7 @@ export async function EmailPage() {
   return (
     <div className="em-page-atmosphere em-page">
       <EmailHero />
+      <EmailInboxSection namespace="PlatformEmail" />
       <ConnectSection />
       <ChatflowSection namespace="PlatformEmail" />
       <EmailFolderRoutingSection namespace="PlatformEmail" />

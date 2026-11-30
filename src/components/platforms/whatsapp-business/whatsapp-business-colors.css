@@ -68,6 +68,7 @@ body:has(.wa-biz-page) {
   --aa-secondary: var(--an-secondary);
   --aa-deep: var(--an-deep);
   --try-primary: var(--an-primary);
+  --inbox-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);
   --try-deep: var(--an-deep);
   --ar-primary: var(--an-primary);
@@ -88,7 +89,7 @@ body:has(.wa-biz-page) {
 
 .wa-biz-page :is(
   .heading-section,
-  .wa-inbox .home-hero__title,
+  .wa-inbox .inbox-section__title,
   .meta-tech-provider,
   .user-trust__rating strong
 ) {
@@ -97,7 +98,7 @@ body:has(.wa-biz-page) {
 
 .wa-biz-page :is(
   .text-body,
-  .wa-inbox .home-hero__desc,
+  .wa-inbox .inbox-section__desc,
   .meta-tech-provider strong + span,
   .user-trust__stars span,
   .user-trust__rating p
@@ -161,28 +162,15 @@ body:has(.wa-biz-page) {
   background: var(--wa-deep);
 }
 
-.wa-biz-page .wa-inbox .wa-hero-chat__desktop {
+.wa-biz-page .wa-inbox .inbox-chat__browser {
   border-color: var(--color-line);
   box-shadow: 0 28px 60px -28px color-mix(in srgb, var(--wa-deep) 38%, transparent);
 }
 
-.wa-biz-page :is(
-  .wa-browser-side__search,
-  .wa-browser-main__composer-field,
-  .wa-hero-chat__desktop .hero-chat__url
-) {
+.wa-biz-page .wa-inbox .inbox-chat__url {
   border-color: var(--color-line-subtle);
   background: var(--color-surface-muted);
   color: var(--color-ink-muted);
-}
-
-.wa-biz-page .wa-browser-side__item.is-active {
-  background: var(--color-surface-subtle) !important;
-}
-
-.wa-biz-page :is(.wa-browser-side__avatar, .wa-hero-chat .wa-desk__unread) {
-  background: var(--color-surface-subtle);
-  color: var(--wa-deep);
 }
 
 .wa-biz-page :is(

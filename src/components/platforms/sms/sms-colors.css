@@ -37,6 +37,7 @@ body:has(.sms-page) {
   --aa-secondary: var(--an-secondary);
   --aa-deep: var(--an-deep);
   --try-primary: var(--an-primary);
+  --inbox-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);
   --try-deep: var(--an-deep);
   --ar-primary: var(--an-primary);
@@ -77,11 +78,15 @@ body:has(.sms-page) {
   color: var(--sms-primary);
 }
 
-.sms-page :is(.heading-section, .meta-tech-provider) {
+.sms-page :is(
+  .heading-section,
+  .meta-tech-provider,
+  .sms-inbox .inbox-section__title
+) {
   color: var(--color-ink);
 }
 
-.sms-page .text-body {
+.sms-page :is(.text-body, .sms-inbox .inbox-section__desc) {
   color: var(--color-ink-muted);
 }
 

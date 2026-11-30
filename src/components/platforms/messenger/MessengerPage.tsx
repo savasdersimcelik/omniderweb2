@@ -2,7 +2,7 @@ import "./messenger-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
-import { InboxSection } from "./InboxSection";
+import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { MessengerHero } from "./MessengerHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
@@ -16,7 +16,7 @@ export async function MessengerPage() {
   return (
     <div className="ms-page-atmosphere ms-page">
       <MessengerHero />
-      <InboxSection />
+      <InboxSection namespace="PlatformMessenger" />
       <ChatflowSection namespace="PlatformMessenger" />
       <AdReferralSection namespace="PlatformMessenger" />
       <CommentsSection namespace="PlatformMessenger" />

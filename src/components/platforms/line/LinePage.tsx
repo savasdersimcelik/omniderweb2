@@ -3,7 +3,7 @@ import "./line-colors.css";
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
-import { InboxSection } from "./InboxSection";
+import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { LineHero } from "./LineHero";
 import { LocationSection } from "./LocationSection";
@@ -15,7 +15,7 @@ export async function LinePage() {
   return (
     <div className="ln-page-atmosphere ln-page">
       <LineHero />
-      <InboxSection />
+      <InboxSection namespace="PlatformLine" />
       <ConnectSection />
       <ChatflowSection namespace="PlatformLine" />
       <InteractiveSection />

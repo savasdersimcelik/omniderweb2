@@ -61,6 +61,7 @@ body:has(.wc-page) {
   --aa-secondary: var(--an-secondary);
   --aa-deep: var(--an-deep);
   --try-primary: var(--an-primary);
+  --inbox-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);
   --try-deep: var(--an-deep);
   --ar-primary: var(--an-primary);
@@ -117,7 +118,7 @@ body:has(.wc-page) {
 
 .wc-page :is(
   .heading-section,
-  .wc-inbox .home-hero__title,
+  .wc-inbox .inbox-section__title,
   .user-trust__rating strong
 ) {
   color: var(--color-ink);
@@ -125,7 +126,7 @@ body:has(.wc-page) {
 
 .wc-page :is(
   .heading-section,
-  .wc-inbox .home-hero__title,
+  .wc-inbox .inbox-section__title,
   .wc-feature-copy .heading-section,
   .wc-widget-demo__copy .heading-section,
   .wc-source__copy .heading-section
@@ -142,14 +143,14 @@ body:has(.wc-page) {
 }
 
 @media (min-width: 40rem) {
-  .wc-page .wc-inbox .home-hero__title {
+  .wc-page .wc-inbox .inbox-section__title {
     font-size: var(--wc-section-title-size);
     line-height: var(--wc-section-title-leading);
   }
 }
 
 @media (max-width: 39.99rem) {
-  .wc-page .wc-inbox .home-hero__title {
+  .wc-page .wc-inbox .inbox-section__title {
     font-size: clamp(1.45rem, 5.2vw, 1.7rem);
     line-height: 1.18;
   }
@@ -157,7 +158,7 @@ body:has(.wc-page) {
 
 .wc-page :is(
   .text-body,
-  .wc-inbox .home-hero__desc,
+  .wc-inbox .inbox-section__desc,
   .user-trust__stars span,
   .user-trust__rating p
 ) {
@@ -497,9 +498,7 @@ body:has(.wc-page) .closing-cta__title-accent {
   border-bottom: 1px solid color-mix(in srgb, var(--wc-hero) 14%, transparent);
 }
 
-.wc-page .wc-inbox .hero-chat__browser,
-.wc-page .wc-inbox .hero-chat__desktop,
-.wc-page .wc-inbox .wa-hero-chat__desktop {
+.wc-page .wc-inbox .inbox-chat__browser {
   border-color: var(--color-line);
   box-shadow: 0 28px 60px -28px color-mix(in srgb, var(--wc-deep) 38%, transparent);
 }

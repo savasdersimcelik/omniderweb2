@@ -2,7 +2,7 @@ import "./webchat-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
-import { InboxSection } from "./InboxSection";
+import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
 import { InstallSection } from "./InstallSection";
 import { WidgetDemoSection } from "./WidgetDemoSection";
@@ -15,7 +15,7 @@ export async function WebchatPage() {
   return (
     <div className="wc-page-atmosphere wc-page">
       <WebchatHero />
-      <InboxSection />
+      <InboxSection namespace="PlatformWebchat" />
       <WidgetDemoSection />
       <AdReferralSection namespace="PlatformWebchat" />
       <InstallSection />
