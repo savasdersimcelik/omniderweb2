@@ -5691,193 +5691,6 @@
         ]
       }
     },
-    "modes": {
-      "eyebrow": "İki yol, tek gelen kutusu",
-      "title": "Telegram’ı iki yoldan bağlayın: Bot mu, kişisel hesap mı?",
-      "subtitle": "İkisi de aynı ortak gelen kutusuna düşer. Fark, ne yapmak istediğinizde.",
-      "tabsLabel": "Telegram bağlantı türü",
-      "yesLabel": "Var",
-      "demoNote": "Görseldeki içerikler örnektir.",
-      "tabs": {
-        "bot": "Telegram Bot",
-        "personal": "Telegram Personal",
-        "compare": "Yan yana karşılaştır",
-        "botShort": "Bot",
-        "personalShort": "Kişisel",
-        "compareShort": "Karşılaştır"
-      },
-      "bot": {
-        "connectLabel": "3 adımda bağlantı",
-        "connectSteps": [
-          "BotFather’da botu oluşturun, token’ı kopyalayın.",
-          "Omnider’e yapıştırın; bot adı ve grup izinleri gelir.",
-          "Webhook otomatik kurulur, mesajlar anında gelir."
-        ],
-        "features": [
-          "Butonlu menüler, anket ve medya albümü",
-          "Gruplarda çalışır, yazıyor göstergesi"
-        ],
-        "bestLabel": "En uygun",
-        "bestFor": "Menü botu, kampanya ve duyurular",
-        "scene": {
-          "name": "Omnider Bot",
-          "online": "çevrimiçi",
-          "greeting": "Size nasıl yardımcı olalım?",
-          "typing": "yazıyor…",
-          "poll": "Hangi gün uygun?",
-          "options": [
-            "Salı",
-            "Perşembe"
-          ],
-          "share": "Numaramı paylaş",
-          "keys": [
-            "Fiyat",
-            "Stok",
-            "Randevu"
-          ]
-        }
-      },
-      "personal": {
-        "connectLabel": "3 adımda bağlantı",
-        "connectSteps": [
-          "QR’ı Telegram ile taratın veya 15 dk’lık linki açın.",
-          "Rehberiniz ve gruplarınız içeri aktarılır.",
-          "Her sohbetten son 50 mesaj kredi harcamadan gelir."
-        ],
-        "features": [
-          "Kendi hesabınız; kişi, grup ve geçmiş senkronu",
-          "Telefondan yazılanlar da panelde"
-        ],
-        "bestLabel": "En uygun",
-        "bestFor": "Zaten konuştuğunuz müşteriler, birebir satış",
-        "note": "Kişisel hesaptan toplu mesaj göndermek hesabınızı etkileyebilir. Kampanyalar için bot veya WhatsApp Business önerilir.",
-        "scene": {
-          "status": "bağlı",
-          "inbox": "Ortak gelen kutusu",
-          "progress": "Geçmiş aktarılıyor… 50 mesaj/sohbet",
-          "echo": "Telefondan yazdınız → panelde de görünüyor",
-          "rows": [
-            {
-              "name": "Ayşe Kaya",
-              "meta": "Kişi"
-            },
-            {
-              "name": "Siparişler",
-              "meta": "Grup"
-            },
-            {
-              "name": "Deniz Arslan",
-              "meta": "Kişi"
-            },
-            {
-              "name": "Destek",
-              "meta": "Grup"
-            }
-          ]
-        }
-      },
-      "compareRows": [
-        {
-          "label": "Bağlantı",
-          "bot": {
-            "text": "BotFather token"
-          },
-          "personal": {
-            "text": "QR veya giriş bağlantısı"
-          }
-        },
-        {
-          "label": "Butonlu menü ve anket",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "dash"
-          }
-        },
-        {
-          "label": "10 medyalık albüm",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "dash"
-          }
-        },
-        {
-          "label": "Gruplar",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        },
-        {
-          "label": "Rehber senkronu",
-          "bot": {
-            "mark": "dash"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        },
-        {
-          "label": "Geçmiş mesaj aktarımı",
-          "bot": {
-            "mark": "dash"
-          },
-          "personal": {
-            "mark": "yes",
-            "note": "sohbet başına 50"
-          }
-        },
-        {
-          "label": "Telefondan yazılanlar panelde",
-          "bot": {
-            "mark": "dash"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        },
-        {
-          "label": "Kampanya/toplu gönderim",
-          "bot": {
-            "text": "Uyarısız"
-          },
-          "personal": {
-            "text": "Dikkatli kullanın"
-          }
-        },
-        {
-          "label": "Ortak gelen kutusu, AI, chatbot",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        }
-      ],
-      "pick": {
-        "title": "Hangisini seçeyim?",
-        "bot": {
-          "title": "Menü, anket, kampanya istiyorum",
-          "result": "Bot",
-          "href": "#interactive"
-        },
-        "personal": {
-          "title": "Müşterilerim zaten kişisel hesabıma yazıyor",
-          "result": "Personal",
-          "href": "#connect"
-        },
-        "both": {
-          "title": "İkisi birden",
-          "body": "İkisini de bağlayın, aynı gelen kutusunda toplanır."
-        }
-      }
-    },
     "interactive": {
       "eyebrow": "Telegram Bot etkileşimi",
       "title": "Telegram sohbetinde katalog, menü ve anket",
@@ -11863,6 +11676,317 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "eyebrow": "15 SMS Sağlayıcısı Hazır",
+      "title": "Türkiye ve dünya genelindeki SMS firmanızı bağlayın",
+      "subtitle": "Mevcut SMS operatörünüzden API anahtarınızı alıp Omnider’a girin; onaylı başlığınız, krediniz ve gönderim akışınız tek panelde çalışsın.",
+      "filterLabel": "Sağlayıcı bölgesi",
+      "selectHint": "Bağlantı detayını görmek için bir sağlayıcı seçin",
+      "gridLabel": "Desteklenen SMS sağlayıcıları",
+      "inspectorLabel": "Seçili SMS sağlayıcısı detayları",
+      "readyBadge": "Entegrasyon hazır",
+      "capabilitiesLabel": "Otomatik desteklenen yetenekler",
+      "filters": {
+        "all": "Tümü (15)",
+        "turkey": "Türkiye (6)",
+        "global": "Global (9)"
+      },
+      "regions": {
+        "turkey": "Türkiye Operatörü",
+        "global": "Global Sağlayıcı"
+      },
+      "fields": {
+        "authLabel": "Bağlantı bilgisi",
+        "senderLabel": "Gönderici kimliği",
+        "webhookLabel": "Teslimat & Webhook"
+      },
+      "caps": {
+        "balanceOn": "Canlı bakiye",
+        "balanceOff": "Hesap kotası",
+        "headersOn": "Onaylı başlık çekimi",
+        "headersOff": "Özel başlık",
+        "dlrOn": "DLR iletim raporu",
+        "dlrOff": "Gönderim kaydı",
+        "twoWayOn": "İki yönlü gelen SMS",
+        "twoWayOff": "Tek yönlü gönderim"
+      },
+      "items": {
+        "netgsm": {
+          "auth": "Kullanıcı Adı + Şifre (App Key)",
+          "sender": "Onaylı Başlık (msgheader)",
+          "webhook": "Token doğrulamalı DLR & durum raporu",
+          "note": "Onaylı Netgsm başlıklarınız ve güncel bakiyeniz otomatik çekilir; TR Türkçe karakter ve İYS filtre seçenekleriyle gönderim yapılır."
+        },
+        "iletimerkezi": {
+          "auth": "API Key + API Hash",
+          "sender": "Onaylı Başlık (sender)",
+          "webhook": "Webhook token + DLR iletim takibi",
+          "note": "İleti Merkezi hesabınızdaki tüm onaylı başlıklar ve TL/SMS krediniz bağlandığı anda Omnider’da görünür."
+        },
+        "verimor": {
+          "auth": "Kullanıcı Adı + Şifre",
+          "sender": "Kaynak Başlık (source_addr)",
+          "webhook": "OİM Push URL + token doğrulaması",
+          "note": "Verimor üzerinden onaylı başlıklarınızı seçip kampanya, bildirim ve doğrulama SMS’lerini doğrudan yönetebilirsiniz."
+        },
+        "vatansms": {
+          "auth": "API ID + API Key",
+          "sender": "Tanımlı Sender Başlığı",
+          "webhook": "Rapor sorgulama (/report/single) + token",
+          "note": "VatanSMS API bilgilerinizle bağlanıp tekli veya toplu SMS gönderimlerinin teslimat durumunu anlık izleyebilirsiniz."
+        },
+        "mobildev": {
+          "auth": "Kullanıcı Adı + Şifre / API Bilgisi",
+          "sender": "Onaylı Originator Başlığı",
+          "webhook": "DLR durum raporu + webhook token",
+          "note": "Mobildev kurumsal SMS altyapınızı Omnider otomasyonlarına ve müşteri kartlarına bağlayın."
+        },
+        "postacell": {
+          "auth": "Basic Kullanıcı Adı + Şifre",
+          "sender": "Onaylı Gönderici Başlığı",
+          "webhook": "DLR durum takibi + token doğrulama",
+          "note": "PostaCell hesabınızı dakikalar içinde ekleyip bilgilendirme ve kampanya mesajlarınızı otomatikleştirin."
+        },
+        "twilio": {
+          "auth": "Account SID + Auth Token / API Key",
+          "sender": "From Numarası veya Messaging Service SID",
+          "webhook": "X-Twilio-Signature ile StatusCallback & Gelen SMS",
+          "note": "Global numaralarınızla hem tek seferlik bildirim atın hem müşterilerden gelen SMS yanıtlarını ortak kutuda karşılayın."
+        },
+        "infobip": {
+          "auth": "API Key + Hesaba Özel Base URL",
+          "sender": "Alfanümerik Sender veya Numara",
+          "webhook": "DLR iletim raporu + Gelen SMS webhook",
+          "note": "Infobip SMS API v3 ile çok ülkeli teslimatlar ve iki yönlü müşteri sohbetleri tek yerden yönetilir."
+        },
+        "vonage": {
+          "auth": "API Key + API Secret",
+          "sender": "Onaylı Sender ID veya Sanal Numara",
+          "webhook": "Signature Secret doğrulamalı DLR & Gelen SMS",
+          "note": "Vonage hesabınızla uluslararası müşterilere yüksek hızda SMS gönderin ve yanıtları panele düşürün."
+        },
+        "bird": {
+          "auth": "Bird Workspace API Key + Channel ID",
+          "sender": "Kayıtlı Numara / Sender ID",
+          "webhook": "İmzalı webhook ile DLR & Gelen SMS",
+          "note": "MessageBird / Bird SMS API’si ile global bildirim ve iki yönlü destek akışlarını otomatikleştirin."
+        },
+        "plivo": {
+          "auth": "Auth ID + Auth Token",
+          "sender": "Src Numarası veya Powerpack UUID",
+          "webhook": "V3 imza doğrulamalı DLR & Gelen SMS",
+          "note": "Plivo Powerpack veya numara havuzunuzla yüksek hacimli global SMS gönderimlerini yönetin."
+        },
+        "sinch": {
+          "auth": "Bearer API Token + Bölge Seçimi",
+          "sender": "Onaylı Sender / Numara",
+          "webhook": "Bölge allowlist + Token’lı DLR & Gelen SMS",
+          "note": "Sinch bölgesel endpoint’leriyle Avrupa ve ABD trafiğinde düşük gecikmeli SMS teslimatı sağlayın."
+        },
+        "telnyx": {
+          "auth": "Bearer API Key",
+          "sender": "From Numarası / Messaging Profile ID",
+          "webhook": "Ed25519 Public Key ile DLR & Gelen SMS",
+          "note": "Telnyx mesajlaşma profillerinizi bağlayıp kriptografik imzalı iki yönlü SMS akışı kurun."
+        },
+        "clicksend": {
+          "auth": "Username + API Key",
+          "sender": "Dedicated Numara veya Alpha Tag",
+          "webhook": "Token doğrulamalı DLR & Gelen SMS",
+          "note": "ClickSend bakiyenizi ve gönderici etiketlerinizi senkronlayıp küresel bildirimleri başlatın."
+        },
+        "smsala": {
+          "auth": "API Token",
+          "sender": "Onaylı Source Address (Sender ID)",
+          "webhook": "DLR polling + webhook token doğrulaması",
+          "note": "SMSala token’ınızı girerek uluslararası OTP ve işlem bildirimlerini Omnider üzerinden gönderin."
+        }
+      }
+    },
+    "connect": {
+      "eyebrow": "Kolay Bağlantı",
+      "title": "API bilgilerinizi girin, hemen gönderime geçin",
+      "subtitle": "İster Türkiye operatörünüzden aldığınız onaylı başlıkla bildirim gönderin, ister global iki yönlü numarayla müşterilerden yanıt alın.",
+      "toggleLabel": "SMS kullanım tipi",
+      "stepsLabel": "Kurulum adımları",
+      "modes": {
+        "header": {
+          "short": "Başlıklı SMS",
+          "title": "Onaylı Başlık (Türkiye)"
+        },
+        "twoWay": {
+          "short": "İki Yönlü SMS",
+          "title": "Global Numara & Sohbet"
+        }
+      },
+      "steps": {
+        "header": [
+          {
+            "title": "Sağlayıcı ve API bilgisini girin",
+            "body": "Netgsm, İleti Merkezi, Verimor veya diğer sağlayıcınızın API bilgilerini kaydedin."
+          },
+          {
+            "title": "Başlıklar ve bakiye çekilir",
+            "body": "Omnider onaylı başlık listenizi (SIRKETIM gibi) ve kalan kredinizi otomatik getirir."
+          },
+          {
+            "title": "Gönderim ve raporlama başlar",
+            "body": "Tek tık test mesajıyla doğrulayın; kampanya, OTP ve sipariş SMS’lerini yönetin."
+          }
+        ],
+        "twoWay": [
+          {
+            "title": "Global sağlayıcıyı bağlayın",
+            "body": "Twilio, Infobip, Vonage veya Telnyx API anahtarınızı ekleyin."
+          },
+          {
+            "title": "Numara ve webhook eşleşir",
+            "body": "Gönderici numaranız seçilir, gelen SMS ve teslimat bildirim URL’i tanımlanır."
+          },
+          {
+            "title": "Karşılıklı SMS sohbeti açılır",
+            "body": "Müşterinin SMS yanıtları doğrudan Omnider ortak gelen kutusuna düşer."
+          }
+        ]
+      },
+      "visual": {
+        "header": "Netgsm / İleti Merkezi",
+        "twoWay": "Twilio / Infobip",
+        "bridge": "API Key + Başlık",
+        "inbox": "Omnider SMS Motoru",
+        "message": {
+          "header": "SIRKETIM: #8492 nolu siparişiniz kargoya verildi.",
+          "twoWay": "Müşteri: Randevumu yarın 14:00’e alabilir miyiz?"
+        }
+      },
+      "compare": {
+        "label": "İki modun farkı",
+        "caption": {
+          "header": "Türkiye’de marka adınızla (alphanumeric başlık) yüksek güvenli bildirim, OTP ve kampanya SMS’i gönderimi için idealdir.",
+          "twoWay": "Yurt dışı numaraları üzerinden müşterilerle karşılıklı SMS sohbeti yürütmek isteyen ekipler için idealdir."
+        },
+        "rows": {
+          "auth": {
+            "label": "Bağlantı verisi",
+            "header": "API Key / Kullanıcı + Şifre",
+            "twoWay": "API Key / SID + Token"
+          },
+          "sender": {
+            "label": "Gönderici kimliği",
+            "header": "Onaylı Marka Başlığı",
+            "twoWay": "Sanal Numara / Profile SID"
+          },
+          "flow": {
+            "label": "Akış tipi",
+            "header": "Bildirim, OTP & Kampanya + DLR",
+            "twoWay": "Karşılıklı Sohbet + DLR"
+          }
+        }
+      },
+      "status": {
+        "header": "Onaylı Başlıklı Türkiye SMS modu seçildi",
+        "twoWay": "İki yönlü Global SMS modu seçildi"
+      }
+    },
+    "capabilities": {
+      "eyebrow": "Omnider SMS Yetenekleri",
+      "title": "Tek bir SMS panelinden çok daha fazlası",
+      "subtitle": "Sadece mesaj göndermekle kalmayın; onaylı başlıklarınızı, kalan kredinizi, canlı iletim raporlarınızı, Türkçe karakter ve İYS ayarlarınızı aynı ekranda kontrol edin.",
+      "consoleLabel": "Omnider SMS canlı yetenek önizlemesi",
+      "tabsLabel": "Yetenek görünümleri",
+      "features": {
+        "headers": {
+          "title": "Otomatik başlık & bakiye çekimi",
+          "body": "Bağlantı kurulduğunda sağlayıcıdaki onaylı başlıklarınız ve mevcut SMS krediniz otomatik senkronlanır."
+        },
+        "dlr": {
+          "title": "Canlı DLR iletim raporu",
+          "body": "Her SMS’in operatöre gidip gitmediğini ve alıcı telefonuna teslim edilip edilmediğini anlık takip edin."
+        },
+        "test": {
+          "title": "Tek tık Test SMS gönderimi",
+          "body": "Kampanya veya otomasyon açmadan önce kendi numaranıza test mesajı atıp başlık ve içeriği doğrulayın."
+        },
+        "compliance": {
+          "title": "Türkçe karakter & İYS uyumu",
+          "body": "TR karakter kodlaması ve İYS (Bireysel / Tacir) filtre parametreleriyle sürpriz kesintiler yaşamayın."
+        }
+      },
+      "tabs": {
+        "campaign": "Markalı Gönderim",
+        "dlr": "Teslimat (DLR)",
+        "compliance": "Türkçe & İYS"
+      },
+      "phone": {
+        "campaign": {
+          "sender": "MARKANIZ",
+          "meta": "Onaylı Başlık · 14.850 SMS Kredisi",
+          "body": "Merhaba Elif, #8492 numaralı siparişiniz kargoya teslim edildi. Kargo takip: omn.dr/k84",
+          "time": "14:22 · İletildi",
+          "pill": "Test SMS doğrulandı"
+        },
+        "dlr": {
+          "sender": "MARKANIZ",
+          "meta": "DLR Webhook · Netgsm / Twilio",
+          "body": "Doğrulama kodunuz: 482910. Güvenliğiniz için bu kodu kimseyle paylaşmayın.",
+          "time": "14:25 · 1.2 sn’de teslim",
+          "pill": "DELIVERED · DLR Onaylı"
+        },
+        "compliance": {
+          "sender": "MARKANIZ",
+          "meta": "Encoding: TR · İYS: Bireysel",
+          "body": "Şubat ayı özel bakım fırsatımız başladı! Randevu ve detaylar için: omn.dr/r21 İptal için RET yazın.",
+          "time": "104 / 155 karakter · 1 SMS",
+          "pill": "İYS & TR uyumlu"
+        }
+      },
+      "panels": {
+        "campaign": {
+          "kicker": "Kanal Özeti",
+          "title": "Başlık, Bakiye & Test Kontrolü",
+          "headerLabel": "Aktif başlık",
+          "headerValue": "MARKANIZ (Onaylı)",
+          "balanceLabel": "Güncel bakiye",
+          "balanceValue": "14.850 SMS · 1.420 ₺",
+          "testLabel": "Son test gönderimi",
+          "testValue": "+90 532 ••• 44 10 · Başarılı",
+          "note": "Onaylı başlıklarınız sağlayıcıdan çekildiği için yazım hatası nedeniyle reddedilme riski ortadan kalkar."
+        },
+        "dlr": {
+          "kicker": "Canlı Teslimat İzleme",
+          "title": "Adım Adım DLR Durumu",
+          "steps": {
+            "queued": {
+              "title": "Omnider kuyruğa aldı",
+              "body": "Kimlik ve başlık doğrulandı, sağlayıcıya iletildi.",
+              "time": "0.1 sn"
+            },
+            "sent": {
+              "title": "Operatöre teslim edildi",
+              "body": "Sağlayıcı mesajı GSM şebekesine aktardı.",
+              "time": "0.5 sn"
+            },
+            "delivered": {
+              "title": "Alıcı telefonuna ulaştı",
+              "body": "DLR webhook / polling ile teslim onaylandı.",
+              "time": "1.2 sn"
+            }
+          },
+          "note": "İletilemeyen numaralar raporlanır; başarısız gönderimlerde otomasyon veya alternatif kanal (WhatsApp/E-posta) tetikleyebilirsiniz."
+        },
+        "compliance": {
+          "kicker": "Akıllı Mesaj Kontrolü",
+          "title": "Türkçe Encoding & İYS Ayarı",
+          "encodingLabel": "Karakter kodlaması",
+          "encodingValue": "TR (Türkçe GSM) aktif",
+          "lengthLabel": "Mesaj boyutu",
+          "lengthValue": "104 karakter · 1 SMS birimi",
+          "iysLabel": "İYS filtresi",
+          "iysValue": "BIREYSEL (İzinli liste)",
+          "note": "Türkçe karakterlerin yanlış sayılması yüzünden tek mesajın 2-3 SMS olarak ücretlenmesini önler."
+        }
       }
     }
   }

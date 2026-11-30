@@ -5,7 +5,6 @@ import { ChatflowSection } from "@/components/platforms/shared/chatflow/Chatflow
 import { ConnectSection } from "./ConnectSection";
 import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
-import { ModesSection } from "./ModesSection";
 import { TelegramHero } from "./TelegramHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
@@ -18,7 +17,6 @@ export async function TelegramPage() {
       <InboxSection namespace="PlatformTelegram" />
       <ConnectSection />
       <ChatflowSection namespace="PlatformTelegram" />
-      <ModesSection />
       <InteractiveSection />
       <AiAutomationSection namespace="PlatformTelegram" />
       <AnalyticsSection namespace="PlatformTelegram" />

@@ -1,0 +1,367 @@
+.sms-cap {
+  --cap-accent: var(--sms-primary, #0d9488);
+  --cap-deep: var(--sms-deep, #115e59);
+  --cap-dark: var(--sms-dark-surface, #0a2422);
+  --cap-dark-raised: var(--sms-dark-raised, #123836);
+  --cap-dark-line: var(--sms-dark-line, #3a6b66);
+  --cap-light: var(--sms-light-accent, #5eead4);
+}
+
+.sms-cap__layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.sms-cap__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.sms-cap__features {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.sms-cap__feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  padding: 0.95rem 1rem;
+  box-shadow: 0 12px 28px -26px rgb(15 23 42 / 0.35);
+}
+
+.sms-cap__feature-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--cap-accent) 13%, white);
+  color: var(--cap-deep);
+}
+
+.sms-cap__feature h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sms-cap__feature p {
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.sms-cap__stage {
+  min-width: 0;
+}
+
+.sms-cap__console {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.35rem;
+  background: var(--color-surface);
+  box-shadow: 0 24px 54px -38px rgb(15 23 42 / 0.4);
+}
+
+.sms-cap__console-head {
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface-muted);
+}
+
+.sms-cap__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sms-cap__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0.45rem 0.85rem;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sms-cap__tab.is-on {
+  border-color: color-mix(in srgb, var(--cap-accent) 46%, transparent);
+  background: color-mix(in srgb, var(--cap-accent) 12%, white);
+  color: var(--cap-deep);
+}
+
+.sms-cap__split {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 20% 0%,
+      color-mix(in srgb, var(--cap-accent) 9%, transparent),
+      transparent 70%
+    ),
+    var(--color-surface);
+}
+
+.sms-cap__phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  border: 1px solid var(--cap-dark-line);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--cap-accent) 26%, transparent),
+      transparent 60%
+    ),
+    var(--cap-dark);
+  padding: 1rem 1rem 1.15rem;
+  color: #fff;
+  box-shadow: 0 20px 40px -28px rgb(15 23 42 / 0.65);
+}
+
+.sms-cap__phone-notch {
+  width: 3.4rem;
+  height: 0.28rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.sms-cap__phone-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--cap-dark-line);
+}
+
+.sms-cap__sender-avatar {
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--cap-accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.sms-cap__phone-top strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.sms-cap__phone-top small {
+  display: block;
+  color: var(--sms-dark-muted, #b4dfd8);
+  font-size: 0.7rem;
+}
+
+.sms-cap__bubble {
+  border: 1px solid var(--cap-dark-line);
+  border-radius: 1rem 1rem 1rem 0.35rem;
+  background: var(--cap-dark-raised);
+  padding: 0.85rem 0.95rem;
+  animation: sms-bubble-in 0.35s ease;
+}
+
+@keyframes sms-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sms-cap__bubble {
+    animation: none;
+  }
+}
+
+.sms-cap__bubble p {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  line-height: 1.52;
+}
+
+.sms-cap__bubble span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--sms-dark-muted, #b4dfd8);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+}
+
+.sms-cap__phone-pill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cap-light) 18%, transparent);
+  padding: 0.28rem 0.65rem;
+  color: var(--cap-light);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.sms-cap__panel {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.05rem;
+  background: var(--color-surface-muted);
+  padding: 1.05rem;
+}
+
+.sms-cap__panel-kicker {
+  margin: 0;
+  color: var(--cap-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sms-cap__panel-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sms-cap__kv {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sms-cap__kv > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  padding: 0.65rem 0.8rem;
+}
+
+.sms-cap__kv dt {
+  color: var(--color-ink-subtle);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.sms-cap__kv dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.sms-cap__dlr-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sms-cap__dlr-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  padding: 0.62rem 0.8rem;
+}
+
+.sms-cap__dlr-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--cap-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cap-accent) 18%, transparent);
+}
+
+.sms-cap__dlr-item strong {
+  display: block;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sms-cap__dlr-item small {
+  display: block;
+  color: var(--color-ink-subtle);
+  font-size: 0.72rem;
+}
+
+.sms-cap__dlr-time {
+  color: var(--cap-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.sms-cap__panel-note {
+  margin: auto 0 0;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--cap-accent) 9%, white);
+  padding: 0.68rem 0.85rem;
+  color: var(--cap-deep);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .sms-cap__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sms-cap__split {
+    grid-template-columns: 0.95fr 1.15fr;
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sms-cap__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}

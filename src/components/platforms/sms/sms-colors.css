@@ -127,6 +127,63 @@ body:has(.sms-page) {
   border-color: var(--color-line);
 }
 
+.sms-page :is(.wa-connect__panel, .wa-connect__compare, .wa-connect__tab) {
+  border-color: var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.sms-page .wa-connect__tab.is-on.is-coex {
+  border-color: color-mix(in srgb, var(--sms-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--sms-primary) 10%, white);
+  color: var(--sms-deep);
+  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--sms-deep) 45%, transparent);
+}
+
+.sms-page .wa-connect__tab.is-on.is-cloud {
+  border-color: color-mix(in srgb, var(--sms-hover) 42%, transparent);
+  background: color-mix(in srgb, var(--sms-hover) 8%, white);
+  color: var(--sms-deep);
+  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--sms-hover) 40%, transparent);
+}
+
+.sms-page .wa-connect__num.is-coex {
+  background: var(--sms-deep);
+}
+
+.sms-page :is(.wa-connect__num.is-cloud, .wa-connect__mark.is-num) {
+  background: var(--sms-primary);
+}
+
+.sms-page .wa-connect__mark {
+  background: var(--sms-deep);
+}
+
+.sms-page .wa-connect__visual {
+  background:
+    radial-gradient(
+      circle at top,
+      color-mix(in srgb, var(--sms-primary) 14%, transparent),
+      transparent 60%
+    ),
+    var(--color-surface-muted);
+}
+
+.sms-page .wa-connect__bubble {
+  border-color: color-mix(in srgb, var(--sms-primary) 22%, transparent);
+  background: color-mix(in srgb, var(--sms-primary) 10%, white);
+  color: var(--sms-deep);
+}
+
+.sms-page .wa-connect__table th.is-on,
+.sms-page .wa-connect__table td.is-on {
+  background: color-mix(in srgb, var(--sms-primary) 8%, white);
+  color: var(--sms-deep);
+}
+
+.sms-page-atmosphere .wa-connect {
+  background: transparent !important;
+}
+
 .sms-page .wa-section-label {
   color: var(--sms-primary);
 }

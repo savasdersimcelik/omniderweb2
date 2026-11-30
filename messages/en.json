@@ -5691,193 +5691,6 @@
         ]
       }
     },
-    "modes": {
-      "eyebrow": "Two paths, one inbox",
-      "title": "Connect Telegram two ways: bot or personal account?",
-      "subtitle": "Both land in the same shared inbox. The difference is what you want to do.",
-      "tabsLabel": "Telegram connection type",
-      "yesLabel": "Yes",
-      "demoNote": "Content in the visuals is an example.",
-      "tabs": {
-        "bot": "Telegram Bot",
-        "personal": "Telegram Personal",
-        "compare": "Compare side by side",
-        "botShort": "Bot",
-        "personalShort": "Personal",
-        "compareShort": "Compare"
-      },
-      "bot": {
-        "connectLabel": "Connect in 3 steps",
-        "connectSteps": [
-          "Create the bot in BotFather and copy the token.",
-          "Paste it into Omnider; bot name and group permissions come back.",
-          "Webhook is set automatically; messages arrive instantly."
-        ],
-        "features": [
-          "Button menus, polls, and media albums",
-          "Works in groups, with typing indicator"
-        ],
-        "bestLabel": "Best for",
-        "bestFor": "Menu bot, campaigns, and announcements",
-        "scene": {
-          "name": "Omnider Bot",
-          "online": "online",
-          "greeting": "How can we help?",
-          "typing": "typing…",
-          "poll": "Which day works?",
-          "options": [
-            "Tuesday",
-            "Thursday"
-          ],
-          "share": "Share my number",
-          "keys": [
-            "Price",
-            "Stock",
-            "Booking"
-          ]
-        }
-      },
-      "personal": {
-        "connectLabel": "Connect in 3 steps",
-        "connectSteps": [
-          "Scan the QR in Telegram, or open the 15-minute sign-in link.",
-          "Your contacts and groups are imported.",
-          "Last 50 messages per chat arrive without spending credits."
-        ],
-        "features": [
-          "Your own account; contact, group, and history sync",
-          "Messages from the phone also show in the panel"
-        ],
-        "bestLabel": "Best for",
-        "bestFor": "Customers who already message you, one-to-one sales",
-        "note": "Sending bulk messages from a personal account can affect that account. For campaigns, a bot or WhatsApp Business is a better fit.",
-        "scene": {
-          "status": "connected",
-          "inbox": "Shared inbox",
-          "progress": "Importing history… 50 messages/chat",
-          "echo": "You wrote from the phone → it shows in the panel too",
-          "rows": [
-            {
-              "name": "Ayşe Kaya",
-              "meta": "Contact"
-            },
-            {
-              "name": "Orders",
-              "meta": "Group"
-            },
-            {
-              "name": "Deniz Arslan",
-              "meta": "Contact"
-            },
-            {
-              "name": "Support",
-              "meta": "Group"
-            }
-          ]
-        }
-      },
-      "compareRows": [
-        {
-          "label": "Connection",
-          "bot": {
-            "text": "BotFather token"
-          },
-          "personal": {
-            "text": "QR or sign-in link"
-          }
-        },
-        {
-          "label": "Button menus and polls",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "dash"
-          }
-        },
-        {
-          "label": "Album of 10 media",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "dash"
-          }
-        },
-        {
-          "label": "Groups",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        },
-        {
-          "label": "Contact sync",
-          "bot": {
-            "mark": "dash"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        },
-        {
-          "label": "History import",
-          "bot": {
-            "mark": "dash"
-          },
-          "personal": {
-            "mark": "yes",
-            "note": "50 per chat"
-          }
-        },
-        {
-          "label": "Messages typed on the phone show in the panel",
-          "bot": {
-            "mark": "dash"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        },
-        {
-          "label": "Campaigns / bulk send",
-          "bot": {
-            "text": "No warning"
-          },
-          "personal": {
-            "text": "Use with care"
-          }
-        },
-        {
-          "label": "Shared inbox, AI, chatbot",
-          "bot": {
-            "mark": "yes"
-          },
-          "personal": {
-            "mark": "yes"
-          }
-        }
-      ],
-      "pick": {
-        "title": "Which should I choose?",
-        "bot": {
-          "title": "I want menus, polls, and campaigns",
-          "result": "Bot",
-          "href": "#interactive"
-        },
-        "personal": {
-          "title": "Customers already write to my personal account",
-          "result": "Personal",
-          "href": "#connect"
-        },
-        "both": {
-          "title": "Both",
-          "body": "Connect both. They collect in the same inbox."
-        }
-      }
-    },
     "interactive": {
       "eyebrow": "Telegram Bot interactions",
       "title": "Catalogs, menus, and polls in Telegram chats",
@@ -11863,6 +11676,317 @@
             ]
           }
         ]
+      }
+    },
+    "providers": {
+      "eyebrow": "15 SMS Providers Ready",
+      "title": "Connect your local or global SMS provider in minutes",
+      "subtitle": "Paste your API credentials from your existing SMS carrier into Omnider—your approved sender IDs, live credit balance, and delivery flows work from one workspace.",
+      "filterLabel": "Provider region",
+      "selectHint": "Pick any provider to preview its connection setup",
+      "gridLabel": "Supported SMS providers",
+      "inspectorLabel": "Selected SMS provider details",
+      "readyBadge": "Ready to connect",
+      "capabilitiesLabel": "Automatically supported capabilities",
+      "filters": {
+        "all": "All (15)",
+        "turkey": "Turkey (6)",
+        "global": "Global (9)"
+      },
+      "regions": {
+        "turkey": "Turkey Carrier",
+        "global": "Global Provider"
+      },
+      "fields": {
+        "authLabel": "Credentials",
+        "senderLabel": "Sender identity",
+        "webhookLabel": "Delivery & Webhook"
+      },
+      "caps": {
+        "balanceOn": "Live balance",
+        "balanceOff": "Account quota",
+        "headersOn": "Sender ID sync",
+        "headersOff": "Custom sender",
+        "dlrOn": "DLR delivery status",
+        "dlrOff": "Send logging",
+        "twoWayOn": "Two-way inbound SMS",
+        "twoWayOff": "Outbound messaging"
+      },
+      "items": {
+        "netgsm": {
+          "auth": "Username + Password (App Key)",
+          "sender": "Approved Header (msgheader)",
+          "webhook": "Token-verified DLR & status updates",
+          "note": "Approved Netgsm headers and live credit balance sync automatically, with TR Turkish encoding and IYS filter controls."
+        },
+        "iletimerkezi": {
+          "auth": "API Key + API Hash",
+          "sender": "Approved Header (sender)",
+          "webhook": "Webhook token + DLR delivery tracking",
+          "note": "Approved sender IDs and your remaining SMS/balance figures load into Omnider the moment you connect."
+        },
+        "verimor": {
+          "auth": "Username + Password",
+          "sender": "Source Header (source_addr)",
+          "webhook": "OIM Push URL + token verification",
+          "note": "Select approved Verimor headers and run transactional alerts, OTP codes, and campaigns from one inbox."
+        },
+        "vatansms": {
+          "auth": "API ID + API Key",
+          "sender": "Registered Sender Header",
+          "webhook": "Report polling (/report/single) + token",
+          "note": "Connect your VatanSMS credentials to send single or bulk messages and track delivery status automatically."
+        },
+        "mobildev": {
+          "auth": "Username + Password / API Credentials",
+          "sender": "Approved Originator Header",
+          "webhook": "DLR status updates + webhook token",
+          "note": "Plug your corporate Mobildev SMS account into Omnider automations and customer timelines."
+        },
+        "postacell": {
+          "auth": "Basic Username + Password",
+          "sender": "Approved Sender Header",
+          "webhook": "DLR tracking + token verification",
+          "note": "Connect PostaCell in minutes to automate order alerts, reminders, and customer updates."
+        },
+        "twilio": {
+          "auth": "Account SID + Auth Token / API Key",
+          "sender": "From Number or Messaging Service SID",
+          "webhook": "X-Twilio-Signature StatusCallback & Inbound SMS",
+          "note": "Send alerts globally and receive customer SMS replies right inside your shared Omnider inbox."
+        },
+        "infobip": {
+          "auth": "API Key + Account Base URL",
+          "sender": "Alphanumeric Sender or Phone Number",
+          "webhook": "DLR reports + Inbound SMS webhook",
+          "note": "Use Infobip SMS API v3 for multi-country delivery and two-way customer conversations."
+        },
+        "vonage": {
+          "auth": "API Key + API Secret",
+          "sender": "Approved Sender ID or Virtual Number",
+          "webhook": "Signature-verified DLR & Inbound SMS",
+          "note": "Deliver high-throughput international SMS with Vonage and route customer replies directly to agents."
+        },
+        "bird": {
+          "auth": "Bird Workspace API Key + Channel ID",
+          "sender": "Registered Number / Sender ID",
+          "webhook": "Signed webhook for DLR & Inbound SMS",
+          "note": "Automate global notifications and two-way SMS support flows over Bird’s SMS API."
+        },
+        "plivo": {
+          "auth": "Auth ID + Auth Token",
+          "sender": "Src Number or Powerpack UUID",
+          "webhook": "V3 signature DLR & Inbound SMS",
+          "note": "Manage high-volume international SMS traffic using Plivo numbers or Powerpack pools."
+        },
+        "sinch": {
+          "auth": "Bearer API Token + Region Selection",
+          "sender": "Approved Sender / Number",
+          "webhook": "Region allowlist + Token DLR & Inbound SMS",
+          "note": "Route traffic through Sinch regional endpoints for low-latency US and EU SMS delivery."
+        },
+        "telnyx": {
+          "auth": "Bearer API Key",
+          "sender": "From Number / Messaging Profile ID",
+          "webhook": "Ed25519 Public Key DLR & Inbound SMS",
+          "note": "Connect Telnyx messaging profiles with cryptographically verified two-way SMS webhooks."
+        },
+        "clicksend": {
+          "auth": "Username + API Key",
+          "sender": "Dedicated Number or Alpha Tag",
+          "webhook": "Token-verified DLR & Inbound SMS",
+          "note": "Sync your ClickSend balance and sender tags to launch global notifications fast."
+        },
+        "smsala": {
+          "auth": "API Token",
+          "sender": "Approved Source Address (Sender ID)",
+          "webhook": "DLR polling + webhook token verification",
+          "note": "Add your SMSala token to deliver international OTP and transactional alerts through Omnider."
+        }
+      }
+    },
+    "connect": {
+      "eyebrow": "Simple Onboarding",
+      "title": "Enter your API key and start sending right away",
+      "subtitle": "Send branded alphanumeric SMS through local Turkish carriers, or run two-way SMS conversations with global numbers.",
+      "toggleLabel": "SMS connection mode",
+      "stepsLabel": "Setup steps",
+      "modes": {
+        "header": {
+          "short": "Branded Sender",
+          "title": "Approved Header (Turkey)"
+        },
+        "twoWay": {
+          "short": "Two-Way SMS",
+          "title": "Global Number & Chat"
+        }
+      },
+      "steps": {
+        "header": [
+          {
+            "title": "Add provider credentials",
+            "body": "Enter your Netgsm, İleti Merkezi, Verimor, or carrier API keys."
+          },
+          {
+            "title": "Headers & balance sync",
+            "body": "Omnider automatically pulls your approved sender IDs and live SMS credit."
+          },
+          {
+            "title": "Verify and go live",
+            "body": "Send a one-click test SMS, then run alerts, OTPs, and campaigns."
+          }
+        ],
+        "twoWay": [
+          {
+            "title": "Connect a global carrier",
+            "body": "Paste your Twilio, Infobip, Vonage, or Telnyx API credentials."
+          },
+          {
+            "title": "Select number & webhook",
+            "body": "Pick your active phone number and bind delivery + inbound callbacks."
+          },
+          {
+            "title": "Reply in the shared inbox",
+            "body": "Customer SMS replies arrive as live threads for your entire team."
+          }
+        ]
+      },
+      "visual": {
+        "header": "Netgsm / İleti Merkezi",
+        "twoWay": "Twilio / Infobip",
+        "bridge": "API Key + Sender",
+        "inbox": "Omnider SMS Engine",
+        "message": {
+          "header": "YOURBRAND: Order #8492 has been handed to the courier.",
+          "twoWay": "Customer: Can we move my appointment to tomorrow at 2 PM?"
+        }
+      },
+      "compare": {
+        "label": "How the two compare",
+        "caption": {
+          "header": "Best for high-trust branded alerts, OTPs, and local campaigns under your registered company header.",
+          "twoWay": "Best for global teams running two-way SMS support and appointment chats over virtual numbers."
+        },
+        "rows": {
+          "auth": {
+            "label": "Credentials",
+            "header": "API Key / Username + Password",
+            "twoWay": "API Key / SID + Token"
+          },
+          "sender": {
+            "label": "Sender identity",
+            "header": "Approved Brand Header",
+            "twoWay": "Virtual Number / Profile SID"
+          },
+          "flow": {
+            "label": "Messaging flow",
+            "header": "Alerts, OTP & Campaigns + DLR",
+            "twoWay": "Two-Way Chat + DLR"
+          }
+        }
+      },
+      "status": {
+        "header": "Branded Header SMS mode selected",
+        "twoWay": "Two-Way Global SMS mode selected"
+      }
+    },
+    "capabilities": {
+      "eyebrow": "Omnider SMS Capabilities",
+      "title": "More than just an SMS gateway",
+      "subtitle": "Manage approved sender headers, live carrier balance, real-time delivery reports (DLR), character encoding, and compliance filters in one clean screen.",
+      "consoleLabel": "Omnider SMS live capability preview",
+      "tabsLabel": "Capability views",
+      "features": {
+        "headers": {
+          "title": "Auto header & balance sync",
+          "body": "Approved sender IDs and remaining SMS credits are fetched directly from your provider."
+        },
+        "dlr": {
+          "title": "Real-time DLR tracking",
+          "body": "Know whether every message reached the carrier network and landed on the customer’s handset."
+        },
+        "test": {
+          "title": "One-click Test SMS",
+          "body": "Send a live test message to your own phone before launching any campaign or automation."
+        },
+        "compliance": {
+          "title": "Turkish GSM & IYS compliance",
+          "body": "Control encoding and IYS permission filters so messages deliver cleanly without split-SMS surprises."
+        }
+      },
+      "tabs": {
+        "campaign": "Branded Send",
+        "dlr": "Delivery (DLR)",
+        "compliance": "Encoding & IYS"
+      },
+      "phone": {
+        "campaign": {
+          "sender": "YOURBRAND",
+          "meta": "Approved Header · 14,850 SMS Credits",
+          "body": "Hi Claire, your order #8492 is out for delivery. Track it here: omn.dr/k84",
+          "time": "14:22 · Delivered",
+          "pill": "Test SMS verified"
+        },
+        "dlr": {
+          "sender": "YOURBRAND",
+          "meta": "DLR Webhook · Netgsm / Twilio",
+          "body": "Your verification code is 482910. Please do not share this code with anyone.",
+          "time": "14:25 · Delivered in 1.2s",
+          "pill": "DELIVERED · DLR Confirmed"
+        },
+        "compliance": {
+          "sender": "YOURBRAND",
+          "meta": "Encoding: TR · IYS: Individual",
+          "body": "Our seasonal maintenance offer is live! Book your slot: omn.dr/r21 Reply STOP to opt out.",
+          "time": "104 / 155 chars · 1 SMS",
+          "pill": "IYS & Encoding safe"
+        }
+      },
+      "panels": {
+        "campaign": {
+          "kicker": "Channel Overview",
+          "title": "Sender ID, Balance & Test Check",
+          "headerLabel": "Active header",
+          "headerValue": "YOURBRAND (Approved)",
+          "balanceLabel": "Live balance",
+          "balanceValue": "14,850 SMS · $142.00",
+          "testLabel": "Last test SMS",
+          "testValue": "+1 415 ••• 88 20 · Passed",
+          "note": "Pulling approved headers directly from your carrier prevents rejected sends from typos."
+        },
+        "dlr": {
+          "kicker": "Live Delivery Telemetry",
+          "title": "Step-by-Step DLR Status",
+          "steps": {
+            "queued": {
+              "title": "Queued by Omnider",
+              "body": "Credentials and sender verified, dispatched to carrier.",
+              "time": "0.1s"
+            },
+            "sent": {
+              "title": "Accepted by carrier",
+              "body": "Provider handed the SMS off to the GSM network.",
+              "time": "0.5s"
+            },
+            "delivered": {
+              "title": "Delivered to handset",
+              "body": "Confirmed via DLR webhook or carrier report polling.",
+              "time": "1.2s"
+            }
+          },
+          "note": "Failed numbers are flagged automatically so workflows can fall back to WhatsApp or Email."
+        },
+        "compliance": {
+          "kicker": "Smart Message Guard",
+          "title": "Character Encoding & IYS Filter",
+          "encodingLabel": "Character encoding",
+          "encodingValue": "TR / GSM-7 optimized",
+          "lengthLabel": "Segment count",
+          "lengthValue": "104 chars · 1 SMS unit",
+          "iysLabel": "IYS filter",
+          "iysValue": "INDIVIDUAL (Opted-in)",
+          "note": "Prevents unexpected multi-part SMS billing caused by unoptimized character sets."
+        }
       }
     }
   }
