@@ -19,6 +19,10 @@ body:has(.em-page) {
 }
 
 .em-page.em-page-atmosphere {
+  --an-primary: var(--em-primary);
+  --an-secondary: var(--em-hover);
+  --an-deep: var(--em-deep);
+
   --em-hero: var(--em-primary);
   --em-hero-deep: var(--em-hover);
   --em-atm-a: var(--em-hover);
@@ -168,6 +172,11 @@ body:has(.em-page) {
 
 .em-page .wa-section-label {
   color: var(--em-primary);
+}
+
+.em-page .wa-analytics__kpi,
+.em-page .wa-analytics__panel {
+  background-color: var(--color-surface-muted);
 }
 
 .em-page .wa-notify {

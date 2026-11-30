@@ -14,6 +14,10 @@ body:has(.sms-page) {
 }
 
 .sms-page.sms-page-atmosphere {
+  --an-primary: var(--sms-primary);
+  --an-secondary: var(--sms-hover);
+  --an-deep: var(--sms-deep);
+
   --sms-hero: var(--sms-primary);
   --sms-hero-deep: var(--sms-hover);
   --sms-atm-a: var(--sms-hover);
@@ -96,6 +100,11 @@ body:has(.sms-page) {
 
 .sms-page .wa-section-label {
   color: var(--sms-primary);
+}
+
+.sms-page .wa-analytics__kpi,
+.sms-page .wa-analytics__panel {
+  background-color: var(--color-surface-muted);
 }
 
 .sms-page .wa-notify,

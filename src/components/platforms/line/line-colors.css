@@ -56,6 +56,10 @@ body:has(.ln-page) {
   --cf-bubble-out: color-mix(in srgb, var(--ln-primary) 14%, white);
   --cf-live: var(--ln-primary);
 
+  --an-primary: var(--ln-primary);
+  --an-secondary: var(--ln-hover);
+  --an-deep: var(--ln-deep);
+
   color: var(--color-ink);
   background:
     radial-gradient(

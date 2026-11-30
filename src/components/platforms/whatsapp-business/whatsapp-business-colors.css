@@ -54,6 +54,10 @@ body:has(.wa-biz-page) {
   --cf-bubble-out: var(--wa-bubble-out);
   --cf-live: var(--wa-teal);
 
+  --an-primary: var(--wa-green);
+  --an-secondary: var(--wa-teal);
+  --an-deep: var(--wa-deep);
+
   color: var(--color-ink);
 }
 

@@ -2,9 +2,9 @@ import "./whatsapp-business-colors.css";
 
 import { AdReferralSection } from "./AdReferralSection";
 import { AiAutomationSection } from "./AiAutomationSection";
-import { AnalyticsSection } from "./AnalyticsSection";
 import { CampaignsSection } from "./CampaignsSection";
-import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
+import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { HealthSection } from "./HealthSection";
 import { InteractiveSection } from "./InteractiveSection";
@@ -28,7 +28,7 @@ export async function WhatsAppBusinessPage() {
       <InteractiveSection />
       <AiAutomationSection />
       <TemplatesSection />
-      <AnalyticsSection />
+      <AnalyticsSection namespace="PlatformWhatsAppBusiness" />
       <NotificationsSection />
       <RestApiSection />
       <TrySection />

@@ -1,8 +1,8 @@
 import "./line-colors.css";
 
 import { AiAutomationSection } from "./AiAutomationSection";
-import { AnalyticsSection } from "./AnalyticsSection";
-import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
+import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
@@ -21,7 +21,7 @@ export async function LinePage() {
       <InteractiveSection />
       <AiAutomationSection />
       <LocationSection />
-      <AnalyticsSection />
+      <AnalyticsSection namespace="PlatformLine" />
       <NotificationsSection />
       <TrySection />
     </div>

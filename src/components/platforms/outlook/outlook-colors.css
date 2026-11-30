@@ -14,6 +14,10 @@ body:has(.ol-page) {
 }
 
 .ol-page.ol-page-atmosphere {
+  --an-primary: var(--ol-primary);
+  --an-secondary: var(--ol-hover);
+  --an-deep: var(--ol-deep);
+
   --ol-hero: var(--ol-primary);
   --ol-hero-deep: var(--ol-hover);
   --ol-atm-a: var(--ol-hover);
@@ -96,6 +100,11 @@ body:has(.ol-page) {
 
 .ol-page .wa-section-label {
   color: var(--ol-primary);
+}
+
+.ol-page .wa-analytics__kpi,
+.ol-page .wa-analytics__panel {
+  background-color: var(--color-surface-muted);
 }
 
 .ol-page .wa-notify,

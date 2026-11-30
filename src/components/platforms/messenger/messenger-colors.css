@@ -58,6 +58,10 @@ body:has(.ms-page) {
   --cf-bubble-out: color-mix(in srgb, var(--ms-primary) 12%, white);
   --cf-live: var(--ms-primary);
 
+  --an-primary: var(--ms-primary);
+  --an-secondary: var(--ms-purple);
+  --an-deep: var(--ms-deep);
+
   color: var(--color-ink);
   background:
     radial-gradient(

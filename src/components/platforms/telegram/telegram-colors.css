@@ -57,6 +57,10 @@ body:has(.tg-page) {
   --cf-bubble-out: color-mix(in srgb, var(--tg-primary) 12%, white);
   --cf-live: var(--tg-primary);
 
+  --an-primary: var(--tg-primary);
+  --an-secondary: var(--tg-hover);
+  --an-deep: var(--tg-deep);
+
   color: var(--color-ink);
   background:
     radial-gradient(

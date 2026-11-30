@@ -47,6 +47,10 @@ body:has(.wc-page) {
   --cf-bubble-out: color-mix(in srgb, var(--wc-primary) 12%, white);
   --cf-live: var(--wc-primary);
 
+  --an-primary: var(--wc-primary);
+  --an-secondary: var(--wc-hover);
+  --an-deep: var(--wc-deep);
+
   color: var(--color-ink);
   background:
     radial-gradient(

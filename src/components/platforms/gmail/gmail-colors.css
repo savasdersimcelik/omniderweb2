@@ -16,6 +16,10 @@ body:has(.gm-page) {
 }
 
 .gm-page.gm-page-atmosphere {
+  --an-primary: var(--gm-primary);
+  --an-secondary: var(--gm-hover);
+  --an-deep: var(--gm-deep);
+
   --gm-hero: var(--gm-primary);
   --gm-hero-deep: var(--gm-hover);
   --gm-atm-a: var(--gm-primary);
@@ -98,6 +102,11 @@ body:has(.gm-page) {
 
 .gm-page .wa-section-label {
   color: var(--gm-primary);
+}
+
+.gm-page .wa-analytics__kpi,
+.gm-page .wa-analytics__panel {
+  background-color: var(--color-surface-muted);
 }
 
 .gm-page .wa-notify,

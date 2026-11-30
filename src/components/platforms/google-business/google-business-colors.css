@@ -16,6 +16,10 @@ body:has(.gb-page) {
 }
 
 .gb-page.gb-page-atmosphere {
+  --an-primary: var(--gb-primary);
+  --an-secondary: var(--gb-hover);
+  --an-deep: var(--gb-deep);
+
   --gb-hero: var(--gb-primary);
   --gb-hero-deep: var(--gb-hover);
   --gb-atm-a: var(--gb-primary);
@@ -250,4 +254,10 @@ body:has(.gb-page) :is(
   .gb-page .wa-biz-try__trust-item {
     justify-content: center;
   }
+}
+
+
+.gb-page .wa-analytics__kpi,
+.gb-page .wa-analytics__panel {
+  background-color: var(--color-surface-muted);
 }

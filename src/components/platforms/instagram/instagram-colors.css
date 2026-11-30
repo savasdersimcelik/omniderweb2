@@ -58,6 +58,10 @@ body:has(.ig-page) {
   --cf-bubble-out: color-mix(in srgb, var(--ig-primary) 12%, white);
   --cf-live: var(--ig-pink);
 
+  --an-primary: var(--ig-primary);
+  --an-secondary: var(--ig-pink);
+  --an-deep: var(--ig-deep);
+
   color: var(--color-ink);
   background:
     radial-gradient(

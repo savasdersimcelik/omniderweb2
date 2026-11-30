@@ -2,8 +2,8 @@ import "./instagram-colors.css";
 
 import { AdReferralSection } from "./AdReferralSection";
 import { AiAutomationSection } from "./AiAutomationSection";
-import { AnalyticsSection } from "./AnalyticsSection";
-import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
+import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { CommentsSection } from "./CommentsSection";
 import { InboxSection } from "./InboxSection";
 import { InstagramHero } from "./InstagramHero";
@@ -23,7 +23,7 @@ export async function InstagramPage() {
       <InteractiveSection />
       <AiAutomationSection />
       <PublishSection />
-      <AnalyticsSection />
+      <AnalyticsSection namespace="PlatformInstagram" />
       <NotificationsSection />
       <TrySection />
     </div>

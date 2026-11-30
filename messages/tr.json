@@ -2366,7 +2366,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle WhatsApp iş akışı kurun",
+      "title": "Gelen WhatsApp mesajlarını\notomasyon ve yapay zeka ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -3421,7 +3421,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle Personal WhatsApp iş akışı kurun",
+      "title": "Personal WhatsApp mesajlarını\notomatik akışlarla AI’ya devredin",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -4287,7 +4287,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle Instagram iş akışı kurun",
+      "title": "Instagram DM’lerini\notomasyon kurallarıyla AI yanıtlasın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -5091,7 +5091,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle Messenger iş akışı kurun",
+      "title": "Messenger gelen kutunuzu\notomasyon ve AI ile yönetin",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -6012,7 +6012,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle Telegram iş akışı kurun",
+      "title": "Telegram sohbetlerini\notomasyona bağlayıp AI ile yanıtlayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -6698,7 +6698,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle LINE iş akışı kurun",
+      "title": "LINE mesajlarını\notomatik akış ve AI ile karşılayın",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -7502,7 +7502,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Kod yazmadan,\ntek cümleyle webchat iş akışı kurun",
+      "title": "Webchat ziyaretçilerine\notomasyon ve AI ile anında cevap verin",
       "subtitle": "Ziyaretçi yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -8075,6 +8075,102 @@
         "ctaTitle": "info@omnider.com adresine E-posta ile yaz",
         "imageAlt": "info@omnider.com adresine E-posta ile yazmak için QR kod"
       }
+    },
+    "analytics": {
+      "eyebrow": "E-posta Analitiği",
+      "title": "Gelen kutusu yanıt ve dönüşümlerini ölçün",
+      "subtitle": "İlk yanıttan lead kazanımına, teslimattan kapanan taleplere kadar e-posta performansını tek raporda izleyin.",
+      "kpis": {
+        "speed": {
+          "label": "Ort. İlk Yanıt Süresi",
+          "value": "4 dk",
+          "badge": "Hızlı",
+          "sub": "Sektör ort. 6 sa yerine 4 dk"
+        },
+        "reply": {
+          "label": "Yanıtlanan Gelenler",
+          "value": "%82,4",
+          "badge": "+%9,1",
+          "sub": "3.410 yanıtlanan e-posta"
+        },
+        "lead": {
+          "label": "Lead Dönüşüm Oranı",
+          "value": "%52,0",
+          "badge": "1.860",
+          "sub": "Nitelikli e-posta lead"
+        },
+        "deliver": {
+          "label": "Teslim Başarısı",
+          "value": "%98,7",
+          "badge": "Yüksek",
+          "sub": "Spam / bounce sonrası net teslim"
+        }
+      },
+      "funnel": {
+        "title": "Gelen Kutusu Dönüşüm Hunisi",
+        "subtitle": "Her e-postanın lead ve çözüme dönüşüm adımları",
+        "badge": "ROI Raporu",
+        "aovLabel": "Ortalama Çözülen Talep Değeri",
+        "aovValue": "₺890 / Talep",
+        "steps": {
+          "inbox": {
+            "label": "1. Gelen e-posta",
+            "value": "3.580 (%100)"
+          },
+          "fast": {
+            "label": "2. 15 dk altında yanıtlanan",
+            "value": "3.437 (%96,0)"
+          },
+          "leads": {
+            "label": "3. Nitelikli lead / talep",
+            "value": "1.860 (%52,0)"
+          },
+          "closed": {
+            "label": "4. Kapanan / dönüşen talep",
+            "value": "1.217 (%34,0)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Kaynak Bazlı E-posta Raporu",
+        "subtitle": "Hangi e-posta türü daha hızlı lead ve çözüme dönüyor?",
+        "columns": {
+          "source": "Kaynak",
+          "reply": "İlk Yanıt",
+          "lead": "Lead",
+          "order": "Dönüşüm"
+        },
+        "rows": {
+          "campaigns": {
+            "name": "Kampanya",
+            "desc": "Pazarlama / newsletter",
+            "reply": "3 dk",
+            "lead": "%61,2",
+            "order": "%41,5"
+          },
+          "support": {
+            "name": "Destek",
+            "desc": "Müşteri hizmetleri kutusu",
+            "reply": "5 dk",
+            "lead": "%49,8",
+            "order": "%33,1"
+          },
+          "transactional": {
+            "name": "İşlemsel",
+            "desc": "Sipariş / fatura bildirimleri",
+            "reply": "2 dk",
+            "lead": "%44,6",
+            "order": "%29,4"
+          },
+          "organic": {
+            "name": "Organik",
+            "desc": "Doğrudan yazılan e-posta",
+            "reply": "7 dk",
+            "lead": "%38,9",
+            "order": "%24,2"
+          }
+        }
+      }
     }
   },
   "PlatformGmail": {
@@ -8211,6 +8307,102 @@
         "lang": "Türkçe & İngilizce Otomatik Algılama",
         "ctaTitle": "info@omnider.com adresine Gmail ile yaz",
         "imageAlt": "info@omnider.com adresine Gmail ile yazmak için QR kod"
+      }
+    },
+    "analytics": {
+      "eyebrow": "Gmail Analitiği",
+      "title": "Gmail kutunuzdaki yanıt ve lead dönüşümünü görün",
+      "subtitle": "Etiketlerden satış ve destek gelenlerine kadar Gmail performansını tek ekranda izleyin.",
+      "kpis": {
+        "speed": {
+          "label": "Ort. İlk Yanıt Süresi",
+          "value": "3 dk",
+          "badge": "Hızlı",
+          "sub": "Sektör ort. 4 sa yerine 3 dk"
+        },
+        "reply": {
+          "label": "Yanıtlanan Gelenler",
+          "value": "%84,1",
+          "badge": "+%10,2",
+          "sub": "2.940 yanıtlanan Gmail"
+        },
+        "lead": {
+          "label": "Lead Dönüşüm Oranı",
+          "value": "%54,0",
+          "badge": "1.590",
+          "sub": "Nitelikli Gmail lead"
+        },
+        "deliver": {
+          "label": "Teslim Başarısı",
+          "value": "%99,1",
+          "badge": "Yüksek",
+          "sub": "Gmail iletim ve okunma sağlığı"
+        }
+      },
+      "funnel": {
+        "title": "Gmail Dönüşüm Hunisi",
+        "subtitle": "Her Gmail talebinin lead ve kapanışa dönüşüm adımları",
+        "badge": "ROI Raporu",
+        "aovLabel": "Ortalama Çözülen Talep Değeri",
+        "aovValue": "₺940 / Talep",
+        "steps": {
+          "inbox": {
+            "label": "1. Gelen Gmail",
+            "value": "2.940 (%100)"
+          },
+          "fast": {
+            "label": "2. 10 dk altında yanıtlanan",
+            "value": "2.852 (%97,0)"
+          },
+          "leads": {
+            "label": "3. Nitelikli lead / talep",
+            "value": "1.590 (%54,0)"
+          },
+          "closed": {
+            "label": "4. Kapanan / dönüşen talep",
+            "value": "1.058 (%36,0)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Kaynak Bazlı Gmail Raporu",
+        "subtitle": "Hangi etiket veya akış daha hızlı dönüşüyor?",
+        "columns": {
+          "source": "Kaynak",
+          "reply": "İlk Yanıt",
+          "lead": "Lead",
+          "order": "Dönüşüm"
+        },
+        "rows": {
+          "labels": {
+            "name": "Etiket Akışı",
+            "desc": "Otomatik etiket + yönlendirme",
+            "reply": "2 dk",
+            "lead": "%63,4",
+            "order": "%42,8"
+          },
+          "support": {
+            "name": "Destek",
+            "desc": "Yardım / ticket gelenleri",
+            "reply": "4 dk",
+            "lead": "%51,2",
+            "order": "%34,6"
+          },
+          "sales": {
+            "name": "Satış",
+            "desc": "Teklif ve demo talepleri",
+            "reply": "3 dk",
+            "lead": "%58,7",
+            "order": "%39,1"
+          },
+          "organic": {
+            "name": "Organik",
+            "desc": "Doğrudan Gmail",
+            "reply": "6 dk",
+            "lead": "%41,5",
+            "order": "%27,3"
+          }
+        }
       }
     }
   },
@@ -8349,6 +8541,102 @@
         "ctaTitle": "info@omnider.com adresine Outlook ile yaz",
         "imageAlt": "info@omnider.com adresine Outlook ile yazmak için QR kod"
       }
+    },
+    "analytics": {
+      "eyebrow": "Outlook Analitiği",
+      "title": "Outlook paylaşılan kutularının dönüşümünü ölçün",
+      "subtitle": "Ortak gelen kutusu yanıt hızından satış ve destek kapanışlarına kadar Outlook sonuçlarını izleyin.",
+      "kpis": {
+        "speed": {
+          "label": "Ort. İlk Yanıt Süresi",
+          "value": "5 dk",
+          "badge": "Hızlı",
+          "sub": "Sektör ort. 5 sa yerine 5 dk"
+        },
+        "reply": {
+          "label": "Yanıtlanan Gelenler",
+          "value": "%79,8",
+          "badge": "+%8,4",
+          "sub": "2.210 yanıtlanan Outlook"
+        },
+        "lead": {
+          "label": "Lead Dönüşüm Oranı",
+          "value": "%50,0",
+          "badge": "1.105",
+          "sub": "Nitelikli Outlook lead"
+        },
+        "deliver": {
+          "label": "Teslim Başarısı",
+          "value": "%98,4",
+          "badge": "Yüksek",
+          "sub": "Exchange / Outlook iletim sağlığı"
+        }
+      },
+      "funnel": {
+        "title": "Outlook Dönüşüm Hunisi",
+        "subtitle": "Her Outlook talebinin lead ve çözüme dönüşüm adımları",
+        "badge": "ROI Raporu",
+        "aovLabel": "Ortalama Çözülen Talep Değeri",
+        "aovValue": "₺1.050 / Talep",
+        "steps": {
+          "inbox": {
+            "label": "1. Gelen Outlook",
+            "value": "2.210 (%100)"
+          },
+          "fast": {
+            "label": "2. 15 dk altında yanıtlanan",
+            "value": "2.100 (%95,0)"
+          },
+          "leads": {
+            "label": "3. Nitelikli lead / talep",
+            "value": "1.105 (%50,0)"
+          },
+          "closed": {
+            "label": "4. Kapanan / dönüşen talep",
+            "value": "729 (%33,0)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Kaynak Bazlı Outlook Raporu",
+        "subtitle": "Hangi Outlook kutusu daha hızlı dönüşüyor?",
+        "columns": {
+          "source": "Kaynak",
+          "reply": "İlk Yanıt",
+          "lead": "Lead",
+          "order": "Dönüşüm"
+        },
+        "rows": {
+          "shared": {
+            "name": "Paylaşılan Kutu",
+            "desc": "Team / shared mailbox",
+            "reply": "4 dk",
+            "lead": "%58,9",
+            "order": "%38,4"
+          },
+          "support": {
+            "name": "Destek",
+            "desc": "Helpdesk Outlook kutusu",
+            "reply": "6 dk",
+            "lead": "%47,2",
+            "order": "%31,5"
+          },
+          "sales": {
+            "name": "Satış",
+            "desc": "Teklif ve CRM gelenleri",
+            "reply": "5 dk",
+            "lead": "%55,1",
+            "order": "%36,8"
+          },
+          "organic": {
+            "name": "Organik",
+            "desc": "Doğrudan Outlook",
+            "reply": "8 dk",
+            "lead": "%39,6",
+            "order": "%25,1"
+          }
+        }
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -8394,6 +8682,102 @@
         "lang": "Türkçe & İngilizce",
         "ctaTitle": "Omnider Google Business inceleme sayfasını aç",
         "imageAlt": "Omnider Google Business inceleme sayfası için QR kod"
+      }
+    },
+    "analytics": {
+      "eyebrow": "Google Business Analitiği",
+      "title": "Harita mesajlarından rezervasyon dönüşümünü ölçün",
+      "subtitle": "Maps, Arama ve gönderilerden gelen mesajların lead ve randevuya dönüşümünü tek raporda izleyin.",
+      "kpis": {
+        "speed": {
+          "label": "Ort. İlk Yanıt Süresi",
+          "value": "2 dk",
+          "badge": "Hızlı",
+          "sub": "Sektör ort. 45 dk yerine 2 dk"
+        },
+        "lead": {
+          "label": "Lead Dönüşüm Oranı",
+          "value": "%55,0",
+          "badge": "1.430",
+          "sub": "Nitelikli profil lead"
+        },
+        "review": {
+          "label": "Yorum Yanıt Oranı",
+          "value": "%91,4",
+          "badge": "+%7,2",
+          "sub": "Zamanında yanıtlanan yorum"
+        },
+        "fail": {
+          "label": "Kaçırılan Mesaj",
+          "value": "%2,1",
+          "badge": "Düşük",
+          "sub": "Yanıtsız kalan profil mesajı"
+        }
+      },
+      "funnel": {
+        "title": "Profil Mesajı Dönüşüm Hunisi",
+        "subtitle": "Her Google Business mesajının lead ve randevuya dönüşüm adımları",
+        "badge": "ROI Raporu",
+        "aovLabel": "Ortalama Randevu / İşlem Değeri",
+        "aovValue": "₺1.480 / Rezervasyon",
+        "steps": {
+          "messages": {
+            "label": "1. Gelen profil mesajı",
+            "value": "2.600 (%100)"
+          },
+          "fast": {
+            "label": "2. 5 dk altında yanıtlanan",
+            "value": "2.522 (%97,0)"
+          },
+          "leads": {
+            "label": "3. Nitelikli lead / talep",
+            "value": "1.430 (%55,0)"
+          },
+          "booked": {
+            "label": "4. Alınan randevu / ziyaret",
+            "value": "832 (%32,0)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Kaynak Bazlı Profil Raporu",
+        "subtitle": "Hangi Google giriş noktası daha hızlı rezervasyona dönüyor?",
+        "columns": {
+          "source": "Kaynak",
+          "reply": "İlk Yanıt",
+          "lead": "Lead",
+          "order": "Rezervasyon"
+        },
+        "rows": {
+          "maps": {
+            "name": "Google Maps",
+            "desc": "Harita profil mesajı",
+            "reply": "90 sn",
+            "lead": "%62,8",
+            "order": "%38,4"
+          },
+          "search": {
+            "name": "Google Arama",
+            "desc": "Arama sonucu profili",
+            "reply": "2 dk",
+            "lead": "%54,1",
+            "order": "%31,6"
+          },
+          "posts": {
+            "name": "Gönderiler",
+            "desc": "GBP post / teklif",
+            "reply": "3 dk",
+            "lead": "%49,7",
+            "order": "%28,9"
+          },
+          "organic": {
+            "name": "Organik",
+            "desc": "Doğrudan profil ziyareti",
+            "reply": "4 dk",
+            "lead": "%42,3",
+            "order": "%24,5"
+          }
+        }
       }
     }
   },
@@ -8494,6 +8878,102 @@
         "method": "POST",
         "responseLabel": "Yanıt",
         "response": "message_id ve send_status döner; /messages/:id/status ile teslimatı izlersiniz."
+      }
+    },
+    "analytics": {
+      "eyebrow": "SMS Analitiği",
+      "title": "SMS teslim, yanıt ve dönüşüm oranlarını izleyin",
+      "subtitle": "OTP’den kampanyaya, uyarıdan organik yanıta kadar SMS sonuçlarını tek raporda görün.",
+      "kpis": {
+        "speed": {
+          "label": "Ort. İlk Yanıt Süresi",
+          "value": "48 sn",
+          "badge": "Anlık",
+          "sub": "Sektör ort. 8 dk yerine 48 sn"
+        },
+        "reply": {
+          "label": "Yanıt Oranı",
+          "value": "%44,2",
+          "badge": "+%11,0",
+          "sub": "1.760 yanıtlanan SMS"
+        },
+        "lead": {
+          "label": "Lead Dönüşüm Oranı",
+          "value": "%28,0",
+          "badge": "1.120",
+          "sub": "Nitelikli SMS lead"
+        },
+        "deliver": {
+          "label": "Teslim Başarısı",
+          "value": "%98,2",
+          "badge": "Yüksek",
+          "sub": "Operatör net teslim oranı"
+        }
+      },
+      "funnel": {
+        "title": "SMS Dönüşüm Hunisi",
+        "subtitle": "Gönderimden yanıta ve dönüşüme kadar SMS adımları",
+        "badge": "ROI Raporu",
+        "aovLabel": "Ortalama Dönüşen Mesaj Değeri",
+        "aovValue": "₺420 / Dönüşüm",
+        "steps": {
+          "sent": {
+            "label": "1. Gönderilen SMS",
+            "value": "4.000 (%100)"
+          },
+          "delivered": {
+            "label": "2. Teslim edilen",
+            "value": "3.928 (%98,2)"
+          },
+          "replied": {
+            "label": "3. Yanıtlanan",
+            "value": "1.760 (%44,0)"
+          },
+          "converted": {
+            "label": "4. Lead / dönüşüm",
+            "value": "1.120 (%28,0)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Kaynak Bazlı SMS Raporu",
+        "subtitle": "Hangi SMS türü daha yüksek yanıt ve dönüşüm getiriyor?",
+        "columns": {
+          "source": "Kaynak",
+          "reply": "İlk Yanıt",
+          "lead": "Lead",
+          "order": "Dönüşüm"
+        },
+        "rows": {
+          "otp": {
+            "name": "OTP / Doğrulama",
+            "desc": "Kod ve onay mesajları",
+            "reply": "22 sn",
+            "lead": "%71,4",
+            "order": "%48,6"
+          },
+          "campaigns": {
+            "name": "Kampanya",
+            "desc": "Pazarlama SMS",
+            "reply": "55 sn",
+            "lead": "%39,8",
+            "order": "%24,1"
+          },
+          "alerts": {
+            "name": "Uyarı",
+            "desc": "Sipariş / randevu hatırlatma",
+            "reply": "40 sn",
+            "lead": "%46,5",
+            "order": "%29,3"
+          },
+          "organic": {
+            "name": "Organik",
+            "desc": "Gelen 2 yönlü SMS",
+            "reply": "70 sn",
+            "lead": "%33,2",
+            "order": "%19,8"
+          }
+        }
       }
     }
   }

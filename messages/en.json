@@ -2366,7 +2366,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build WhatsApp workflows in plain language\n— no code",
+      "title": "Answer inbound WhatsApp messages\nwith automation and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -3421,7 +3421,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Personal WhatsApp workflows in plain language\n— no code",
+      "title": "Hand Personal WhatsApp chats\nto automated AI flows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -4287,7 +4287,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Instagram workflows in plain language\n— no code",
+      "title": "Let AI reply to Instagram DMs\nwith your automation rules",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -5091,7 +5091,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Messenger workflows in plain language\n— no code",
+      "title": "Run your Messenger inbox\nwith automation and AI replies",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -6012,7 +6012,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build Telegram workflows in plain language\n— no code",
+      "title": "Connect Telegram chats\nto automation and AI replies",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -6698,7 +6698,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build LINE workflows in plain language\n— no code",
+      "title": "Meet LINE messages\nwith automated flows and AI",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -7502,7 +7502,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Build a webchat workflow in plain language\n— no code",
+      "title": "Reply to webchat visitors\ninstantly with automation and AI",
       "subtitle": "See in 3 clear steps what the bot understands when a visitor writes, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -8075,6 +8075,102 @@
         "ctaTitle": "Email info@omnider.com via email",
         "imageAlt": "QR code to email info@omnider.com via email"
       }
+    },
+    "analytics": {
+      "eyebrow": "Email Analytics",
+      "title": "Measure inbox reply and conversion performance",
+      "subtitle": "Track first reply speed, lead capture, delivery, and closed requests in one email report.",
+      "kpis": {
+        "speed": {
+          "label": "Avg. First Reply",
+          "value": "4 min",
+          "badge": "Fast",
+          "sub": "4 min vs industry avg. 6 hrs"
+        },
+        "reply": {
+          "label": "Replied Inbox",
+          "value": "82.4%",
+          "badge": "+9.1%",
+          "sub": "3,410 emails answered"
+        },
+        "lead": {
+          "label": "Lead Conversion",
+          "value": "52.0%",
+          "badge": "1,860",
+          "sub": "Qualified email leads"
+        },
+        "deliver": {
+          "label": "Delivery Success",
+          "value": "98.7%",
+          "badge": "High",
+          "sub": "Net delivery after spam / bounce"
+        }
+      },
+      "funnel": {
+        "title": "Inbox Conversion Funnel",
+        "subtitle": "How every inbound email turns into leads and closed outcomes",
+        "badge": "ROI Report",
+        "aovLabel": "Avg. Resolved Request Value",
+        "aovValue": "$29 / Request",
+        "steps": {
+          "inbox": {
+            "label": "1. Inbound emails",
+            "value": "3,580 (100%)"
+          },
+          "fast": {
+            "label": "2. Replied under 15 min",
+            "value": "3,437 (96.0%)"
+          },
+          "leads": {
+            "label": "3. Qualified lead / request",
+            "value": "1,860 (52.0%)"
+          },
+          "closed": {
+            "label": "4. Closed / converted",
+            "value": "1,217 (34.0%)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Email Source Report",
+        "subtitle": "Which email type converts to leads and outcomes faster?",
+        "columns": {
+          "source": "Source",
+          "reply": "First Reply",
+          "lead": "Lead",
+          "order": "Convert"
+        },
+        "rows": {
+          "campaigns": {
+            "name": "Campaigns",
+            "desc": "Marketing / newsletter",
+            "reply": "3 min",
+            "lead": "61.2%",
+            "order": "41.5%"
+          },
+          "support": {
+            "name": "Support",
+            "desc": "Customer service inbox",
+            "reply": "5 min",
+            "lead": "49.8%",
+            "order": "33.1%"
+          },
+          "transactional": {
+            "name": "Transactional",
+            "desc": "Order / invoice notices",
+            "reply": "2 min",
+            "lead": "44.6%",
+            "order": "29.4%"
+          },
+          "organic": {
+            "name": "Organic",
+            "desc": "Direct inbound email",
+            "reply": "7 min",
+            "lead": "38.9%",
+            "order": "24.2%"
+          }
+        }
+      }
     }
   },
   "PlatformGmail": {
@@ -8211,6 +8307,102 @@
         "lang": "Turkish & English auto-detect",
         "ctaTitle": "Email info@omnider.com via Gmail",
         "imageAlt": "QR code to email info@omnider.com via Gmail"
+      }
+    },
+    "analytics": {
+      "eyebrow": "Gmail Analytics",
+      "title": "See reply and lead conversion in your Gmail inbox",
+      "subtitle": "Track labels, sales, and support performance from one Gmail analytics view.",
+      "kpis": {
+        "speed": {
+          "label": "Avg. First Reply",
+          "value": "3 min",
+          "badge": "Fast",
+          "sub": "3 min vs industry avg. 4 hrs"
+        },
+        "reply": {
+          "label": "Replied Inbox",
+          "value": "84.1%",
+          "badge": "+10.2%",
+          "sub": "2,940 Gmail replies"
+        },
+        "lead": {
+          "label": "Lead Conversion",
+          "value": "54.0%",
+          "badge": "1,590",
+          "sub": "Qualified Gmail leads"
+        },
+        "deliver": {
+          "label": "Delivery Success",
+          "value": "99.1%",
+          "badge": "High",
+          "sub": "Gmail delivery and open health"
+        }
+      },
+      "funnel": {
+        "title": "Gmail Conversion Funnel",
+        "subtitle": "How Gmail requests become leads and closed outcomes",
+        "badge": "ROI Report",
+        "aovLabel": "Avg. Resolved Request Value",
+        "aovValue": "$31 / Request",
+        "steps": {
+          "inbox": {
+            "label": "1. Inbound Gmail",
+            "value": "2,940 (100%)"
+          },
+          "fast": {
+            "label": "2. Replied under 10 min",
+            "value": "2,852 (97.0%)"
+          },
+          "leads": {
+            "label": "3. Qualified lead / request",
+            "value": "1,590 (54.0%)"
+          },
+          "closed": {
+            "label": "4. Closed / converted",
+            "value": "1,058 (36.0%)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Gmail Source Report",
+        "subtitle": "Which label or flow converts faster?",
+        "columns": {
+          "source": "Source",
+          "reply": "First Reply",
+          "lead": "Lead",
+          "order": "Convert"
+        },
+        "rows": {
+          "labels": {
+            "name": "Label Flow",
+            "desc": "Auto-label + routing",
+            "reply": "2 min",
+            "lead": "63.4%",
+            "order": "42.8%"
+          },
+          "support": {
+            "name": "Support",
+            "desc": "Help / ticket inbox",
+            "reply": "4 min",
+            "lead": "51.2%",
+            "order": "34.6%"
+          },
+          "sales": {
+            "name": "Sales",
+            "desc": "Quote and demo requests",
+            "reply": "3 min",
+            "lead": "58.7%",
+            "order": "39.1%"
+          },
+          "organic": {
+            "name": "Organic",
+            "desc": "Direct Gmail",
+            "reply": "6 min",
+            "lead": "41.5%",
+            "order": "27.3%"
+          }
+        }
       }
     }
   },
@@ -8349,6 +8541,102 @@
         "ctaTitle": "Email info@omnider.com via Outlook",
         "imageAlt": "QR code to email info@omnider.com via Outlook"
       }
+    },
+    "analytics": {
+      "eyebrow": "Outlook Analytics",
+      "title": "Measure conversion across Outlook shared mailboxes",
+      "subtitle": "Track reply speed, sales, and support closures from Outlook inboxes in one report.",
+      "kpis": {
+        "speed": {
+          "label": "Avg. First Reply",
+          "value": "5 min",
+          "badge": "Fast",
+          "sub": "5 min vs industry avg. 5 hrs"
+        },
+        "reply": {
+          "label": "Replied Inbox",
+          "value": "79.8%",
+          "badge": "+8.4%",
+          "sub": "2,210 Outlook replies"
+        },
+        "lead": {
+          "label": "Lead Conversion",
+          "value": "50.0%",
+          "badge": "1,105",
+          "sub": "Qualified Outlook leads"
+        },
+        "deliver": {
+          "label": "Delivery Success",
+          "value": "98.4%",
+          "badge": "High",
+          "sub": "Exchange / Outlook delivery health"
+        }
+      },
+      "funnel": {
+        "title": "Outlook Conversion Funnel",
+        "subtitle": "How Outlook requests become leads and closed outcomes",
+        "badge": "ROI Report",
+        "aovLabel": "Avg. Resolved Request Value",
+        "aovValue": "$34 / Request",
+        "steps": {
+          "inbox": {
+            "label": "1. Inbound Outlook",
+            "value": "2,210 (100%)"
+          },
+          "fast": {
+            "label": "2. Replied under 15 min",
+            "value": "2,100 (95.0%)"
+          },
+          "leads": {
+            "label": "3. Qualified lead / request",
+            "value": "1,105 (50.0%)"
+          },
+          "closed": {
+            "label": "4. Closed / converted",
+            "value": "729 (33.0%)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Outlook Source Report",
+        "subtitle": "Which Outlook mailbox converts faster?",
+        "columns": {
+          "source": "Source",
+          "reply": "First Reply",
+          "lead": "Lead",
+          "order": "Convert"
+        },
+        "rows": {
+          "shared": {
+            "name": "Shared Mailbox",
+            "desc": "Team / shared inbox",
+            "reply": "4 min",
+            "lead": "58.9%",
+            "order": "38.4%"
+          },
+          "support": {
+            "name": "Support",
+            "desc": "Helpdesk Outlook box",
+            "reply": "6 min",
+            "lead": "47.2%",
+            "order": "31.5%"
+          },
+          "sales": {
+            "name": "Sales",
+            "desc": "Quote and CRM inbox",
+            "reply": "5 min",
+            "lead": "55.1%",
+            "order": "36.8%"
+          },
+          "organic": {
+            "name": "Organic",
+            "desc": "Direct Outlook",
+            "reply": "8 min",
+            "lead": "39.6%",
+            "order": "25.1%"
+          }
+        }
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -8394,6 +8682,102 @@
         "lang": "Turkish & English",
         "ctaTitle": "Open Omnider Google Business review page",
         "imageAlt": "QR code for Omnider Google Business review page"
+      }
+    },
+    "analytics": {
+      "eyebrow": "Google Business Analytics",
+      "title": "Measure booking conversion from Maps messages",
+      "subtitle": "Track how Maps, Search, and post messages become leads and appointments in one report.",
+      "kpis": {
+        "speed": {
+          "label": "Avg. First Reply",
+          "value": "2 min",
+          "badge": "Fast",
+          "sub": "2 min vs industry avg. 45 min"
+        },
+        "lead": {
+          "label": "Lead Conversion",
+          "value": "55.0%",
+          "badge": "1,430",
+          "sub": "Qualified profile leads"
+        },
+        "review": {
+          "label": "Review Reply Rate",
+          "value": "91.4%",
+          "badge": "+7.2%",
+          "sub": "Reviews answered on time"
+        },
+        "fail": {
+          "label": "Missed Messages",
+          "value": "2.1%",
+          "badge": "Low",
+          "sub": "Unanswered profile messages"
+        }
+      },
+      "funnel": {
+        "title": "Profile Message Funnel",
+        "subtitle": "How Google Business messages turn into leads and bookings",
+        "badge": "ROI Report",
+        "aovLabel": "Avg. Booking / Visit Value",
+        "aovValue": "$48 / Booking",
+        "steps": {
+          "messages": {
+            "label": "1. Inbound profile messages",
+            "value": "2,600 (100%)"
+          },
+          "fast": {
+            "label": "2. Replied under 5 min",
+            "value": "2,522 (97.0%)"
+          },
+          "leads": {
+            "label": "3. Qualified lead / request",
+            "value": "1,430 (55.0%)"
+          },
+          "booked": {
+            "label": "4. Booked visit / appointment",
+            "value": "832 (32.0%)"
+          }
+        }
+      },
+      "sources": {
+        "title": "Profile Source Report",
+        "subtitle": "Which Google entry point books faster?",
+        "columns": {
+          "source": "Source",
+          "reply": "First Reply",
+          "lead": "Lead",
+          "order": "Book"
+        },
+        "rows": {
+          "maps": {
+            "name": "Google Maps",
+            "desc": "Maps profile message",
+            "reply": "90 sec",
+            "lead": "62.8%",
+            "order": "38.4%"
+          },
+          "search": {
+            "name": "Google Search",
+            "desc": "Search result profile",
+            "reply": "2 min",
+            "lead": "54.1%",
+            "order": "31.6%"
+          },
+          "posts": {
+            "name": "Posts",
+            "desc": "GBP post / offer",
+            "reply": "3 min",
+            "lead": "49.7%",
+            "order": "28.9%"
+          },
+          "organic": {
+            "name": "Organic",
+            "desc": "Direct profile visit",
+            "reply": "4 min",
+            "lead": "42.3%",
+            "order": "24.5%"
+          }
+        }
       }
     }
   },
@@ -8494,6 +8878,102 @@
         "method": "POST",
         "responseLabel": "Response",
         "response": "Returns message_id and send_status; track delivery via /messages/:id/status."
+      }
+    },
+    "analytics": {
+      "eyebrow": "SMS Analytics",
+      "title": "Track SMS delivery, reply, and conversion rates",
+      "subtitle": "See OTP, campaign, alert, and organic SMS outcomes in one report.",
+      "kpis": {
+        "speed": {
+          "label": "Avg. First Reply",
+          "value": "48 sec",
+          "badge": "Instant",
+          "sub": "48 sec vs industry avg. 8 min"
+        },
+        "reply": {
+          "label": "Reply Rate",
+          "value": "44.2%",
+          "badge": "+11.0%",
+          "sub": "1,760 SMS replies"
+        },
+        "lead": {
+          "label": "Lead Conversion",
+          "value": "28.0%",
+          "badge": "1,120",
+          "sub": "Qualified SMS leads"
+        },
+        "deliver": {
+          "label": "Delivery Success",
+          "value": "98.2%",
+          "badge": "High",
+          "sub": "Carrier net delivery rate"
+        }
+      },
+      "funnel": {
+        "title": "SMS Conversion Funnel",
+        "subtitle": "From send to reply and conversion for every SMS",
+        "badge": "ROI Report",
+        "aovLabel": "Avg. Converted Message Value",
+        "aovValue": "$14 / Conversion",
+        "steps": {
+          "sent": {
+            "label": "1. SMS sent",
+            "value": "4,000 (100%)"
+          },
+          "delivered": {
+            "label": "2. Delivered",
+            "value": "3,928 (98.2%)"
+          },
+          "replied": {
+            "label": "3. Replied",
+            "value": "1,760 (44.0%)"
+          },
+          "converted": {
+            "label": "4. Lead / conversion",
+            "value": "1,120 (28.0%)"
+          }
+        }
+      },
+      "sources": {
+        "title": "SMS Source Report",
+        "subtitle": "Which SMS type drives higher reply and conversion?",
+        "columns": {
+          "source": "Source",
+          "reply": "First Reply",
+          "lead": "Lead",
+          "order": "Convert"
+        },
+        "rows": {
+          "otp": {
+            "name": "OTP / Verify",
+            "desc": "Code and confirmation texts",
+            "reply": "22 sec",
+            "lead": "71.4%",
+            "order": "48.6%"
+          },
+          "campaigns": {
+            "name": "Campaigns",
+            "desc": "Marketing SMS",
+            "reply": "55 sec",
+            "lead": "39.8%",
+            "order": "24.1%"
+          },
+          "alerts": {
+            "name": "Alerts",
+            "desc": "Order / appointment reminders",
+            "reply": "40 sec",
+            "lead": "46.5%",
+            "order": "29.3%"
+          },
+          "organic": {
+            "name": "Organic",
+            "desc": "Inbound two-way SMS",
+            "reply": "70 sec",
+            "lead": "33.2%",
+            "order": "19.8%"
+          }
+        }
       }
     }
   }

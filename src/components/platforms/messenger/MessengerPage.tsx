@@ -2,8 +2,8 @@ import "./messenger-colors.css";
 
 import { AdReferralSection } from "./AdReferralSection";
 import { AiAutomationSection } from "./AiAutomationSection";
-import { AnalyticsSection } from "./AnalyticsSection";
-import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
+import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { CommentsSection } from "./CommentsSection";
 import { InboxSection } from "./InboxSection";
 import { InteractiveSection } from "./InteractiveSection";
@@ -23,7 +23,7 @@ export async function MessengerPage() {
       <InteractiveSection />
       <AiAutomationSection />
       <PublishSection />
-      <AnalyticsSection />
+      <AnalyticsSection namespace="PlatformMessenger" />
       <NotificationsSection />
       <TrySection />
     </div>

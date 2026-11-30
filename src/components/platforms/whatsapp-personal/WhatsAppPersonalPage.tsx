@@ -2,9 +2,9 @@ import "./whatsapp-personal-colors.css";
 import "./whatsapp-personal-ai-chatflow.css";
 
 import { AiAutomationSection } from "./AiAutomationSection";
-import { AnalyticsSection } from "./AnalyticsSection";
 import { CatalogSection } from "./CatalogSection";
-import { ChatflowSection } from "@/components/platforms/shared/ChatflowSection";
+import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { NotificationsSection } from "./NotificationsSection";
 import { RestApiSection } from "./RestApiSection";
@@ -26,7 +26,7 @@ export async function WhatsAppPersonalPage() {
       <RichMessagesSection />
       <AiAutomationSection />
       <CatalogSection />
-      <AnalyticsSection />
+      <AnalyticsSection namespace="PlatformWhatsAppPersonal" />
       <NotificationsSection />
       <RestApiSection />
       <TrySection />

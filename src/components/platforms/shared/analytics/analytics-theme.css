@@ -1,0 +1,46 @@
+/**
+ * Analytics section tokens.
+ * Platforms set --an-* on their page root; :root fallbacks apply
+ * when the section is used outside a platform page.
+ */
+:root {
+  --an-primary: #25d366;
+  --an-secondary: #0f766e;
+  --an-deep: #005130;
+}
+
+.wa-analytics .wa-analytics__kpi-value.is-accent,
+.wa-analytics .wa-analytics__step-value.is-accent,
+.wa-analytics .wa-analytics__mono.is-accent,
+.wa-analytics .wa-analytics__aov strong {
+  color: var(--an-deep);
+}
+
+.wa-analytics .wa-analytics__kpi-badge,
+.wa-analytics .wa-analytics__order-pill.is-best {
+  background: color-mix(in srgb, var(--an-primary) 16%, white);
+  color: var(--an-deep);
+}
+
+.wa-analytics .wa-analytics__roi,
+.wa-analytics .wa-analytics__order-pill.is-mid {
+  background: color-mix(in srgb, var(--an-primary) 14%, white);
+  color: var(--an-deep);
+}
+
+.wa-analytics .wa-analytics__bar {
+  background: var(--an-deep);
+}
+
+.wa-analytics .wa-analytics__bar.is-secondary {
+  background: color-mix(in srgb, var(--an-primary) 72%, var(--an-secondary));
+}
+
+.wa-analytics .wa-analytics__aov {
+  background: color-mix(in srgb, var(--an-primary) 6%, white);
+}
+
+.wa-analytics .wa-analytics__kpi,
+.wa-analytics .wa-analytics__panel {
+  background-color: color-mix(in srgb, var(--an-primary) 3%, white);
+}
