@@ -1,17 +1,21 @@
 /**
  * Try / closing-CTA section tokens.
- * Platforms set --try-* on their page root; :root fallbacks apply
- * when the section is used outside a platform page.
+ * Platforms set --try-* on their page root; :root falls back to globals.css brand.
  */
 :root {
-  --try-primary: #25d366;
-  --try-secondary: #087252;
-  --try-deep: #064936;
+  --try-primary: var(--color-brand-600, #4f46e5);
+  --try-secondary: var(--color-brand-700, #4338ca);
+  --try-deep: var(--color-brand-800, #3730a3);
 }
 
 .closing-cta .wa-biz-try__prompt.is-on,
 .closing-cta .wa-biz-try__cta {
   background: var(--try-primary);
+  color: #fff;
+}
+
+.closing-cta .wa-biz-try__prompt.is-on {
+  border-color: transparent;
   color: #fff;
 }
 

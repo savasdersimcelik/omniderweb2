@@ -1,6 +1,7 @@
 import "./gmail-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { GmailHero } from "./GmailHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
@@ -11,6 +12,7 @@ export async function GmailPage() {
   return (
     <div className="gm-page-atmosphere gm-page">
       <GmailHero />
+      <ChatflowSection namespace="PlatformGmail" />
       <AiAutomationSection namespace="PlatformGmail" />
       <AnalyticsSection namespace="PlatformGmail" />
       <NotificationsSection namespace="PlatformGmail" />

@@ -1,12 +1,11 @@
 /**
  * Notifications section tokens.
- * Platforms set --nt-* on their page root; :root fallbacks apply
- * when the section is used outside a platform page.
+ * Platforms set --nt-* on their page root; :root falls back to globals.css brand.
  */
 :root {
-  --nt-primary: #25d366;
-  --nt-secondary: #087252;
-  --nt-deep: #064936;
+  --nt-primary: var(--color-brand-600, #4f46e5);
+  --nt-secondary: var(--color-brand-700, #4338ca);
+  --nt-deep: var(--color-brand-800, #3730a3);
 }
 
 .wa-notify .wa-notify__live,

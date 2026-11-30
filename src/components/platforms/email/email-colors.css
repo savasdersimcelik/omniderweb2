@@ -23,6 +23,15 @@ body:has(.em-page) {
   --an-secondary: var(--em-hover);
   --an-deep: var(--em-deep);
 
+  --cf-primary: var(--em-primary);
+  --cf-secondary: var(--em-hover);
+  --cf-tertiary: var(--em-sky);
+  --cf-quaternary: var(--em-light-accent);
+  --cf-deep: var(--em-deep);
+  --cf-wallpaper: var(--em-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--em-primary) 12%, white);
+  --cf-live: var(--em-primary);
+
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);
   --nt-deep: var(--an-deep);

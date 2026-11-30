@@ -1,12 +1,11 @@
 /**
  * REST API section tokens.
- * Platforms set --ra-* on their page root; :root fallbacks apply
- * when the section is used outside a platform page.
+ * Platforms set --ra-* on their page root; :root falls back to globals.css brand.
  */
 :root {
-  --ra-primary: #25d366;
-  --ra-secondary: #087252;
-  --ra-deep: #064936;
+  --ra-primary: var(--color-brand-600, #4f46e5);
+  --ra-secondary: var(--color-brand-700, #4338ca);
+  --ra-deep: var(--color-brand-800, #3730a3);
 }
 
 .wa-rest .wa-rest__highlight-icon,

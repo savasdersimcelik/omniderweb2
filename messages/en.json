@@ -8237,6 +8237,203 @@
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
       }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow Automation",
+      "title": "Reply to email threads\ninstantly with automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
+      "modesLabel": "Chatflow scenario",
+      "steps": {
+        "one": {
+          "label": "Step 1 • Customer Sends an Email",
+          "badge": "Trigger"
+        },
+        "two": {
+          "label": "Step 2 • System checks",
+          "badge": "Auto lookup"
+        },
+        "three": {
+          "label": "Step 3 • Reply or hand off",
+          "badge": "Buttons + team"
+        }
+      },
+      "preview": {
+        "label": "What the customer sees",
+        "live": "Live preview",
+        "time": "14:22",
+        "response": "Avg. reply: 0.8 sec",
+        "active": "24/7 active"
+      },
+      "scenarios": {
+        "ecommerce": {
+          "tab": "Ecommerce & Orders",
+          "one": {
+            "title": "Order or shipping keywords are caught",
+            "body": "When the message includes “order, shipping, return”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls shipping status from your store",
+            "body": "Validates the order number and fetches live delivery data from your ecommerce/CRM system."
+          },
+          "three": {
+            "title": "Sends a button reply, or connects an agent",
+            "body": "Shares the tracking link and a Return Request button; if unresolved, routes to Support."
+          },
+          "sim": {
+            "user": "Where is my order #4829?",
+            "bot": "Order #4829 is out for delivery — estimated before 17:00 today.",
+            "btn1": "Tracking link",
+            "btn2": "Start a return"
+          }
+        },
+        "booking": {
+          "tab": "Booking & Clinic",
+          "one": {
+            "title": "Appointment intent is detected",
+            "body": "When the customer writes “appointment, visit, time”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks open slots on your calendar",
+            "body": "Connects to your clinic or team calendar and lists available windows for that day."
+          },
+          "three": {
+            "title": "Confirms the booking and sets a reminder",
+            "body": "Saves the chosen time, sends confirmation, and reminds automatically 1 hour before."
+          },
+          "sim": {
+            "user": "Can I book something for tomorrow afternoon?",
+            "bot": "Available slots for tomorrow (Nov 27) are below. Pick one:",
+            "btn1": "14:00 — Available",
+            "btn2": "15:30 — Available"
+          }
+        },
+        "lead": {
+          "tab": "Landing & Lead",
+          "one": {
+            "title": "First message from a landing page is captured",
+            "body": "When a visitor writes from a pricing or campaign page, source page and intent are recognized automatically."
+          },
+          "two": {
+            "title": "AI suggests the right product for their need",
+            "body": "Asks about team size and budget, then matches the best package from your catalog."
+          },
+          "three": {
+            "title": "Saves the lead and hands off to Sales",
+            "body": "Writes the conversation summary to your CRM and connects the hot visitor to a sales rep instantly."
+          },
+          "sim": {
+            "user": "I’m writing from the pricing page — can I get a quote for a 20-person office?",
+            "bot": "For a 20-person office we recommend Barista Pro X2. Shall I send the quote?",
+            "btn1": "Send Quote",
+            "btn2": "Talk to Sales"
+          }
+        },
+        "education": {
+          "tab": "Education & Courses",
+          "one": {
+            "title": "Course or enrollment intent is caught",
+            "body": "When a student writes “course, enroll, seats, tuition”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls program and seat availability",
+            "body": "Fetches open terms, fees, and remaining seats from your education management system."
+          },
+          "three": {
+            "title": "Offers enrollment options or an advisor",
+            "body": "Lists matching programs with buttons; routes payment or special questions to enrollment staff."
+          },
+          "sim": {
+            "user": "I’d like to enroll in English B1 — any seats left?",
+            "bot": "4 seats left in the B1 evening group. Starts Dec 2. How would you like to continue?",
+            "btn1": "Open enrollment form",
+            "btn2": "Talk to an advisor"
+          }
+        },
+        "travel": {
+          "tab": "Travel & Tours",
+          "one": {
+            "title": "Tour or booking request is detected",
+            "body": "When a guest writes “tour, flight, hotel, reservation”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks availability and pricing",
+            "body": "Validates dates, party size, and inventory in your tour operator or booking software."
+          },
+          "three": {
+            "title": "Presents options and starts the booking",
+            "body": "Shows matching packages with buttons; hands deposits or special requests to Operations."
+          },
+          "sim": {
+            "user": "Any spots left for 2 on the Dec 15–18 Cappadocia tour?",
+            "bot": "2 seats open for Dec 15–18. Standard package is $280 per person. Shall we continue?",
+            "btn1": "Start reservation",
+            "btn2": "Other dates"
+          }
+        },
+        "restaurant": {
+          "tab": "Restaurant & Menu",
+          "one": {
+            "title": "Order or table request is caught",
+            "body": "When a guest writes “menu, order, table, reservation”, the restaurant flow starts."
+          },
+          "two": {
+            "title": "Checks the menu and availability",
+            "body": "Pulls the live menu, stock, and open table times from your POS or reservation system."
+          },
+          "three": {
+            "title": "Takes the order or confirms the table",
+            "body": "Saves the chosen items or time; routes special requests or complaints to the floor team."
+          },
+          "sim": {
+            "user": "Can we reserve a table for 4 at 20:00 tonight?",
+            "bot": "A table for 4 is available at 20:00. Choose garden or indoor seating:",
+            "btn1": "Garden table",
+            "btn2": "Indoor table"
+          }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Webchat preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
+        }
+      }
     }
   },
   "PlatformGmail": {
@@ -8509,6 +8706,203 @@
           "short": "Ultra",
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
+        }
+      }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow Automation",
+      "title": "Reply to Gmail\ninstantly with automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when someone emails your Gmail, what it checks, and when it hands off to your team.",
+      "modesLabel": "Chatflow scenario",
+      "steps": {
+        "one": {
+          "label": "Step 1 • Gmail Message Arrives",
+          "badge": "Trigger"
+        },
+        "two": {
+          "label": "Step 2 • System checks",
+          "badge": "Auto lookup"
+        },
+        "three": {
+          "label": "Step 3 • Reply or hand off",
+          "badge": "Buttons + team"
+        }
+      },
+      "preview": {
+        "label": "What the customer sees",
+        "live": "Live preview",
+        "time": "14:22",
+        "response": "Avg. reply: 0.8 sec",
+        "active": "24/7 active"
+      },
+      "scenarios": {
+        "ecommerce": {
+          "tab": "Ecommerce & Orders",
+          "one": {
+            "title": "Order or shipping keywords are caught",
+            "body": "When the message includes “order, shipping, return”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls shipping status from your store",
+            "body": "Validates the order number and fetches live delivery data from your ecommerce/CRM system."
+          },
+          "three": {
+            "title": "Sends a button reply, or connects an agent",
+            "body": "Shares the tracking link and a Return Request button; if unresolved, routes to Support."
+          },
+          "sim": {
+            "user": "Where is my order #4829?",
+            "bot": "Order #4829 is out for delivery — estimated before 17:00 today.",
+            "btn1": "Tracking link",
+            "btn2": "Start a return"
+          }
+        },
+        "booking": {
+          "tab": "Booking & Clinic",
+          "one": {
+            "title": "Appointment intent is detected",
+            "body": "When the customer writes “appointment, visit, time”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks open slots on your calendar",
+            "body": "Connects to your clinic or team calendar and lists available windows for that day."
+          },
+          "three": {
+            "title": "Confirms the booking and sets a reminder",
+            "body": "Saves the chosen time, sends confirmation, and reminds automatically 1 hour before."
+          },
+          "sim": {
+            "user": "Can I book something for tomorrow afternoon?",
+            "bot": "Available slots for tomorrow (Nov 27) are below. Pick one:",
+            "btn1": "14:00 — Available",
+            "btn2": "15:30 — Available"
+          }
+        },
+        "lead": {
+          "tab": "Landing & Lead",
+          "one": {
+            "title": "First message from a landing page is captured",
+            "body": "When a visitor writes from a pricing or campaign page, source page and intent are recognized automatically."
+          },
+          "two": {
+            "title": "AI suggests the right product for their need",
+            "body": "Asks about team size and budget, then matches the best package from your catalog."
+          },
+          "three": {
+            "title": "Saves the lead and hands off to Sales",
+            "body": "Writes the conversation summary to your CRM and connects the hot visitor to a sales rep instantly."
+          },
+          "sim": {
+            "user": "I’m writing from the pricing page — can I get a quote for a 20-person office?",
+            "bot": "For a 20-person office we recommend Barista Pro X2. Shall I send the quote?",
+            "btn1": "Send Quote",
+            "btn2": "Talk to Sales"
+          }
+        },
+        "education": {
+          "tab": "Education & Courses",
+          "one": {
+            "title": "Course or enrollment intent is caught",
+            "body": "When a student writes “course, enroll, seats, tuition”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls program and seat availability",
+            "body": "Fetches open terms, fees, and remaining seats from your education management system."
+          },
+          "three": {
+            "title": "Offers enrollment options or an advisor",
+            "body": "Lists matching programs with buttons; routes payment or special questions to enrollment staff."
+          },
+          "sim": {
+            "user": "I’d like to enroll in English B1 — any seats left?",
+            "bot": "4 seats left in the B1 evening group. Starts Dec 2. How would you like to continue?",
+            "btn1": "Open enrollment form",
+            "btn2": "Talk to an advisor"
+          }
+        },
+        "travel": {
+          "tab": "Travel & Tours",
+          "one": {
+            "title": "Tour or booking request is detected",
+            "body": "When a guest writes “tour, flight, hotel, reservation”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks availability and pricing",
+            "body": "Validates dates, party size, and inventory in your tour operator or booking software."
+          },
+          "three": {
+            "title": "Presents options and starts the booking",
+            "body": "Shows matching packages with buttons; hands deposits or special requests to Operations."
+          },
+          "sim": {
+            "user": "Any spots left for 2 on the Dec 15–18 Cappadocia tour?",
+            "bot": "2 seats open for Dec 15–18. Standard package is $280 per person. Shall we continue?",
+            "btn1": "Start reservation",
+            "btn2": "Other dates"
+          }
+        },
+        "restaurant": {
+          "tab": "Restaurant & Menu",
+          "one": {
+            "title": "Order or table request is caught",
+            "body": "When a guest writes “menu, order, table, reservation”, the restaurant flow starts."
+          },
+          "two": {
+            "title": "Checks the menu and availability",
+            "body": "Pulls the live menu, stock, and open table times from your POS or reservation system."
+          },
+          "three": {
+            "title": "Takes the order or confirms the table",
+            "body": "Saves the chosen items or time; routes special requests or complaints to the floor team."
+          },
+          "sim": {
+            "user": "Can we reserve a table for 4 at 20:00 tonight?",
+            "bot": "A table for 4 is available at 20:00. Choose garden or indoor seating:",
+            "btn1": "Garden table",
+            "btn2": "Indoor table"
+          }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Webchat preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     }
@@ -8785,6 +9179,203 @@
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
         }
       }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow Automation",
+      "title": "Reply to Outlook mail\ninstantly with automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when someone emails Outlook, what it checks, and when it hands off to your team.",
+      "modesLabel": "Chatflow scenario",
+      "steps": {
+        "one": {
+          "label": "Step 1 • Outlook Message Arrives",
+          "badge": "Trigger"
+        },
+        "two": {
+          "label": "Step 2 • System checks",
+          "badge": "Auto lookup"
+        },
+        "three": {
+          "label": "Step 3 • Reply or hand off",
+          "badge": "Buttons + team"
+        }
+      },
+      "preview": {
+        "label": "What the customer sees",
+        "live": "Live preview",
+        "time": "14:22",
+        "response": "Avg. reply: 0.8 sec",
+        "active": "24/7 active"
+      },
+      "scenarios": {
+        "ecommerce": {
+          "tab": "Ecommerce & Orders",
+          "one": {
+            "title": "Order or shipping keywords are caught",
+            "body": "When the message includes “order, shipping, return”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls shipping status from your store",
+            "body": "Validates the order number and fetches live delivery data from your ecommerce/CRM system."
+          },
+          "three": {
+            "title": "Sends a button reply, or connects an agent",
+            "body": "Shares the tracking link and a Return Request button; if unresolved, routes to Support."
+          },
+          "sim": {
+            "user": "Where is my order #4829?",
+            "bot": "Order #4829 is out for delivery — estimated before 17:00 today.",
+            "btn1": "Tracking link",
+            "btn2": "Start a return"
+          }
+        },
+        "booking": {
+          "tab": "Booking & Clinic",
+          "one": {
+            "title": "Appointment intent is detected",
+            "body": "When the customer writes “appointment, visit, time”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks open slots on your calendar",
+            "body": "Connects to your clinic or team calendar and lists available windows for that day."
+          },
+          "three": {
+            "title": "Confirms the booking and sets a reminder",
+            "body": "Saves the chosen time, sends confirmation, and reminds automatically 1 hour before."
+          },
+          "sim": {
+            "user": "Can I book something for tomorrow afternoon?",
+            "bot": "Available slots for tomorrow (Nov 27) are below. Pick one:",
+            "btn1": "14:00 — Available",
+            "btn2": "15:30 — Available"
+          }
+        },
+        "lead": {
+          "tab": "Landing & Lead",
+          "one": {
+            "title": "First message from a landing page is captured",
+            "body": "When a visitor writes from a pricing or campaign page, source page and intent are recognized automatically."
+          },
+          "two": {
+            "title": "AI suggests the right product for their need",
+            "body": "Asks about team size and budget, then matches the best package from your catalog."
+          },
+          "three": {
+            "title": "Saves the lead and hands off to Sales",
+            "body": "Writes the conversation summary to your CRM and connects the hot visitor to a sales rep instantly."
+          },
+          "sim": {
+            "user": "I’m writing from the pricing page — can I get a quote for a 20-person office?",
+            "bot": "For a 20-person office we recommend Barista Pro X2. Shall I send the quote?",
+            "btn1": "Send Quote",
+            "btn2": "Talk to Sales"
+          }
+        },
+        "education": {
+          "tab": "Education & Courses",
+          "one": {
+            "title": "Course or enrollment intent is caught",
+            "body": "When a student writes “course, enroll, seats, tuition”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls program and seat availability",
+            "body": "Fetches open terms, fees, and remaining seats from your education management system."
+          },
+          "three": {
+            "title": "Offers enrollment options or an advisor",
+            "body": "Lists matching programs with buttons; routes payment or special questions to enrollment staff."
+          },
+          "sim": {
+            "user": "I’d like to enroll in English B1 — any seats left?",
+            "bot": "4 seats left in the B1 evening group. Starts Dec 2. How would you like to continue?",
+            "btn1": "Open enrollment form",
+            "btn2": "Talk to an advisor"
+          }
+        },
+        "travel": {
+          "tab": "Travel & Tours",
+          "one": {
+            "title": "Tour or booking request is detected",
+            "body": "When a guest writes “tour, flight, hotel, reservation”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks availability and pricing",
+            "body": "Validates dates, party size, and inventory in your tour operator or booking software."
+          },
+          "three": {
+            "title": "Presents options and starts the booking",
+            "body": "Shows matching packages with buttons; hands deposits or special requests to Operations."
+          },
+          "sim": {
+            "user": "Any spots left for 2 on the Dec 15–18 Cappadocia tour?",
+            "bot": "2 seats open for Dec 15–18. Standard package is $280 per person. Shall we continue?",
+            "btn1": "Start reservation",
+            "btn2": "Other dates"
+          }
+        },
+        "restaurant": {
+          "tab": "Restaurant & Menu",
+          "one": {
+            "title": "Order or table request is caught",
+            "body": "When a guest writes “menu, order, table, reservation”, the restaurant flow starts."
+          },
+          "two": {
+            "title": "Checks the menu and availability",
+            "body": "Pulls the live menu, stock, and open table times from your POS or reservation system."
+          },
+          "three": {
+            "title": "Takes the order or confirms the table",
+            "body": "Saves the chosen items or time; routes special requests or complaints to the floor team."
+          },
+          "sim": {
+            "user": "Can we reserve a table for 4 at 20:00 tonight?",
+            "bot": "A table for 4 is available at 20:00. Choose garden or indoor seating:",
+            "btn1": "Garden table",
+            "btn2": "Indoor table"
+          }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Webchat preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
+        }
+      }
     }
   },
   "PlatformGoogleBusiness": {
@@ -8966,6 +9557,203 @@
           "short": "Ultra",
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
+        }
+      }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow Automation",
+      "title": "Reply to Google Business messages\ninstantly with automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when a Google Business message arrives, what it checks, and when it hands off to your team.",
+      "modesLabel": "Chatflow scenario",
+      "steps": {
+        "one": {
+          "label": "Step 1 • Customer Sends a Message",
+          "badge": "Trigger"
+        },
+        "two": {
+          "label": "Step 2 • System checks",
+          "badge": "Auto lookup"
+        },
+        "three": {
+          "label": "Step 3 • Reply or hand off",
+          "badge": "Buttons + team"
+        }
+      },
+      "preview": {
+        "label": "What the customer sees",
+        "live": "Live preview",
+        "time": "14:22",
+        "response": "Avg. reply: 0.8 sec",
+        "active": "24/7 active"
+      },
+      "scenarios": {
+        "ecommerce": {
+          "tab": "Ecommerce & Orders",
+          "one": {
+            "title": "Order or shipping keywords are caught",
+            "body": "When the message includes “order, shipping, return”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls shipping status from your store",
+            "body": "Validates the order number and fetches live delivery data from your ecommerce/CRM system."
+          },
+          "three": {
+            "title": "Sends a button reply, or connects an agent",
+            "body": "Shares the tracking link and a Return Request button; if unresolved, routes to Support."
+          },
+          "sim": {
+            "user": "Where is my order #4829?",
+            "bot": "Order #4829 is out for delivery — estimated before 17:00 today.",
+            "btn1": "Tracking link",
+            "btn2": "Start a return"
+          }
+        },
+        "booking": {
+          "tab": "Booking & Clinic",
+          "one": {
+            "title": "Appointment intent is detected",
+            "body": "When the customer writes “appointment, visit, time”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks open slots on your calendar",
+            "body": "Connects to your clinic or team calendar and lists available windows for that day."
+          },
+          "three": {
+            "title": "Confirms the booking and sets a reminder",
+            "body": "Saves the chosen time, sends confirmation, and reminds automatically 1 hour before."
+          },
+          "sim": {
+            "user": "Can I book something for tomorrow afternoon?",
+            "bot": "Available slots for tomorrow (Nov 27) are below. Pick one:",
+            "btn1": "14:00 — Available",
+            "btn2": "15:30 — Available"
+          }
+        },
+        "lead": {
+          "tab": "Landing & Lead",
+          "one": {
+            "title": "First message from a landing page is captured",
+            "body": "When a visitor writes from a pricing or campaign page, source page and intent are recognized automatically."
+          },
+          "two": {
+            "title": "AI suggests the right product for their need",
+            "body": "Asks about team size and budget, then matches the best package from your catalog."
+          },
+          "three": {
+            "title": "Saves the lead and hands off to Sales",
+            "body": "Writes the conversation summary to your CRM and connects the hot visitor to a sales rep instantly."
+          },
+          "sim": {
+            "user": "I’m writing from the pricing page — can I get a quote for a 20-person office?",
+            "bot": "For a 20-person office we recommend Barista Pro X2. Shall I send the quote?",
+            "btn1": "Send Quote",
+            "btn2": "Talk to Sales"
+          }
+        },
+        "education": {
+          "tab": "Education & Courses",
+          "one": {
+            "title": "Course or enrollment intent is caught",
+            "body": "When a student writes “course, enroll, seats, tuition”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls program and seat availability",
+            "body": "Fetches open terms, fees, and remaining seats from your education management system."
+          },
+          "three": {
+            "title": "Offers enrollment options or an advisor",
+            "body": "Lists matching programs with buttons; routes payment or special questions to enrollment staff."
+          },
+          "sim": {
+            "user": "I’d like to enroll in English B1 — any seats left?",
+            "bot": "4 seats left in the B1 evening group. Starts Dec 2. How would you like to continue?",
+            "btn1": "Open enrollment form",
+            "btn2": "Talk to an advisor"
+          }
+        },
+        "travel": {
+          "tab": "Travel & Tours",
+          "one": {
+            "title": "Tour or booking request is detected",
+            "body": "When a guest writes “tour, flight, hotel, reservation”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks availability and pricing",
+            "body": "Validates dates, party size, and inventory in your tour operator or booking software."
+          },
+          "three": {
+            "title": "Presents options and starts the booking",
+            "body": "Shows matching packages with buttons; hands deposits or special requests to Operations."
+          },
+          "sim": {
+            "user": "Any spots left for 2 on the Dec 15–18 Cappadocia tour?",
+            "bot": "2 seats open for Dec 15–18. Standard package is $280 per person. Shall we continue?",
+            "btn1": "Start reservation",
+            "btn2": "Other dates"
+          }
+        },
+        "restaurant": {
+          "tab": "Restaurant & Menu",
+          "one": {
+            "title": "Order or table request is caught",
+            "body": "When a guest writes “menu, order, table, reservation”, the restaurant flow starts."
+          },
+          "two": {
+            "title": "Checks the menu and availability",
+            "body": "Pulls the live menu, stock, and open table times from your POS or reservation system."
+          },
+          "three": {
+            "title": "Takes the order or confirms the table",
+            "body": "Saves the chosen items or time; routes special requests or complaints to the floor team."
+          },
+          "sim": {
+            "user": "Can we reserve a table for 4 at 20:00 tonight?",
+            "bot": "A table for 4 is available at 20:00. Choose garden or indoor seating:",
+            "btn1": "Garden table",
+            "btn2": "Indoor table"
+          }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Webchat preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     }
@@ -9203,6 +9991,203 @@
           "short": "Ultra",
           "tag": "Highest",
           "description": "Flagship model for demanding multi-step conversations, premium experience, and maximum reply accuracy."
+        }
+      }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow Automation",
+      "title": "Reply to SMS\ninstantly with automation and AI",
+      "subtitle": "See in 3 clear steps what the bot understands when a customer texts you, what it checks, and when it hands off to your team.",
+      "modesLabel": "Chatflow scenario",
+      "steps": {
+        "one": {
+          "label": "Step 1 • Customer Sends an SMS",
+          "badge": "Trigger"
+        },
+        "two": {
+          "label": "Step 2 • System checks",
+          "badge": "Auto lookup"
+        },
+        "three": {
+          "label": "Step 3 • Reply or hand off",
+          "badge": "Buttons + team"
+        }
+      },
+      "preview": {
+        "label": "What the customer sees",
+        "live": "Live preview",
+        "time": "14:22",
+        "response": "Avg. reply: 0.8 sec",
+        "active": "24/7 active"
+      },
+      "scenarios": {
+        "ecommerce": {
+          "tab": "Ecommerce & Orders",
+          "one": {
+            "title": "Order or shipping keywords are caught",
+            "body": "When the message includes “order, shipping, return”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls shipping status from your store",
+            "body": "Validates the order number and fetches live delivery data from your ecommerce/CRM system."
+          },
+          "three": {
+            "title": "Sends a button reply, or connects an agent",
+            "body": "Shares the tracking link and a Return Request button; if unresolved, routes to Support."
+          },
+          "sim": {
+            "user": "Where is my order #4829?",
+            "bot": "Order #4829 is out for delivery — estimated before 17:00 today.",
+            "btn1": "Tracking link",
+            "btn2": "Start a return"
+          }
+        },
+        "booking": {
+          "tab": "Booking & Clinic",
+          "one": {
+            "title": "Appointment intent is detected",
+            "body": "When the customer writes “appointment, visit, time”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks open slots on your calendar",
+            "body": "Connects to your clinic or team calendar and lists available windows for that day."
+          },
+          "three": {
+            "title": "Confirms the booking and sets a reminder",
+            "body": "Saves the chosen time, sends confirmation, and reminds automatically 1 hour before."
+          },
+          "sim": {
+            "user": "Can I book something for tomorrow afternoon?",
+            "bot": "Available slots for tomorrow (Nov 27) are below. Pick one:",
+            "btn1": "14:00 — Available",
+            "btn2": "15:30 — Available"
+          }
+        },
+        "lead": {
+          "tab": "Landing & Lead",
+          "one": {
+            "title": "First message from a landing page is captured",
+            "body": "When a visitor writes from a pricing or campaign page, source page and intent are recognized automatically."
+          },
+          "two": {
+            "title": "AI suggests the right product for their need",
+            "body": "Asks about team size and budget, then matches the best package from your catalog."
+          },
+          "three": {
+            "title": "Saves the lead and hands off to Sales",
+            "body": "Writes the conversation summary to your CRM and connects the hot visitor to a sales rep instantly."
+          },
+          "sim": {
+            "user": "I’m writing from the pricing page — can I get a quote for a 20-person office?",
+            "bot": "For a 20-person office we recommend Barista Pro X2. Shall I send the quote?",
+            "btn1": "Send Quote",
+            "btn2": "Talk to Sales"
+          }
+        },
+        "education": {
+          "tab": "Education & Courses",
+          "one": {
+            "title": "Course or enrollment intent is caught",
+            "body": "When a student writes “course, enroll, seats, tuition”, the flow starts automatically."
+          },
+          "two": {
+            "title": "Pulls program and seat availability",
+            "body": "Fetches open terms, fees, and remaining seats from your education management system."
+          },
+          "three": {
+            "title": "Offers enrollment options or an advisor",
+            "body": "Lists matching programs with buttons; routes payment or special questions to enrollment staff."
+          },
+          "sim": {
+            "user": "I’d like to enroll in English B1 — any seats left?",
+            "bot": "4 seats left in the B1 evening group. Starts Dec 2. How would you like to continue?",
+            "btn1": "Open enrollment form",
+            "btn2": "Talk to an advisor"
+          }
+        },
+        "travel": {
+          "tab": "Travel & Tours",
+          "one": {
+            "title": "Tour or booking request is detected",
+            "body": "When a guest writes “tour, flight, hotel, reservation”, the flow kicks in immediately."
+          },
+          "two": {
+            "title": "Checks availability and pricing",
+            "body": "Validates dates, party size, and inventory in your tour operator or booking software."
+          },
+          "three": {
+            "title": "Presents options and starts the booking",
+            "body": "Shows matching packages with buttons; hands deposits or special requests to Operations."
+          },
+          "sim": {
+            "user": "Any spots left for 2 on the Dec 15–18 Cappadocia tour?",
+            "bot": "2 seats open for Dec 15–18. Standard package is $280 per person. Shall we continue?",
+            "btn1": "Start reservation",
+            "btn2": "Other dates"
+          }
+        },
+        "restaurant": {
+          "tab": "Restaurant & Menu",
+          "one": {
+            "title": "Order or table request is caught",
+            "body": "When a guest writes “menu, order, table, reservation”, the restaurant flow starts."
+          },
+          "two": {
+            "title": "Checks the menu and availability",
+            "body": "Pulls the live menu, stock, and open table times from your POS or reservation system."
+          },
+          "three": {
+            "title": "Takes the order or confirms the table",
+            "body": "Saves the chosen items or time; routes special requests or complaints to the floor team."
+          },
+          "sim": {
+            "user": "Can we reserve a table for 4 at 20:00 tonight?",
+            "bot": "A table for 4 is available at 20:00. Choose garden or indoor seating:",
+            "btn1": "Garden table",
+            "btn2": "Indoor table"
+          }
+        }
+      },
+      "showcase": {
+        "heading": "Build WhatsApp workflows\nin plain language",
+        "hubLabel": "Chatflow",
+        "responseMs": "0.8s",
+        "tools": {
+          "ecommerce": "Orders",
+          "booking": "Booking",
+          "lead": "Leads",
+          "restaurant": "Menu"
+        },
+        "intents": {
+          "ecommerce": "shipping_status",
+          "booking": "booking_request",
+          "lead": "ad_lead",
+          "restaurant": "table_reserve"
+        },
+        "metrics": {
+          "matched": "Matched",
+          "routed": "Routed",
+          "auto": "Auto-reply",
+          "handoff": "Handoff"
+        },
+        "lookup": {
+          "crm": "CRM check",
+          "stock": "Live inventory",
+          "policy": "Policy rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Lookup steps",
+          "preview": "Webchat preview",
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
         }
       }
     }

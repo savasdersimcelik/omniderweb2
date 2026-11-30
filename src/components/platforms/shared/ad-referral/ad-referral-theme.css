@@ -1,12 +1,11 @@
 /**
  * Ad / source referral section tokens.
- * Platforms set --ar-* on their page root; :root fallbacks apply
- * when the section is used outside a platform page.
+ * Platforms set --ar-* on their page root; :root falls back to globals.css brand.
  */
 :root {
-  --ar-primary: #25d366;
-  --ar-secondary: #087252;
-  --ar-deep: #064936;
+  --ar-primary: var(--color-brand-600, #4f46e5);
+  --ar-secondary: var(--color-brand-700, #4338ca);
+  --ar-deep: var(--color-brand-800, #3730a3);
 }
 
 .wa-ad-referral .wa-ad-referral__checks svg {
@@ -36,7 +35,7 @@
     linear-gradient(
       145deg,
       color-mix(in srgb, var(--ar-primary) 18%, white),
-      color-mix(in srgb, var(--ar-secondary) 22%, #e2e8f0)
+      color-mix(in srgb, var(--ar-secondary) 22%, var(--color-surface-subtle, #f1f5f9))
     );
 }
 

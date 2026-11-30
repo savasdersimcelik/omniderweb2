@@ -18,6 +18,15 @@ body:has(.sms-page) {
   --an-secondary: var(--sms-hover);
   --an-deep: var(--sms-deep);
 
+  --cf-primary: var(--sms-primary);
+  --cf-secondary: var(--sms-hover);
+  --cf-tertiary: var(--sms-sky);
+  --cf-quaternary: var(--sms-light-accent);
+  --cf-deep: var(--sms-deep);
+  --cf-wallpaper: var(--sms-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--sms-primary) 12%, white);
+  --cf-live: var(--sms-primary);
+
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);
   --nt-deep: var(--an-deep);

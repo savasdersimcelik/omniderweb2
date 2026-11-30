@@ -4,9 +4,9 @@
  * when the section is used outside a platform page.
  */
 :root {
-  --an-primary: #25d366;
-  --an-secondary: #0f766e;
-  --an-deep: #005130;
+  --an-primary: var(--color-brand-600, #4f46e5);
+  --an-secondary: var(--color-brand-700, #4338ca);
+  --an-deep: var(--color-brand-800, #3730a3);
 }
 
 .wa-analytics .wa-analytics__kpi-value.is-accent,

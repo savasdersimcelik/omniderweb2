@@ -18,6 +18,15 @@ body:has(.ol-page) {
   --an-secondary: var(--ol-hover);
   --an-deep: var(--ol-deep);
 
+  --cf-primary: var(--ol-primary);
+  --cf-secondary: var(--ol-hover);
+  --cf-tertiary: var(--ol-sky);
+  --cf-quaternary: var(--ol-light-accent);
+  --cf-deep: var(--ol-deep);
+  --cf-wallpaper: var(--ol-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--ol-primary) 12%, white);
+  --cf-live: var(--ol-primary);
+
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);
   --nt-deep: var(--an-deep);

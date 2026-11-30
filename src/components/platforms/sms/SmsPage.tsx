@@ -1,6 +1,7 @@
 import "./sms-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { SmsHero } from "./SmsHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
@@ -10,6 +11,7 @@ export async function SmsPage() {
   return (
     <div className="sms-page-atmosphere sms-page">
       <SmsHero />
+      <ChatflowSection namespace="PlatformSms" />
       <AiAutomationSection namespace="PlatformSms" />
       <AnalyticsSection namespace="PlatformSms" />
       <NotificationsSection namespace="PlatformSms" />

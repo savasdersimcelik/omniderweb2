@@ -25,7 +25,12 @@ export type ChatflowNamespace =
   | "PlatformMessenger"
   | "PlatformLine"
   | "PlatformTelegram"
-  | "PlatformWebchat";
+  | "PlatformWebchat"
+  | "PlatformEmail"
+  | "PlatformGmail"
+  | "PlatformOutlook"
+  | "PlatformGoogleBusiness"
+  | "PlatformSms";
 
 type ShowcaseToolId = "ecommerce" | "booking" | "lead" | "restaurant";
 

@@ -20,6 +20,15 @@ body:has(.gm-page) {
   --an-secondary: var(--gm-hover);
   --an-deep: var(--gm-deep);
 
+  --cf-primary: var(--gm-primary);
+  --cf-secondary: var(--gm-hover);
+  --cf-tertiary: var(--gm-blue);
+  --cf-quaternary: var(--gm-yellow);
+  --cf-deep: var(--gm-deep);
+  --cf-wallpaper: var(--gm-atm-base-2);
+  --cf-bubble-out: color-mix(in srgb, var(--gm-primary) 12%, white);
+  --cf-live: var(--gm-primary);
+
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);
   --nt-deep: var(--an-deep);

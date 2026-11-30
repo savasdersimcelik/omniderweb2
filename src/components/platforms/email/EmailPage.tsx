@@ -1,6 +1,7 @@
 import "./email-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
+import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { EmailHero } from "./EmailHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
@@ -13,6 +14,7 @@ export async function EmailPage() {
     <div className="em-page-atmosphere em-page">
       <EmailHero />
       <ConnectSection />
+      <ChatflowSection namespace="PlatformEmail" />
       <AiAutomationSection namespace="PlatformEmail" />
       <AnalyticsSection namespace="PlatformEmail" />
       <NotificationsSection namespace="PlatformEmail" />
