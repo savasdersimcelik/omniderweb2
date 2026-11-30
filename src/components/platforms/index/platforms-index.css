@@ -196,6 +196,8 @@
 /* ─── Platform sections ───────────────────────────────────────────── */
 
 .platform-section {
+  position: relative;
+  overflow: hidden;
   border-bottom: 1px solid var(--color-line-subtle);
   background: #fff;
 }
@@ -208,7 +210,47 @@
   background: var(--color-surface-muted);
 }
 
+.platform-section__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 65% at 10% 18%,
+      color-mix(in srgb, var(--platform-accent, #4f46e5) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 60% at 92% 82%,
+      color-mix(in srgb, var(--platform-accent, #4f46e5) 7%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+.platform-section__watermark {
+  position: absolute;
+  right: -2.5rem;
+  top: -2rem;
+  width: 17rem;
+  height: 17rem;
+  pointer-events: none;
+  object-fit: contain;
+  opacity: 0.045;
+  filter: grayscale(20%);
+  transform: rotate(10deg);
+}
+
+.platform-section.is-alt .platform-section__watermark {
+  right: auto;
+  left: -2.5rem;
+  transform: rotate(-10deg);
+}
+
 .platform-block {
+  position: relative;
+  z-index: 1;
   padding-block: clamp(3rem, 5.5vw, 4.5rem);
 }
 
@@ -290,14 +332,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.85rem;
-  height: 2.85rem;
+  width: 3rem;
+  height: 3rem;
   flex-shrink: 0;
-  border: 1px solid rgb(15 23 42 / 0.08);
-  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--platform-accent, #4f46e5) 22%, rgb(15 23 42 / 0.08));
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 4px 14px rgb(15 23 42 / 0.05);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow:
+    0 10px 24px -10px color-mix(in srgb, var(--platform-accent, #4f46e5) 42%, transparent),
+    0 2px 6px rgb(15 23 42 / 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .platform-block__title-link:hover .platform-block__mark-wrap {
@@ -439,10 +483,10 @@
   gap: 0.55rem;
   overflow: hidden;
   border: 1px solid rgb(15 23 42 / 0.08);
-  border-radius: 16px;
-  background: #fff;
-  padding: 1.25rem 1.2rem 1.35rem;
-  box-shadow: 0 2px 8px -4px rgb(15 23 42 / 0.05);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.94);
+  padding: 1.35rem 1.25rem 1.45rem;
+  box-shadow: 0 4px 14px -6px rgb(15 23 42 / 0.06);
   transition:
     transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.24s ease,
@@ -453,7 +497,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 2.5px;
+  height: 3px;
   background: linear-gradient(
     90deg,
     var(--platform-accent, #4f46e5),
@@ -464,41 +508,76 @@
 }
 
 .platform-block__card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: color-mix(
     in srgb,
-    var(--platform-accent, #4f46e5) 38%,
+    var(--platform-accent, #4f46e5) 42%,
     rgb(15 23 42 / 0.1)
   );
   box-shadow:
-    0 20px 36px -18px rgb(15 23 42 / 0.14),
-    0 4px 12px -4px color-mix(in srgb, var(--platform-accent, #4f46e5) 14%, transparent);
+    0 22px 40px -18px rgb(15 23 42 / 0.15),
+    0 6px 16px -6px color-mix(in srgb, var(--platform-accent, #4f46e5) 18%, transparent);
 }
 
 .platform-block__card:hover::before {
   opacity: 1;
 }
 
+.platform-block__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.platform-block__card-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: color 0.2s ease;
+}
+
+.platform-block__card:hover .platform-block__card-num {
+  color: color-mix(in srgb, var(--platform-accent, #4f46e5) 80%, #0f172a);
+}
+
 .platform-block__card-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: 0.15rem;
-  border: 1px solid color-mix(in srgb, var(--platform-accent, #4f46e5) 20%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--platform-accent, #4f46e5) 9%, white);
-  color: color-mix(in srgb, var(--platform-accent, #4f46e5) 82%, #0f172a);
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid color-mix(in srgb, var(--platform-accent, #4f46e5) 22%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--platform-accent, #4f46e5) 10%, white);
+  color: color-mix(in srgb, var(--platform-accent, #4f46e5) 85%, #0f172a);
   transition: transform 0.24s ease, background 0.24s ease;
 }
 
 .platform-block__card:hover .platform-block__card-icon {
-  transform: scale(1.06);
-  background: color-mix(in srgb, var(--platform-accent, #4f46e5) 16%, white);
+  transform: scale(1.08);
+  background: color-mix(in srgb, var(--platform-accent, #4f46e5) 18%, white);
+}
+
+.platform-block__card-watermark {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -0.75rem;
+  pointer-events: none;
+  color: var(--platform-accent, #4f46e5);
+  opacity: 0.045;
+  transform: rotate(-8deg);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.platform-block__card:hover .platform-block__card-watermark {
+  opacity: 0.09;
+  transform: rotate(0deg) scale(1.06);
 }
 
 .platform-block__card h3 {
+  position: relative;
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
@@ -508,6 +587,7 @@
 }
 
 .platform-block__card p {
+  position: relative;
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.55;

@@ -108,6 +108,19 @@ export function PlatformsDirectory({
             className={`platform-section${isAlt ? " is-alt" : ""}`}
             aria-labelledby={`platform-title-${item.slug}`}
           >
+            <div className="platform-section__wash" aria-hidden />
+            {item.iconSrc ? (
+              <Image
+                src={item.iconSrc}
+                alt=""
+                width={280}
+                height={280}
+                className="platform-section__watermark"
+                aria-hidden
+                unoptimized
+              />
+            ) : null}
+
             <Container className="platform-block">
               {/* Top row: Left Icon + Title | Right Description */}
               <div className="platform-block__head">
@@ -167,13 +180,22 @@ export function PlatformsDirectory({
               <ul className="platform-block__grid">
                 {item.cards.map((card, cardIdx) => {
                   const Icon = icons[cardIdx] ?? SparklesIcon;
+                  const cardNum = String(cardIdx + 1).padStart(2, "0");
                   return (
                     <li key={card.title} className="platform-block__card">
-                      <span className="platform-block__card-icon" aria-hidden>
-                        <Icon size={18} strokeWidth={1.9} />
-                      </span>
+                      <div className="platform-block__card-top">
+                        <span className="platform-block__card-icon" aria-hidden>
+                          <Icon size={19} strokeWidth={1.9} />
+                        </span>
+                        <span className="platform-block__card-num" aria-hidden>
+                          {cardNum}
+                        </span>
+                      </div>
                       <h3>{card.title}</h3>
                       <p>{card.body}</p>
+                      <span className="platform-block__card-watermark" aria-hidden>
+                        <Icon size={68} strokeWidth={1.25} />
+                      </span>
                     </li>
                   );
                 })}
