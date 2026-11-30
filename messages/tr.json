@@ -8031,6 +8031,85 @@
       "titleLine2": "tek gelen kutusunda",
       "description": "Domain doğrulama veya SMTP ile bağlanın; müşteri e-postaları Omnider’da toplanır."
     },
+    "folderRouting": {
+      "eyebrow": "AI klasör dağıtımı",
+      "title": "Gelen postalar doğru klasöre kendiliğinden düşer",
+      "subtitle": "Omnider AI konu ve konuşmayı okuyup her konuşmayı sistem veya özel klasöre yerleştirir — gelen kutusu gürültü değil, iş kalır.",
+      "points": {
+        "auto": {
+          "title": "Gelir gelmez sınıflandırır",
+          "body": "Klasörü olmayan her yeni konuşma, katalogunuza göre otomatik skorlanır."
+        },
+        "catalog": {
+          "title": "Sistem klasörleri hazır",
+          "body": "Siparişler, finans, doğrulama, spam, reklamlar ve daha fazlası kullanıma hazır gelir."
+        },
+        "custom": {
+          "title": "Açıklamayla özel klasörler",
+          "body": "Net açıklamalı klasör ekleyin; AI isimden çok anlama göre eşleştirir."
+        },
+        "safe": {
+          "title": "Güvenli varsayılanlar",
+          "body": "Net eşleşme yoksa gelen kutusunda kategorisiz kalır. Taslak, arşiv ve çöp otomatik seçilmez."
+        }
+      },
+      "board": {
+        "kicker": "Klasör sınıflandırıcı",
+        "live": "Dağıtım açık",
+        "ai": "Omnider AI",
+        "then": "Şuraya taşır",
+        "caption": "Sınıflandırma tek mesaja değil, tüm konuşmaya uygulanır."
+      },
+      "folders": {
+        "orders": {
+          "name": "Siparişler",
+          "desc": "Onay ve kargo"
+        },
+        "finance": {
+          "name": "Finans",
+          "desc": "Fatura ve ödemeler"
+        },
+        "verification": {
+          "name": "Doğrulama",
+          "desc": "OTP ve magic link"
+        },
+        "spam": {
+          "name": "Spam",
+          "desc": "İstenmeyen posta"
+        },
+        "uncategorized": {
+          "name": "Kategorisiz",
+          "desc": "Gelen kutusunda kalır"
+        }
+      },
+      "scenes": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Siparişiniz #4829 kargoya verildi",
+          "preview": "#4829 paketi için takip linki ve tahmini teslimat…"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "INV-2041 faturanız hazır",
+          "preview": "Nisan hizmetleri için tutar ve ödeme bilgileri…"
+        },
+        "verification": {
+          "from": "noreply@secure.app",
+          "subject": "Tek kullanımlık kodunuz: 482191",
+          "preview": "Girişinizi doğrulamak için bu kodu kullanın. 10 dakika geçerli…"
+        },
+        "spam": {
+          "from": "prize@lottery-win.biz",
+          "subject": "Ücretsiz bir tatil kazandınız — hemen alın",
+          "preview": "Acil: ödülü açmak için bilgilerinizi onaylayın…"
+        },
+        "uncategorized": {
+          "from": "ayse@clinic.com",
+          "subject": "Ürün demosu planlayabilir miyiz?",
+          "preview": "Klinik ekibimiz için Omnider’ı gelecek hafta değerlendiriyoruz…"
+        }
+      }
+    },
     "connect": {
       "eyebrow": "Bağlantı seçenekleri",
       "title": "E-postanızı istediğiniz gibi bağlayın",
@@ -8607,6 +8686,85 @@
       "titleLine2": "tek gelen kutusunda",
       "description": "Gmail hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
     },
+    "folderRouting": {
+      "eyebrow": "AI klasör dağıtımı",
+      "title": "Gmail konuşmaları doğru klasöre kendiliğinden düşer",
+      "subtitle": "Omnider AI her Gmail konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
+      "points": {
+        "auto": {
+          "title": "Gelir gelmez sınıflandırır",
+          "body": "Klasörü olmayan her yeni Gmail konuşması, katalogunuza göre otomatik skorlanır."
+        },
+        "catalog": {
+          "title": "Sistem klasörleri hazır",
+          "body": "Siparişler, finans, doğrulama, spam, reklamlar ve daha fazlası kullanıma hazır gelir."
+        },
+        "custom": {
+          "title": "Açıklamayla özel klasörler",
+          "body": "Net açıklamalı klasör ekleyin; AI isimden çok anlama göre eşleştirir."
+        },
+        "safe": {
+          "title": "Güvenli varsayılanlar",
+          "body": "Net eşleşme yoksa gelen kutusunda kategorisiz kalır. Taslak, arşiv ve çöp otomatik seçilmez."
+        }
+      },
+      "board": {
+        "kicker": "Klasör sınıflandırıcı",
+        "live": "Dağıtım açık",
+        "ai": "Omnider AI",
+        "then": "Şuraya taşır",
+        "caption": "Sınıflandırma tek mesaja değil, tüm konuşmaya uygulanır."
+      },
+      "folders": {
+        "orders": {
+          "name": "Siparişler",
+          "desc": "Onay ve kargo"
+        },
+        "finance": {
+          "name": "Finans",
+          "desc": "Fatura ve ödemeler"
+        },
+        "verification": {
+          "name": "Doğrulama",
+          "desc": "OTP ve magic link"
+        },
+        "spam": {
+          "name": "Spam",
+          "desc": "İstenmeyen posta"
+        },
+        "uncategorized": {
+          "name": "Kategorisiz",
+          "desc": "Gelen kutusunda kalır"
+        }
+      },
+      "scenes": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Siparişiniz #4829 kargoya verildi",
+          "preview": "#4829 paketi için takip linki ve tahmini teslimat…"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "INV-2041 faturanız hazır",
+          "preview": "Nisan hizmetleri için tutar ve ödeme bilgileri…"
+        },
+        "verification": {
+          "from": "noreply@secure.app",
+          "subject": "Tek kullanımlık kodunuz: 482191",
+          "preview": "Girişinizi doğrulamak için bu kodu kullanın. 10 dakika geçerli…"
+        },
+        "spam": {
+          "from": "prize@lottery-win.biz",
+          "subject": "Ücretsiz bir tatil kazandınız — hemen alın",
+          "preview": "Acil: ödülü açmak için bilgilerinizi onaylayın…"
+        },
+        "uncategorized": {
+          "from": "ayse@clinic.com",
+          "subject": "Ürün demosu planlayabilir miyiz?",
+          "preview": "Klinik ekibimiz için Omnider’ı gelecek hafta değerlendiriyoruz…"
+        }
+      }
+    },
     "notifications": {
       "eyebrow": "Bildirim kuralları",
       "title": "Gmail olayında ekibinize anında bildirim",
@@ -9097,6 +9255,85 @@
       "titleLine1": "Outlook’unuz",
       "titleLine2": "tek gelen kutusunda",
       "description": "Outlook veya Microsoft 365 hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+    },
+    "folderRouting": {
+      "eyebrow": "AI klasör dağıtımı",
+      "title": "Outlook postaları doğru klasöre kendiliğinden düşer",
+      "subtitle": "Omnider AI her Outlook konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
+      "points": {
+        "auto": {
+          "title": "Gelir gelmez sınıflandırır",
+          "body": "Klasörü olmayan her yeni Outlook konuşması, katalogunuza göre otomatik skorlanır."
+        },
+        "catalog": {
+          "title": "Sistem klasörleri hazır",
+          "body": "Siparişler, finans, doğrulama, spam, reklamlar ve daha fazlası kullanıma hazır gelir."
+        },
+        "custom": {
+          "title": "Açıklamayla özel klasörler",
+          "body": "Net açıklamalı klasör ekleyin; AI isimden çok anlama göre eşleştirir."
+        },
+        "safe": {
+          "title": "Güvenli varsayılanlar",
+          "body": "Net eşleşme yoksa gelen kutusunda kategorisiz kalır. Taslak, arşiv ve çöp otomatik seçilmez."
+        }
+      },
+      "board": {
+        "kicker": "Klasör sınıflandırıcı",
+        "live": "Dağıtım açık",
+        "ai": "Omnider AI",
+        "then": "Şuraya taşır",
+        "caption": "Sınıflandırma tek mesaja değil, tüm konuşmaya uygulanır."
+      },
+      "folders": {
+        "orders": {
+          "name": "Siparişler",
+          "desc": "Onay ve kargo"
+        },
+        "finance": {
+          "name": "Finans",
+          "desc": "Fatura ve ödemeler"
+        },
+        "verification": {
+          "name": "Doğrulama",
+          "desc": "OTP ve magic link"
+        },
+        "spam": {
+          "name": "Spam",
+          "desc": "İstenmeyen posta"
+        },
+        "uncategorized": {
+          "name": "Kategorisiz",
+          "desc": "Gelen kutusunda kalır"
+        }
+      },
+      "scenes": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Siparişiniz #4829 kargoya verildi",
+          "preview": "#4829 paketi için takip linki ve tahmini teslimat…"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "INV-2041 faturanız hazır",
+          "preview": "Nisan hizmetleri için tutar ve ödeme bilgileri…"
+        },
+        "verification": {
+          "from": "noreply@secure.app",
+          "subject": "Tek kullanımlık kodunuz: 482191",
+          "preview": "Girişinizi doğrulamak için bu kodu kullanın. 10 dakika geçerli…"
+        },
+        "spam": {
+          "from": "prize@lottery-win.biz",
+          "subject": "Ücretsiz bir tatil kazandınız — hemen alın",
+          "preview": "Acil: ödülü açmak için bilgilerinizi onaylayın…"
+        },
+        "uncategorized": {
+          "from": "ayse@clinic.com",
+          "subject": "Ürün demosu planlayabilir miyiz?",
+          "preview": "Klinik ekibimiz için Omnider’ı gelecek hafta değerlendiriyoruz…"
+        }
+      }
     },
     "notifications": {
       "eyebrow": "Bildirim kuralları",

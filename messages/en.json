@@ -8031,6 +8031,85 @@
       "titleLine2": "one shared inbox",
       "description": "Connect via domain verification or SMTP; customer email lands in Omnider."
     },
+    "folderRouting": {
+      "eyebrow": "AI folder routing",
+      "title": "Incoming mail lands in the right folder on its own",
+      "subtitle": "Omnider AI reads the subject and thread, then files each conversation into a system or custom folder — so your inbox stays work, not noise.",
+      "points": {
+        "auto": {
+          "title": "Classifies on arrival",
+          "body": "Every new conversation without a folder is scored against your catalog automatically."
+        },
+        "catalog": {
+          "title": "System folders included",
+          "body": "Orders, finance, verification, spam, promotions and more ship ready to use."
+        },
+        "custom": {
+          "title": "Custom folders by description",
+          "body": "Add folders with clear descriptions; AI matches content to meaning, not just the name."
+        },
+        "safe": {
+          "title": "Safe defaults",
+          "body": "No clear match stays uncategorized in the inbox. Draft, archive and trash are never auto-picked."
+        }
+      },
+      "board": {
+        "kicker": "Folder classifier",
+        "live": "Routing live",
+        "ai": "Omnider AI",
+        "then": "Files into",
+        "caption": "Classification runs on the conversation, not a single message label."
+      },
+      "folders": {
+        "orders": {
+          "name": "Orders",
+          "desc": "Confirmations & shipping"
+        },
+        "finance": {
+          "name": "Finance",
+          "desc": "Invoices & payments"
+        },
+        "verification": {
+          "name": "Verification",
+          "desc": "OTP & magic links"
+        },
+        "spam": {
+          "name": "Spam",
+          "desc": "Unwanted mail"
+        },
+        "uncategorized": {
+          "name": "Uncategorized",
+          "desc": "Stays in inbox view"
+        }
+      },
+      "scenes": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Your order #4829 has shipped",
+          "preview": "Tracking link and estimated delivery for package #4829…"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "Invoice INV-2041 is ready",
+          "preview": "Amount due and payment details for April services…"
+        },
+        "verification": {
+          "from": "noreply@secure.app",
+          "subject": "Your one-time code is 482191",
+          "preview": "Use this code to confirm your sign-in. Expires in 10 minutes…"
+        },
+        "spam": {
+          "from": "prize@lottery-win.biz",
+          "subject": "You won a free cruise — claim now",
+          "preview": "Urgent: confirm your details to unlock the prize…"
+        },
+        "uncategorized": {
+          "from": "ayse@clinic.com",
+          "subject": "Can we schedule a product demo?",
+          "preview": "We’re evaluating Omnider for our clinic team next week…"
+        }
+      }
+    },
     "connect": {
       "eyebrow": "Connection options",
       "title": "Connect email the way you want",
@@ -8607,6 +8686,85 @@
       "titleLine2": "one shared inbox",
       "description": "Connect Gmail; customer email lands in Omnider."
     },
+    "folderRouting": {
+      "eyebrow": "AI folder routing",
+      "title": "Gmail threads file themselves into the right folders",
+      "subtitle": "Omnider AI reads each Gmail conversation and moves it into a system or custom folder — so your shared inbox stays organized without manual sorting.",
+      "points": {
+        "auto": {
+          "title": "Classifies on arrival",
+          "body": "Every new Gmail conversation without a folder is scored against your catalog automatically."
+        },
+        "catalog": {
+          "title": "System folders included",
+          "body": "Orders, finance, verification, spam, promotions and more ship ready to use."
+        },
+        "custom": {
+          "title": "Custom folders by description",
+          "body": "Add folders with clear descriptions; AI matches content to meaning, not just the name."
+        },
+        "safe": {
+          "title": "Safe defaults",
+          "body": "No clear match stays uncategorized in the inbox. Draft, archive and trash are never auto-picked."
+        }
+      },
+      "board": {
+        "kicker": "Folder classifier",
+        "live": "Routing live",
+        "ai": "Omnider AI",
+        "then": "Files into",
+        "caption": "Classification runs on the conversation, not a single message label."
+      },
+      "folders": {
+        "orders": {
+          "name": "Orders",
+          "desc": "Confirmations & shipping"
+        },
+        "finance": {
+          "name": "Finance",
+          "desc": "Invoices & payments"
+        },
+        "verification": {
+          "name": "Verification",
+          "desc": "OTP & magic links"
+        },
+        "spam": {
+          "name": "Spam",
+          "desc": "Unwanted mail"
+        },
+        "uncategorized": {
+          "name": "Uncategorized",
+          "desc": "Stays in inbox view"
+        }
+      },
+      "scenes": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Your order #4829 has shipped",
+          "preview": "Tracking link and estimated delivery for package #4829…"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "Invoice INV-2041 is ready",
+          "preview": "Amount due and payment details for April services…"
+        },
+        "verification": {
+          "from": "noreply@secure.app",
+          "subject": "Your one-time code is 482191",
+          "preview": "Use this code to confirm your sign-in. Expires in 10 minutes…"
+        },
+        "spam": {
+          "from": "prize@lottery-win.biz",
+          "subject": "You won a free cruise — claim now",
+          "preview": "Urgent: confirm your details to unlock the prize…"
+        },
+        "uncategorized": {
+          "from": "ayse@clinic.com",
+          "subject": "Can we schedule a product demo?",
+          "preview": "We’re evaluating Omnider for our clinic team next week…"
+        }
+      }
+    },
     "notifications": {
       "eyebrow": "Notification rules",
       "title": "Alert your team the moment Gmail fires",
@@ -9097,6 +9255,85 @@
       "titleLine1": "Your Outlook,",
       "titleLine2": "one shared inbox",
       "description": "Connect Outlook or Microsoft 365; customer email lands in Omnider."
+    },
+    "folderRouting": {
+      "eyebrow": "AI folder routing",
+      "title": "Outlook mail files itself into the right folders",
+      "subtitle": "Omnider AI reads each Outlook conversation and moves it into a system or custom folder — so your shared inbox stays organized without manual sorting.",
+      "points": {
+        "auto": {
+          "title": "Classifies on arrival",
+          "body": "Every new Outlook conversation without a folder is scored against your catalog automatically."
+        },
+        "catalog": {
+          "title": "System folders included",
+          "body": "Orders, finance, verification, spam, promotions and more ship ready to use."
+        },
+        "custom": {
+          "title": "Custom folders by description",
+          "body": "Add folders with clear descriptions; AI matches content to meaning, not just the name."
+        },
+        "safe": {
+          "title": "Safe defaults",
+          "body": "No clear match stays uncategorized in the inbox. Draft, archive and trash are never auto-picked."
+        }
+      },
+      "board": {
+        "kicker": "Folder classifier",
+        "live": "Routing live",
+        "ai": "Omnider AI",
+        "then": "Files into",
+        "caption": "Classification runs on the conversation, not a single message label."
+      },
+      "folders": {
+        "orders": {
+          "name": "Orders",
+          "desc": "Confirmations & shipping"
+        },
+        "finance": {
+          "name": "Finance",
+          "desc": "Invoices & payments"
+        },
+        "verification": {
+          "name": "Verification",
+          "desc": "OTP & magic links"
+        },
+        "spam": {
+          "name": "Spam",
+          "desc": "Unwanted mail"
+        },
+        "uncategorized": {
+          "name": "Uncategorized",
+          "desc": "Stays in inbox view"
+        }
+      },
+      "scenes": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Your order #4829 has shipped",
+          "preview": "Tracking link and estimated delivery for package #4829…"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "Invoice INV-2041 is ready",
+          "preview": "Amount due and payment details for April services…"
+        },
+        "verification": {
+          "from": "noreply@secure.app",
+          "subject": "Your one-time code is 482191",
+          "preview": "Use this code to confirm your sign-in. Expires in 10 minutes…"
+        },
+        "spam": {
+          "from": "prize@lottery-win.biz",
+          "subject": "You won a free cruise — claim now",
+          "preview": "Urgent: confirm your details to unlock the prize…"
+        },
+        "uncategorized": {
+          "from": "ayse@clinic.com",
+          "subject": "Can we schedule a product demo?",
+          "preview": "We’re evaluating Omnider for our clinic team next week…"
+        }
+      }
     },
     "notifications": {
       "eyebrow": "Notification rules",

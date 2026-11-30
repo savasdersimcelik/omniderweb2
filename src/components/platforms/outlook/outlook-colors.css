@@ -36,6 +36,9 @@ body:has(.ol-page) {
   --aa-primary: var(--an-primary);
   --aa-secondary: var(--an-secondary);
   --aa-deep: var(--an-deep);
+  --ef-primary: var(--an-primary);
+  --ef-secondary: var(--an-secondary);
+  --ef-deep: var(--an-deep);
   --try-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);
   --try-deep: var(--an-deep);
@@ -133,13 +136,21 @@ body:has(.ol-page) {
 }
 
 .ol-page .wa-notify,
-.ol-page .wa-rest {
+.ol-page .wa-rest,
+.ol-page .wa-fold {
   --wa-deep: var(--ol-deep);
   --wa-green: var(--ol-primary);
   --wa-teal: var(--ol-hover);
 }
 
-.ol-page :is(.wa-notify__board, .wa-notify__points li, .wa-rest__panel, .wa-rest__highlight) {
+.ol-page :is(
+  .wa-notify__board,
+  .wa-notify__points li,
+  .wa-rest__panel,
+  .wa-rest__highlight,
+  .wa-fold__board,
+  .wa-fold__points li
+) {
   background-color: var(--color-surface-muted);
 }
 
@@ -149,12 +160,18 @@ body:has(.ol-page) {
   color: var(--ol-dark-ink);
 }
 
-.ol-page :is(.wa-notify__action-icon, .wa-rest__highlight-icon, .wa-rest__method) {
+.ol-page :is(
+  .wa-notify__action-icon,
+  .wa-rest__highlight-icon,
+  .wa-rest__method,
+  .wa-fold__point-icon,
+  .wa-fold__ai-badge
+) {
   background: color-mix(in srgb, var(--ol-primary) 16%, white);
   color: var(--ol-deep);
 }
 
-.ol-page .wa-notify__event.is-on {
+.ol-page :is(.wa-notify__event.is-on, .wa-fold__folder.is-target) {
   border-color: color-mix(in srgb, var(--ol-hover) 45%, transparent);
   background: color-mix(in srgb, var(--ol-primary) 10%, white);
 }

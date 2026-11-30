@@ -6,6 +6,7 @@ import { OutlookHero } from "./OutlookHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
 import { AiAutomationSection } from "@/components/platforms/shared/ai-automation/AiAutomationSection";
+import { EmailFolderRoutingSection } from "@/components/platforms/shared/email-folder-routing/EmailFolderRoutingSection";
 import { TrySection } from "@/components/platforms/shared/try/TrySection";
 
 export async function OutlookPage() {
@@ -13,6 +14,7 @@ export async function OutlookPage() {
     <div className="ol-page-atmosphere ol-page">
       <OutlookHero />
       <ChatflowSection namespace="PlatformOutlook" />
+      <EmailFolderRoutingSection namespace="PlatformOutlook" />
       <AiAutomationSection namespace="PlatformOutlook" />
       <AnalyticsSection namespace="PlatformOutlook" />
       <NotificationsSection namespace="PlatformOutlook" />
