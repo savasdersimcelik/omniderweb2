@@ -54,62 +54,28 @@ body:has(.gm-page) {
   --gm-atm-b: var(--gm-blue);
   --gm-atm-c: var(--gm-yellow);
   --gm-atm-base-0: #ffffff;
-  --gm-atm-base-1: #fff8f7;
-  --gm-atm-base-2: #fff1ef;
-  --gm-atm-base-3: #ffe8e5;
-  --gm-atm-base-4: #fff9f8;
+  --gm-atm-base-1: #fafbfc;
+  --gm-atm-base-2: #f8fafc;
+  --gm-atm-base-3: #f1f5f9;
+  --gm-atm-base-4: #fafbfc;
 
-  --color-ink: #3b1410;
-  --color-ink-muted: #6b3a34;
-  --color-ink-subtle: #7c4a44;
-  --color-ink-faint: #9a6c66;
-  --color-surface: #fff;
-  --color-surface-muted: #fff8f7;
-  --color-surface-subtle: #ffe8e5;
-  --color-line: #f0c8c2;
-  --color-line-subtle: #f8e4e1;
+  --color-ink: #172033;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #eef2f6;
 
   color: var(--color-ink);
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--gm-atm-a) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--gm-atm-b) 9%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--gm-atm-c) 8%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--gm-green) 7%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--gm-atm-base-0) 0%,
-      var(--gm-atm-base-1) 28%,
-      var(--gm-atm-base-2) 55%,
-      var(--gm-atm-base-3) 78%,
-      var(--gm-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .gm-page .gm-hero {
-  border-color: color-mix(in srgb, var(--gm-hover) 14%, transparent);
-  background:
-    linear-gradient(
-      105deg,
-      #ffffff 0%,
-      #fff8f7 42%,
-      color-mix(in srgb, var(--gm-primary) 8%, #fff1ef) 100%
-    );
+  border-color: var(--color-line);
+  background: var(--color-surface);
 }
 
 .gm-page #gm-hero-title span:last-child {
@@ -117,7 +83,7 @@ body:has(.gm-page) {
 }
 
 .gm-page :is(.heading-section, .meta-tech-provider) {
-  color: var(--gm-deep);
+  color: var(--color-ink);
 }
 
 .gm-page .text-body {
@@ -134,7 +100,7 @@ body:has(.gm-page) {
 
 .gm-page .wa-analytics__kpi,
 .gm-page .wa-analytics__panel {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .gm-page .wa-notify,
@@ -153,7 +119,7 @@ body:has(.gm-page) {
   .wa-fold__board,
   .wa-fold__points li
 ) {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .gm-page .wa-rest__code {

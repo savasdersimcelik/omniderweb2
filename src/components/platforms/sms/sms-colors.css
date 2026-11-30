@@ -49,62 +49,28 @@ body:has(.sms-page) {
   --sms-atm-b: var(--sms-primary);
   --sms-atm-c: var(--sms-sky);
   --sms-atm-base-0: #ffffff;
-  --sms-atm-base-1: #f4fbfa;
-  --sms-atm-base-2: #ecf8f6;
-  --sms-atm-base-3: #e2f4f1;
-  --sms-atm-base-4: #f3faf9;
+  --sms-atm-base-1: #fafbfc;
+  --sms-atm-base-2: #f8fafc;
+  --sms-atm-base-3: #f1f5f9;
+  --sms-atm-base-4: #fafbfc;
 
-  --color-ink: #0f2e2b;
-  --color-ink-muted: #3a635e;
-  --color-ink-subtle: #4a7872;
-  --color-ink-faint: #6b948e;
-  --color-surface: #fff;
-  --color-surface-muted: #f4fbfa;
-  --color-surface-subtle: #e2f4f1;
-  --color-line: #c2e0db;
-  --color-line-subtle: #e0f0ed;
+  --color-ink: #172033;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #eef2f6;
 
   color: var(--color-ink);
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--sms-atm-a) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--sms-atm-b) 9%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--sms-atm-c) 8%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--sms-atm-a) 7%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--sms-atm-base-0) 0%,
-      var(--sms-atm-base-1) 28%,
-      var(--sms-atm-base-2) 55%,
-      var(--sms-atm-base-3) 78%,
-      var(--sms-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .sms-page .sms-hero {
-  border-color: color-mix(in srgb, var(--sms-hover) 14%, transparent);
-  background:
-    linear-gradient(
-      105deg,
-      #ffffff 0%,
-      #f4fbfa 42%,
-      color-mix(in srgb, var(--sms-primary) 8%, #ecf8f6) 100%
-    );
+  border-color: var(--color-line);
+  background: var(--color-surface);
 }
 
 .sms-page #sms-hero-title span:last-child {
@@ -112,7 +78,7 @@ body:has(.sms-page) {
 }
 
 .sms-page :is(.heading-section, .meta-tech-provider) {
-  color: var(--sms-deep);
+  color: var(--color-ink);
 }
 
 .sms-page .text-body {
@@ -129,7 +95,7 @@ body:has(.sms-page) {
 
 .sms-page .wa-analytics__kpi,
 .sms-page .wa-analytics__panel {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .sms-page .wa-notify,
@@ -140,7 +106,7 @@ body:has(.sms-page) {
 }
 
 .sms-page :is(.wa-notify__board, .wa-notify__points li, .wa-rest__panel, .wa-rest__highlight) {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .sms-page .wa-rest__code {

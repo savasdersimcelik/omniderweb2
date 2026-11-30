@@ -20,20 +20,20 @@ body:has(.wc-page) {
   --wc-atm-b: var(--wc-primary);
   --wc-atm-c: var(--wc-sky);
   --wc-atm-base-0: #ffffff;
-  --wc-atm-base-1: #f8f9ff;
-  --wc-atm-base-2: #f1f3fe;
-  --wc-atm-base-3: #eef2ff;
-  --wc-atm-base-4: #f5f6fd;
+  --wc-atm-base-1: #fafbfc;
+  --wc-atm-base-2: #f8fafc;
+  --wc-atm-base-3: #f1f5f9;
+  --wc-atm-base-4: #fafbfc;
 
-  --color-ink: #1e1b4b;
-  --color-ink-muted: #3f3d6b;
-  --color-ink-subtle: #5b5890;
-  --color-ink-faint: #7a77a8;
-  --color-surface: #fff;
-  --color-surface-muted: #f8f9ff;
-  --color-surface-subtle: #eef2ff;
-  --color-line: #c7d2fe;
-  --color-line-subtle: #e0e7ff;
+  --color-ink: #172033;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #eef2f6;
 
   --wc-section-title-size: clamp(1.7rem, 2.85vw, 2.35rem);
   --wc-section-title-leading: 1.15;
@@ -68,46 +68,12 @@ body:has(.wc-page) {
   --ar-deep: var(--an-deep);
 
   color: var(--color-ink);
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--wc-atm-a) 12%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--wc-atm-b) 10%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--wc-atm-c) 9%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--wc-atm-a) 8%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--wc-atm-base-0) 0%,
-      var(--wc-atm-base-1) 22%,
-      var(--wc-atm-base-2) 48%,
-      var(--wc-atm-base-3) 74%,
-      var(--wc-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .wc-page .wc-biz-hero--photo {
-  border-color: color-mix(in srgb, var(--wc-hover) 14%, transparent);
-  background:
-    linear-gradient(
-      105deg,
-      #ffffff 0%,
-      #f8f9ff 42%,
-      color-mix(in srgb, var(--wc-primary) 8%, #eef2ff) 100%
-    );
+  border-color: var(--color-line);
+  background: var(--color-surface);
 }
 
 .wc-page #wc-hero-title span:last-child {
@@ -154,7 +120,7 @@ body:has(.wc-page) {
   .wc-inbox .home-hero__title,
   .user-trust__rating strong
 ) {
-  color: var(--wc-deep);
+  color: var(--color-ink);
 }
 
 .wc-page :is(
@@ -272,7 +238,7 @@ body:has(.wc-page) .closing-cta__title-accent {
 
 .wc-page .wa-analytics__kpi,
 .wc-page .wa-analytics__panel {
-  background: color-mix(in srgb, var(--wc-primary) 3%, white);
+  background: var(--color-surface);
 }
 
 .wc-page .wa-ad-referral__ad {
@@ -302,7 +268,7 @@ body:has(.wc-page) .closing-cta__title-accent {
 }
 
 .wc-page :is(.wa-notify__board, .wa-notify__points li) {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .wc-page .wa-notify__action-icon {
@@ -476,7 +442,7 @@ body:has(.wc-page) .closing-cta__title-accent {
   .wa-connect__tab
 ) {
   border-color: var(--color-line);
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .wc-page .wa-connect__tab.is-on.is-coex {
@@ -630,7 +596,7 @@ body:has(.wc-page) .closing-cta__title-accent {
 
 .wc-widget-demo__copy .heading-section {
   margin: 0;
-  color: var(--wc-deep);
+  color: var(--color-ink);
 }
 
 .wc-widget-demo__copy .text-body {
@@ -744,7 +710,7 @@ body:has(.wc-page) .closing-cta__title-accent {
 }
 
 .wc-feature-copy .heading-section {
-  color: var(--wc-deep);
+  color: var(--color-ink);
 }
 
 .wc-feature-copy .text-body,
@@ -1049,7 +1015,7 @@ body:has(.wc-page) .closing-cta__title-accent {
 }
 
 .wc-source__copy .heading-section {
-  color: var(--wc-deep);
+  color: var(--color-ink);
 }
 
 .wc-source__checks {

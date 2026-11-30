@@ -57,72 +57,38 @@ body:has(.em-page) {
   --em-atm-b: var(--em-primary);
   --em-atm-c: var(--em-sky);
   --em-atm-base-0: #ffffff;
-  --em-atm-base-1: #fff7f8;
-  --em-atm-base-2: #fff1f2;
-  --em-atm-base-3: #ffe4e6;
-  --em-atm-base-4: #fff8f9;
+  --em-atm-base-1: #fafbfc;
+  --em-atm-base-2: #f8fafc;
+  --em-atm-base-3: #f1f5f9;
+  --em-atm-base-4: #fafbfc;
 
-  --em-status-green: #16a34a;
+  --em-status-green: #15803d;
   --em-status-green-container: #dcfce7;
   --em-status-green-on: #14532d;
-  --em-status-yellow: #ca8a04;
-  --em-status-yellow-container: #fef9c3;
+  --em-status-yellow: #a16207;
+  --em-status-yellow-container: #fef3c7;
   --em-status-yellow-on: #713f12;
-  --em-status-red: #dc2626;
+  --em-status-red: #b91c1c;
   --em-status-red-container: #fee2e2;
   --em-status-red-on: #7f1d1d;
 
-  --color-ink: #3f0a18;
-  --color-ink-muted: #6b3040;
-  --color-ink-subtle: #7c4554;
-  --color-ink-faint: #9a6a76;
-  --color-surface: #fff;
-  --color-surface-muted: #fff7f8;
-  --color-surface-subtle: #ffe4e6;
-  --color-line: #f0c2cb;
-  --color-line-subtle: #f8e2e6;
+  --color-ink: #172033;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #eef2f6;
 
   color: var(--color-ink);
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--em-atm-a) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--em-atm-b) 9%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--em-atm-c) 8%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--em-atm-a) 7%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--em-atm-base-0) 0%,
-      var(--em-atm-base-1) 28%,
-      var(--em-atm-base-2) 55%,
-      var(--em-atm-base-3) 78%,
-      var(--em-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .em-page .em-hero {
-  border-color: color-mix(in srgb, var(--em-hover) 14%, transparent);
-  background:
-    linear-gradient(
-      105deg,
-      #ffffff 0%,
-      #fff7f8 42%,
-      color-mix(in srgb, var(--em-primary) 8%, #fff1f2) 100%
-    );
+  border-color: var(--color-line);
+  background: var(--color-surface);
 }
 
 .em-page #em-hero-title span:last-child {
@@ -130,7 +96,7 @@ body:has(.em-page) {
 }
 
 .em-page :is(.heading-section, .meta-tech-provider, .user-trust__rating strong) {
-  color: var(--em-deep);
+  color: var(--color-ink);
 }
 
 .em-page :is(.text-body, .meta-tech-provider strong + span) {
@@ -143,7 +109,7 @@ body:has(.em-page) {
 
 .em-page :is(.wa-connect__panel, .wa-connect__compare, .wa-connect__tab) {
   border-color: var(--color-line);
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .em-page .wa-connect__tab.is-on.is-coex {
@@ -204,7 +170,7 @@ body:has(.em-page) {
 
 .em-page .wa-analytics__kpi,
 .em-page .wa-analytics__panel {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .em-page .wa-notify,
@@ -222,7 +188,7 @@ body:has(.em-page) {
   .wa-fold__board,
   .wa-fold__points li
 ) {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .em-page .wa-rest__code {

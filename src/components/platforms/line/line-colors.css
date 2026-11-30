@@ -19,30 +19,30 @@ body:has(.ln-page) {
   --ln-atm-b: var(--ln-hover);
   --ln-atm-c: #2dd46a;
   --ln-atm-base-0: #ffffff;
-  --ln-atm-base-1: #f6fcf8;
-  --ln-atm-base-2: #eef9f2;
-  --ln-atm-base-3: #e8f6ed;
-  --ln-atm-base-4: #f4faf6;
+  --ln-atm-base-1: #fafbfc;
+  --ln-atm-base-2: #f8fafc;
+  --ln-atm-base-3: #f1f5f9;
+  --ln-atm-base-4: #fafbfc;
 
-  --ln-status-green: #16a34a;
+  --ln-status-green: #15803d;
   --ln-status-green-container: #dcfce7;
   --ln-status-green-on: #14532d;
-  --ln-status-yellow: #ca8a04;
-  --ln-status-yellow-container: #fef9c3;
+  --ln-status-yellow: #a16207;
+  --ln-status-yellow-container: #fef3c7;
   --ln-status-yellow-on: #713f12;
-  --ln-status-red: #dc2626;
+  --ln-status-red: #b91c1c;
   --ln-status-red-container: #fee2e2;
   --ln-status-red-on: #7f1d1d;
 
-  --color-ink: #0f2e1a;
-  --color-ink-muted: #3a6350;
-  --color-ink-subtle: #4a785f;
-  --color-ink-faint: #6b9478;
-  --color-surface: #fff;
-  --color-surface-muted: #f6fcf8;
-  --color-surface-subtle: #e8f6ed;
-  --color-line: #c5e0d0;
-  --color-line-subtle: #e2f0e8;
+  --color-ink: #172033;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #eef2f6;
 
   --ln-section-title-size: clamp(1.7rem, 2.85vw, 2.35rem);
   --ln-section-title-leading: 1.15;
@@ -77,46 +77,12 @@ body:has(.ln-page) {
   --ar-deep: var(--an-deep);
 
   color: var(--color-ink);
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--ln-atm-a) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--ln-atm-b) 9%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--ln-atm-c) 8%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--ln-atm-a) 7%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--ln-atm-base-0) 0%,
-      var(--ln-atm-base-1) 28%,
-      var(--ln-atm-base-2) 55%,
-      var(--ln-atm-base-3) 78%,
-      var(--ln-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .ln-page .ln-biz-hero--photo {
-  border-color: color-mix(in srgb, var(--ln-hover) 14%, transparent);
-  background:
-    linear-gradient(
-      105deg,
-      #ffffff 0%,
-      #f6fcf8 42%,
-      color-mix(in srgb, var(--ln-primary) 8%, #eef9f2) 100%
-    );
+  border-color: var(--color-line);
+  background: var(--color-surface);
 }
 
 .ln-page #ln-hero-title span:last-child {
@@ -163,7 +129,7 @@ body:has(.ln-page) {
   .ln-inbox .home-hero__title,
   .user-trust__rating strong
 ) {
-  color: var(--ln-deep);
+  color: var(--color-ink);
 }
 
 .ln-page :is(.heading-section, .ln-inbox .home-hero__title) {
@@ -212,7 +178,7 @@ body:has(.ln-page) {
 
 .ln-page .wa-analytics__kpi,
 .ln-page .wa-analytics__panel {
-  background: color-mix(in srgb, var(--ln-primary) 3%, white);
+  background: var(--color-surface);
 }
 
 .ln-page .wa-notify {
@@ -222,7 +188,7 @@ body:has(.ln-page) {
 }
 
 .ln-page :is(.wa-notify__board, .wa-notify__points li) {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .ln-page .wa-notify__action-icon {

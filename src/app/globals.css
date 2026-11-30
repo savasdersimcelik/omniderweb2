@@ -7269,7 +7269,7 @@
 
 /*
  * Continuous WhatsApp page atmosphere:
- * one mint plane + soft glows + dot mesh that follows across sections.
+ * neutral Omnider surface; brand green reserved for accents.
  */
 .wa-page-atmosphere {
   --wa-hero: #026450;
@@ -7279,41 +7279,13 @@
   --wa-atm-b: #1aad7a;
   --wa-atm-c: #03856a;
   --wa-atm-base-0: #ffffff;
-  --wa-atm-base-1: #f7fcf9;
-  --wa-atm-base-2: #eef8f3;
-  --wa-atm-base-3: #e8f5f0;
-  --wa-atm-base-4: #f4faf7;
+  --wa-atm-base-1: #fafbfc;
+  --wa-atm-base-2: #f8fafc;
+  --wa-atm-base-3: #f1f5f9;
+  --wa-atm-base-4: #fafbfc;
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--wa-atm-a) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--wa-atm-b) 10%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--wa-atm-a) 8%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--wa-atm-c) 9%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--wa-atm-base-0) 0%,
-      var(--wa-atm-base-1) 22%,
-      var(--wa-atm-base-2) 48%,
-      var(--wa-atm-base-3) 74%,
-      var(--wa-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .wa-biz-page {
@@ -7351,10 +7323,10 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.38;
+  opacity: 0.22;
   background-image: radial-gradient(
     circle at 1px 1px,
-    color-mix(in srgb, var(--wa-atm-a, #026450) 22%, transparent) 1px,
+    color-mix(in srgb, #94a3b8 18%, transparent) 1px,
     transparent 0
   );
   background-size: 22px 22px;

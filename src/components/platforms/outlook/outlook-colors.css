@@ -52,62 +52,28 @@ body:has(.ol-page) {
   --ol-atm-b: var(--ol-primary);
   --ol-atm-c: var(--ol-sky);
   --ol-atm-base-0: #ffffff;
-  --ol-atm-base-1: #f5f9fc;
-  --ol-atm-base-2: #eef5fb;
-  --ol-atm-base-3: #e5f0f8;
-  --ol-atm-base-4: #f4f8fb;
+  --ol-atm-base-1: #fafbfc;
+  --ol-atm-base-2: #f8fafc;
+  --ol-atm-base-3: #f1f5f9;
+  --ol-atm-base-4: #fafbfc;
 
-  --color-ink: #0f2438;
-  --color-ink-muted: #3a5770;
-  --color-ink-subtle: #4a6880;
-  --color-ink-faint: #6b879c;
-  --color-surface: #fff;
-  --color-surface-muted: #f5f9fc;
-  --color-surface-subtle: #e5f0f8;
-  --color-line: #c2d6e6;
-  --color-line-subtle: #e0ebf3;
+  --color-ink: #172033;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #eef2f6;
 
   color: var(--color-ink);
-  background:
-    radial-gradient(
-      ellipse 58% 42% at 8% 12%,
-      color-mix(in srgb, var(--ol-atm-a) 11%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 38% at 92% 28%,
-      color-mix(in srgb, var(--ol-atm-b) 9%, transparent),
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 44% at 70% 72%,
-      color-mix(in srgb, var(--ol-atm-c) 8%, transparent),
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 18% 88%,
-      color-mix(in srgb, var(--ol-atm-a) 7%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-      168deg,
-      var(--ol-atm-base-0) 0%,
-      var(--ol-atm-base-1) 28%,
-      var(--ol-atm-base-2) 55%,
-      var(--ol-atm-base-3) 78%,
-      var(--ol-atm-base-4) 100%
-    );
+  background: #f8fafc;
 }
 
 .ol-page .ol-hero {
-  border-color: color-mix(in srgb, var(--ol-hover) 14%, transparent);
-  background:
-    linear-gradient(
-      105deg,
-      #ffffff 0%,
-      #f5f9fc 42%,
-      color-mix(in srgb, var(--ol-primary) 8%, #eef5fb) 100%
-    );
+  border-color: var(--color-line);
+  background: var(--color-surface);
 }
 
 .ol-page #ol-hero-title span:last-child {
@@ -115,7 +81,7 @@ body:has(.ol-page) {
 }
 
 .ol-page :is(.heading-section, .meta-tech-provider) {
-  color: var(--ol-deep);
+  color: var(--color-ink);
 }
 
 .ol-page .text-body {
@@ -132,7 +98,7 @@ body:has(.ol-page) {
 
 .ol-page .wa-analytics__kpi,
 .ol-page .wa-analytics__panel {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .ol-page .wa-notify,
@@ -151,7 +117,7 @@ body:has(.ol-page) {
   .wa-fold__board,
   .wa-fold__points li
 ) {
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-surface);
 }
 
 .ol-page .wa-rest__code {
