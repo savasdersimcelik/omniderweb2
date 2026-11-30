@@ -1635,7 +1635,7 @@
     "learnMore": "Daha fazla bilgi",
     "sections": {
       "whatsapp-business": {
-        "title": "WhatsApp Business API ile satış ve destek",
+        "title": "Resmi WhatsApp İşletme hattıyla satış ve destek",
         "desc": "Müşterilerinize işletme numaranızdan, gün boyu cevap verin.",
         "c1": {
           "title": "Resmi hat",
@@ -1676,7 +1676,7 @@
       },
       "instagram": {
         "title": "Instagram DM, yorum ve story yanıtları",
-        "desc": "Direct, yorum ve hikaye yanıtlarını uygulamaya girmeden cevaplayın.",
+        "desc": "DM, gönderi yorumu ve hikaye yanıtlarını uygulamaya girmeden tek panelden cevaplayın.",
         "c1": {
           "title": "Direct mesajlar",
           "body": "DM’ler gelen kutusuna düşer. Uygulamalar arasında gezmezsiniz."
@@ -1739,7 +1739,7 @@
         "desc": "Japonya, Tayvan ve Güneydoğu Asya’daki müşteriye resmi hesabınızdan yazın.",
         "c1": {
           "title": "Resmi hesap",
-          "body": "LINE Official Account’ınızı bağlar, o pazardaki müşteriye ulaşırsınız."
+          "body": "Resmi LINE işletme hesabınızı bağlar, o pazardaki müşterilere ulaşırsınız."
         },
         "c2": {
           "title": "Alt menü",
@@ -1766,8 +1766,8 @@
           "body": "Rengi ve karşılama cümlesini sitenize uydurursunuz."
         },
         "c3": {
-          "title": "Hangi sayfada",
-          "body": "Ziyaretçi hangi sayfadayken yazdığını görürsünüz."
+          "title": "Gezdiği sayfayı görün",
+          "body": "Müşterinin hangi ürün veya sayfadayken yazdığını anında görürsünüz."
         },
         "c4": {
           "title": "Mesai dışı",
@@ -1786,23 +1786,23 @@
           "body": "Gelen kutusu ve özel klasörler ilgili kişiye düşer."
         },
         "c3": {
-          "title": "Sahte posta riski",
-          "body": "Alan adınızdan giden postanın size ait olduğu doğrulanır."
+          "title": "Güvenli gönderim",
+          "body": "E-postalarınız kendi alan adınızla doğrulanır, spama düşme riski azalır."
         },
         "c4": {
-          "title": "Ulaştı mı",
+          "title": "İletim takibi",
           "body": "Gönderdiğiniz postanın iletilip iletilmediğini görürsünüz."
         }
       },
       "gmail": {
         "title": "Gmail hesaplarını kolayca bağlayın",
-        "desc": "Google hesabınızla bağlayın. Yazdığınız her yerde görünsün.",
+        "desc": "Gmail hesabınızı tek tıkla bağlayın, tüm yazışmalar ekip paneline aksın.",
         "c1": {
           "title": "Google ile giriş",
           "body": "Şifre paylaşmadan hesabınızı tek tıkla bağlarsınız."
         },
         "c2": {
-          "title": "İki tarafta da durur",
+          "title": "Her iki tarafta güncel",
           "body": "Buradan yazdığınız Gmail’de, Gmail’den yazdığınız burada görünür."
         },
         "c3": {
@@ -1822,7 +1822,7 @@
           "body": "Microsoft 365 veya Outlook adresinizi ekibe açarsınız."
         },
         "c2": {
-          "title": "İki tarafta da durur",
+          "title": "Her iki tarafta güncel",
           "body": "Panelden giden yanıt Outlook’ta da durur."
         },
         "c3": {
@@ -1846,7 +1846,7 @@
           "body": "İşletme yorumunu okuyup aynı yerden yanıtlarsınız."
         },
         "c3": {
-          "title": "Hangi şube",
+          "title": "Şube bazlı yönetim",
           "body": "Birden fazla konumunuz varsa mesajın hangi şubeden geldiği belli olur."
         },
         "c4": {
@@ -1856,7 +1856,7 @@
       },
       "sms": {
         "title": "Toplu ve birebir SMS",
-        "desc": "Duyuru, kod ve hatırlatmayı müşterinin telefonuna gönderin.",
+        "desc": "Kampanya duyurusu, doğrulama kodu ve randevu hatırlatmalarını SMS ile gönderin.",
         "c1": {
           "title": "Herkese aynı duyuru",
           "body": "Kampanya veya hatırlatmayı bir listeye aynı anda gönderirsiniz."
@@ -1870,7 +1870,7 @@
           "body": "Çalıştığınız SMS firmasını seçersiniz. Numara sizde kalır."
         },
         "c4": {
-          "title": "İletim sonucu",
+          "title": "Anlık teslim raporu",
           "body": "Mesaj iletildi mi, bekliyor mu, hata mı verdi, tek tek görürsünüz."
         }
       }

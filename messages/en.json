@@ -1635,7 +1635,7 @@
     "learnMore": "Learn more",
     "sections": {
       "whatsapp-business": {
-        "title": "Sales and support on the official WhatsApp line",
+        "title": "Sales and support on your official WhatsApp Business line",
         "desc": "Reply all day from your business number, not a personal chat.",
         "c1": {
           "title": "Official line",
@@ -1676,7 +1676,7 @@
       },
       "instagram": {
         "title": "Instagram DMs, comments, and story replies",
-        "desc": "Answer direct messages, comments, and story replies without opening the app.",
+        "desc": "Reply to DMs, post comments, and story replies from one inbox without switching apps.",
         "c1": {
           "title": "Direct messages",
           "body": "DMs land in the inbox. You stop jumping between apps."
@@ -1739,7 +1739,7 @@
         "desc": "Write from your official account to people in Japan, Taiwan, and Southeast Asia.",
         "c1": {
           "title": "Official account",
-          "body": "Connect your LINE Official Account and reach customers in that market."
+          "body": "Connect your official LINE business account and reach customers across that market."
         },
         "c2": {
           "title": "Menu under the chat",
@@ -1766,8 +1766,8 @@
           "body": "Set the color and the greeting so it fits the site."
         },
         "c3": {
-          "title": "Which page",
-          "body": "See the page a visitor was on when they wrote."
+          "title": "See the page they browse",
+          "body": "See which product or page the visitor is viewing the moment they message you."
         },
         "c4": {
           "title": "Outside office hours",
@@ -1786,23 +1786,23 @@
           "body": "The inbox and custom folders land with the right person."
         },
         "c3": {
-          "title": "Less spoofing",
-          "body": "Mail from your domain is checked so it is harder to fake."
+          "title": "Trusted delivery",
+          "body": "Emails are authenticated with your domain, reducing the risk of landing in spam."
         },
         "c4": {
-          "title": "Did it arrive",
+          "title": "Delivery tracking",
           "body": "See whether a message you sent was delivered."
         }
       },
       "gmail": {
         "title": "Connect Gmail in one step",
-        "desc": "Sign in with Google. What you write shows up in both places.",
+        "desc": "Connect your Gmail in one click and stream every thread into your team inbox.",
         "c1": {
           "title": "Sign in with Google",
           "body": "Connect the account in one click, without sharing the password."
         },
         "c2": {
-          "title": "Stays in both places",
+          "title": "Synced both ways",
           "body": "A reply here shows in Gmail, and a reply in Gmail shows here."
         },
         "c3": {
@@ -1822,7 +1822,7 @@
           "body": "Connect a Microsoft 365 or Outlook address for the team."
         },
         "c2": {
-          "title": "Stays in both places",
+          "title": "Synced both ways",
           "body": "A reply sent from the panel also stays in Outlook."
         },
         "c3": {
@@ -1846,7 +1846,7 @@
           "body": "Read a business review and reply in the same place."
         },
         "c3": {
-          "title": "Which location",
+          "title": "Branch-level routing",
           "body": "With more than one place, you can see which location the message came from."
         },
         "c4": {
@@ -1856,7 +1856,7 @@
       },
       "sms": {
         "title": "Bulk and one-to-one SMS",
-        "desc": "Send a notice, a code, or a reminder to the customer’s phone.",
+        "desc": "Send campaign announcements, verification codes, and appointment reminders via SMS.",
         "c1": {
           "title": "One notice to many",
           "body": "Send a campaign or a reminder to a list at the same time."
@@ -1870,7 +1870,7 @@
           "body": "Keep the provider you already use. The number stays yours."
         },
         "c4": {
-          "title": "Delivery result",
+          "title": "Live delivery reports",
           "body": "See whether each message was delivered, is waiting, or failed."
         }
       }
