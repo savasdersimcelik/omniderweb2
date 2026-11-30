@@ -37,7 +37,7 @@ export async function SmsHero() {
         style={photoMask}
       />
 
-      <div className="relative z-10 mx-auto flex h-full min-h-0 w-full max-w-360 flex-col px-4 py-4 sm:px-6 lg:pointer-events-none lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:px-10 lg:py-0 xl:px-14">
+      <div className="relative z-10 mx-auto flex h-full min-h-0 w-full max-w-360 flex-col px-4 pt-4 sm:px-6 lg:pointer-events-none lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:px-10 lg:py-0 xl:px-14">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center text-center lg:pointer-events-auto lg:flex-none lg:items-start lg:py-6 lg:pr-6 lg:text-left">
           <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-[var(--sms-primary)] lg:mb-5 lg:gap-2.5 lg:text-[15px]">
             <Image
@@ -63,7 +63,7 @@ export async function SmsHero() {
           <HeroTrust className="home-hero__trust mt-5 max-w-none flex-row flex-nowrap items-center justify-center lg:mt-8 lg:origin-left lg:scale-105 lg:justify-start" />
         </div>
 
-        <div className="relative mt-2 h-[42%] shrink-0 lg:mt-0 lg:h-full">
+        <div className="relative mt-2 h-[42%] w-[calc(100%+2rem)] shrink-0 -mx-4 sm:-mx-6 sm:w-[calc(100%+3rem)] lg:mx-0 lg:mt-0 lg:h-full lg:w-auto">
           <div
             className="absolute inset-0 overflow-hidden lg:hidden"
             style={photoMaskMobile}
