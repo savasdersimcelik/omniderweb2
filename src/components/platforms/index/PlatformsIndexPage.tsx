@@ -48,6 +48,7 @@ const iconIdBySlug: Record<PlatformPageSlug, string> = {
 export async function PlatformsIndexPage() {
   const t = await getTranslations("PlatformsIndexPage");
   const tNav = await getTranslations("Nav");
+  const tClosing = await getTranslations("ClosingCta");
 
   const items: PlatformSectionItem[] = orderedSlugs.map((slug) => {
     const navKey = platformNavKeyBySlug[slug];
@@ -122,7 +123,12 @@ export async function PlatformsIndexPage() {
       </section>
 
       {/* ─── 12 Platform Showcase Sections ────────────────────────── */}
-      <PlatformsDirectory items={items} learnMoreLabel={t("learnMore")} />
+      <PlatformsDirectory
+        items={items}
+        learnMoreLabel={t("learnMore")}
+        callYouLabel={tClosing("ctaSecondary")}
+        startFreeLabel={tNav("startFree")}
+      />
     </div>
   );
 }
