@@ -1874,7 +1874,12 @@
           "body": "See whether each message was delivered, is waiting, or failed."
         }
       }
-    }
+    },
+    "heroPills": [
+      "12 Integrated Channels",
+      "Unified Inbox",
+      "24/7 AI Assistant"
+    ]
   },
   "MessagingProductPage": {
     "eyebrow": "Products",

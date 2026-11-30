@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRightIcon, CheckCircle2Icon, PhoneCallIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getPlatformIconSrc } from "@/config/platforms";
@@ -50,6 +51,8 @@ export async function PlatformsIndexPage() {
   const tNav = await getTranslations("Nav");
   const tClosing = await getTranslations("ClosingCta");
 
+  const heroPills = [t("heroPills.0"), t("heroPills.1"), t("heroPills.2")];
+
   const items: PlatformSectionItem[] = orderedSlugs.map((slug) => {
     const navKey = platformNavKeyBySlug[slug];
     return {
@@ -71,8 +74,8 @@ export async function PlatformsIndexPage() {
       const navKey = platformNavKeyBySlug[slug];
       return (
         <li key={`${duplicate ? "b" : "a"}-${slug}`}>
-          <Link
-            href={`/platforms/${slug}`}
+          <a
+            href={`#platform-${slug}`}
             className="platforms-hero__logo"
             tabIndex={duplicate ? -1 : undefined}
           >
@@ -87,7 +90,7 @@ export async function PlatformsIndexPage() {
               />
             ) : null}
             <span>{tNav(`items.${navKey}`)}</span>
-          </Link>
+          </a>
         </li>
       );
     });
@@ -106,6 +109,26 @@ export async function PlatformsIndexPage() {
           </h1>
 
           <p className="platforms-hero__desc">{t("heroDescription")}</p>
+
+          <ul className="platforms-hero__pills">
+            {heroPills.map((pill) => (
+              <li key={pill} className="platforms-hero__pill">
+                <CheckCircle2Icon size={14} aria-hidden />
+                <span>{pill}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="platforms-hero__ctas">
+            <Link href="/contact" className="platform-block__cta-secondary">
+              <PhoneCallIcon size={15} aria-hidden />
+              {tClosing("ctaSecondary")}
+            </Link>
+            <Link href="/register" className="platform-block__cta-primary">
+              {tNav("startFree")}
+              <ArrowRightIcon size={15} aria-hidden />
+            </Link>
+          </div>
 
           <HeroTrust className="platforms-hero__trust" />
         </div>

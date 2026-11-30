@@ -1874,7 +1874,12 @@
           "body": "Mesaj iletildi mi, bekliyor mu, hata mı verdi, tek tek görürsünüz."
         }
       }
-    }
+    },
+    "heroPills": [
+      "12 Entegre Kanal",
+      "Tek Gelen Kutusu",
+      "7/24 AI Asistan"
+    ]
   },
   "MessagingProductPage": {
     "eyebrow": "Ürünler",
