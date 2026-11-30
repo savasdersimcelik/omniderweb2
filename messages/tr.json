@@ -8720,6 +8720,323 @@
           }
         ]
       }
+    },
+    "dnsTrust": {
+      "eyebrow": "DNS & Yönlendirme Altyapısı",
+      "title": "Otomatik DNS doğrulama ve hibrit gelen akışı",
+      "subtitle": "Alan adınızı eklediğinizde gerekli DKIM, özel MAIL FROM ve MX kayıtları otomatik üretilir; dilerseniz gelen postayı mevcut ekibinize döngü korumasıyla yönlendirirsiniz.",
+      "tabsLabel": "Altyapı görünümü",
+      "tabs": {
+        "dns": "DNS & DKIM Doğrulama",
+        "forwarding": "Hibrit Gelen Yönlendirme"
+      },
+      "badge": {
+        "dns": "Alan adı doğrulandı",
+        "forwarding": "Döngü korumalı yönlendirme aktif"
+      },
+      "visual": {
+        "dns": {
+          "kicker": "Alan adı kimliği",
+          "title": "Marka alan adınızla yüksek güven skoru",
+          "body": "Üç aşamalı DNS doğrulama tamamlandığında gönderimleriniz doğrudan markanızın kriptografik imzasını taşır.",
+          "domainLabel": "Doğrulanmış alan adı",
+          "domainValue": "destek@sirketiniz.com",
+          "readyText": "DKIM · Özel MAIL FROM · Gelen MX hazır"
+        },
+        "forwarding": {
+          "kicker": "Kesintisiz geçiş",
+          "title": "Gelen e-posta hem Omnider’a hem ekibe ulaşır",
+          "body": "Yeni iş akışına geçerken mevcut posta kutularınızdan kopmazsınız; Reply-To her zaman müşteride kalır.",
+          "step1Label": "1. Müşteri e-postası",
+          "step1Value": "musteri@firma.com → destek@sirketiniz.com",
+          "step2Label": "2. Omnider Gelen Kutusu",
+          "step2Value": "Konuşma açılır, AI etiketler ve ekibe atar",
+          "step3Label": "3. İsteğe bağlı yönlendirme",
+          "step3Value": "ekip@sirketiniz.com (Reply-To: müşteri)"
+        }
+      },
+      "records": {
+        "heading": "Otomatik üretilen DNS kayıtları",
+        "status": "Tek tık doğrulama",
+        "verified": "Doğrulandı",
+        "rows": {
+          "dkim": {
+            "type": "CNAME",
+            "host": "omnider1._domainkey.sirketiniz.com",
+            "value": "dkim.amazonses.com (2048-bit imza)"
+          },
+          "spf": {
+            "type": "TXT / MX",
+            "host": "mail.sirketiniz.com",
+            "value": "Özel MAIL FROM & SPF hizalaması"
+          },
+          "mx": {
+            "type": "MX",
+            "host": "sirketiniz.com",
+            "value": "inbound-smtp (gelen e-posta alımı)"
+          }
+        }
+      },
+      "forwardingBox": {
+        "heading": "Yönlendirme başlık ve güvenlik kuralları",
+        "status": "Loop Guard aktif",
+        "fromLabel": "Kanal adresi",
+        "fromValue": "destek@sirketiniz.com",
+        "replyToLabel": "Reply-To başlığı",
+        "replyToValue": "orijinal.musteri@firma.com",
+        "targetLabel": "Yönlendirme hedefi",
+        "targetValue": "operasyon@sirketiniz.com",
+        "guardLabel": "Döngü koruması",
+        "guardValue": "Kendine gönderim ve çift işleme engelli",
+        "note": "Yönlendirilen e-postayı ekibiniz kendi posta kutusundan yanıtlasa bile cevap doğrudan müşterinin adresine gider."
+      },
+      "points": {
+        "dkim": {
+          "title": "2048-bit DKIM imzalama",
+          "body": "Her giden yanıt alan adınızla imzalanır; alıcı sunucular markanızı doğrulanmış gönderici olarak görür."
+        },
+        "mailFrom": {
+          "title": "Özel MAIL FROM & SPF",
+          "body": "Bounce dönüş adresi kendi alt alan adınız üzerinden hizalanır; DMARC uyumluluğu sağlanır."
+        },
+        "inbound": {
+          "title": "MX ile doğrudan alım",
+          "body": "Gelen tüm müşteri talepleri ara sunucu gecikmesi olmadan saniyeler içinde Omnider konuşmasına dönüşür."
+        },
+        "loopGuard": {
+          "title": "Yönlendirme döngü koruması",
+          "body": "İletilen e-postalardaki özel başlıklar ve adres eşleşmeleri sonsuz yönlendirme döngülerini otomatik önler."
+        }
+      }
+    },
+    "deliverability": {
+      "eyebrow": "Teslimat Sağlığı & İtibar",
+      "title": "Alan adınızın itibarını koruyan otomatik kalkan",
+      "subtitle": "Her kanal kendi izole gönderici itibarıyla izlenir. Bounce veya şikayet oranları eşiğe yaklaştığında sistem alan adınızı yakmadan uyarı verir veya gönderimi duraklatır.",
+      "tabsLabel": "Alan adı itibar durumu simülasyonu",
+      "guardrailsLabel": "Aktif koruma kontrolleri",
+      "highlights": {
+        "isolated": {
+          "title": "Kanal bazlı izole itibar",
+          "body": "Her işletme ve alan adı ayrı gönderim bağlamında izlenir; başka hiçbir gönderici domaininizin puanını etkilemez."
+        },
+        "guardrails": {
+          "title": "Canlı eşik freni & test gönderimi",
+          "body": "Bounce ve complaint oranları anlık hesaplanır; canlıya geçmeden tek tıkla test e-postası gönderip teslimatı doğrulayabilirsiniz."
+        }
+      },
+      "sim": {
+        "label": "Alan adı teslimat sağlığı monitörü",
+        "kicker": "Canlı İtibar Monitörü",
+        "title": "destek@sirketiniz.com"
+      },
+      "tabs": {
+        "green": "Sağlıklı",
+        "yellow": "Gözlem",
+        "red": "Koruma"
+      },
+      "states": {
+        "green": {
+          "title": "Teslimat sağlıklı — tam kapasite aktif",
+          "code": "REPUTATION: HEALTHY",
+          "body": "Bounce ve şikayet oranları güvenli eşiklerin çok altında. Tüm destek yanıtları ve otomasyonlar kesintisiz teslim edilir.",
+          "metrics": {
+            "24h": {
+              "delivery": "%99.6",
+              "bounce": "%0.24",
+              "complaint": "%0.01"
+            },
+            "7d": {
+              "delivery": "%99.4",
+              "bounce": "%0.31",
+              "complaint": "%0.02"
+            },
+            "30d": {
+              "delivery": "%99.2",
+              "bounce": "%0.38",
+              "complaint": "%0.02"
+            }
+          }
+        },
+        "yellow": {
+          "title": "Gözlem penceresi — yeni alan adı ısınıyor",
+          "code": "WINDOW: 7G PROBATION",
+          "body": "Yeni doğrulanan alan adları ilk 7 gün boyunca sıkı hız ve kalite denetimi altında tutulur; teslimat puanı kademeli güçlenir.",
+          "metrics": {
+            "24h": {
+              "delivery": "%97.8",
+              "bounce": "%1.65",
+              "complaint": "%0.06"
+            },
+            "7d": {
+              "delivery": "%98.1",
+              "bounce": "%1.42",
+              "complaint": "%0.05"
+            },
+            "30d": {
+              "delivery": "%98.4",
+              "bounce": "%1.18",
+              "complaint": "%0.04"
+            }
+          }
+        },
+        "red": {
+          "title": "Otomatik duraklatma — domain korumada",
+          "code": "AUTO_PAUSED",
+          "body": "Bounce veya şikayet eşiği aşıldığı için giden gönderim geçici olarak durduruldu. Liste temizliği sonrası tek tıkla devam ettirilir.",
+          "metrics": {
+            "24h": {
+              "delivery": "%92.4",
+              "bounce": "%5.40",
+              "complaint": "%0.52"
+            },
+            "7d": {
+              "delivery": "%94.1",
+              "bounce": "%4.15",
+              "complaint": "%0.38"
+            },
+            "30d": {
+              "delivery": "%96.5",
+              "bounce": "%2.10",
+              "complaint": "%0.14"
+            }
+          }
+        }
+      },
+      "metrics": {
+        "label": "Zaman aralığına göre performans",
+        "windowLabel": "Ölçüm penceresi",
+        "windows": {
+          "24h": "24s",
+          "7d": "7g",
+          "30d": "30g"
+        },
+        "items": {
+          "delivery": {
+            "label": "Teslimat",
+            "threshold": "Hedef > %98"
+          },
+          "bounce": {
+            "label": "Bounce",
+            "threshold": "Eşik < %5.0"
+          },
+          "complaint": {
+            "label": "Şikayet",
+            "threshold": "Eşik < %0.5"
+          }
+        }
+      },
+      "shield": {
+        "title": "Tek tık abonelikten çıkma (List-Unsubscribe)",
+        "body": "Giden bildirimlerde RFC uyumlu abonelik çıkış başlığı otomatik eklenir; spam şikayeti yerine temiz çıkış sağlanır."
+      },
+      "guardrails": [
+        "Alan adı bazlı izole itibar defteri (24s / 7g / 30g trend)",
+        "Eşik aşımında otomatik duraklatma ile kara liste önleme",
+        "Canlı gönderim öncesi tek tık Test E-postası doğrulaması"
+      ]
+    },
+    "lifecycle": {
+      "eyebrow": "Operasyon & Kurumsal Standartlar",
+      "title": "Toplu yönetim, gönderim kimliği ve güvenli saklama",
+      "subtitle": "Yüksek hacimli müşteri kutularında tek tek işlem yapmak yerine kurumsal kurallarla standart oluşturun; hiçbir kayıt kazara kaybolmasın.",
+      "tabsLabel": "Yönetim modları",
+      "highlights": {
+        "bulk": {
+          "title": "100 konuşmaya kadar toplu işlem",
+          "body": "Seçtiğiniz tüm müşteri taleplerini tek seferde okundu işaretleyin, klasöre taşıyın veya çöpe alın."
+        },
+        "defaults": {
+          "title": "Kanal bazlı gönderim kimliği",
+          "body": "Görünen ad, gönderen adresi, Reply-To ve otomatik CC/BCC kuralları her temsilci yanıtında standart uygulanır."
+        },
+        "retention": {
+          "title": "30 / 90 gün güvenli saklama politikası",
+          "body": "Spam 30 gün sonra çöpe, çöp kutusu ise 90 gün sonra kalıcı olarak temizlenir; silinenler geri senkronlanmaz."
+        }
+      },
+      "console": {
+        "label": "E-posta operasyon konsolu",
+        "kicker": "Kurumsal Kontrol",
+        "title": "Gelen Kutusu Yönetişimi"
+      },
+      "tabs": {
+        "bulk": "Toplu İşlem",
+        "defaults": "Gönderim Kimliği",
+        "retention": "Saklama Politikası"
+      },
+      "bulk": {
+        "selectedBadge": "100 konuşma seçili",
+        "actions": {
+          "read": "Okundu",
+          "move": "Klasöre Taşı",
+          "trash": "Çöpe Al",
+          "restore": "Geri Yükle"
+        },
+        "rows": {
+          "row1": {
+            "subject": "Sipariş #84920 — Kargo teslimat teyidi",
+            "sender": "ahmet.yilmaz@musteri.com",
+            "folder": "Siparişler"
+          },
+          "row2": {
+            "subject": "Mart ayı kurumsal fatura PDF talebi",
+            "sender": "finans@acmelojistik.com",
+            "folder": "Finans"
+          },
+          "row3": {
+            "subject": "Teklif revizyonu ve sözleşme onayı",
+            "sender": "satinalma@b2bpartner.com",
+            "folder": "Gelen Kutusu"
+          }
+        },
+        "note": "Yetki kontrollü toplu işlemler ekip performansını hızlandırır ve klasör düzenini anında günceller."
+      },
+      "defaults": {
+        "fields": {
+          "displayName": {
+            "label": "Görünen ad",
+            "value": "Markanız Müşteri Destek"
+          },
+          "sender": {
+            "label": "Gönderici adresi",
+            "value": "destek@sirketiniz.com"
+          },
+          "replyTo": {
+            "label": "Varsayılan Reply-To",
+            "value": "destek@sirketiniz.com"
+          },
+          "cc": {
+            "label": "Otomatik CC",
+            "value": "operasyon-takip@sirketiniz.com"
+          },
+          "bcc": {
+            "label": "Otomatik BCC",
+            "value": "crm-arsiv@sirketiniz.com"
+          }
+        },
+        "note": "Hangi temsilci yanıt verirse versin müşteri her zaman aynı kurumsal marka kimliğini görür."
+      },
+      "retention": {
+        "steps": {
+          "spam": {
+            "badge": "30 Gün",
+            "title": "Spam klasöründen otomatik temizlik",
+            "body": "30 gün boyunca spam olarak kalan konuşmalar otomatik olarak çöp kutusuna taşınır."
+          },
+          "trash": {
+            "badge": "90 Gün",
+            "title": "Çöp kutusunda güvenli bekleme",
+            "body": "Yanlışlıkla silinen mesajlar 90 gün boyunca orijinal klasörüne tek tıkla geri alınabilir."
+          },
+          "tombstone": {
+            "badge": "Kalıcı",
+            "title": "Tekrar senkronizasyon engeli",
+            "body": "90 gün sonunda kalıcı silinen e-postalar tekrar gelen kutusuna düşmez."
+          }
+        },
+        "note": "Otomatik saklama kuralları kutunuzu temiz tutarken denetim izini korur."
+      }
     }
   },
   "PlatformGmail": {
@@ -9368,6 +9685,277 @@
           }
         ]
       }
+    },
+    "connect": {
+      "eyebrow": "DNS’siz Hızlı Kurulum",
+      "title": "Google hesabınızı 60 saniyede bağlayın",
+      "subtitle": "MX, SPF veya DKIM kaydıyla uğraşmadan Google Workspace ya da bireysel Gmail hesabınızı güvenli OAuth yetkilendirmesiyle Omnider’a bağlayın.",
+      "toggleLabel": "Gmail hesap tipi",
+      "stepsLabel": "Kurulum adımları",
+      "modes": {
+        "primary": {
+          "short": "Google Workspace",
+          "title": "Kurumsal Google (@sirketiniz.com)"
+        },
+        "secondary": {
+          "short": "Gmail",
+          "title": "Bireysel Gmail (@gmail.com)"
+        }
+      },
+      "steps": {
+        "primary": [
+          {
+            "title": "Google ile oturum açın",
+            "body": "Kurumsal Workspace yönetici veya ekip hesabınızı tek tıkla seçin."
+          },
+          {
+            "title": "Posta yetkisi verin",
+            "body": "DNS ayarı yapmadan güvenli OAuth bağlantısı kurulur; şifre paylaşılmaz."
+          },
+          {
+            "title": "Ekipçe yanıtlamaya başlayın",
+            "body": "Gelen ve giden konuşmalar saniyeler içinde ortak gelen kutusuna akar."
+          }
+        ],
+        "secondary": [
+          {
+            "title": "Gmail hesabınızı seçin",
+            "body": "Müşteri iletişiminde kullandığınız @gmail.com adresini bağlayın."
+          },
+          {
+            "title": "Mevcut klasörleri koruyun",
+            "body": "Gmail içindeki mevcut mesajlarınız ve etiket yapınız bozulmaz."
+          },
+          {
+            "title": "Ortak kutudan yönetin",
+            "body": "Tüm gelen kutusunu ekiple paylaşın, yapay zeka ile tasnif edin."
+          }
+        ]
+      },
+      "compare": {
+        "label": "İki hesabın karşılaştırması",
+        "caption": {
+          "primary": "Google Workspace alan adınızla marka kimliğinizi koruyarak tek tıkla kurumsal ortak kutu oluşturun.",
+          "secondary": "Bireysel Gmail hesabınızı IT desteği gerekmeden dakikalar içinde ekip kullanımına açın."
+        },
+        "rows": {
+          "setup": {
+            "label": "Kurulum süresi",
+            "primary": "1 dakika (OAuth)",
+            "secondary": "1 dakika (OAuth)"
+          },
+          "dns": {
+            "label": "DNS / MX ayarı",
+            "primary": "Gerekmez",
+            "secondary": "Gerekmez"
+          },
+          "fit": {
+            "label": "Ne zaman ideal",
+            "primary": "destek@sirketiniz.com Google’daysa",
+            "secondary": "Hızlı başlangıç ve saha ekipleri"
+          }
+        }
+      },
+      "visual": {
+        "primary": "destek@sirketiniz.com",
+        "secondary": "marka.destek@gmail.com",
+        "bridge": "Google OAuth",
+        "inbox": "Omnider gelen kutusu",
+        "message": "Faturamın güncel kopyasını iletebilir misiniz?"
+      },
+      "status": {
+        "primary": "Google Workspace bağlantısı seçildi",
+        "secondary": "Bireysel Gmail bağlantısı seçildi"
+      }
+    },
+    "twoWaySync": {
+      "eyebrow": "Çift Yönlü Gmail Senkronu",
+      "title": "Gmail’den yanıtlasanız bile Omnider hep güncel",
+      "subtitle": "Temsilcileriniz cepten ya da Gmail web arayüzünden gönderdiği yanıtlar, taslaklar ve silme işlemleri bile ortak gelen kutusuyla gerçek zamanlı eşleşir.",
+      "tabsLabel": "Senkronizasyon senaryoları",
+      "providerLabel": "Gmail Hesabı",
+      "omniderLabel": "Omnider Ortak Kutusu",
+      "tabs": {
+        "echo": "Giden Posta & Taslak",
+        "trash": "Çöp & Klasör Eşitleme",
+        "tracking": "Açılma & Tıklama Takibi"
+      },
+      "scenes": {
+        "echo": {
+          "badge": "Canlı yankı aktif",
+          "providerTitle": "Gmail Mobil / Web",
+          "providerTag": "mail_sent",
+          "subject": "Ynt: Kurumsal Teklif #TR-408",
+          "providerBody": "Yönetici yoldayken Gmail mobil uygulamasından müşteriye fiyat güncellemesini yanıtladı.",
+          "providerMeta": "Gmail Gönderilenler klasörüne işlendi",
+          "bridge": "Çift yönlü senkron",
+          "omniderTitle": "Konuşma Zinciri #TR-408",
+          "omniderTag": "Aynı Thread",
+          "event1Title": "Müşteri talebi alındı",
+          "event1Time": "10:12",
+          "event2Title": "Gmail yanıtı zincire eklendi",
+          "event2Time": "10:18 · Oto-senkron",
+          "omniderBody": "Tüm destek ekibi verilen yanıtı anında görür; müşteriye mükerrer dönüş yapılmaz.",
+          "omniderMeta": "thread_id ve In-Reply-To korundu",
+          "caption": "Giden posta yankısı (echo sync) sayesinde Gmail arayüzünden atılan e-postalar ve açık taslaklar Omnider konuşmasıyla birebir eşleşir."
+        },
+        "trash": {
+          "badge": "İki yönlü klasör",
+          "providerTitle": "Gmail Posta Kutusu",
+          "providerTag": "mail_moved",
+          "subject": "Tanıtım Bülteni — Kampanya Özeti",
+          "providerBody": "Omnider’da çöpe taşınan veya geri yüklenen konuşma Gmail kutunuzda da eş zamanlı güncellenir.",
+          "providerMeta": "Gmail Çöp Kutusu ile uyumlu",
+          "bridge": "Durum eşitleme",
+          "omniderTitle": "Klasör & Çöp Yönetimi",
+          "omniderTag": "Senkronize",
+          "event1Title": "Omnider’da çöp kutusuna taşındı",
+          "event1Time": "14:05",
+          "event2Title": "Gmail tarafında taşındı / geri alındı",
+          "event2Time": "14:05 · Anlık",
+          "omniderBody": "İki ekranda farklı klasör karmaşası oluşmaz; tek temizlik her iki yerde de geçerlidir.",
+          "omniderMeta": "Çift yönlü taşıma & geri yükleme",
+          "caption": "Omnider üzerinden yapılan silme ve geri yükleme işlemleri bağlı Gmail hesabınıza otomatik yansır."
+        },
+        "tracking": {
+          "badge": "Etkileşim webhook’u",
+          "providerTitle": "Müşteri Gmail Gelen Kutusu",
+          "providerTag": "mail_opened",
+          "subject": "Yıllık Bakım Sözleşmesi ve Ödeme Linki",
+          "providerBody": "Müşteri e-postayı açtı ve içerikteki ödeme/onay bağlantısına tıkladı.",
+          "providerMeta": "Anlık etkileşim sinyali üretildi",
+          "bridge": "Canlı takip",
+          "omniderTitle": "Müşteri Zaman Çizelgesi",
+          "omniderTag": "Tıklandı",
+          "event1Title": "E-posta alıcı tarafından açıldı",
+          "event1Time": "16:40",
+          "event2Title": "Ödeme bağlantısına tıklandı",
+          "event2Time": "16:42 · Omnilink",
+          "omniderBody": "Satış veya destek temsilcisi müşterinin teklifi incelediği anda takip bildirimi alır.",
+          "omniderMeta": "Açılma ve link tıklama kaydı",
+          "caption": "Alıcının e-postayı açtığı ve teklif bağlantısına tıkladığı anlar konuşma akışında görünür."
+        }
+      },
+      "pillars": {
+        "thread": {
+          "title": "Kesintisiz Gmail zincirleri",
+          "body": "Tüm yanıtlar In-Reply-To ve Gmail thread kimliğiyle eşleşir; konuşma asla parçalanmaz."
+        },
+        "draft": {
+          "title": "Taslak ve giden yankısı",
+          "body": "Gmail’den yazılan taslaklar ve dışarıdan gönderilen yanıtlar Omnider geçmişine otomatik düşer."
+        },
+        "attachments": {
+          "title": "Ek dosya çift yönlü aktarımı",
+          "body": "Fatura, sözleşme ve görsel ekler gelen ve giden mesajlarda eksiksiz taşınır."
+        },
+        "tracking": {
+          "title": "Açılma ve bağlantı takibi",
+          "body": "Müşterinin maili açıp açmadığını ve hangi linke tıkladığını zaman damgasıyla izleyin."
+        }
+      }
+    },
+    "lifecycle": {
+      "eyebrow": "Ekip Yönetişimi & Koruma",
+      "title": "Gmail kutunuzda toplu işlem ve kurumsal kontrol",
+      "subtitle": "Şifre paylaşmadan Gmail hesaplarınızı ekibe açın; yüzlerce konuşmayı tek seferde düzenleyin ve silinen kayıtları güvende tutun.",
+      "tabsLabel": "Gmail yönetim modları",
+      "highlights": {
+        "bulk": {
+          "title": "100’lü toplu Gmail aksiyonları",
+          "body": "Birikmiş mesajları tek seferde okundu işaretleyin, özel klasörlere ayırın veya çöpe taşıyın."
+        },
+        "defaults": {
+          "title": "Standart Reply-To, CC ve BCC",
+          "body": "Her ekip üyesinin Gmail üzerinden gönderdiği yanıtta kurumsal görünen ad ve kopya kuralları uygulanır."
+        },
+        "retention": {
+          "title": "Spam ve Çöp Kutusu koruma süresi",
+          "body": "Yanlışlıkla silinen Gmail konuşmaları 90 gün içinde geri alınır; kalıcı silinenler geri dönmez."
+        }
+      },
+      "console": {
+        "label": "Gmail operasyon konsolu",
+        "kicker": "Gmail Ekip Kontrolü",
+        "title": "Ortak Kutu Standartları"
+      },
+      "tabs": {
+        "bulk": "Toplu İşlem",
+        "defaults": "Kimlik & CC",
+        "retention": "Saklama"
+      },
+      "bulk": {
+        "selectedBadge": "100 konuşma seçili",
+        "actions": {
+          "read": "Okundu",
+          "move": "Klasöre Taşı",
+          "trash": "Çöpe Al",
+          "restore": "Geri Yükle"
+        },
+        "rows": {
+          "row1": {
+            "subject": "Google Ads fatura bilgilendirmesi",
+            "sender": "payments-noreply@google.com",
+            "folder": "Finans"
+          },
+          "row2": {
+            "subject": "Demo toplantısı tarih teyidi",
+            "sender": "elif.demir@musteri.com",
+            "folder": "Gelen Kutusu"
+          },
+          "row3": {
+            "subject": "Hesap doğrulama güvenlik kodu",
+            "sender": "security@partner.io",
+            "folder": "Doğrulama"
+          }
+        },
+        "note": "Toplu işlemler hem Omnider görünümünü hem bağlı Gmail durumunu düzenli tutar."
+      },
+      "defaults": {
+        "fields": {
+          "displayName": {
+            "label": "Görünen ad",
+            "value": "Acme Destek Ekibi"
+          },
+          "sender": {
+            "label": "Bağlı Gmail",
+            "value": "destek@sirketiniz.com"
+          },
+          "replyTo": {
+            "label": "Reply-To adresi",
+            "value": "destek@sirketiniz.com"
+          },
+          "cc": {
+            "label": "Varsayılan CC",
+            "value": "ekip-lideri@sirketiniz.com"
+          },
+          "bcc": {
+            "label": "Varsayılan BCC",
+            "value": "arsiv@sirketiniz.com"
+          }
+        },
+        "note": "Gmail hesabınızı birden fazla temsilci kullansa da dışarıya tek profesyonel imza çıkar."
+      },
+      "retention": {
+        "steps": {
+          "spam": {
+            "badge": "30 Gün",
+            "title": "Spam konuşmalarının otomatik tasfiyesi",
+            "body": "30 gün boyunca spam klasöründe bekleyen gereksiz mailler otomatik çöpe aktarılır."
+          },
+          "trash": {
+            "badge": "90 Gün",
+            "title": "90 gün geri yükleme güvencesi",
+            "body": "Çöp kutusuna alınan konuşmalar 90 gün içinde tek tıkla önceki klasörüne döner."
+          },
+          "tombstone": {
+            "badge": "Kalıcı",
+            "title": "Çift senkronizasyon engeli",
+            "body": "Kalıcı temizlenen mesajlar için kayıt tutulur; Gmail senkronunda tekrar belirmez."
+          }
+        },
+        "note": "Hem Gmail kutunuz hem Omnider arşivi yıllar boyunca temiz ve hızlı kalır."
+      }
     }
   },
   "PlatformOutlook": {
@@ -10015,6 +10603,277 @@
             "aiDraft": "Bu otomatik bir doğrulama maili — müşteri sormadıkça yanıt gerekmez."
           }
         ]
+      }
+    },
+    "connect": {
+      "eyebrow": "IT Dostu Microsoft Bağlantısı",
+      "title": "Microsoft 365 ve Outlook’u dakikalar içinde bağlayın",
+      "subtitle": "Karmaşık Exchange ayarları veya DNS değişikliği yapmadan kurumsal Microsoft 365 ya da Outlook.com hesaplarınızı tek tıkla Omnider’a bağlayın.",
+      "toggleLabel": "Outlook hesap tipi",
+      "stepsLabel": "Kurulum adımları",
+      "modes": {
+        "primary": {
+          "short": "Microsoft 365",
+          "title": "Kurumsal Exchange / M365"
+        },
+        "secondary": {
+          "short": "Outlook.com",
+          "title": "Outlook / Live / Hotmail"
+        }
+      },
+      "steps": {
+        "primary": [
+          {
+            "title": "Microsoft hesabıyla giriş yapın",
+            "body": "Kurumsal Microsoft 365 oturumunuzla güvenli yetkilendirmeyi başlatın."
+          },
+          {
+            "title": "Departman kutusunu seçin",
+            "body": "info@, satis@ veya destek@ kutularını şifre paylaşmadan bağlayın."
+          },
+          {
+            "title": "Ekip akışını başlatın",
+            "body": "Tüm Outlook yazışmaları rol ve atama kurallarıyla Omnider’a akar."
+          }
+        ],
+        "secondary": [
+          {
+            "title": "Outlook.com adresinizi bağlayın",
+            "body": "Mevcut Outlook veya Hotmail hesabınızı OAuth penceresinden onaylayın."
+          },
+          {
+            "title": "Gelen ve gideni eşitleyin",
+            "body": "Klasörler ve geçmiş yazışmalar düzenli şekilde senkronlanır."
+          },
+          {
+            "title": "Tek panelden yönetin",
+            "body": "Müşteri e-postalarına yapay zeka desteğiyle hızlıca yanıt verin."
+          }
+        ]
+      },
+      "compare": {
+        "label": "İki hesabın karşılaştırması",
+        "caption": {
+          "primary": "Microsoft 365 kurumsal kutularını Exchange sunucu ayarı ve DNS müdahalesi olmadan ekiple paylaşın.",
+          "secondary": "Bireysel Outlook.com hesaplarını tek tıkla ortak müşteri gelen kutusuna dönüştürün."
+        },
+        "rows": {
+          "setup": {
+            "label": "Kimlik doğrulama",
+            "primary": "Microsoft OAuth",
+            "secondary": "Microsoft OAuth"
+          },
+          "dns": {
+            "label": "IT / DNS yükü",
+            "primary": "Gerekmez",
+            "secondary": "Gerekmez"
+          },
+          "fit": {
+            "label": "Ne zaman ideal",
+            "primary": "Microsoft 365 kullanan B2B ekipler",
+            "secondary": "Outlook.com kullanan küçük ekipler"
+          }
+        }
+      },
+      "visual": {
+        "primary": "satis@sirketiniz.com",
+        "secondary": "ekip@outlook.com",
+        "bridge": "Microsoft OAuth",
+        "inbox": "Omnider gelen kutusu",
+        "message": "Yıllık kurumsal lisans teklifinizi paylaşabilir misiniz?"
+      },
+      "status": {
+        "primary": "Microsoft 365 bağlantısı seçildi",
+        "secondary": "Outlook.com bağlantısı seçildi"
+      }
+    },
+    "twoWaySync": {
+      "eyebrow": "B2B Senkronizasyon & Takip",
+      "title": "Masaüstü Outlook ve Omnider tam uyum içinde",
+      "subtitle": "Ekipleriniz masaüstü Outlook’tan yanıt verse bile yazışma geçmişi kopmaz; B2B tekliflerinizin açılma ve tıklanma anlarını canlı takip edersiniz.",
+      "tabsLabel": "Outlook senkronizasyon senaryoları",
+      "providerLabel": "Microsoft Outlook",
+      "omniderLabel": "Omnider Ortak Kutusu",
+      "tabs": {
+        "echo": "Masaüstü Yankısı & Taslak",
+        "trash": "Çöp & Klasör Eşitleme",
+        "tracking": "Teklif Açılma & Tıklama"
+      },
+      "scenes": {
+        "echo": {
+          "badge": "M365 Echo Sync",
+          "providerTitle": "Outlook Masaüstü / Web",
+          "providerTag": "mail_sent",
+          "subject": "Ynt: Q4 Kurumsal Tedarik Sözleşmesi",
+          "providerBody": "Hesap yöneticisi masaüstü Outlook uygulamasından revize sözleşme koşullarını müşteriye gönderdi.",
+          "providerMeta": "Outlook Gönderilmiş Öğeler ile eşlendi",
+          "bridge": "Çift yönlü senkron",
+          "omniderTitle": "B2B Müşteri Dosyası",
+          "omniderTag": "Güncel Thread",
+          "event1Title": "Müşteri revizyon talebi düştü",
+          "event1Time": "09:30",
+          "event2Title": "Outlook yanıtı panele işlendi",
+          "event2Time": "09:41 · Oto-senkron",
+          "omniderBody": "Operasyon ve finans ekipleri müşteriye gönderilen son yanıtı aynı ekranda görür.",
+          "omniderMeta": "Konu zinciri ve ekler korundu",
+          "caption": "Masaüstü veya web Outlook üzerinden atılan yanıtlar ve taslaklar Omnider konuşma geçmişine anlık işlenir."
+        },
+        "trash": {
+          "badge": "Klasör tutarlılığı",
+          "providerTitle": "Outlook Posta Kutusu",
+          "providerTag": "mail_moved",
+          "subject": "Otomatik Sistem Bildirimi #992",
+          "providerBody": "Omnider’da silinen veya geri alınan e-postalar Microsoft 365 kutunuzda da eş zamanlı güncellenir.",
+          "providerMeta": "Silinmiş Öğeler klasörüyle senkron",
+          "bridge": "Durum eşitleme",
+          "omniderTitle": "Ortak Kutu Temizliği",
+          "omniderTag": "Eşitlendi",
+          "event1Title": "Omnider’da çöp kutusuna alındı",
+          "event1Time": "11:20",
+          "event2Title": "Outlook tarafında taşındı",
+          "event2Time": "11:20 · Anlık",
+          "omniderBody": "Ekip içinde bir kişinin temizlediği gereksiz bildirimler tüm kutularda düzenlenir.",
+          "omniderMeta": "Çift yönlü çöp ve geri yükleme",
+          "caption": "Omnider ve Outlook arasında çöp kutusu ile klasör hareketleri çift yönlü tutarlı kalır."
+        },
+        "tracking": {
+          "badge": "B2B satış sinyali",
+          "providerTitle": "Alıcı Posta Kutusu",
+          "providerTag": "mail_link_clicked",
+          "subject": "Kurumsal Teklif PDF & İmza Bağlantısı",
+          "providerBody": "Kurumsal müşteri teklif e-postasını açtı ve sözleşme onay linkini inceledi.",
+          "providerMeta": "Canlı açılma ve tıklama yakalandı",
+          "bridge": "Anlık bildirim",
+          "omniderTitle": "Satış Takip Zaman Çizelgesi",
+          "omniderTag": "İncelendi",
+          "event1Title": "Teklif e-postası açıldı",
+          "event1Time": "15:08",
+          "event2Title": "Sözleşme linkine tıklandı",
+          "event2Time": "15:10 · Omnilink",
+          "omniderBody": "Satış temsilcisi müşterinin teklifle ilgilendiği en sıcak anda dönüş yapar.",
+          "omniderMeta": "Açılma & link tıklama webhook’u",
+          "caption": "Gönderilen B2B tekliflerinin ne zaman açıldığı ve tıklandığı Omnider zaman çizelgesinde görünür."
+        }
+      },
+      "pillars": {
+        "thread": {
+          "title": "Exchange zincir sürekliliği",
+          "body": "Yanıtlar mevcut Outlook konu dizisinin altına eklenir; kurumsal yazışma bütünlüğü bozulmaz."
+        },
+        "draft": {
+          "title": "Outlook masaüstü & web uyumu",
+          "body": "Temsilciler ister Omnider’dan ister Outlook uygulamasından yanıtlasın tüm geçmiş tek yerde toplanır."
+        },
+        "attachments": {
+          "title": "Teklif & sözleşme ekleri",
+          "body": "Büyük PDF teklifler, faturalar ve teknik şartnameler çift yönlü güvenle aktarılır."
+        },
+        "tracking": {
+          "title": "B2B açılma & tıklama takibi",
+          "body": "Müşterinin teklifinizi açtığı ve incelediği anı zaman damgasıyla görüp zamanında takip edin."
+        }
+      }
+    },
+    "lifecycle": {
+      "eyebrow": "Kurumsal Denetim & Standartlar",
+      "title": "Departman kutuları için CC/BCC kuralları ve toplu yönetim",
+      "subtitle": "Microsoft 365 kullanan ekiplerde her yanıtın kurumsal kopya standartlarına uymasını sağlayın; yüksek hacimli kutuları tek tıkla yönetin.",
+      "tabsLabel": "Outlook yönetişim modları",
+      "highlights": {
+        "bulk": {
+          "title": "100 konuşmaya kadar toplu işlem",
+          "body": "Gelen talepleri tek seferde okundu işaretleyin, departman klasörlerine dağıtın veya çöpe alın."
+        },
+        "defaults": {
+          "title": "Departman bazlı CC / BCC / Reply-To",
+          "body": "Satış veya destek yanıtlarında yönetici CC ve CRM arşiv BCC kurallarını otomatik uygulayın."
+        },
+        "retention": {
+          "title": "Denetlenebilir 30 / 90 gün saklama",
+          "body": "Spam 30 gün, çöp kutusu 90 gün korunur; kazara silinen yazışmalar orijinal klasörüne geri döner."
+        }
+      },
+      "console": {
+        "label": "Outlook kurumsal yönetim konsolu",
+        "kicker": "Microsoft 365 Yönetişimi",
+        "title": "Kurumsal Yazışma Standartları"
+      },
+      "tabs": {
+        "bulk": "Toplu İşlem",
+        "defaults": "CC / BCC Kuralları",
+        "retention": "Saklama"
+      },
+      "bulk": {
+        "selectedBadge": "100 konuşma seçili",
+        "actions": {
+          "read": "Okundu",
+          "move": "Klasöre Taşı",
+          "trash": "Çöpe Al",
+          "restore": "Geri Yükle"
+        },
+        "rows": {
+          "row1": {
+            "subject": "Tedarikçi mutabakat formu — Q4",
+            "sender": "muhasebe@tedarikci.com",
+            "folder": "Finans"
+          },
+          "row2": {
+            "subject": "Kurumsal SLA destek talebi #1142",
+            "sender": "it@kurumsalmusteri.com",
+            "folder": "Gelen Kutusu"
+          },
+          "row3": {
+            "subject": "Yıllık lisans yenileme faturası",
+            "sender": "billing@microsoft-partner.com",
+            "folder": "Siparişler"
+          }
+        },
+        "note": "Departman yöneticileri toplu aksiyonlarla kutu yoğunluğunu saniyeler içinde eritir."
+      },
+      "defaults": {
+        "fields": {
+          "displayName": {
+            "label": "Kurumsal görünen ad",
+            "value": "Sirketiniz B2B Satış & Destek"
+          },
+          "sender": {
+            "label": "Microsoft 365 kutusu",
+            "value": "satis@sirketiniz.com"
+          },
+          "replyTo": {
+            "label": "Reply-To adresi",
+            "value": "satis@sirketiniz.com"
+          },
+          "cc": {
+            "label": "Otomatik yönetici CC",
+            "value": "satis-muduru@sirketiniz.com"
+          },
+          "bcc": {
+            "label": "Otomatik denetim BCC",
+            "value": "uyumluluk-arsiv@sirketiniz.com"
+          }
+        },
+        "note": "Tüm ekip aynı CC, BCC ve Reply-To politikasıyla hatasız kurumsal yazışma yürütür."
+      },
+      "retention": {
+        "steps": {
+          "spam": {
+            "badge": "30 Gün",
+            "title": "Spam kutusu otomatik temizliği",
+            "body": "30 gün boyunca spamda bekleyen iletiler otomatik olarak çöp kutusuna aktarılır."
+          },
+          "trash": {
+            "badge": "90 Gün",
+            "title": "90 gün kurumsal geri yükleme penceresi",
+            "body": "Çöpe alınan müşteri yazışmaları 90 gün içinde orijinal klasörüne geri alınabilir."
+          },
+          "tombstone": {
+            "badge": "Kalıcı",
+            "title": "Silinen kayıt tekrar senkronlanmaz",
+            "body": "Kalıcı temizlenen iletiler Outlook senkronizasyonunda bir daha geri gelmez."
+          }
+        },
+        "note": "Kurumsal uyumluluk ve temiz gelen kutusu dengesi otomatik sağlanır."
       }
     }
   },

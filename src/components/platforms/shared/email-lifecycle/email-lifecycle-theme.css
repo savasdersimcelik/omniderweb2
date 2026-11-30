@@ -1,0 +1,323 @@
+.el-section {
+  --el-accent: var(--el-primary, #e11d48);
+  --el-accent-deep: var(--el-deep, #881337);
+}
+
+.el-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.el-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.el-highlights {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.el-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  padding: 0.95rem 1rem;
+  box-shadow: 0 12px 26px -24px rgb(15 23 42 / 0.35);
+}
+
+.el-highlight-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--el-accent) 13%, white);
+  color: var(--el-accent-deep);
+}
+
+.el-highlight h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.el-highlight p {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.el-stage {
+  min-width: 0;
+}
+
+.el-console {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 100% 0%,
+      color-mix(in srgb, var(--el-accent) 9%, transparent),
+      transparent 70%
+    ),
+    var(--color-surface);
+  padding: 1.25rem;
+  box-shadow: 0 24px 52px -36px rgb(15 23 42 / 0.42);
+}
+
+.el-console-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.el-console-kicker {
+  margin: 0;
+  color: var(--color-ink-faint);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.el-console-title {
+  margin: 0.2rem 0 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.el-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  padding: 0.22rem;
+}
+
+.el-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.42rem 0.75rem;
+  color: var(--color-ink-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.el-seg-btn.is-on {
+  background: color-mix(in srgb, var(--el-accent) 13%, white);
+  color: var(--el-accent-deep);
+}
+
+.el-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.el-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--el-accent) 24%, var(--color-line));
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--el-accent) 7%, white);
+  padding: 0.65rem 0.85rem;
+}
+
+.el-bulk-count {
+  color: var(--el-accent-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.el-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.el-bulk-actions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0.24rem 0.55rem;
+  color: var(--color-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.el-rows {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.el-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: var(--color-surface-muted);
+  padding: 0.72rem 0.85rem;
+}
+
+.el-check {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.35rem;
+  background: var(--el-accent-deep);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.el-row-subject {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.el-row-meta {
+  margin: 0.1rem 0 0;
+  color: var(--color-ink-faint);
+  font-size: 0.74rem;
+}
+
+.el-row-tag {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--el-accent) 11%, white);
+  padding: 0.22rem 0.6rem;
+  color: var(--el-accent-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.el-defaults-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.el-default-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.8rem;
+  background: var(--color-surface-muted);
+  padding: 0.68rem 0.9rem;
+}
+
+.el-default-item dt {
+  color: var(--color-ink-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.el-default-item dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.el-retention-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.el-retention-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--color-surface-muted);
+  padding: 0.85rem 0.95rem;
+}
+
+.el-retention-badge {
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--el-accent) 14%, white);
+  padding: 0.32rem 0.55rem;
+  color: var(--el-accent-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.el-retention-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.el-retention-body {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.8rem;
+  line-height: 1.48;
+}
+
+.el-panel-note {
+  margin: 0;
+  border-radius: 0.75rem;
+  background: var(--color-surface-muted);
+  padding: 0.7rem 0.9rem;
+  color: var(--color-ink-subtle);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  .el-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}

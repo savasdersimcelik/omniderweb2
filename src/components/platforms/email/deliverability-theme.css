@@ -1,0 +1,109 @@
+.em-health {
+  --wa-green: var(--em-primary, #e11d48);
+  --wa-teal: var(--em-hover, #be123c);
+  --wa-deep: var(--em-deep, #881337);
+  --wa-status-green: var(--em-status-green, #15803d);
+  --wa-status-green-container: var(--em-status-green-container, #dcfce7);
+  --wa-status-green-on: var(--em-status-green-on, #14532d);
+  --wa-status-yellow: var(--em-status-yellow, #a16207);
+  --wa-status-yellow-container: var(--em-status-yellow-container, #fef3c7);
+  --wa-status-yellow-on: var(--em-status-yellow-on, #713f12);
+  --wa-status-red: var(--em-status-red, #b91c1c);
+  --wa-status-red-container: var(--em-status-red-container, #fee2e2);
+  --wa-status-red-on: var(--em-status-red-on, #7f1d1d);
+}
+
+.em-health__metrics-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.em-health__metrics-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.em-health__metrics-head p {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.em-health__metrics-head p svg {
+  color: var(--em-primary);
+}
+
+.em-health__windows {
+  display: inline-flex;
+  gap: 0.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  padding: 0.18rem;
+}
+
+.em-health__win-btn {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.24rem 0.55rem;
+  color: var(--color-ink-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.em-health__win-btn.is-on {
+  background: color-mix(in srgb, var(--em-primary) 14%, white);
+  color: var(--em-deep);
+}
+
+.em-health__metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.em-health__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: var(--color-surface-muted);
+  padding: 0.75rem 0.8rem;
+}
+
+.em-health__metric span {
+  color: var(--color-ink-subtle);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.em-health__metric strong {
+  color: var(--color-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.08rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.em-health__metric small {
+  color: var(--color-ink-faint);
+  font-size: 0.68rem;
+}
+
+@media (max-width: 520px) {
+  .em-health__metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

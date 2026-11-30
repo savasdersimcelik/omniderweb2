@@ -44,6 +44,8 @@ body:has(.em-page) {
   --ef-primary: var(--an-primary);
   --ef-secondary: var(--an-secondary);
   --ef-deep: var(--an-deep);
+  --el-primary: var(--an-primary);
+  --el-deep: var(--an-deep);
   --try-primary: var(--an-primary);
   --email-inbox-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);

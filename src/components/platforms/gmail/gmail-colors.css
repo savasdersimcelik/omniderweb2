@@ -41,6 +41,14 @@ body:has(.gm-page) {
   --ef-primary: var(--an-primary);
   --ef-secondary: var(--an-secondary);
   --ef-deep: var(--an-deep);
+  --es-primary: var(--an-primary);
+  --es-deep: var(--an-deep);
+  --es-dark-surface: var(--gm-dark-surface);
+  --es-dark-line: var(--gm-dark-line);
+  --es-dark-ink: var(--gm-dark-ink);
+  --es-dark-muted: var(--gm-dark-muted);
+  --el-primary: var(--an-primary);
+  --el-deep: var(--an-deep);
   --try-primary: var(--an-primary);
   --email-inbox-primary: var(--an-primary);
   --try-secondary: var(--an-secondary);
@@ -119,6 +127,63 @@ body:has(.gm-page) {
 
 .gm-page :is(.border-line, .user-trust__rating) {
   border-color: var(--color-line);
+}
+
+.gm-page :is(.wa-connect__panel, .wa-connect__compare, .wa-connect__tab) {
+  border-color: var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.gm-page .wa-connect__tab.is-on.is-coex {
+  border-color: color-mix(in srgb, var(--gm-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--gm-primary) 10%, white);
+  color: var(--gm-deep);
+  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--gm-deep) 45%, transparent);
+}
+
+.gm-page .wa-connect__tab.is-on.is-cloud {
+  border-color: color-mix(in srgb, var(--gm-blue) 42%, transparent);
+  background: color-mix(in srgb, var(--gm-blue) 8%, white);
+  color: var(--gm-deep);
+  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--gm-blue) 40%, transparent);
+}
+
+.gm-page .wa-connect__num.is-coex {
+  background: var(--gm-deep);
+}
+
+.gm-page :is(.wa-connect__num.is-cloud, .wa-connect__mark.is-num) {
+  background: var(--gm-primary);
+}
+
+.gm-page .wa-connect__mark {
+  background: var(--gm-deep);
+}
+
+.gm-page .wa-connect__visual {
+  background:
+    radial-gradient(
+      circle at top,
+      color-mix(in srgb, var(--gm-primary) 14%, transparent),
+      transparent 60%
+    ),
+    var(--color-surface-muted);
+}
+
+.gm-page .wa-connect__bubble {
+  border-color: color-mix(in srgb, var(--gm-primary) 22%, transparent);
+  background: color-mix(in srgb, var(--gm-primary) 10%, white);
+  color: var(--gm-deep);
+}
+
+.gm-page .wa-connect__table th.is-on,
+.gm-page .wa-connect__table td.is-on {
+  background: color-mix(in srgb, var(--gm-primary) 8%, white);
+  color: var(--gm-deep);
+}
+
+.gm-page-atmosphere .wa-connect {
+  background: transparent !important;
 }
 
 .gm-page .wa-section-label {

@@ -8720,6 +8720,323 @@
           }
         ]
       }
+    },
+    "dnsTrust": {
+      "eyebrow": "DNS & Routing Infrastructure",
+      "title": "Automated DNS verification and hybrid inbound forwarding",
+      "subtitle": "Add your domain and Omnider generates the required DKIM, custom MAIL FROM and MX records automatically—while optionally forwarding incoming mail to your existing team with loop protection.",
+      "tabsLabel": "Infrastructure view",
+      "tabs": {
+        "dns": "DNS & DKIM Verification",
+        "forwarding": "Hybrid Inbound Forwarding"
+      },
+      "badge": {
+        "dns": "Domain verified",
+        "forwarding": "Loop-safe forwarding active"
+      },
+      "visual": {
+        "dns": {
+          "kicker": "Domain identity",
+          "title": "High sender trust under your own domain",
+          "body": "Once three-step DNS verification completes, every outbound message carries your brand’s cryptographic signature.",
+          "domainLabel": "Verified domain",
+          "domainValue": "support@yourcompany.com",
+          "readyText": "DKIM · Custom MAIL FROM · Inbound MX ready"
+        },
+        "forwarding": {
+          "kicker": "Zero-disruption rollout",
+          "title": "Incoming mail reaches both Omnider and your team",
+          "body": "Transition into a shared inbox without disconnecting existing mailboxes; Reply-To always stays with the customer.",
+          "step1Label": "1. Customer email",
+          "step1Value": "customer@client.com → support@yourcompany.com",
+          "step2Label": "2. Omnider Shared Inbox",
+          "step2Value": "Thread opens, AI tags and routes to team",
+          "step3Label": "3. Optional forward",
+          "step3Value": "team@yourcompany.com (Reply-To: customer)"
+        }
+      },
+      "records": {
+        "heading": "Auto-generated DNS records",
+        "status": "One-click check",
+        "verified": "Verified",
+        "rows": {
+          "dkim": {
+            "type": "CNAME",
+            "host": "omnider1._domainkey.yourcompany.com",
+            "value": "dkim.amazonses.com (2048-bit signing)"
+          },
+          "spf": {
+            "type": "TXT / MX",
+            "host": "mail.yourcompany.com",
+            "value": "Custom MAIL FROM & SPF alignment"
+          },
+          "mx": {
+            "type": "MX",
+            "host": "yourcompany.com",
+            "value": "inbound-smtp (direct inbound mail)"
+          }
+        }
+      },
+      "forwardingBox": {
+        "heading": "Forwarding headers and safety rules",
+        "status": "Loop Guard active",
+        "fromLabel": "Channel address",
+        "fromValue": "support@yourcompany.com",
+        "replyToLabel": "Reply-To header",
+        "replyToValue": "original.customer@client.com",
+        "targetLabel": "Forward target",
+        "targetValue": "ops@yourcompany.com",
+        "guardLabel": "Loop prevention",
+        "guardValue": "Self-send and duplicate hop blocked",
+        "note": "Even if an agent replies directly to the forwarded email from their personal inbox, the reply goes straight to the customer."
+      },
+      "points": {
+        "dkim": {
+          "title": "2048-bit DKIM signing",
+          "body": "Every outbound reply is signed with your domain so receiving providers recognize your brand as authentic."
+        },
+        "mailFrom": {
+          "title": "Custom MAIL FROM & SPF",
+          "body": "Bounce return-path aligns with your own subdomain for clean DMARC alignment."
+        },
+        "inbound": {
+          "title": "Direct MX reception",
+          "body": "Incoming customer requests land in Omnider within seconds with no polling delay."
+        },
+        "loopGuard": {
+          "title": "Forwarding loop protection",
+          "body": "Custom forwarding headers and address checks prevent infinite mail loops automatically."
+        }
+      }
+    },
+    "deliverability": {
+      "eyebrow": "Deliverability & Reputation",
+      "title": "Automatic guardrails that protect your domain reputation",
+      "subtitle": "Every channel is tracked under its own isolated sender reputation. If bounce or complaint rates approach unsafe thresholds, Omnider alerts and pauses sending before your domain is harmed.",
+      "tabsLabel": "Domain reputation simulation",
+      "guardrailsLabel": "Active protection controls",
+      "highlights": {
+        "isolated": {
+          "title": "Channel-isolated reputation",
+          "body": "Each business and domain runs in its own sending context; no other sender can impact your score."
+        },
+        "guardrails": {
+          "title": "Threshold brakes & test send",
+          "body": "Bounce and complaint rates are measured continuously, and one-click test emails verify delivery before launch."
+        }
+      },
+      "sim": {
+        "label": "Domain deliverability health monitor",
+        "kicker": "Live Reputation Monitor",
+        "title": "support@yourcompany.com"
+      },
+      "tabs": {
+        "green": "Healthy",
+        "yellow": "Probation",
+        "red": "Protected"
+      },
+      "states": {
+        "green": {
+          "title": "Healthy delivery — full sending active",
+          "code": "REPUTATION: HEALTHY",
+          "body": "Bounce and complaint rates sit well below safety thresholds. Support replies and automations deliver uninterrupted.",
+          "metrics": {
+            "24h": {
+              "delivery": "99.6%",
+              "bounce": "0.24%",
+              "complaint": "0.01%"
+            },
+            "7d": {
+              "delivery": "99.4%",
+              "bounce": "0.31%",
+              "complaint": "0.02%"
+            },
+            "30d": {
+              "delivery": "99.2%",
+              "bounce": "0.38%",
+              "complaint": "0.02%"
+            }
+          }
+        },
+        "yellow": {
+          "title": "Probation window — warming up domain",
+          "code": "WINDOW: 7D PROBATION",
+          "body": "Newly verified domains run under close 7-day quality monitoring while sender reputation builds steadily.",
+          "metrics": {
+            "24h": {
+              "delivery": "97.8%",
+              "bounce": "1.65%",
+              "complaint": "0.06%"
+            },
+            "7d": {
+              "delivery": "98.1%",
+              "bounce": "1.42%",
+              "complaint": "0.05%"
+            },
+            "30d": {
+              "delivery": "98.4%",
+              "bounce": "1.18%",
+              "complaint": "0.04%"
+            }
+          }
+        },
+        "red": {
+          "title": "Auto-paused — domain protected",
+          "code": "AUTO_PAUSED",
+          "body": "Outbound sending was paused automatically after exceeding bounce or complaint thresholds. Resume in one click after cleanup.",
+          "metrics": {
+            "24h": {
+              "delivery": "92.4%",
+              "bounce": "5.40%",
+              "complaint": "0.52%"
+            },
+            "7d": {
+              "delivery": "94.1%",
+              "bounce": "4.15%",
+              "complaint": "0.38%"
+            },
+            "30d": {
+              "delivery": "96.5%",
+              "bounce": "2.10%",
+              "complaint": "0.14%"
+            }
+          }
+        }
+      },
+      "metrics": {
+        "label": "Performance by time window",
+        "windowLabel": "Measurement window",
+        "windows": {
+          "24h": "24h",
+          "7d": "7d",
+          "30d": "30d"
+        },
+        "items": {
+          "delivery": {
+            "label": "Delivered",
+            "threshold": "Target > 98%"
+          },
+          "bounce": {
+            "label": "Bounce",
+            "threshold": "Limit < 5.0%"
+          },
+          "complaint": {
+            "label": "Complaint",
+            "threshold": "Limit < 0.5%"
+          }
+        }
+      },
+      "shield": {
+        "title": "One-click unsubscribe (List-Unsubscribe)",
+        "body": "RFC-compliant unsubscribe headers are included automatically on outbound notices, preventing spam complaints."
+      },
+      "guardrails": [
+        "Per-domain isolated reputation ledger (24h / 7d / 30d trend)",
+        "Automatic sending pause on threshold breach to avoid blocklists",
+        "One-click live Test Email check before going live"
+      ]
+    },
+    "lifecycle": {
+      "eyebrow": "Operations & Governance",
+      "title": "Bulk actions, sending identity, and safe retention",
+      "subtitle": "Enforce consistent corporate standards across high-volume inboxes instead of handling messages one by one—without ever losing important threads.",
+      "tabsLabel": "Governance modes",
+      "highlights": {
+        "bulk": {
+          "title": "Bulk actions up to 100 threads",
+          "body": "Mark selected conversations read, move across folders, trash, or restore in a single operation."
+        },
+        "defaults": {
+          "title": "Channel-level sending defaults",
+          "body": "Display name, sender address, Reply-To, and automatic CC/BCC rules apply uniformly to every agent reply."
+        },
+        "retention": {
+          "title": "30 / 90-day safe retention policy",
+          "body": "Spam moves to trash after 30 days and purges after 90 days—with tombstones preventing deleted mail from resyncing."
+        }
+      },
+      "console": {
+        "label": "Email operations console",
+        "kicker": "Enterprise Control",
+        "title": "Inbox Governance"
+      },
+      "tabs": {
+        "bulk": "Bulk Actions",
+        "defaults": "Sending Identity",
+        "retention": "Retention Policy"
+      },
+      "bulk": {
+        "selectedBadge": "100 threads selected",
+        "actions": {
+          "read": "Mark Read",
+          "move": "Move Folder",
+          "trash": "Trash",
+          "restore": "Restore"
+        },
+        "rows": {
+          "row1": {
+            "subject": "Order #84920 — Carrier delivery confirmation",
+            "sender": "alex.morgan@client.com",
+            "folder": "Orders"
+          },
+          "row2": {
+            "subject": "March corporate invoice PDF request",
+            "sender": "finance@acmelogistics.com",
+            "folder": "Finance"
+          },
+          "row3": {
+            "subject": "Proposal revision and contract sign-off",
+            "sender": "procurement@b2bpartner.com",
+            "folder": "Inbox"
+          }
+        },
+        "note": "Permission-scoped bulk actions keep busy queues clean and organized in seconds."
+      },
+      "defaults": {
+        "fields": {
+          "displayName": {
+            "label": "Display name",
+            "value": "Your Brand Support"
+          },
+          "sender": {
+            "label": "Sender email",
+            "value": "support@yourcompany.com"
+          },
+          "replyTo": {
+            "label": "Default Reply-To",
+            "value": "support@yourcompany.com"
+          },
+          "cc": {
+            "label": "Auto CC",
+            "value": "ops-lead@yourcompany.com"
+          },
+          "bcc": {
+            "label": "Auto BCC",
+            "value": "crm-archive@yourcompany.com"
+          }
+        },
+        "note": "No matter which agent replies, customers always see a consistent corporate brand identity."
+      },
+      "retention": {
+        "steps": {
+          "spam": {
+            "badge": "30 Days",
+            "title": "Automated spam cleanup",
+            "body": "Threads left in Spam for 30 days automatically move to Trash."
+          },
+          "trash": {
+            "badge": "90 Days",
+            "title": "Safe recovery window in Trash",
+            "body": "Accidentally deleted threads can be restored to their original folder for 90 days."
+          },
+          "tombstone": {
+            "badge": "Purged",
+            "title": "Resync prevention",
+            "body": "Messages purged after 90 days never reappear during mailbox sync."
+          }
+        },
+        "note": "Automated retention keeps workspaces lean while preserving audit safety."
+      }
     }
   },
   "PlatformGmail": {
@@ -9368,6 +9685,277 @@
           }
         ]
       }
+    },
+    "connect": {
+      "eyebrow": "Zero-DNS Setup",
+      "title": "Connect your Google account in 60 seconds",
+      "subtitle": "Skip MX, SPF or DKIM configuration—link Google Workspace or a standard Gmail address to Omnider with secure one-click OAuth.",
+      "toggleLabel": "Gmail account type",
+      "stepsLabel": "Setup steps",
+      "modes": {
+        "primary": {
+          "short": "Google Workspace",
+          "title": "Business Google (@yourcompany.com)"
+        },
+        "secondary": {
+          "short": "Gmail",
+          "title": "Personal Gmail (@gmail.com)"
+        }
+      },
+      "steps": {
+        "primary": [
+          {
+            "title": "Sign in with Google",
+            "body": "Select your Workspace team or admin mailbox in one click."
+          },
+          {
+            "title": "Approve OAuth access",
+            "body": "Connect securely with zero DNS edits and no password sharing."
+          },
+          {
+            "title": "Collaborate as a team",
+            "body": "Inbound and outbound threads stream straight into Omnider."
+          }
+        ],
+        "secondary": [
+          {
+            "title": "Pick your Gmail address",
+            "body": "Authorize the @gmail.com mailbox you already use with customers."
+          },
+          {
+            "title": "Keep existing labels",
+            "body": "Your current Gmail archive and conversation history remain intact."
+          },
+          {
+            "title": "Manage in one shared inbox",
+            "body": "Assign threads, draft AI replies, and keep everyone aligned."
+          }
+        ]
+      },
+      "compare": {
+        "label": "How the two compare",
+        "caption": {
+          "primary": "Keep your Workspace domain identity and turn it into a collaborative inbox in one minute.",
+          "secondary": "Bring your existing @gmail.com address to your team with zero IT help."
+        },
+        "rows": {
+          "setup": {
+            "label": "Setup time",
+            "primary": "1 minute (OAuth)",
+            "secondary": "1 minute (OAuth)"
+          },
+          "dns": {
+            "label": "DNS / MX edits",
+            "primary": "Not needed",
+            "secondary": "Not needed"
+          },
+          "fit": {
+            "label": "Best when",
+            "primary": "support@yourcompany.com is on Google",
+            "secondary": "Fast team rollout on @gmail.com"
+          }
+        }
+      },
+      "visual": {
+        "primary": "support@yourcompany.com",
+        "secondary": "brand.support@gmail.com",
+        "bridge": "Google OAuth",
+        "inbox": "Omnider inbox",
+        "message": "Could you send over our updated invoice?"
+      },
+      "status": {
+        "primary": "Google Workspace connection selected",
+        "secondary": "Personal Gmail connection selected"
+      }
+    },
+    "twoWaySync": {
+      "eyebrow": "Two-Way Gmail Sync",
+      "title": "Even replies sent from Gmail stay synced in Omnider",
+      "subtitle": "Messages sent from Gmail mobile or web, open drafts, trash actions, and recipient opens/clicks synchronize seamlessly with your shared inbox.",
+      "tabsLabel": "Synchronization scenarios",
+      "providerLabel": "Gmail Mailbox",
+      "omniderLabel": "Omnider Shared Inbox",
+      "tabs": {
+        "echo": "Sent Echo & Drafts",
+        "trash": "Trash & Folder Sync",
+        "tracking": "Open & Click Tracking"
+      },
+      "scenes": {
+        "echo": {
+          "badge": "Live echo sync",
+          "providerTitle": "Gmail Mobile / Web",
+          "providerTag": "mail_sent",
+          "subject": "Re: Enterprise Quote #TR-408",
+          "providerBody": "A manager replied to the customer’s pricing question directly from the Gmail app on mobile.",
+          "providerMeta": "Saved in Gmail Sent folder",
+          "bridge": "Two-way sync",
+          "omniderTitle": "Conversation Thread #TR-408",
+          "omniderTag": "Same Thread",
+          "event1Title": "Customer inquiry received",
+          "event1Time": "10:12",
+          "event2Title": "Gmail reply synced to thread",
+          "event2Time": "10:18 · Auto-sync",
+          "omniderBody": "The whole support team immediately sees the reply—no duplicate follow-ups.",
+          "omniderMeta": "thread_id and In-Reply-To preserved",
+          "caption": "Echo sync mirrors replies and drafts created inside Gmail straight into the matching Omnider conversation."
+        },
+        "trash": {
+          "badge": "Two-way folders",
+          "providerTitle": "Gmail Mailbox",
+          "providerTag": "mail_moved",
+          "subject": "Newsletter — Seasonal Campaign",
+          "providerBody": "Conversations trashed or restored in Omnider update inside your connected Gmail mailbox simultaneously.",
+          "providerMeta": "Aligned with Gmail Trash",
+          "bridge": "State sync",
+          "omniderTitle": "Folder & Trash Sync",
+          "omniderTag": "Synced",
+          "event1Title": "Moved to Trash in Omnider",
+          "event1Time": "14:05",
+          "event2Title": "Synced in Gmail mailbox",
+          "event2Time": "14:05 · Instant",
+          "omniderBody": "Clean once and stay organized across both Gmail and Omnider.",
+          "omniderMeta": "Bidirectional trash & restore",
+          "caption": "Trashing or restoring a thread in Omnider keeps your underlying Gmail mailbox in sync."
+        },
+        "tracking": {
+          "badge": "Engagement webhook",
+          "providerTitle": "Recipient Gmail Inbox",
+          "providerTag": "mail_opened",
+          "subject": "Annual Service Agreement & Payment Link",
+          "providerBody": "The recipient opened the email and clicked the payment approval link inside.",
+          "providerMeta": "Live engagement event captured",
+          "bridge": "Live tracking",
+          "omniderTitle": "Customer Timeline",
+          "omniderTag": "Clicked",
+          "event1Title": "Email opened by recipient",
+          "event1Time": "16:40",
+          "event2Title": "Payment link clicked",
+          "event2Time": "16:42 · Omnilink",
+          "omniderBody": "Sales or support reps know the exact moment a customer reviews the proposal.",
+          "omniderMeta": "Open and link-click telemetry",
+          "caption": "Real-time open and link-click events appear right inside the Omnider timeline."
+        }
+      },
+      "pillars": {
+        "thread": {
+          "title": "Intact Gmail threads",
+          "body": "Every reply preserves In-Reply-To and Gmail thread IDs so conversations never split."
+        },
+        "draft": {
+          "title": "Sent echo & draft sync",
+          "body": "Replies and drafts started in Gmail appear inside Omnider without manual forwarding."
+        },
+        "attachments": {
+          "title": "Two-way attachments",
+          "body": "PDFs, invoices, and images flow cleanly in both inbound and outbound messages."
+        },
+        "tracking": {
+          "title": "Open & click visibility",
+          "body": "Track when recipients open quotes and click embedded links with exact timestamps."
+        }
+      }
+    },
+    "lifecycle": {
+      "eyebrow": "Team Governance & Safety",
+      "title": "Bulk cleanup and corporate rules for Gmail",
+      "subtitle": "Share Gmail access without sharing passwords, process up to 100 threads at once, and enforce brand-wide reply standards.",
+      "tabsLabel": "Gmail governance modes",
+      "highlights": {
+        "bulk": {
+          "title": "Bulk actions for 100 threads",
+          "body": "Mark read, route to folders, trash, or restore busy Gmail queues in a single click."
+        },
+        "defaults": {
+          "title": "Standard Reply-To, CC & BCC",
+          "body": "Apply uniform display names and copy rules across every agent reply from Gmail."
+        },
+        "retention": {
+          "title": "30 / 90-day retention shield",
+          "body": "Recover trashed Gmail threads for 90 days while permanently purged items never resync."
+        }
+      },
+      "console": {
+        "label": "Gmail operations console",
+        "kicker": "Gmail Team Control",
+        "title": "Shared Mailbox Standards"
+      },
+      "tabs": {
+        "bulk": "Bulk Actions",
+        "defaults": "Identity & CC",
+        "retention": "Retention"
+      },
+      "bulk": {
+        "selectedBadge": "100 threads selected",
+        "actions": {
+          "read": "Mark Read",
+          "move": "Move Folder",
+          "trash": "Trash",
+          "restore": "Restore"
+        },
+        "rows": {
+          "row1": {
+            "subject": "Google Workspace billing notice",
+            "sender": "payments-noreply@google.com",
+            "folder": "Finance"
+          },
+          "row2": {
+            "subject": "Product demo time confirmation",
+            "sender": "claire.bennett@client.com",
+            "folder": "Inbox"
+          },
+          "row3": {
+            "subject": "Account verification security code",
+            "sender": "security@partner.io",
+            "folder": "Verification"
+          }
+        },
+        "note": "Bulk operations keep both Omnider and your connected Gmail account tidy."
+      },
+      "defaults": {
+        "fields": {
+          "displayName": {
+            "label": "Display name",
+            "value": "Acme Support Team"
+          },
+          "sender": {
+            "label": "Connected Gmail",
+            "value": "support@yourcompany.com"
+          },
+          "replyTo": {
+            "label": "Reply-To address",
+            "value": "support@yourcompany.com"
+          },
+          "cc": {
+            "label": "Default CC",
+            "value": "team-lead@yourcompany.com"
+          },
+          "bcc": {
+            "label": "Default BCC",
+            "value": "archive@yourcompany.com"
+          }
+        },
+        "note": "Every agent sends with the same polished brand signature and copy rules."
+      },
+      "retention": {
+        "steps": {
+          "spam": {
+            "badge": "30 Days",
+            "title": "Automated spam cleanup",
+            "body": "Unwanted messages in Spam automatically move to Trash after 30 days."
+          },
+          "trash": {
+            "badge": "90 Days",
+            "title": "90-day restore protection",
+            "body": "Trashed Gmail threads can be restored to their original folder for 90 days."
+          },
+          "tombstone": {
+            "badge": "Purged",
+            "title": "No zombie resyncs",
+            "body": "Permanently purged messages are recorded so they never come back during sync."
+          }
+        },
+        "note": "Keep both Gmail and Omnider fast and audit-ready year-round."
+      }
     }
   },
   "PlatformOutlook": {
@@ -10015,6 +10603,277 @@
             "aiDraft": "This looks like an automated verification message — no reply needed unless the customer asks."
           }
         ]
+      }
+    },
+    "connect": {
+      "eyebrow": "IT-Friendly Microsoft Connection",
+      "title": "Connect Microsoft 365 and Outlook in minutes",
+      "subtitle": "Link corporate Microsoft 365 mailboxes or Outlook.com addresses with secure OAuth—without complex Exchange rules or DNS changes.",
+      "toggleLabel": "Outlook account type",
+      "stepsLabel": "Setup steps",
+      "modes": {
+        "primary": {
+          "short": "Microsoft 365",
+          "title": "Corporate Exchange / M365"
+        },
+        "secondary": {
+          "short": "Outlook.com",
+          "title": "Outlook / Live / Hotmail"
+        }
+      },
+      "steps": {
+        "primary": [
+          {
+            "title": "Sign in with Microsoft",
+            "body": "Authorize your Microsoft 365 mailbox cleanly through OAuth."
+          },
+          {
+            "title": "Connect shared department mail",
+            "body": "Bring info@, sales@, or support@ into Omnider without sharing credentials."
+          },
+          {
+            "title": "Start team workflows",
+            "body": "Route, assign, and reply with full SLA visibility."
+          }
+        ],
+        "secondary": [
+          {
+            "title": "Select your Outlook.com account",
+            "body": "Approve access for your Outlook or Hotmail address in seconds."
+          },
+          {
+            "title": "Sync folders & history",
+            "body": "Existing folders and conversations align automatically."
+          },
+          {
+            "title": "Reply from one workspace",
+            "body": "Use AI drafts, routing, and team notes on top of Outlook."
+          }
+        ]
+      },
+      "compare": {
+        "label": "How the two compare",
+        "caption": {
+          "primary": "Share Microsoft 365 department mailboxes across your team with zero Exchange or DNS changes.",
+          "secondary": "Turn an Outlook.com address into a collaborative inbox in one click."
+        },
+        "rows": {
+          "setup": {
+            "label": "Authentication",
+            "primary": "Microsoft OAuth",
+            "secondary": "Microsoft OAuth"
+          },
+          "dns": {
+            "label": "IT / DNS effort",
+            "primary": "Not needed",
+            "secondary": "Not needed"
+          },
+          "fit": {
+            "label": "Best when",
+            "primary": "B2B teams on Microsoft 365",
+            "secondary": "Small teams on Outlook.com"
+          }
+        }
+      },
+      "visual": {
+        "primary": "sales@yourcompany.com",
+        "secondary": "team@outlook.com",
+        "bridge": "Microsoft OAuth",
+        "inbox": "Omnider inbox",
+        "message": "Can you share your annual enterprise license quote?"
+      },
+      "status": {
+        "primary": "Microsoft 365 connection selected",
+        "secondary": "Outlook.com connection selected"
+      }
+    },
+    "twoWaySync": {
+      "eyebrow": "B2B Sync & Tracking",
+      "title": "Desktop Outlook and Omnider stay completely aligned",
+      "subtitle": "Even when reps reply from desktop Outlook, threads stay intact—and B2B proposal opens and link clicks surface in real time.",
+      "tabsLabel": "Outlook sync scenarios",
+      "providerLabel": "Microsoft Outlook",
+      "omniderLabel": "Omnider Shared Inbox",
+      "tabs": {
+        "echo": "Desktop Echo & Drafts",
+        "trash": "Trash & Folder Sync",
+        "tracking": "Quote Open & Clicks"
+      },
+      "scenes": {
+        "echo": {
+          "badge": "M365 Echo Sync",
+          "providerTitle": "Outlook Desktop / Web",
+          "providerTag": "mail_sent",
+          "subject": "Re: Q4 Enterprise Supply Agreement",
+          "providerBody": "An account executive sent updated contract terms directly from desktop Outlook.",
+          "providerMeta": "Matched with Outlook Sent Items",
+          "bridge": "Two-way sync",
+          "omniderTitle": "B2B Account Thread",
+          "omniderTag": "Synced Thread",
+          "event1Title": "Customer revision request received",
+          "event1Time": "09:30",
+          "event2Title": "Outlook reply mirrored in Omnider",
+          "event2Time": "09:41 · Auto-sync",
+          "omniderBody": "Operations and finance teams immediately see the latest reply on one screen.",
+          "omniderMeta": "Thread chain & attachments preserved",
+          "caption": "Replies and drafts sent from desktop or web Outlook mirror directly into the Omnider conversation."
+        },
+        "trash": {
+          "badge": "Folder consistency",
+          "providerTitle": "Outlook Mailbox",
+          "providerTag": "mail_moved",
+          "subject": "Automated System Notice #992",
+          "providerBody": "Emails trashed or restored in Omnider sync automatically with your Microsoft 365 mailbox.",
+          "providerMeta": "Synced with Deleted Items",
+          "bridge": "State sync",
+          "omniderTitle": "Shared Queue Hygiene",
+          "omniderTag": "Aligned",
+          "event1Title": "Moved to Trash in Omnider",
+          "event1Time": "11:20",
+          "event2Title": "Updated inside Outlook",
+          "event2Time": "11:20 · Instant",
+          "omniderBody": "Cleanup performed by one teammate stays consistent across Outlook and Omnider.",
+          "omniderMeta": "Bidirectional trash & restore",
+          "caption": "Trash and folder actions remain synchronized both ways between Outlook and Omnider."
+        },
+        "tracking": {
+          "badge": "B2B sales signal",
+          "providerTitle": "Recipient Inbox",
+          "providerTag": "mail_link_clicked",
+          "subject": "Enterprise Quote PDF & Sign-off Link",
+          "providerBody": "The enterprise buyer opened the proposal and clicked the contract approval link.",
+          "providerMeta": "Live open & click captured",
+          "bridge": "Instant alert",
+          "omniderTitle": "Deal Activity Timeline",
+          "omniderTag": "Reviewed",
+          "event1Title": "Proposal email opened",
+          "event1Time": "15:08",
+          "event2Title": "Agreement link clicked",
+          "event2Time": "15:10 · Omnilink",
+          "omniderBody": "Account managers follow up at the exact moment the buyer is reviewing terms.",
+          "omniderMeta": "Open & link-click webhook",
+          "caption": "Track when B2B proposals are opened and clicked directly inside your Omnider timeline."
+        }
+      },
+      "pillars": {
+        "thread": {
+          "title": "Exchange thread continuity",
+          "body": "Replies attach cleanly to existing Outlook threads so corporate conversations never fragment."
+        },
+        "draft": {
+          "title": "Desktop & web Outlook harmony",
+          "body": "Whether reps reply in Omnider or native Outlook, the full history lives in one place."
+        },
+        "attachments": {
+          "title": "Proposals & contracts intact",
+          "body": "PDF quotes, invoices, and spec sheets transfer reliably in both directions."
+        },
+        "tracking": {
+          "title": "B2B open & click telemetry",
+          "body": "See timestamped proposal opens and link clicks so sales teams never miss timing."
+        }
+      }
+    },
+    "lifecycle": {
+      "eyebrow": "Enterprise Control & Standards",
+      "title": "CC/BCC policies and bulk control for Outlook teams",
+      "subtitle": "Ensure every Microsoft 365 reply follows company copy standards while clearing high-volume department queues in seconds.",
+      "tabsLabel": "Outlook governance modes",
+      "highlights": {
+        "bulk": {
+          "title": "Bulk actions up to 100 threads",
+          "body": "Mark queues read, distribute across department folders, trash, or restore in one pass."
+        },
+        "defaults": {
+          "title": "Department CC / BCC / Reply-To",
+          "body": "Enforce manager CC and compliance archive BCC automatically on sales and support replies."
+        },
+        "retention": {
+          "title": "Auditable 30 / 90-day retention",
+          "body": "Spam clears after 30 days and Trash stays recoverable for 90 days before permanent purge."
+        }
+      },
+      "console": {
+        "label": "Outlook governance console",
+        "kicker": "Microsoft 365 Governance",
+        "title": "Corporate Mail Standards"
+      },
+      "tabs": {
+        "bulk": "Bulk Actions",
+        "defaults": "CC / BCC Rules",
+        "retention": "Retention"
+      },
+      "bulk": {
+        "selectedBadge": "100 threads selected",
+        "actions": {
+          "read": "Mark Read",
+          "move": "Move Folder",
+          "trash": "Trash",
+          "restore": "Restore"
+        },
+        "rows": {
+          "row1": {
+            "subject": "Vendor reconciliation statement — Q4",
+            "sender": "accounting@supplier.com",
+            "folder": "Finance"
+          },
+          "row2": {
+            "subject": "Enterprise SLA support ticket #1142",
+            "sender": "it@enterpriseclient.com",
+            "folder": "Inbox"
+          },
+          "row3": {
+            "subject": "Annual license renewal invoice",
+            "sender": "billing@microsoft-partner.com",
+            "folder": "Orders"
+          }
+        },
+        "note": "Department leads clear backlogs in seconds with permission-checked bulk operations."
+      },
+      "defaults": {
+        "fields": {
+          "displayName": {
+            "label": "Corporate display name",
+            "value": "Your Company B2B Sales & Support"
+          },
+          "sender": {
+            "label": "Microsoft 365 mailbox",
+            "value": "sales@yourcompany.com"
+          },
+          "replyTo": {
+            "label": "Reply-To address",
+            "value": "sales@yourcompany.com"
+          },
+          "cc": {
+            "label": "Auto manager CC",
+            "value": "sales-director@yourcompany.com"
+          },
+          "bcc": {
+            "label": "Auto compliance BCC",
+            "value": "compliance-archive@yourcompany.com"
+          }
+        },
+        "note": "Every rep sends under uniform CC, BCC, and Reply-To governance."
+      },
+      "retention": {
+        "steps": {
+          "spam": {
+            "badge": "30 Days",
+            "title": "Automated spam cleanup",
+            "body": "Messages in Spam automatically move to Trash after 30 days."
+          },
+          "trash": {
+            "badge": "90 Days",
+            "title": "90-day enterprise recovery",
+            "body": "Trashed customer threads remain restorable to their original folder for 90 days."
+          },
+          "tombstone": {
+            "badge": "Purged",
+            "title": "Deleted mail stays deleted",
+            "body": "Purged records never return during future Outlook synchronizations."
+          }
+        },
+        "note": "Keep compliance safety and clean inboxes aligned automatically."
       }
     }
   },
