@@ -1,11 +1,10 @@
 import Image from "next/image";
-import { ArrowRightIcon, CheckIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { Link } from "@/i18n/navigation";
 import { getPlatformIconSrc } from "@/config/platforms";
 import {
-  platformPageSlugs,
   platformNavKeyBySlug,
   type PlatformPageSlug,
 } from "@/config/platform-pages";
@@ -108,85 +107,56 @@ export async function PlatformsIndexPage() {
       {orderedSlugs.map((slug, idx) => {
         const navKey = platformNavKeyBySlug[slug];
         const iconSrc = getPlatformIconSrc(iconIdBySlug[slug]);
-        const isAlt = idx % 2 === 1;
-        const isReversed = idx % 2 === 1;
-
-        // feature keys: f1..f4
-        const features: string[] = [];
-        for (let i = 1; i <= 4; i++) {
-          const fKey = `sections.${slug}.f${i}` as const;
-          if (t.has(fKey)) features.push(t(fKey));
-        }
+        const name = tNav(`items.${navKey}`);
+        const cards = [1, 2, 3, 4].map((n) => ({
+          title: t(`sections.${slug}.c${n}.title`),
+          body: t(`sections.${slug}.c${n}.body`),
+        }));
 
         return (
           <section
             key={slug}
             data-platform={slug}
-            className={`platform-section${isAlt ? " is-alt" : ""}`}
+            className={`platform-section${idx % 2 === 1 ? " is-alt" : ""}`}
+            aria-labelledby={`platform-${slug}`}
           >
-            <Container className="section">
-              <div
-                className={`platform-card${isReversed ? " is-reversed" : ""}`}
-              >
-                <div className="platform-card__copy">
-                  <p
-                    className="platform-card__badge"
-                    style={{ color: `var(--platform-accent)` }}
-                  >
+            <Container className="platform-block">
+              <div className="platform-block__head">
+                <div>
+                  <h2 id={`platform-${slug}`} className="platform-block__title">
                     {iconSrc ? (
                       <Image
                         src={iconSrc}
                         alt=""
-                        width={22}
-                        height={22}
-                        className="h-[22px] w-[22px] object-contain"
+                        width={28}
+                        height={28}
+                        className="platform-block__mark"
                         unoptimized
                       />
                     ) : null}
-                    {tNav(`items.${navKey}`)}
-                  </p>
-
-                  <h2 className="platform-card__title">
-                    {t(`sections.${slug}.title`)}
+                    {name}
                   </h2>
-
-                  <p className="platform-card__desc">
+                  <p className="platform-block__promise">
+                    {t(`sections.${slug}.title`)}
+                  </p>
+                  <p className="platform-block__desc">
                     {t(`sections.${slug}.desc`)}
                   </p>
-
-                  {features.length > 0 ? (
-                    <ul className="platform-card__features">
-                      {features.map((f) => (
-                        <li key={f} className="platform-card__feature">
-                          <CheckIcon aria-hidden />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-
-                  <Link
-                    href={`/platforms/${slug}`}
-                    className="platform-card__cta"
-                  >
-                    {t("learnMore")}
-                    <ArrowRightIcon aria-hidden />
-                  </Link>
                 </div>
-
-                <div className="platform-card__visual">
-                  {iconSrc ? (
-                    <Image
-                      src={iconSrc}
-                      alt={tNav(`items.${navKey}`)}
-                      width={96}
-                      height={96}
-                      className="platform-card__visual-icon"
-                      unoptimized
-                    />
-                  ) : null}
-                </div>
+                <Link href={`/platforms/${slug}`} className="platform-block__cta">
+                  {t("learnMore")}
+                  <ArrowRightIcon aria-hidden />
+                </Link>
               </div>
+
+              <ul className="platform-block__grid">
+                {cards.map((card) => (
+                  <li key={card.title} className="platform-block__card">
+                    <h3>{card.title}</h3>
+                    <p>{card.body}</p>
+                  </li>
+                ))}
+              </ul>
             </Container>
           </section>
         );

@@ -1636,99 +1636,99 @@
     "sections": {
       "whatsapp-business": {
         "title": "WhatsApp Business API ile satış ve destek",
-        "desc": "Resmi WhatsApp Business API entegrasyonu ile müşterilerinize 7/24 yanıt verin. Şablon mesajlar, interaktif butonlar ve toplu kampanyalar ile satışlarınızı artırın.",
-        "f1": "Resmi API",
-        "f2": "Şablon mesajlar",
-        "f3": "Toplu kampanya",
-        "f4": "Yeşil tik"
+        "desc": "Müşterilerinize işletme numaranızdan, gün boyu cevap verin.",
+        "c1": { "title": "Resmi hat", "body": "Mesajlar Meta’nın onayladığı işletme numaranızdan gider. Kişisel WhatsApp’ınızla karışmaz." },
+        "c2": { "title": "Hazır metinler", "body": "Kargo, randevu ve sipariş bildirimini onaylı şablonlarla gönderirsiniz." },
+        "c3": { "title": "Toplu duyuru", "body": "Aynı teklifi seçtiğiniz müşteri listesine bir seferde iletirsiniz." },
+        "c4": { "title": "Yeşil tik", "body": "Doğrulanmış işletme hesabı, müşterinin sahte numara şüphesini azaltır." }
       },
       "whatsapp-personal": {
         "title": "Kişisel WhatsApp hattınızı ekipçe yönetin",
-        "desc": "Kişisel WhatsApp numaranızı takıma açın. QR kod ile bağlayın, birden fazla temsilci aynı anda yanıt versin.",
-        "f1": "QR bağlantı",
-        "f2": "Çoklu temsilci",
-        "f3": "Medya paylaşımı",
-        "f4": "Oturum yönetimi"
+        "desc": "Kullandığınız numarayı ekibe açın. Müşteri yine sizin hattınızı görür.",
+        "c1": { "title": "Karekod ile bağlama", "body": "Telefondaki WhatsApp’ı okutursunuz, ekip aynı numaradan yazmaya başlar." },
+        "c2": { "title": "Birden fazla kişi", "body": "Aynı sohbete birkaç temsilci bakar. Kimin yazdığı panelde belli olur." },
+        "c3": { "title": "Fotoğraf ve dosya", "body": "Müşterinin gönderdiği görsel, ses ve belge sohbetin içinde kalır." },
+        "c4": { "title": "Bağlantı kopunca", "body": "Oturum düşünce yeniden karekod okutursunuz. Konuşmalar durur." }
       },
       "instagram": {
         "title": "Instagram DM, yorum ve story yanıtları",
-        "desc": "Instagram Direct mesajlarını, yorumları ve story yanıtlarını tek panelden yönetin. AI destekli otomatik yanıtlar ile hiçbir mesajı kaçırmayın.",
-        "f1": "DM yönetimi",
-        "f2": "Yorum yanıtları",
-        "f3": "Story mentions",
-        "f4": "Reklam yönlendirme"
+        "desc": "Direct, yorum ve hikaye yanıtlarını uygulamaya girmeden cevaplayın.",
+        "c1": { "title": "Direct mesajlar", "body": "DM’ler gelen kutusuna düşer. Uygulamalar arasında gezmezsiniz." },
+        "c2": { "title": "Yorumlar", "body": "Gönderinin altındaki yoruma panelden cevap verirsiniz." },
+        "c3": { "title": "Hikaye yanıtları", "body": "Hikayeye gelen tepki ve mesaj aynı sohbette görünür." },
+        "c4": { "title": "Reklamdan yazanlar", "body": "Reklama tıklayıp yazan kişinin hangi kampanyadan geldiğini görürsünüz." }
       },
       "messenger": {
         "title": "Facebook Messenger sohbetlerini yönetin",
-        "desc": "Facebook sayfanıza gelen Messenger mesajlarını Omnider panelinden yanıtlayın. Chatbot ve canlı destek birlikte çalışsın.",
-        "f1": "Sayfa entegrasyonu",
-        "f2": "Chatbot desteği",
-        "f3": "Reklam yönlendirme",
-        "f4": "Yorum moderasyonu"
+        "desc": "Sayfanıza yazılanları ekip ve bot birlikte karşılasın.",
+        "c1": { "title": "Sayfa sohbetleri", "body": "Facebook sayfanıza gelen mesajlar Omnider’a düşer." },
+        "c2": { "title": "Önce bot, sonra ekip", "body": "Bot ilk cevabı verir. Müşteri bir insana ihtiyaç duyunca temsilci devralır." },
+        "c3": { "title": "Reklamdan gelenler", "body": "Hangi reklamın sohbeti başlattığını mesajın yanında görürsünüz." },
+        "c4": { "title": "Gönderi yorumları", "body": "Sayfa yorumlarını da aynı yerden okuyup yanıtlarsınız." }
       },
       "telegram": {
         "title": "Telegram bot ve grup mesajları",
-        "desc": "Telegram botunuzu Omnider'a bağlayın. Grup ve bireysel mesajları tek panelden yönetin, otomatik yanıtlar kurun.",
-        "f1": "Bot yönetimi",
-        "f2": "Grup mesajları",
-        "f3": "Komut desteği",
-        "f4": "Medya paylaşımı"
+        "desc": "Botunuzu ve gruplarınızı ekibin ortak gelen kutusuna alın.",
+        "c1": { "title": "Mevcut bot", "body": "Kullandığınız botu bağlarsınız. Müşteri aynı bottan yazmaya devam eder." },
+        "c2": { "title": "Gruplar", "body": "Grup mesajları panele düşer, ekip oradan yanıtlar." },
+        "c3": { "title": "Komutlar", "body": "/start gibi komutlara otomatik cevap tanımlarsınız." },
+        "c4": { "title": "Dosyalar", "body": "Fotoğraf, ses ve belge sohbetten kaybolmaz." }
       },
       "line": {
         "title": "LINE ile Asya pazarlarına ulaşın",
-        "desc": "LINE Official Account'ınızı Omnider'a bağlayarak Japonya, Tayvan ve Güneydoğu Asya'daki müşterilerinize ulaşın.",
-        "f1": "Resmi hesap",
-        "f2": "Rich menü",
-        "f3": "Konum paylaşımı",
-        "f4": "Flex mesajlar"
+        "desc": "Japonya, Tayvan ve Güneydoğu Asya’daki müşteriye resmi hesabınızdan yazın.",
+        "c1": { "title": "Resmi hesap", "body": "LINE Official Account’ınızı bağlar, o pazardaki müşteriye ulaşırsınız." },
+        "c2": { "title": "Alt menü", "body": "Sohbetin altındaki düğmelerden randevu, katalog veya destek seçtirirsiniz." },
+        "c3": { "title": "Konum", "body": "Müşteri konum paylaşınca ekip bunu sohbette görür." },
+        "c4": { "title": "Kart mesajlar", "body": "Fiyat, görsel ve düğme içeren mesajlar gönderirsiniz." }
       },
       "webchat": {
-        "title": "Sitenize canlı destek widget'ı ekleyin",
-        "desc": "Web sitenize Omnider canlı destek widget'ını tek satır kod ile ekleyin. Ziyaretçilerinizi müşteriye dönüştürün.",
-        "f1": "Kolay kurulum",
-        "f2": "Özelleştirme",
-        "f3": "Sayfa takibi",
-        "f4": "AI chatbot"
+        "title": "Sitenize canlı destek balonu ekleyin",
+        "desc": "Ziyaretçi sitedeyken yazar, ekip aynı panelden cevaplar.",
+        "c1": { "title": "Siteye ekleme", "body": "Kısa bir kod eklersiniz, köşede sohbet balonu çıkar." },
+        "c2": { "title": "Markanıza göre", "body": "Rengi ve karşılama cümlesini sitenize uydurursunuz." },
+        "c3": { "title": "Hangi sayfada", "body": "Ziyaretçi hangi sayfadayken yazdığını görürsünüz." },
+        "c4": { "title": "Mesai dışı", "body": "Ekip yokken asistan ilk cevabı verir. Sabah konuşma hazır bekler." }
       },
       "email": {
         "title": "Kurumsal e-posta kutularını yönetin",
-        "desc": "IMAP/SMTP ile kurumsal e-posta adreslerinizi bağlayın. Gelen ve giden e-postaları ekipçe tek panelden yönetin.",
-        "f1": "IMAP/SMTP",
-        "f2": "Klasör yönlendirme",
-        "f3": "DNS güvenliği",
-        "f4": "Teslimat takibi"
+        "desc": "info@ ve destek@ gibi adresleri ekipçe tek yerden kullanın.",
+        "c1": { "title": "Kurumsal adres", "body": "Kendi alan adınızdaki adresi bağlar, ekip aynı kutudan yazar." },
+        "c2": { "title": "Klasörler", "body": "Gelen kutusu ve özel klasörler ilgili kişiye düşer." },
+        "c3": { "title": "Sahte posta riski", "body": "Alan adınızdan giden postanın size ait olduğu doğrulanır." },
+        "c4": { "title": "Ulaştı mı", "body": "Gönderdiğiniz postanın iletilip iletilmediğini görürsünüz." }
       },
       "gmail": {
         "title": "Gmail hesaplarını kolayca bağlayın",
-        "desc": "Google hesabınızla tek tıkla Gmail'i bağlayın. İki yönlü senkronizasyon ile e-postalarınız her zaman güncel kalsın.",
-        "f1": "OAuth bağlantı",
-        "f2": "İki yönlü sync",
-        "f3": "Etiket yönetimi",
-        "f4": "Klasör yönlendirme"
+        "desc": "Google hesabınızla bağlayın. Yazdığınız her yerde görünsün.",
+        "c1": { "title": "Google ile giriş", "body": "Şifre paylaşmadan hesabınızı tek tıkla bağlarsınız." },
+        "c2": { "title": "İki tarafta da durur", "body": "Buradan yazdığınız Gmail’de, Gmail’den yazdığınız burada görünür." },
+        "c3": { "title": "Etiketler", "body": "Gmail’de kullandığınız etiketler ekibin ekranında da durur." },
+        "c4": { "title": "Doğru ekibe", "body": "Belirli etiketleri satışa veya desteğe yönlendirirsiniz." }
       },
       "outlook": {
-        "title": "Outlook ve Microsoft 365 entegrasyonu",
-        "desc": "Microsoft 365 veya Outlook hesabınızı Omnider'a bağlayarak kurumsal e-postalarınızı ekipçe yönetin.",
-        "f1": "Microsoft 365",
-        "f2": "İki yönlü sync",
-        "f3": "Takvim desteği",
-        "f4": "Klasör yönlendirme"
+        "title": "Outlook ve Microsoft 365",
+        "desc": "İş e-postanızı ekibe açın, cevaplar Outlook’ta da dursun.",
+        "c1": { "title": "İş hesabı", "body": "Microsoft 365 veya Outlook adresinizi ekibe açarsınız." },
+        "c2": { "title": "İki tarafta da durur", "body": "Panelden giden yanıt Outlook’ta da durur." },
+        "c3": { "title": "Toplantılar", "body": "Randevu ve toplantı mailleri ekibin gözünden kaçmaz." },
+        "c4": { "title": "Klasör kuralları", "body": "Gelen kutusu kurallarınız mesajı doğru kişiye düşürür." }
       },
       "google-business": {
         "title": "Google İşletme Profili mesajları",
-        "desc": "Google Haritalar ve Arama'dan gelen müşteri mesajlarını Omnider panelinden yanıtlayın. İşletme profilinizi daha aktif yönetin.",
-        "f1": "Harita mesajları",
-        "f2": "Yorum yönetimi",
-        "f3": "Konum bazlı",
-        "f4": "AI yanıtlar"
+        "desc": "Haritalar ve Arama’dan yazan müşteriye panelden cevap verin.",
+        "c1": { "title": "Haritalar’dan yazanlar", "body": "Google Haritalar ve Arama’dan gelen mesaj panele düşer." },
+        "c2": { "title": "Yorumlar", "body": "İşletme yorumunu okuyup aynı yerden yanıtlarsınız." },
+        "c3": { "title": "Hangi şube", "body": "Birden fazla konumunuz varsa mesajın hangi şubeden geldiği belli olur." },
+        "c4": { "title": "Taslak cevap", "body": "Asistan bir cevap taslağı yazar. Siz kontrol edip gönderirsiniz." }
       },
       "sms": {
-        "title": "Toplu ve birebir SMS gönderimi",
-        "desc": "SMS kanalını Omnider'a ekleyerek müşterilerinize toplu veya birebir SMS gönderin. Bildirimler ve kampanyalar için ideal.",
-        "f1": "Toplu gönderim",
-        "f2": "Birebir SMS",
-        "f3": "Çoklu sağlayıcı",
-        "f4": "Teslimat raporu"
+        "title": "Toplu ve birebir SMS",
+        "desc": "Duyuru, kod ve hatırlatmayı müşterinin telefonuna gönderin.",
+        "c1": { "title": "Herkese aynı duyuru", "body": "Kampanya veya hatırlatmayı bir listeye aynı anda gönderirsiniz." },
+        "c2": { "title": "Tek kişiye", "body": "Sipariş, kod veya randevu mesajını tek numaraya yazarsınız." },
+        "c3": { "title": "Kendi sağlayıcınız", "body": "Çalıştığınız SMS firmasını seçersiniz. Numara sizde kalır." },
+        "c4": { "title": "İletim sonucu", "body": "Mesaj iletildi mi, bekliyor mu, hata mı verdi, tek tek görürsünüz." }
       }
     }
   },

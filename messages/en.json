@@ -1635,100 +1635,100 @@
     "learnMore": "Learn more",
     "sections": {
       "whatsapp-business": {
-        "title": "Sales & support with WhatsApp Business API",
-        "desc": "Respond to your customers 24/7 with the official WhatsApp Business API integration. Boost sales with template messages, interactive buttons, and bulk campaigns.",
-        "f1": "Official API",
-        "f2": "Template messages",
-        "f3": "Bulk campaigns",
-        "f4": "Green tick"
+        "title": "Sales and support on the official WhatsApp line",
+        "desc": "Reply all day from your business number, not a personal chat.",
+        "c1": { "title": "Official line", "body": "Messages go out from the business number Meta approved. Your personal WhatsApp stays separate." },
+        "c2": { "title": "Ready-made texts", "body": "Send shipping, appointment, and order updates with approved templates." },
+        "c3": { "title": "One announcement", "body": "Send the same offer to a customer list in a single send." },
+        "c4": { "title": "Green tick", "body": "A verified business account makes a fake-number worry less likely." }
       },
       "whatsapp-personal": {
-        "title": "Manage your personal WhatsApp as a team",
-        "desc": "Open your personal WhatsApp number to your team. Connect via QR code and let multiple agents respond simultaneously.",
-        "f1": "QR connect",
-        "f2": "Multi-agent",
-        "f3": "Media sharing",
-        "f4": "Session management"
+        "title": "Share your personal WhatsApp with the team",
+        "desc": "Keep the number customers already know, and let the team answer it.",
+        "c1": { "title": "Connect with a QR code", "body": "Scan the code on your phone and the team starts writing from that number." },
+        "c2": { "title": "More than one person", "body": "Several agents can join the same chat. The panel shows who wrote." },
+        "c3": { "title": "Photos and files", "body": "Images, voice notes, and documents stay inside the conversation." },
+        "c4": { "title": "If the link drops", "body": "Scan the code again when the session ends. The chats stay." }
       },
       "instagram": {
-        "title": "Instagram DMs, comments & story replies",
-        "desc": "Manage Instagram Direct messages, comments, and story replies from one panel. Never miss a message with AI-powered auto-replies.",
-        "f1": "DM management",
-        "f2": "Comment replies",
-        "f3": "Story mentions",
-        "f4": "Ad referrals"
+        "title": "Instagram DMs, comments, and story replies",
+        "desc": "Answer direct messages, comments, and story replies without opening the app.",
+        "c1": { "title": "Direct messages", "body": "DMs land in the inbox. You stop jumping between apps." },
+        "c2": { "title": "Comments", "body": "Reply under a post from the same panel." },
+        "c3": { "title": "Story replies", "body": "A reaction or message on a story shows up in the same thread." },
+        "c4": { "title": "People from ads", "body": "See which campaign a person tapped before they wrote." }
       },
       "messenger": {
-        "title": "Manage Facebook Messenger conversations",
-        "desc": "Reply to Messenger messages from your Facebook page through Omnider. Let chatbot and live support work together.",
-        "f1": "Page integration",
-        "f2": "Chatbot support",
-        "f3": "Ad referrals",
-        "f4": "Comment moderation"
+        "title": "Facebook Messenger conversations",
+        "desc": "Let the bot greet people, and let the team take over when they need a person.",
+        "c1": { "title": "Page chats", "body": "Messages sent to your Facebook page arrive in Omnider." },
+        "c2": { "title": "Bot first, team next", "body": "The bot answers first. An agent steps in when a person is needed." },
+        "c3": { "title": "From an ad", "body": "See which ad started the conversation, next to the message." },
+        "c4": { "title": "Post comments", "body": "Read and reply to page comments in the same place." }
       },
       "telegram": {
-        "title": "Telegram bot & group messages",
-        "desc": "Connect your Telegram bot to Omnider. Manage group and individual messages from one panel, set up auto-replies.",
-        "f1": "Bot management",
-        "f2": "Group messages",
-        "f3": "Command support",
-        "f4": "Media sharing"
+        "title": "Telegram bot and group messages",
+        "desc": "Bring your bot and your groups into the shared inbox.",
+        "c1": { "title": "The bot you already use", "body": "Connect it and customers keep writing to the same bot." },
+        "c2": { "title": "Groups", "body": "Group messages land in the panel, and the team replies there." },
+        "c3": { "title": "Commands", "body": "Set an automatic reply for commands such as /start." },
+        "c4": { "title": "Files", "body": "Photos, voice notes, and documents stay in the chat." }
       },
       "line": {
-        "title": "Reach Asian markets with LINE",
-        "desc": "Connect your LINE Official Account to Omnider and reach customers in Japan, Taiwan, and Southeast Asia.",
-        "f1": "Official account",
-        "f2": "Rich menu",
-        "f3": "Location sharing",
-        "f4": "Flex messages"
+        "title": "Reach customers in Asia on LINE",
+        "desc": "Write from your official account to people in Japan, Taiwan, and Southeast Asia.",
+        "c1": { "title": "Official account", "body": "Connect your LINE Official Account and reach customers in that market." },
+        "c2": { "title": "Menu under the chat", "body": "Let people pick an appointment, a catalog, or support from the buttons." },
+        "c3": { "title": "Location", "body": "When a customer shares a place, the team sees it in the thread." },
+        "c4": { "title": "Card messages", "body": "Send a message that holds a price, a picture, and a button." }
       },
       "webchat": {
-        "title": "Add a live support widget to your site",
-        "desc": "Add the Omnider live support widget to your website with a single line of code. Convert visitors into customers.",
-        "f1": "Easy setup",
-        "f2": "Customization",
-        "f3": "Page tracking",
-        "f4": "AI chatbot"
+        "title": "A chat bubble on your website",
+        "desc": "Visitors write while they are on the site. The team answers in the same panel.",
+        "c1": { "title": "Add it to the site", "body": "Paste a short snippet and a chat bubble appears in the corner." },
+        "c2": { "title": "Match your brand", "body": "Set the color and the greeting so it fits the site." },
+        "c3": { "title": "Which page", "body": "See the page a visitor was on when they wrote." },
+        "c4": { "title": "Outside office hours", "body": "The assistant gives the first reply. The thread is waiting in the morning." }
       },
       "email": {
-        "title": "Manage your business mailboxes",
-        "desc": "Connect your corporate email addresses via IMAP/SMTP. Manage incoming and outgoing emails as a team from one panel.",
-        "f1": "IMAP/SMTP",
-        "f2": "Folder routing",
-        "f3": "DNS security",
-        "f4": "Delivery tracking"
+        "title": "Shared business mailboxes",
+        "desc": "Use addresses like info@ and support@ from one place, as a team.",
+        "c1": { "title": "Your own address", "body": "Connect a mailbox on your domain and let the team write from it." },
+        "c2": { "title": "Folders", "body": "The inbox and custom folders land with the right person." },
+        "c3": { "title": "Less spoofing", "body": "Mail from your domain is checked so it is harder to fake." },
+        "c4": { "title": "Did it arrive", "body": "See whether a message you sent was delivered." }
       },
       "gmail": {
-        "title": "Connect Gmail accounts easily",
-        "desc": "Connect Gmail with one click using your Google account. Two-way synchronization keeps your emails always up to date.",
-        "f1": "OAuth connect",
-        "f2": "Two-way sync",
-        "f3": "Label management",
-        "f4": "Folder routing"
+        "title": "Connect Gmail in one step",
+        "desc": "Sign in with Google. What you write shows up in both places.",
+        "c1": { "title": "Sign in with Google", "body": "Connect the account in one click, without sharing the password." },
+        "c2": { "title": "Stays in both places", "body": "A reply here shows in Gmail, and a reply in Gmail shows here." },
+        "c3": { "title": "Labels", "body": "The labels you use in Gmail stay visible for the team." },
+        "c4": { "title": "Right team", "body": "Send a label to sales or to support." }
       },
       "outlook": {
-        "title": "Outlook & Microsoft 365 integration",
-        "desc": "Connect your Microsoft 365 or Outlook account to Omnider and manage corporate emails as a team.",
-        "f1": "Microsoft 365",
-        "f2": "Two-way sync",
-        "f3": "Calendar support",
-        "f4": "Folder routing"
+        "title": "Outlook and Microsoft 365",
+        "desc": "Open the work mailbox to the team, and keep replies in Outlook too.",
+        "c1": { "title": "Work account", "body": "Connect a Microsoft 365 or Outlook address for the team." },
+        "c2": { "title": "Stays in both places", "body": "A reply sent from the panel also stays in Outlook." },
+        "c3": { "title": "Meetings", "body": "Appointment and meeting mail stays visible to the team." },
+        "c4": { "title": "Folder rules", "body": "Your inbox rules send each message to the right person." }
       },
       "google-business": {
         "title": "Google Business Profile messages",
-        "desc": "Reply to customer messages from Google Maps and Search through Omnider. Keep your business profile more active.",
-        "f1": "Maps messages",
-        "f2": "Review management",
-        "f3": "Location based",
-        "f4": "AI replies"
+        "desc": "Answer people who write from Maps and Search, from the panel.",
+        "c1": { "title": "Messages from Maps", "body": "A message from Google Maps or Search lands in the panel." },
+        "c2": { "title": "Reviews", "body": "Read a business review and reply in the same place." },
+        "c3": { "title": "Which location", "body": "With more than one place, you can see which location the message came from." },
+        "c4": { "title": "A draft reply", "body": "The assistant writes a draft. You check it, then send it." }
       },
       "sms": {
         "title": "Bulk and one-to-one SMS",
-        "desc": "Add the SMS channel to Omnider to send bulk or individual SMS to your customers. Ideal for notifications and campaigns.",
-        "f1": "Bulk sending",
-        "f2": "One-to-one SMS",
-        "f3": "Multi-provider",
-        "f4": "Delivery reports"
+        "desc": "Send a notice, a code, or a reminder to the customer’s phone.",
+        "c1": { "title": "One notice to many", "body": "Send a campaign or a reminder to a list at the same time." },
+        "c2": { "title": "One person", "body": "Text a single number about an order, a code, or an appointment." },
+        "c3": { "title": "Your SMS provider", "body": "Keep the provider you already use. The number stays yours." },
+        "c4": { "title": "Delivery result", "body": "See whether each message was delivered, is waiting, or failed." }
       }
     }
   },
