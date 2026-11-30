@@ -2192,9 +2192,9 @@
     },
     "hero": {
       "badge": "WhatsApp Business",
-      "titleLine1": "Customers write,",
-      "titleLine2": "AI replies",
-      "description": "Manage WhatsApp Business API, AI responses and team inbox in one place with Omnider.",
+      "titleLine1": "Official WhatsApp API,",
+      "titleLine2": "built to scale",
+      "description": "Run 24/7 AI support, template campaigns, and multi-agent routing from one verified line.",
       "chat": {
         "businessName": "Atelier",
         "online": "online",
@@ -3120,9 +3120,9 @@
     },
     "hero": {
       "badge": "WhatsApp Personal",
-      "titleLine1": "Customers write,",
-      "titleLine2": "AI replies",
-      "description": "Connect via QR code for a shared inbox, AI replies and chatbot automation — all on Omnider.",
+      "titleLine1": "Scan a QR code,",
+      "titleLine2": "manage as a team",
+      "description": "Connect your existing WhatsApp number in seconds—AI replies fast and history stays intact.",
       "disclaimer": {
         "title": "Not an official connection",
         "body": "It is a session-based connection"
@@ -3908,7 +3908,7 @@
       "badge": "Instagram",
       "titleLine1": "A DM or comment comes in,",
       "titleLine2": "AI replies",
-      "description": "Unify Instagram DMs, post comments, and team management in one Omnider inbox — AI replies first, your team stays in control.",
+      "description": "Unify Instagram DMs and post comments in one inbox—AI replies first, your team stays in control.",
       "bubbles": [
         {
           "name": "Maya Rivera",
@@ -4726,7 +4726,7 @@
     "hero": {
       "badge": "Facebook Messenger",
       "title": "<line>Ads, comments and messages</line><line>answered <accent>in one inbox</accent></line>",
-      "description": "Connect your Facebook Page. Ad chats, comments, and direct messages land in the same inbox. AI sends the first reply, then your team takes over.",
+      "description": "Ad chats, comments, and DMs land in one inbox—AI sends the first reply, your team takes over.",
       "cta": "We'll call you",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
@@ -5546,9 +5546,9 @@
     },
     "hero": {
       "badge": "Telegram",
-      "titleLine1": "Customers write,",
-      "titleLine2": "AI replies",
-      "description": "Connect your bot or personal Telegram account, collect incoming messages in a shared inbox, and reply instantly with AI and chatbots.",
+      "titleLine1": "Turn Telegram chats",
+      "titleLine2": "into loyal buyers",
+      "description": "Connect your bot or personal Telegram account—AI answers in seconds, your team steps in.",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
       "provider": {
@@ -6298,9 +6298,9 @@
     },
     "hero": {
       "badge": "LINE",
-      "titleLine1": "LINE messages in,",
-      "titleLine2": "AI replies out",
-      "description": "Connect your Official Account bot, collect messages in a shared inbox, and reply with Flex cards and buttons.",
+      "titleLine1": "Engage LINE users",
+      "titleLine2": "with rich Flex cards",
+      "description": "Connect your Official Account bot—reply with interactive Flex cards, buttons, and 24/7 AI.",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
       "provider": {
@@ -7054,7 +7054,7 @@
       "badge": "Webchat",
       "titleLine1": "Your website can now",
       "titleLine2": "talk to customers",
-      "description": "Add the live chat widget with one line of code. Visitor messages land in a shared inbox — AI replies first, your team takes over when needed.",
+      "description": "Add live chat with one line of code—AI greets visitors instantly, your team steps in anytime.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Your own widget"
@@ -7809,9 +7809,9 @@
     },
     "hero": {
       "badge": "Email",
-      "titleLine1": "Business email,",
-      "titleLine2": "one shared inbox",
-      "description": "Connect via domain verification or SMTP; customer email lands in Omnider."
+      "titleLine1": "Your own domain,",
+      "titleLine2": "trusted delivery",
+      "description": "DKIM-verified sending, AI folder routing, and domain reputation protection in one inbox."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -8859,9 +8859,9 @@
     },
     "hero": {
       "badge": "Gmail",
-      "titleLine1": "Your Gmail,",
-      "titleLine2": "one shared inbox",
-      "description": "Connect Gmail; customer email lands in Omnider."
+      "titleLine1": "Share your Gmail",
+      "titleLine2": "in 60 seconds",
+      "description": "Connect with zero DNS edits; every reply from Gmail mobile or web stays synced."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -9778,9 +9778,9 @@
     },
     "hero": {
       "badge": "Outlook",
-      "titleLine1": "Your Outlook,",
-      "titleLine2": "one shared inbox",
-      "description": "Connect Outlook or Microsoft 365; customer email lands in Omnider."
+      "titleLine1": "Run Outlook together",
+      "titleLine2": "without IT hassle",
+      "description": "Link Microsoft 365 in one click; shared queues, CC/BCC rules, and quote tracking."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -10697,9 +10697,9 @@
     },
     "hero": {
       "badge": "Google Business",
-      "titleLine1": "Business messages,",
-      "titleLine2": "one shared inbox",
-      "description": "Connect Google Business Profile; customer messages land in Omnider."
+      "titleLine1": "Turn Maps searches",
+      "titleLine2": "into real customers",
+      "description": "Catch every Google Search and Maps inquiry in one inbox—AI replies first, your team closes."
     },
     "try": {
       "eyebrow": "Live Demo • Google Review",
@@ -11097,9 +11097,9 @@
     },
     "hero": {
       "badge": "SMS",
-      "titleLine1": "Your SMS,",
-      "titleLine2": "one shared inbox",
-      "description": "Connect SMS; customer texts land in Omnider."
+      "titleLine1": "15 SMS carriers,",
+      "titleLine2": "one smart workspace",
+      "description": "Connect Netgsm, Twilio, or 15 providers for branded alerts, OTPs, and live DLR tracking."
     },
     "notifications": {
       "eyebrow": "Notification rules",

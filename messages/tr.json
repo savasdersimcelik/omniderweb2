@@ -2192,9 +2192,9 @@
     },
     "hero": {
       "badge": "WhatsApp Business",
-      "titleLine1": "Müşteri yazsın,",
-      "titleLine2": "yapay zeka yanıtlasın",
-      "description": "WhatsApp Business API, yapay zeka yanıtları ve ekip gelen kutusunu Omnider ile tek yerden yönetin.",
+      "titleLine1": "Resmi WhatsApp API,",
+      "titleLine2": "kesintisiz büyüme",
+      "description": "Onaylı hesabınızla 7/24 AI desteği, toplu kampanyalar ve ekip yönetimi tek panelde.",
       "chat": {
         "businessName": "Atölye",
         "online": "çevrimiçi",
@@ -3120,9 +3120,9 @@
     },
     "hero": {
       "badge": "WhatsApp Personal",
-      "titleLine1": "Müşteri yazsın,",
-      "titleLine2": "yapay zeka yanıtlasın",
-      "description": "QR kod ile bağlanın; ortak gelen kutusu, yapay zeka yanıtları ve chatbot otomasyonu — hepsi Omnider’da.",
+      "titleLine1": "QR ile okutun,",
+      "titleLine2": "ekipçe yönetin",
+      "description": "Mevcut WhatsApp numaranızı bozmadan bağlayın; AI yanıtlasın, tüm sohbetler kalsın.",
       "disclaimer": {
         "title": "Resmi bağlantı değildir",
         "body": "Oturum tabanlı bir bağlantıdır"
@@ -3908,7 +3908,7 @@
       "badge": "Instagram",
       "titleLine1": "DM veya Yorum gelsin,",
       "titleLine2": "yapay zeka yanıtlasın",
-      "description": "Instagram DM’leri, gönderi yorumları ve ekip yönetimini Omnider’da tek gelen kutuda birleştirin; yapay zeka yanıtlar, ekibiniz kontrol eder.",
+      "description": "DM’leri ve gönderi yorumlarını tek kutuda toplayın; yapay zeka yanıtlasın, ekibiniz yönetsin.",
       "bubbles": [
         {
           "name": "Ayşe Yılmaz",
@@ -4726,7 +4726,7 @@
     "hero": {
       "badge": "Facebook Messenger",
       "title": "<line>Reklam, yorum ve mesaj</line><line><accent>tek kutuda</accent> cevaplanır</line>",
-      "description": "Facebook sayfanızı bağlayın. Reklam sohbeti, yorum ve doğrudan mesaj aynı kutuda. Yapay zeka ilk yanıtı verir, ekibiniz devralır.",
+      "description": "Facebook reklam sohbeti, yorum ve DM’ler aynı kutuda; AI ilk yanıtı verir, ekibiniz devralır.",
       "cta": "Sizi arayalım",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
@@ -5546,9 +5546,9 @@
     },
     "hero": {
       "badge": "Telegram",
-      "titleLine1": "Müşteri yazsın,",
-      "titleLine2": "yapay zeka yanıtlasın",
-      "description": "Botunuzu veya kişisel Telegram hesabınızı bağlayın; gelen mesajları ortak gelen kutusunda toplayın, yapay zeka ve chatbot ile anında yanıtlayın.",
+      "titleLine1": "Telegram’dan yazanı",
+      "titleLine2": "satışa dönüştürün",
+      "description": "Botunuzu veya kişisel Telegram’ınızı bağlayın; AI anında yanıtlasın, ekibiniz devralsın.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
@@ -6298,9 +6298,9 @@
     },
     "hero": {
       "badge": "LINE",
-      "titleLine1": "LINE mesajı gelsin,",
-      "titleLine2": "yapay zeka yanıtlasın",
-      "description": "Official Account bot kanalınızı bağlayın; gelen mesajları ortak gelen kutusunda toplayın, Flex kartlar ve butonlarla yanıtlayın.",
+      "titleLine1": "LINE’dan yazana",
+      "titleLine2": "kartlarla yanıt verin",
+      "description": "Official Account botunuzu bağlayın; Flex kartlar, butonlar ve AI ile satışa dönüştürün.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
@@ -7054,7 +7054,7 @@
       "badge": "Webchat",
       "titleLine1": "Web siteniz artık",
       "titleLine2": "müşterilerinizle konuşuyor",
-      "description": "Tek satır kodla canlı sohbet widget’ını ekleyin. Ziyaretçi mesajları ortak gelen kutusunda toplanır; yapay zeka yanıtlar, ekibiniz gerektiğinde devralır.",
+      "description": "Tek satır kodla canlı sohbeti ekleyin; yapay zeka ziyaretçiyi karşılasın, ekibiniz devralsın.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Kendi widget’ınız"
@@ -7809,9 +7809,9 @@
     },
     "hero": {
       "badge": "E-posta",
-      "titleLine1": "Kurumsal postanız",
-      "titleLine2": "tek gelen kutusunda",
-      "description": "Domain doğrulama veya SMTP ile bağlanın; müşteri e-postaları Omnider’da toplanır."
+      "titleLine1": "Kendi domaininizle",
+      "titleLine2": "güvenle yönetin",
+      "description": "DKIM doğrulamalı gönderim, AI klasörleme ve alan adı itibar koruması tek ortak kutuda."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -8859,9 +8859,9 @@
     },
     "hero": {
       "badge": "Gmail",
-      "titleLine1": "Gmail’iniz",
-      "titleLine2": "tek gelen kutusunda",
-      "description": "Gmail hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+      "titleLine1": "Gmail’inizi 1 dakikada",
+      "titleLine2": "ekibe açın",
+      "description": "DNS ayarı olmadan bağlanın; cepten attığınız yanıtlar dahil tüm akış senkron kalsın."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -9778,9 +9778,9 @@
     },
     "hero": {
       "badge": "Outlook",
-      "titleLine1": "Outlook’unuz",
-      "titleLine2": "tek gelen kutusunda",
-      "description": "Outlook veya Microsoft 365 hesabınızı bağlayın; müşteri e-postaları Omnider’da toplanır."
+      "titleLine1": "Outlook’u ekibinizle",
+      "titleLine2": "tek yerden yönetin",
+      "description": "IT’yi yormadan Microsoft 365’i bağlayın; ortak kutu, CC/BCC ve teklif takibi tek yerde."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -10697,9 +10697,9 @@
     },
     "hero": {
       "badge": "Google Business",
-      "titleLine1": "İşletme mesajlarınız",
-      "titleLine2": "tek gelen kutusunda",
-      "description": "Google Business Profile’ı bağlayın; müşteri mesajları Omnider’da toplanır."
+      "titleLine1": "Google Haritalar’dan",
+      "titleLine2": "müşteri kaçırmayın",
+      "description": "Arama ve Haritalar’dan yazan müşterilere AI anında yanıt versin, ekibiniz devralsın."
     },
     "try": {
       "eyebrow": "Canlı Deneme • Google İnceleme",
@@ -11097,9 +11097,9 @@
     },
     "hero": {
       "badge": "SMS",
-      "titleLine1": "SMS’leriniz",
-      "titleLine2": "tek gelen kutusunda",
-      "description": "SMS kanalını bağlayın; müşteri mesajları Omnider’da toplanır."
+      "titleLine1": "15 SMS firması,",
+      "titleLine2": "tek akıllı panel",
+      "description": "Netgsm, Twilio ve 15 sağlayıcıdan onaylı başlıklı gönderim, OTP ve teslimat raporları."
     },
     "notifications": {
       "eyebrow": "Bildirim kuralları",
