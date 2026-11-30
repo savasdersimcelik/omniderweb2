@@ -11114,21 +11114,6 @@ a.tg-modes__pick-card:hover {
   rotate: -2deg;
 }
 
-@media (max-width: 1023px) {
-  .ig-biz-hero__scene {
-    width: calc(100% + 2rem);
-    max-width: none;
-    margin-inline: -1rem;
-    margin-bottom: 0;
-  }
-
-  .ig-biz-hero__portrait {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-  }
-}
-
 @media (max-width: 39.99rem) {
   /* Meta + güven yan yana */
   .ig-biz-hero__trust.hero-trust {

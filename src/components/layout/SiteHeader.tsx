@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ChevronDownIcon, MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { navigation, type NavMega } from "@/config/navigation";
+import { navigation, type NavItem, type NavMega } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,6 +18,30 @@ import {
 import { HeaderMegaMenu, MegaPanel } from "./HeaderMegaMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavIcon } from "./NavIcon";
+
+const MOBILE_PLATFORM_ORDER = [
+  "whatsappBusiness",
+  "instagram",
+  "messenger",
+  "whatsappPersonal",
+  "telegram",
+  "webchat",
+  "gmail",
+  "outlook",
+  "platformEmail",
+  "sms",
+  "googleBusiness",
+  "line",
+];
+
+function mobilePlatformItems(items: NavItem[] | undefined) {
+  if (!items) return items;
+  const rank = (key: string) => {
+    const index = MOBILE_PLATFORM_ORDER.indexOf(key);
+    return index === -1 ? MOBILE_PLATFORM_ORDER.length : index;
+  };
+  return [...items].sort((a, b) => rank(a.key) - rank(b.key));
+}
 
 export function SiteHeader() {
   const t = useTranslations("Nav");
@@ -227,21 +251,6 @@ export function SiteHeader() {
                             </button>
                             {expanded ? (
                               <div className="ml-1 space-y-3 border-l border-line-subtle py-1 pl-3">
-                                {entry.featured ? (
-                                  <div className="rounded-xl bg-brand-50/80 px-3 py-3 ring-1 ring-brand-100">
-                                    <p className="text-[11px] font-bold tracking-wider text-brand-700 uppercase">
-                                      {t("spotlight")}
-                                    </p>
-                                    <p className="mt-1 text-sm font-semibold text-ink">
-                                      {t(`items.${entry.featured.key}`)}
-                                    </p>
-                                    <p className="mt-1 text-xs leading-5 text-ink-subtle">
-                                      {t(
-                                        `items.${entry.featured.descriptionKey}`,
-                                      )}
-                                    </p>
-                                  </div>
-                                ) : null}
                                 {entry.tabs
                                   ? entry.tabs.map((tab) => (
                                       <div
@@ -319,7 +328,10 @@ export function SiteHeader() {
                                             ))}
                                           </div>
                                         ))
-                                      : entry.items?.map((item) => (
+                                      : (entry.key === "platforms"
+                                          ? mobilePlatformItems(entry.items)
+                                          : entry.items
+                                        )?.map((item) => (
                                           <MobileItem
                                             key={item.key}
                                             title={t(`items.${item.key}`)}
