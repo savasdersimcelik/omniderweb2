@@ -1,15 +1,51 @@
-/**
- * REST API section tokens.
- * Platforms set --ra-* on their page root; :root falls back to globals.css brand.
- */
-:root {
-  --ra-primary: var(--color-brand-600, #4f46e5);
-  --ra-secondary: var(--color-brand-700, #4338ca);
-  --ra-deep: var(--color-brand-800, #3730a3);
+.wa-rest {
+  --rest-accent: var(--ra-primary, var(--color-brand-600));
+  --rest-tint: color-mix(in srgb, var(--rest-accent) 8%, var(--color-surface));
 }
-
-.wa-rest .wa-rest__highlight-icon,
-.wa-rest .wa-rest__method {
-  background: color-mix(in srgb, var(--ra-primary) 16%, white);
-  color: var(--ra-deep);
+.rest-intro { display: grid; align-items: end; gap: 1rem 4rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.rest-example {
+  margin: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: 1.3rem;
+  background: var(--color-surface); color: var(--color-ink); box-shadow: 0 20px 48px -40px #17253688;
+}
+.rest-example figcaption, .rest-event, .rest-letter-head, .rest-endpoint,
+.rest-terminal-title, .rest-footnotes > div { display: flex; align-items: center; gap: .65rem; }
+.rest-example figcaption { padding: .95rem clamp(1.1rem, 3vw, 2rem); border-bottom: 1px solid var(--color-line); font-size: .94rem; font-weight: 650; }
+.rest-example svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.rest-panels, .rest-footnotes { display: grid; }
+.rest-workflow {
+  display: grid; align-content: center; justify-content: center; grid-template-columns: minmax(0, 22rem);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  background-color: var(--rest-tint);
+  background-image: radial-gradient(color-mix(in srgb, var(--rest-accent) 20%, transparent) .8px, transparent .8px);
+  background-size: 13px 13px;
+}
+.rest-event { position: relative; width: fit-content; padding: .7rem 1rem .7rem .7rem; margin-bottom: 1.55rem; border-radius: .8rem; border: 1px solid var(--color-line); background: var(--color-surface); }
+.rest-event::after { content: ""; position: absolute; top: 100%; left: 1.85rem; height: 1.55rem; border-left: 2px dotted var(--rest-accent); }
+.rest-symbol { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .6rem; background: var(--rest-tint); }
+.rest-event small, .rest-letter small { display: block; font-size: .76rem; color: var(--color-ink-subtle); }
+.rest-event strong, .rest-letter strong { display: block; font-size: .94rem; }
+.rest-letter {
+  position: relative; isolation: isolate; padding: 1rem 1.15rem 1.25rem; border: 1px solid var(--color-line);
+  border-top: 3px solid var(--rest-accent); border-radius: .75rem; background: var(--color-surface);
+  box-shadow: 0 5px 0 -2px var(--rest-tint), 0 6px 0 -2px var(--color-line), 0 14px 28px -20px #1b304778;
+}
+.rest-letter-head { padding-bottom: .7rem; margin-bottom: .7rem; border-bottom: 1px solid var(--color-line); font-weight: 650; font-size: .86rem; }
+.rest-letter small { margin-bottom: .45rem; }
+.rest-letter p { font-size: .9rem; line-height: 1.55; }
+.rest-terminal { min-width: 0; background: linear-gradient(125deg, #1c2939, #141e2c); padding: clamp(1.2rem, 3vw, 2rem); color: #edf2f8; }
+.rest-terminal-title { color: #b8c5d5; font-size: .78rem; font-weight: 600; }
+.rest-endpoint { margin: 1rem 0; padding-bottom: .85rem; border-bottom: 1px solid #ffffff25; font-size: .85rem; }
+.rest-endpoint b { padding: .21rem .45rem; border-radius: .35rem; background: #293e48; color: #aff0d6; font-size: .72rem; }
+.rest-terminal pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; line-height: 1.65; tab-size: 2; }
+.rest-headers { color: #b6c6da; }
+.rest-key { color: #b5d9ff; }
+.rest-value { color: #eed5ac; }
+.rest-footnotes { border-top: 1px solid var(--color-line); }
+.rest-footnotes > div { align-items: flex-start; padding: 1.15rem clamp(1.1rem, 3vw, 2rem); }
+.rest-footnotes svg { margin-top: .15rem; color: var(--color-ink-subtle); }
+.rest-footnotes h3 { font-size: .9rem; font-weight: 650; }
+.rest-footnotes p { margin-top: .2rem; color: var(--color-ink-subtle); font-size: .82rem; overflow-wrap: anywhere; }
+@media (min-width: 800px) {
+  .rest-intro, .rest-panels, .rest-footnotes { grid-template-columns: 1fr 1fr; }
+  .rest-footnotes > div + div { border-left: 1px solid var(--color-line); }
 }

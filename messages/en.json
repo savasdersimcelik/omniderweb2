@@ -2177,6 +2177,14 @@
   "PlatformAnalyticsReport": {
     "sample": "Sample performance report"
   },
+  "PlatformRestExample": {
+    "order": "Order system",
+    "event": "Order dispatched",
+    "preview": "Message to the customer",
+    "subject": "Your order is on its way",
+    "message": "Hello, we’ve shipped your order #4829.",
+    "footer": "Delivery tracking"
+  },
   "PlatformWhatsAppBusiness": {
     "meta": {
       "title": "WhatsApp Business API — Shared Inbox, AI & Campaigns — Omnider",

@@ -1,8 +1,11 @@
 import {
-  CheckCircle2Icon,
+  ActivityIcon,
+  BoxIcon,
   Code2Icon,
   KeyRoundIcon,
-  SendIcon,
+  MailIcon,
+  MessageSquareIcon,
+  TerminalIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
@@ -16,128 +19,76 @@ export type RestApiNamespace =
   | "PlatformOutlook"
   | "PlatformSms";
 
-const HIGHLIGHTS = [
-  { key: "send" as const, Icon: SendIcon },
-  { key: "auth" as const, Icon: KeyRoundIcon },
-  { key: "status" as const, Icon: CheckCircle2Icon },
-] as const;
-
-const EMAIL_SAMPLE = `POST /v1/emails/send
-Authorization: Bearer {access_token}
-Content-Type: application/json
-
-{
-  "channel_id": "64f1…",
-  "to": "musteri@ornek.com",
-  "subject": "Siparişiniz hazır",
-  "message": "<p>Merhaba, siparişiniz hazır.</p>"
-}`;
-
-const CONVERSATION_SAMPLE = `POST /v1/conversations/send
-Authorization: Bearer {access_token}
-Content-Type: application/json
-
-{
-  "channel_id": "64f1…",
-  "phone": "+905551112233",
-  "text": "Siparişiniz yola çıktı."
-}`;
-
-const CONFIG: Record<
-  RestApiNamespace,
-  { titleId: string; sample: string }
-> = {
-  PlatformWhatsAppBusiness: {
-    titleId: "wa-rest-title",
-    sample: CONVERSATION_SAMPLE,
-  },
-  PlatformWhatsAppPersonal: {
-    titleId: "wap-rest-title",
-    sample: CONVERSATION_SAMPLE,
-  },
-  PlatformEmail: {
-    titleId: "em-rest-title",
-    sample: EMAIL_SAMPLE,
-  },
-  PlatformGmail: {
-    titleId: "gm-rest-title",
-    sample: EMAIL_SAMPLE,
-  },
-  PlatformOutlook: {
-    titleId: "ol-rest-title",
-    sample: EMAIL_SAMPLE,
-  },
-  PlatformSms: {
-    titleId: "sms-rest-title",
-    sample: CONVERSATION_SAMPLE,
-  },
-};
+const CONFIG = {
+  PlatformWhatsAppBusiness: { titleId: "wa-rest-title", email: false },
+  PlatformWhatsAppPersonal: { titleId: "wap-rest-title", email: false },
+  PlatformEmail: { titleId: "em-rest-title", email: true },
+  PlatformGmail: { titleId: "gm-rest-title", email: true },
+  PlatformOutlook: { titleId: "ol-rest-title", email: true },
+  PlatformSms: { titleId: "sms-rest-title", email: false },
+} satisfies Record<RestApiNamespace, { titleId: string; email: boolean }>;
 
 type RestApiSectionProps = {
   namespace: RestApiNamespace;
 };
 
 export async function RestApiSection({ namespace }: RestApiSectionProps) {
-  const t = await getTranslations(`${namespace}.restApi`);
-  const config = CONFIG[namespace];
+  const [t, example] = await Promise.all([
+    getTranslations(`${namespace}.restApi`),
+    getTranslations("PlatformRestExample"),
+  ]);
+  const { titleId, email } = CONFIG[namespace];
+  const MessageIcon = email ? MailIcon : MessageSquareIcon;
+  const message = example("message");
+  const recipient = email ? "alex@example.com" : "+1 202 555 0142";
+  const endpoint = email ? "/v1/emails/send" : "/v1/conversations/send";
+  const fields = Object.entries(email
+    ? { channel_id: "{channel_id}", to: recipient, subject: example("subject"), message: `<p>${message}</p>` }
+    : { channel_id: "{channel_id}", phone: recipient.replaceAll(" ", ""), text: message });
 
   return (
-    <section
-      id="rest-api"
-      className="wa-rest border-t border-line"
-      aria-labelledby={config.titleId}
-    >
+    <section id="rest-api" className="wa-rest border-t border-line" aria-labelledby={titleId}>
       <Container className="section">
-        <div className="wa-rest__layout">
-          <div className="wa-rest__copy">
-            <p className="wa-section-label">
-              <Code2Icon />
-              {t("eyebrow")}
-            </p>
-            <h2
-              id={config.titleId}
-              className="heading-section mt-3 text-balance"
-            >
-              {t("title")}
-            </h2>
-            <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
+        <header className="rest-intro">
+          <div>
+            <p className="wa-section-label"><Code2Icon aria-hidden="true" />{t("eyebrow")}</p>
+            <h2 id={titleId} className="heading-section mt-3 text-balance">{t("title")}</h2>
+          </div>
+          <p className="text-body text-pretty">{t("subtitle")}</p>
+        </header>
 
-            <div className="wa-rest__highlights">
-              {HIGHLIGHTS.map(({ key, Icon }) => (
-                <article key={key} className="wa-rest__highlight">
-                  <span className="wa-rest__highlight-icon">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <h3>{t(`highlights.${key}.title`)}</h3>
-                  <p>{t(`highlights.${key}.body`)}</p>
-                </article>
-              ))}
+        <figure className="rest-example">
+          <figcaption><BoxIcon aria-hidden="true" />{t("sample.title")}</figcaption>
+          <div className="rest-panels">
+            <div className="rest-workflow">
+              <div className="rest-event">
+                <span className="rest-symbol"><BoxIcon aria-hidden="true" /></span>
+                <div><small>{example("order")}</small><strong>{example("event")}</strong></div>
+              </div>
+              <div className="rest-letter">
+                <div className="rest-letter-head"><MessageIcon aria-hidden="true" />{example("preview")}</div>
+                <small>{recipient}</small>
+                {email && <strong>{example("subject")}</strong>}
+                <p>{message}</p>
+              </div>
+            </div>
+
+            <div className="rest-terminal">
+              <div className="rest-terminal-title"><TerminalIcon aria-hidden="true" />{t("sample.label")}</div>
+              <div className="rest-endpoint"><b>POST</b><code>{endpoint}</code></div>
+              <pre><code><span className="rest-headers">{"Authorization: Bearer {access_token}\nContent-Type: application/json"}</span>{"\n\n{\n"}
+                {fields.map(([key, value], index) => (
+                  <span key={key}>{"  "}<span className="rest-key">{JSON.stringify(key)}</span>{": "}<span className="rest-value">{JSON.stringify(value)}</span>{index < fields.length - 1 ? ",\n" : "\n"}</span>
+                ))}
+                {"}"}</code></pre>
             </div>
           </div>
 
-          <div className="wa-rest__stage">
-            <article className="wa-rest__panel" aria-label={t("sample.label")}>
-              <header className="wa-rest__panel-head">
-                <div>
-                  <p className="wa-rest__kicker">{t("sample.kicker")}</p>
-                  <h3 className="wa-rest__panel-title">{t("sample.title")}</h3>
-                </div>
-                <span className="wa-rest__method">{t("sample.method")}</span>
-              </header>
-
-              <pre className="wa-rest__code">
-                <code>{config.sample}</code>
-              </pre>
-
-              <div className="wa-rest__response">
-                <p className="wa-rest__response-label">
-                  {t("sample.responseLabel")}
-                </p>
-                <p className="wa-rest__response-body">{t("sample.response")}</p>
-              </div>
-            </article>
+          <div className="rest-footnotes">
+            <div><KeyRoundIcon aria-hidden="true" /><div><h3>{t("highlights.auth.title")}</h3><p>{t("highlights.auth.body")}</p></div></div>
+            <div><ActivityIcon aria-hidden="true" /><div><h3>{example("footer")}</h3><p>{t("sample.response")}</p></div></div>
           </div>
-        </div>
+        </figure>
       </Container>
     </section>
   );

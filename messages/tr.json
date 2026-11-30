@@ -2177,6 +2177,14 @@
   "PlatformAnalyticsReport": {
     "sample": "Örnek performans raporu"
   },
+  "PlatformRestExample": {
+    "order": "Sipariş sistemi",
+    "event": "Sipariş kargoya verildi",
+    "preview": "Müşteriye giden mesaj",
+    "subject": "Siparişiniz yola çıktı",
+    "message": "Merhaba, 4829 numaralı siparişinizi kargoya verdik.",
+    "footer": "Gönderim takibi"
+  },
   "PlatformWhatsAppBusiness": {
     "meta": {
       "title": "WhatsApp Business API — Ortak Gelen Kutusu, Yapay Zeka ve Kampanya — Omnider",
