@@ -8,6 +8,11 @@
   --inbox-ai: color-mix(in srgb, var(--inbox-glow) 46%, #0c1222);
   --inbox-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --inbox-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --inbox-ink: var(--color-ink, #172033);
+  --inbox-muted: var(--color-ink-muted, #64748b);
+  --inbox-line: var(--color-line, #e2e8f0);
+  --inbox-surface: var(--color-surface, #ffffff);
+  --inbox-surface-muted: var(--color-surface-muted, #f8fafc);
   overflow-anchor: none;
   overflow-x: clip;
   scroll-margin-top: 5.5rem;
@@ -27,6 +32,12 @@ section.inbox-section .inbox-section__inner {
   margin-inline: auto;
   padding-block: clamp(2.75rem, 5vw, 4.5rem);
   overflow: hidden;
+}
+
+section.inbox-section.inbox-section--copy .inbox-section__inner {
+  height: auto;
+  min-height: 0;
+  max-height: none;
 }
 
 @media (min-width: 64rem) {
@@ -131,18 +142,21 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
 .inbox-transport {
   position: absolute;
   z-index: 4;
-  top: 1rem;
-  right: 1.05rem;
+  top: 0.85rem;
+  right: 0.85rem;
   display: flex;
-  gap: 0.35rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  height: 2.85rem;
   margin: 0;
 }
 
 .inbox-transport__btn {
   display: inline-flex;
-  width: 2.75rem;
-  height: 2.75rem;
-  min-height: 2.75rem;
+  width: 1.875rem;
+  height: 1.875rem;
+  min-height: 1.875rem;
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -150,7 +164,7 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
   border-radius: 999px;
   background: var(--inbox-surface);
   color: var(--inbox-ink);
-  box-shadow: 0 8px 18px -12px rgb(15 23 42 / 0.45);
+  box-shadow: none;
   font: inherit;
   line-height: 1;
   touch-action: manipulation;
@@ -188,7 +202,8 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
   }
 }
 
-section.inbox-section .inbox-section__shell {
+.inbox-section .inbox-section__shell,
+.inbox-demo .inbox-section__shell {
   position: relative;
   display: flex;
   width: 100%;
@@ -204,7 +219,8 @@ section.inbox-section .inbox-section__shell {
 }
 
 @media (min-width: 64rem) {
-  section.inbox-section .inbox-section__shell {
+  .inbox-section .inbox-section__shell,
+  .inbox-demo .inbox-section__shell {
     width: 100%;
     height: 32rem;
     min-height: 32rem;
@@ -226,48 +242,9 @@ section.inbox-section .inbox-section__shell {
   }
 
   .inbox-transport {
-    top: 1.22rem;
-    right: 1.2rem;
+    top: 1.05rem;
+    right: 0.85rem;
   }
-}
-
-.inbox-stage::before,
-.inbox-stage::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 999px;
-}
-
-.inbox-stage::before {
-  top: 0;
-  right: 4%;
-  width: min(28rem, 72%);
-  height: 58%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--inbox-glow) 58%, transparent),
-    transparent 72%
-  );
-  opacity: 0.72;
-}
-
-.inbox-stage::after {
-  bottom: 6%;
-  left: 0;
-  width: min(22rem, 58%);
-  height: 46%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--inbox-glow) 36%, transparent),
-    transparent 70%
-  );
-  opacity: 0.55;
-}
-
-.inbox-stage.is-reply::before {
-  animation: inbox-glow 880ms var(--inbox-ease-out) 1;
 }
 
 .inbox-frame {
@@ -283,9 +260,7 @@ section.inbox-section .inbox-section__shell {
   border: 1px solid color-mix(in srgb, var(--inbox-glow) 22%, white);
   border-radius: 1.35rem;
   background: var(--inbox-surface);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--inbox-glow) 28%, transparent),
-    0 24px 48px -28px rgb(15 23 42 / 0.34);
+  box-shadow: none;
 }
 
 .inbox-frame::after {
@@ -311,7 +286,7 @@ section.inbox-section .inbox-section__shell {
 @media (min-width: 64rem) {
   .inbox-chat__chrome {
     display: flex;
-    padding-right: 7rem;
+    padding-right: 5rem;
   }
 }
 
@@ -580,7 +555,7 @@ section.inbox-section .inbox-section__shell {
   border-bottom-right-radius: 0.32rem;
   background: var(--inbox-ai);
   color: #fff;
-  box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--inbox-ai) 90%, transparent);
+  box-shadow: none;
 }
 
 .inbox-chat__bubble--agent {

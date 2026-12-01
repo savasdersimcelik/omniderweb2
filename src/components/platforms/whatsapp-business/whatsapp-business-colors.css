@@ -79,13 +79,43 @@ body:has(.wa-biz-page) {
   color: var(--color-ink);
 }
 
-.wa-biz-page .wa-biz-hero--photo {
+.wa-biz-page .wa-biz-hero--photo,
+.wa-biz-page .wa-biz-hero--orbit {
   border-color: var(--color-line);
   background: var(--color-surface);
 }
 
 .wa-biz-page #wa-biz-hero-title span:last-child {
   color: var(--wa-teal);
+}
+
+.wa-biz-page .wa-biz-hero .btn-primary {
+  background-color: var(--wa-business-primary);
+  color: var(--wa-dark-inset);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--wa-business-primary) 64%, transparent);
+}
+
+.wa-biz-page .wa-biz-hero .btn-primary:hover {
+  background-color: var(--wa-light-accent);
+}
+
+.wa-biz-page .wa-biz-hero__inbox {
+  width: 100%;
+}
+
+.wa-biz-page .wa-biz-hero__inbox .inbox-frame {
+  box-shadow: none;
+}
+
+.wa-biz-page .wa-biz-hero__inbox .inbox-stage::before,
+.wa-biz-page .wa-biz-hero__inbox .inbox-stage::after {
+  display: none;
+}
+
+
+.wa-biz-page .wa-inbox.inbox-section--copy .inbox-section__inner {
+  height: auto;
+  min-height: 0;
 }
 
 .wa-biz-page :is(

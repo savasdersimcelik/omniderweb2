@@ -2,7 +2,6 @@ import "./outlook-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
-import { EmailInboxSection } from "@/components/platforms/shared/email-inbox/EmailInboxSection";
 import { EmailLifecycleSection } from "@/components/platforms/shared/email-lifecycle/EmailLifecycleSection";
 import { EmailTwoWaySyncSection } from "@/components/platforms/shared/email-sync/EmailTwoWaySyncSection";
 import { OutlookConnectSection } from "./OutlookConnectSection";
@@ -17,7 +16,6 @@ export async function OutlookPage() {
   return (
     <div className="ol-page-atmosphere ol-page">
       <OutlookHero />
-      <EmailInboxSection namespace="PlatformOutlook" />
       <OutlookConnectSection />
       <EmailTwoWaySyncSection namespace="PlatformOutlook" />
       <ChatflowSection namespace="PlatformOutlook" />

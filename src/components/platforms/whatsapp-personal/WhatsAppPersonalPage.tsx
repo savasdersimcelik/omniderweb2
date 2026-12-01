@@ -6,7 +6,6 @@ import { AnalyticsSection } from "@/components/platforms/shared/analytics/Analyt
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
 import { ConnectSection } from "./ConnectSection";
 import { RichMessagesSection } from "./RichMessagesSection";
-import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { WhatsAppPersonalHero } from "./WhatsAppPersonalHero";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
 import { RestApiSection } from "@/components/platforms/shared/rest-api/RestApiSection";
@@ -17,7 +16,6 @@ export async function WhatsAppPersonalPage() {
   return (
     <div className="wa-page-atmosphere wa-personal-page">
       <WhatsAppPersonalHero />
-      <InboxSection namespace="PlatformWhatsAppPersonal" />
       <ConnectSection />
       <ChatflowSection namespace="PlatformWhatsAppPersonal" />
       <RichMessagesSection />

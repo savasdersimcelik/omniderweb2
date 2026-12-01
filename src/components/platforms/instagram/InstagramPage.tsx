@@ -2,7 +2,6 @@ import "./instagram-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
-import { InboxSection } from "@/components/platforms/shared/inbox/InboxSection";
 import { InstagramHero } from "./InstagramHero";
 import { InteractiveSection } from "./InteractiveSection";
 import { NotificationsSection } from "@/components/platforms/shared/notifications/NotificationsSection";
@@ -16,7 +15,6 @@ export async function InstagramPage() {
   return (
     <div className="ig-page-atmosphere ig-page">
       <InstagramHero />
-      <InboxSection namespace="PlatformInstagram" />
       <ChatflowSection namespace="PlatformInstagram" />
       <AdReferralSection namespace="PlatformInstagram" />
       <CommentsSection namespace="PlatformInstagram" />

@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { ArrowUpRight, Bot, Pause, Play, RotateCcw, Sparkles, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -429,9 +430,46 @@ function useInboxPlayback(steps: Step[], active: boolean, reduced: boolean) {
 
 type InboxSectionProps = {
   namespace: InboxNamespace;
+  /** Hide the live chat frame (e.g. when the hero already embeds it). */
+  showDemo?: boolean;
 };
 
-export function InboxSection({ namespace }: InboxSectionProps) {
+type InboxDemoProps = {
+  namespace: InboxNamespace;
+  className?: string;
+};
+
+export function InboxDemo({ namespace, className }: InboxDemoProps) {
+  return (
+    <InboxSectionBody
+      namespace={namespace}
+      mode="demo"
+      className={className}
+    />
+  );
+}
+
+export function InboxSection({ namespace, showDemo = true }: InboxSectionProps) {
+  return (
+    <InboxSectionBody
+      namespace={namespace}
+      mode="section"
+      showDemo={showDemo}
+    />
+  );
+}
+
+function InboxSectionBody({
+  namespace,
+  mode,
+  showDemo = true,
+  className,
+}: {
+  namespace: InboxNamespace;
+  mode: "section" | "demo";
+  showDemo?: boolean;
+  className?: string;
+}) {
   const config = CONFIG[namespace];
   const tInbox = useTranslations(`${namespace}.inbox`);
   const tChat = useTranslations(
@@ -443,7 +481,7 @@ export function InboxSection({ namespace }: InboxSectionProps) {
   const reduced = usePrefersReducedMotion();
   const [entered, setEntered] = useState(false);
   const [armed, setArmed] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
+  const [onScreen, setOnScreen] = useState(mode === "demo");
   const [tabOn, setTabOn] = useState(true);
 
   const transferLabel = config.chatFromHero ? tChat("transfer") : tChat("transferLabel");
@@ -539,6 +577,75 @@ export function InboxSection({ namespace }: InboxSectionProps) {
     channel: config.channel,
   };
 
+  const frame = (
+    <div
+      className={cn(
+        "inbox-section__shell",
+        mode === "section" && "inbox-enter",
+      )}
+      style={mode === "section" ? enterStyle(frameDelay, "12px", "440ms") : undefined}
+    >
+      <InboxFrame
+        browserUrl={tChat("browserUrl")}
+        inboxTitle={tChat("inboxTitle")}
+        aiLabel={tChat("aiLabel")}
+        agentLabel={tChat("agentLabel")}
+        typingLabel={typingLabel}
+        composerHint={tDemo("composerHint")}
+        deptName={deptName}
+        active={active}
+        rows={rows}
+        visible={playback.visible}
+        replyOn={playback.replyOn}
+        reduced={reduced}
+        onGlowEnd={playback.clearReply}
+        controls={
+          reduced ? null : (
+            <div className="inbox-transport" role="group" aria-label={tDemo("controls")}>
+              <button
+                type="button"
+                className="inbox-transport__btn"
+                aria-pressed={playback.userPaused}
+                aria-label={playback.userPaused ? tDemo("resume") : tDemo("pause")}
+                onClick={playback.toggle}
+              >
+                {playback.userPaused ? (
+                  <Play className="size-3" aria-hidden />
+                ) : (
+                  <Pause className="size-3" aria-hidden />
+                )}
+              </button>
+              <button
+                type="button"
+                className="inbox-transport__btn"
+                aria-label={tDemo("replay")}
+                onClick={playback.replay}
+              >
+                <RotateCcw className="size-3" aria-hidden />
+              </button>
+            </div>
+          )
+        }
+      />
+    </div>
+  );
+
+  if (mode === "demo") {
+    return (
+      <div
+        ref={sectionRef as RefObject<HTMLDivElement | null>}
+        className={cn(
+          "inbox-demo inbox-section",
+          config.legacyClass,
+          className,
+        )}
+      >
+        {frame}
+        <p className="sr-only">{tDemo("summary", { script: scriptOf(steps) })}</p>
+      </div>
+    );
+  }
+
   return (
     <section
       ref={sectionRef}
@@ -546,6 +653,7 @@ export function InboxSection({ namespace }: InboxSectionProps) {
       className={cn(
         "inbox-section",
         config.legacyClass,
+        !showDemo && "inbox-section--copy",
         !reduced && armed && "is-armed",
         (reduced || entered) && "is-in",
       )}
@@ -582,53 +690,7 @@ export function InboxSection({ namespace }: InboxSectionProps) {
           <p className="sr-only">{tDemo("summary", { script: scriptOf(steps) })}</p>
         </div>
 
-        <div
-          className="inbox-section__shell inbox-enter"
-          style={enterStyle(frameDelay, "12px", "440ms")}
-        >
-          <InboxFrame
-            browserUrl={tChat("browserUrl")}
-            inboxTitle={tChat("inboxTitle")}
-            aiLabel={tChat("aiLabel")}
-            agentLabel={tChat("agentLabel")}
-            typingLabel={typingLabel}
-            composerHint={tDemo("composerHint")}
-            deptName={deptName}
-            active={active}
-            rows={rows}
-            visible={playback.visible}
-            replyOn={playback.replyOn}
-            reduced={reduced}
-            onGlowEnd={playback.clearReply}
-            controls={
-              reduced ? null : (
-                <div className="inbox-transport" role="group" aria-label={tDemo("controls")}>
-                  <button
-                    type="button"
-                    className="inbox-transport__btn"
-                    aria-pressed={playback.userPaused}
-                    aria-label={playback.userPaused ? tDemo("resume") : tDemo("pause")}
-                    onClick={playback.toggle}
-                  >
-                    {playback.userPaused ? (
-                      <Play className="size-4" aria-hidden />
-                    ) : (
-                      <Pause className="size-4" aria-hidden />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    className="inbox-transport__btn"
-                    aria-label={tDemo("replay")}
-                    onClick={playback.replay}
-                  >
-                    <RotateCcw className="size-4" aria-hidden />
-                  </button>
-                </div>
-              )
-            }
-          />
-        </div>
+        {showDemo ? frame : null}
       </div>
     </section>
   );

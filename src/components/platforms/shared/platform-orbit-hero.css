@@ -1,0 +1,78 @@
+.platform-orbit-hero {
+  background: var(--color-surface, #fff);
+}
+
+.platform-orbit-hero--with-demo {
+  padding-bottom: 0 !important;
+}
+
+.platform-orbit-hero--with-demo .platform-orbit-hero__copy {
+  padding-bottom: 0;
+}
+
+.platform-orbit-hero__demo {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.platform-orbit-hero__demo .inbox-demo,
+.platform-orbit-hero__demo .email-inbox-demo-embed,
+.platform-orbit-hero__demo .email-inbox-section {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.35rem 1.35rem 0 0;
+}
+
+.platform-orbit-hero__demo .inbox-section__shell,
+.platform-orbit-hero__demo .email-inbox-section__shell {
+  height: min(34rem, 66svh);
+  min-height: 28rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.35rem 1.35rem 0 0;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+@media (min-width: 64rem) {
+  .platform-orbit-hero__demo .inbox-section__shell,
+  .platform-orbit-hero__demo .email-inbox-section__shell {
+    height: min(40rem, 62svh);
+    min-height: 36rem;
+  }
+}
+
+/* No inset pad under the browser — hero floor = widget floor */
+.platform-orbit-hero__demo .inbox-stage {
+  padding: 0 !important;
+}
+
+.platform-orbit-hero__demo .inbox-frame,
+.platform-orbit-hero__demo .email-inbox-demo {
+  height: 100%;
+  min-height: 100%;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+  border-radius: 1.35rem 1.35rem 0 0 !important;
+}
+
+.platform-orbit-hero__demo .inbox-frame::after {
+  border-radius: 1.35rem 1.35rem 0 0 !important;
+}
+
+.platform-orbit-hero__demo .inbox-stage::before,
+.platform-orbit-hero__demo .inbox-stage::after {
+  content: none !important;
+  display: none !important;
+}
+
+@media (min-width: 64rem) {
+  .platform-orbit-hero__demo .inbox-transport {
+    top: 0;
+    right: 0.9rem;
+    height: 2.85rem;
+  }
+}

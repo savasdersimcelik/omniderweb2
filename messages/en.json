@@ -2579,8 +2579,8 @@
     "hero": {
       "badge": "WhatsApp Business",
       "titleLine1": "Official WhatsApp API,",
-      "titleLine2": "built to scale",
-      "description": "Run 24/7 AI support, template campaigns, and multi-agent routing from one verified line.",
+      "titleLine2": "AI Chatbot",
+      "description": "Chatbot replies 24/7; your team picks up in the same thread.",
       "chat": {
         "businessName": "Atelier",
         "online": "online",
@@ -5112,6 +5112,8 @@
     "hero": {
       "badge": "Facebook Messenger",
       "title": "<line>Ads, comments and messages</line><line>answered <accent>in one inbox</accent></line>",
+      "titleLine1": "Ads, comments and messages,",
+      "titleLine2": "answered in one inbox",
       "description": "Ad chats, comments, and DMs land in one inbox—AI sends the first reply, your team takes over.",
       "cta": "We'll call you",
       "ctaPrimary": "We'll call you",

@@ -62,6 +62,48 @@ type EmailInboxSectionProps = {
   namespace: EmailInboxNamespace;
 };
 
+type EmailInboxDemoEmbedProps = {
+  namespace: EmailInboxNamespace;
+  className?: string;
+};
+
+export function EmailInboxDemo({
+  namespace,
+  className,
+}: EmailInboxDemoEmbedProps) {
+  const config = CONFIG[namespace];
+  const t = useTranslations(`${namespace}.inbox`);
+  const messages = t.raw("demo.messages") as EmailMessage[];
+
+  return (
+    <div
+      className={cn(
+        "email-inbox-demo-embed email-inbox-section",
+        config.legacyClass,
+        className,
+      )}
+    >
+      <div className="email-inbox-section__shell">
+        <EmailInboxDemoFrame
+          platform={config.platform}
+          mailbox={config.mailbox}
+          browserUrl={t("demo.browserUrl")}
+          inboxTitle={t("demo.inboxTitle")}
+          searchPlaceholder={t("demo.searchPlaceholder")}
+          backLabel={t("demo.backLabel")}
+          aiLabel={t("demo.aiLabel")}
+          agentLabel={t("demo.agentLabel")}
+          toLabel={t("demo.toLabel")}
+          draftLabel={t("demo.draftLabel")}
+          replyCta={t("demo.replyCta")}
+          assignCta={t("demo.assignCta")}
+          messages={messages}
+        />
+      </div>
+    </div>
+  );
+}
+
 export function EmailInboxSection({ namespace }: EmailInboxSectionProps) {
   const config = CONFIG[namespace];
   const t = useTranslations(`${namespace}.inbox`);
@@ -91,7 +133,7 @@ export function EmailInboxSection({ namespace }: EmailInboxSectionProps) {
         </div>
 
         <div className="email-inbox-section__shell">
-          <EmailInboxDemo
+          <EmailInboxDemoFrame
             platform={config.platform}
             mailbox={config.mailbox}
             browserUrl={t("demo.browserUrl")}
@@ -112,7 +154,7 @@ export function EmailInboxSection({ namespace }: EmailInboxSectionProps) {
   );
 }
 
-function EmailInboxDemo({
+function EmailInboxDemoFrame({
   platform,
   mailbox,
   browserUrl,

@@ -2,7 +2,6 @@ import "./gmail-colors.css";
 
 import { AnalyticsSection } from "@/components/platforms/shared/analytics/AnalyticsSection";
 import { ChatflowSection } from "@/components/platforms/shared/chatflow/ChatflowSection";
-import { EmailInboxSection } from "@/components/platforms/shared/email-inbox/EmailInboxSection";
 import { EmailLifecycleSection } from "@/components/platforms/shared/email-lifecycle/EmailLifecycleSection";
 import { EmailTwoWaySyncSection } from "@/components/platforms/shared/email-sync/EmailTwoWaySyncSection";
 import { GmailConnectSection } from "./GmailConnectSection";
@@ -17,7 +16,6 @@ export async function GmailPage() {
   return (
     <div className="gm-page-atmosphere gm-page">
       <GmailHero />
-      <EmailInboxSection namespace="PlatformGmail" />
       <GmailConnectSection />
       <EmailTwoWaySyncSection namespace="PlatformGmail" />
       <ChatflowSection namespace="PlatformGmail" />

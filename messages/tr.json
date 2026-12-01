@@ -2579,8 +2579,8 @@
     "hero": {
       "badge": "WhatsApp Business",
       "titleLine1": "Resmi WhatsApp API,",
-      "titleLine2": "kesintisiz büyüme",
-      "description": "Onaylı hesabınızla 7/24 AI desteği, toplu kampanyalar ve ekip yönetimi tek panelde.",
+      "titleLine2": "Yapay Zeka Chatbot",
+      "description": "7/24 chatbot yanıtlasın, ekibiniz aynı sohbette devam etsin.",
       "chat": {
         "businessName": "Atölye",
         "online": "çevrimiçi",
@@ -5112,6 +5112,8 @@
     "hero": {
       "badge": "Facebook Messenger",
       "title": "<line>Reklam, yorum ve mesaj</line><line><accent>tek kutuda</accent> cevaplanır</line>",
+      "titleLine1": "Reklam, yorum ve mesaj,",
+      "titleLine2": "tek kutuda cevaplanır",
       "description": "Facebook reklam sohbeti, yorum ve DM’ler aynı kutuda; AI ilk yanıtı verir, ekibiniz devralır.",
       "cta": "Sizi arayalım",
       "ctaPrimary": "Sizi arayalım",
