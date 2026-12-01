@@ -2535,7 +2535,7 @@
     "inbox": {
       "titleLine1": "WhatsApp mesajı,",
       "titleLine2": "tek gelen kutu",
-      "description": "Gelen WhatsApp mesajları Omnider gelen kutusunda toplanır. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "description": "Gelen WhatsApp mesajları Omnider gelen kutusunda toplanır. Yapay zeka stok, sipariş ve sık sorulan soruları yanıtlar. Konuşma satışa veya desteğe döndüğünde ekibiniz aynı sohbetten devralır.",
       "cta": "Sizi arayalım"
     },
     "templates": {
@@ -3458,7 +3458,7 @@
     "inbox": {
       "titleLine1": "WhatsApp sohbeti,",
       "titleLine2": "tek gelen kutu",
-      "description": "Telefondaki WhatsApp sohbetleri Omnider gelen kutusunda toplanır. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "description": "Telefondaki WhatsApp sohbetleri, numarayı değiştirmeden Omnider gelen kutusuna düşer. Yapay zeka ilk yanıtı verir. Ekibiniz gerektiğinde aynı konuşmayı devralır; geçmiş mesajlar yerinde kalır.",
       "cta": "Sizi arayalım"
     },
     "connect": {
@@ -4220,7 +4220,7 @@
     "inbox": {
       "titleLine1": "Instagram DM,",
       "titleLine2": "tek gelen kutu",
-      "description": "Gelen DM’ler Omnider gelen kutusunda toplanır. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "description": "Gelen Instagram DM’leri Omnider gelen kutusunda toplanır. Yapay zeka ürün, beden ve kargo sorularına ilk yanıtı verir. Konuşma satışa döndüğünde ekibiniz aynı sohbetten devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -5039,7 +5039,7 @@
     "inbox": {
       "titleLine1": "Messenger sohbeti,",
       "titleLine2": "tek gelen kutu",
-      "description": "Sayfa mesajları Omnider gelen kutusunda toplanır. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "description": "Facebook sayfasından gelen mesajlar Omnider gelen kutusunda toplanır. Reklam sohbeti de aynı kutuya düşer. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde aynı konuşmadan devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -5822,7 +5822,7 @@
     "inbox": {
       "titleLine1": "Telegram mesajı,",
       "titleLine2": "tek gelen kutu",
-      "description": "Bot veya kişisel hesaptan gelen mesajlar Omnider gelen kutusunda toplanır. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "description": "Bot veya kişisel hesaptan gelen Telegram mesajları Omnider gelen kutusunda toplanır. Yapay zeka stok, sipariş ve sık sorulanları yanıtlar. Temsilci gerektiğinde ekibiniz aynı sohbetten devralır.",
       "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -6574,7 +6574,7 @@
     "inbox": {
       "titleLine1": "LINE sohbeti,",
       "titleLine2": "tek gelen kutu",
-      "description": "Official Account’tan gelen mesajlar Omnider gelen kutusunda toplanır. Yapay zeka ilk yanıtı verir; ekip gerektiğinde devralır.",
+      "description": "Official Account’tan gelen mesajlar Omnider gelen kutusunda toplanır. Yapay zeka ürün kartı ve hızlı yanıtlarla karşılık verir. Müşteri canlı destek istediğinde ekibiniz aynı sohbetten devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -7444,7 +7444,7 @@
     "inbox": {
       "titleLine1": "Site sohbeti,",
       "titleLine2": "tek gelen kutu",
-      "description": "Widget’tan gelen ziyaretçi mesajları Omnider gelen kutusunda toplanır. Her mesajda kaynak sayfa görünür; yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "description": "Sitedeki sohbet kutusundan gelen mesajlar Omnider gelen kutusunda toplanır. Her mesajda ziyaretçinin bulunduğu sayfa görünür. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde aynı konuşmadan devralır.",
       "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -11830,7 +11830,7 @@
     "inbox": {
       "titleLine1": "SMS mesajları,",
       "titleLine2": "tek gelen kutusu",
-      "description": "Gelen SMS’ler Omnider gelen kutusuna düşer. İlk yanıtı AI gönderir, kritik yerde ekibiniz devralır.",
+      "description": "Gelen SMS’ler Omnider gelen kutusuna düşer. Kısa kodunuza veya numaranıza yazılan her mesaj burada toplanır. Yapay zeka ilk yanıtı gönderir, kritik konuda ekibiniz aynı konuşmadan devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",

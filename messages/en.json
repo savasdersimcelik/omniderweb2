@@ -2535,7 +2535,7 @@
     "inbox": {
       "titleLine1": "WhatsApp messages,",
       "titleLine2": "one inbox",
-      "description": "Incoming WhatsApp messages land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "description": "Incoming WhatsApp messages land in the Omnider inbox. AI answers stock, order, and common questions. When a chat turns into a sale or a support case, your team takes over in the same thread.",
       "cta": "We'll call you"
     },
     "templates": {
@@ -3458,7 +3458,7 @@
     "inbox": {
       "titleLine1": "WhatsApp chats,",
       "titleLine2": "one inbox",
-      "description": "Chats from the WhatsApp on your phone land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "description": "Chats from the WhatsApp on your phone land in Omnider without changing the number. AI sends the first reply. Your team can take over the same conversation, and the history stays in place.",
       "cta": "We'll call you"
     },
     "connect": {
@@ -4220,7 +4220,7 @@
     "inbox": {
       "titleLine1": "Instagram DMs,",
       "titleLine2": "one inbox",
-      "description": "Incoming DMs land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "description": "Incoming Instagram DMs land in the Omnider inbox. AI answers product, size, and shipping questions first. When a chat turns into a sale, your team continues in the same thread.",
       "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -5039,7 +5039,7 @@
     "inbox": {
       "titleLine1": "Messenger chats,",
       "titleLine2": "one inbox",
-      "description": "Page messages land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "description": "Messages from your Facebook Page land in the Omnider inbox, including chats that start from an ad. AI sends the first reply, and your team continues the same conversation when it matters.",
       "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -5822,7 +5822,7 @@
     "inbox": {
       "titleLine1": "Telegram messages,",
       "titleLine2": "one inbox",
-      "description": "Messages from your bot or personal account land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "description": "Messages from your bot or personal Telegram account land in the Omnider inbox. AI answers stock, order, and common questions. Your team takes over the same chat when a person is needed.",
       "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -6574,7 +6574,7 @@
     "inbox": {
       "titleLine1": "LINE chats,",
       "titleLine2": "one inbox",
-      "description": "Messages from your Official Account land in Omnider. AI sends the first reply; your team takes over when it matters.",
+      "description": "Messages from your Official Account land in the Omnider inbox. AI replies with product cards and quick answers. When a customer asks for a person, your team continues in the same chat.",
       "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -7444,7 +7444,7 @@
     "inbox": {
       "titleLine1": "Site chat,",
       "titleLine2": "one inbox",
-      "description": "Visitor messages from the widget land in the Omnider inbox. Every message shows its source page; AI sends the first reply, and your team takes over when it matters.",
+      "description": "Visitor messages from the site widget land in the Omnider inbox. Every message shows the page the visitor was on. AI sends the first reply, and your team takes over the same conversation when it matters.",
       "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
@@ -11830,7 +11830,7 @@
     "inbox": {
       "titleLine1": "SMS messages,",
       "titleLine2": "one inbox",
-      "description": "Incoming SMS land in the Omnider inbox. AI sends the first reply, and your team takes over when it matters.",
+      "description": "Incoming texts land in the Omnider inbox. Every message sent to your number or short code is collected there. AI sends the first reply, and your team continues the same thread when it matters.",
       "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",

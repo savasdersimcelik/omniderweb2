@@ -36,65 +36,59 @@ section.inbox-section .inbox-section__inner {
 }
 
 .inbox-section__intro {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
-  align-items: end;
-  justify-items: start;
-  gap: 1.25rem 3.5rem;
-  text-align: start;
+  gap: 1.15rem;
+  text-align: center;
 }
 
 .inbox-section__intro > .sr-only {
   position: absolute;
-  grid-row: 1;
-  grid-column: 1;
   width: 1px;
   height: 1px;
   margin: 0;
 }
 
 .inbox-section__title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 20ch;
-  gap: 0.08em;
+  display: block;
+  max-width: 100%;
   margin: 0;
   font-size: clamp(1.7rem, 3vw, 2.55rem);
   font-weight: 650;
   letter-spacing: -0.034em;
-  line-height: 1.05;
-  text-wrap: balance;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
   color: var(--inbox-ink);
 }
 
 .inbox-section__title-line {
-  display: block;
-  max-width: 100%;
+  display: inline;
+}
+
+.inbox-section__title-line + .inbox-section__title-line::before {
+  content: " ";
 }
 
 .inbox-section__desc {
-  max-width: 47ch;
+  width: min(54rem, 100%);
   margin: 0;
   font-size: 1.0625rem;
   line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
   color: var(--inbox-muted);
 }
 
 .inbox-section__actions {
   display: flex;
   flex-wrap: wrap;
-  grid-column: 1 / -1;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0.65rem;
-  margin-top: 0;
-}
-
-@media (min-width: 900px) {
-  .inbox-section__intro {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
+  margin-top: 0.15rem;
 }
 
 .inbox-section__actions > * {
@@ -123,13 +117,13 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
 }
 
 @media (max-width: 40rem) {
-  .inbox-section__actions {
-    align-items: stretch;
-    flex-direction: column;
-    width: 100%;
+  section.inbox-section.inbox-section .inbox-section__title {
+    font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+    line-height: 1.15;
+    white-space: nowrap;
   }
 
-  .inbox-section__actions > * {
+  .inbox-section__desc {
     width: 100%;
   }
 }
