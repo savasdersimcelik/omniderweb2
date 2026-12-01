@@ -1,6 +1,5 @@
-/* Full-bleed under site header: no outer frame, sharp corners */
+/* Full-bleed under site header: no outer frame */
 .messaging-flux-hero.fxp {
-  --fxp-radius: 0;
   margin: 0;
   padding: 0;
 }
@@ -32,31 +31,6 @@
   margin-top: 0.12rem;
   font-size: clamp(0.62rem, 0.4rem + 0.35vw, 0.72rem);
   color: var(--color-muted-foreground);
-}
-
-.messaging-flux-hero.fxp .fxp-panel,
-.messaging-flux-hero.fxp .fxp-logo,
-.messaging-flux-hero.fxp .fxp-nav-link,
-.messaging-flux-hero.fxp .fxp-nav-pill,
-.messaging-flux-hero.fxp .fxp-menu-btn,
-.messaging-flux-hero.fxp .fxp-menu,
-.messaging-flux-hero.fxp .fxp-menu-link,
-.messaging-flux-hero.fxp .fxp-badge,
-.messaging-flux-hero.fxp .fxp-btn,
-.messaging-flux-hero.fxp .fxp-msg,
-.messaging-flux-hero.fxp .fxp-tx,
-.messaging-flux-hero.fxp .fxp-msg-icon,
-.messaging-flux-hero.fxp .fxp-tx-coin,
-.messaging-flux-hero.fxp .fxp-tx-rate,
-.messaging-flux-hero.fxp .fxp-tx-run,
-.messaging-flux-hero.fxp .fxp-tx-progress {
-  border-radius: 0;
-}
-
-@media (min-width: 640px) {
-  .messaging-flux-hero.fxp .fxp-badge {
-    border-radius: 0;
-  }
 }
 
 @media (min-width: 1024px) {

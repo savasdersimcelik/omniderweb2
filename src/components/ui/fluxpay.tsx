@@ -1709,7 +1709,7 @@ const BLOCK_CSS = `
 .fxp {
   --fxp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fxp-gutter: clamp(16px, 4.3vw, 72px);
-  --fxp-radius: clamp(8px, 0.97vw, 15px);
+  --fxp-radius: var(--radius-lg, var(--radius, 0.625rem));
   --fxp-tab-h: clamp(60px, 4.9vw, 80px);
   --fxp-shoulder: calc(var(--fxp-tab-h) * 0.5);
   --fxp-tab-w: clamp(520px, 39vw, 660px);
@@ -1831,7 +1831,7 @@ const BLOCK_CSS = `
   display: inline-flex;
   align-items: center;
   gap: clamp(8px, 0.9vw, 14px);
-  border-radius: 10px;
+  border-radius: var(--radius-md, var(--radius, 0.625rem));
   color: #fff;
   font-size: clamp(18px, 0.6rem + 0.7vw, 23px);
   font-weight: 600;
@@ -1932,7 +1932,7 @@ const BLOCK_CSS = `
   left: var(--fxp-gutter);
   right: var(--fxp-gutter);
   padding: 8px;
-  border-radius: 20px;
+  border-radius: var(--radius-2xl, calc(var(--radius, 0.625rem) * 1.8));
   background-color: var(--color-background);
   box-shadow: 0 0 0 1px var(--color-border), 0 28px 56px -24px rgb(0 0 0 / 0.7);
 }
@@ -1942,7 +1942,7 @@ const BLOCK_CSS = `
   align-items: center;
   min-height: 48px;
   padding-inline: 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
   color: var(--color-muted-foreground);
   font-family: var(--fxp-font-mono);
   font-size: 13.5px;
@@ -1981,7 +1981,7 @@ const BLOCK_CSS = `
   min-height: clamp(30px, 4dvh, 36px);
   max-width: 100%;
   padding: 6px 16px 6px 14px;
-  border-radius: 18px;
+  border-radius: var(--radius-2xl, calc(var(--radius, 0.625rem) * 1.8));
   background-color: rgb(14 32 64 / 0.7);
   box-shadow: inset 0 0 0 1px rgb(143 203 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.06);
   color: rgb(214 236 255 / 0.92);
@@ -2084,7 +2084,7 @@ const BLOCK_CSS = `
   height: clamp(42px, 5.6dvh, 48px);
   padding-inline: clamp(18px, 1.6vw, 24px);
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-md, var(--radius, 0.625rem));
   font-family: var(--fxp-font-mono);
   font-size: clamp(12px, 0.5rem + 0.3vw, 13.5px);
   font-weight: 500;
@@ -2166,7 +2166,7 @@ const BLOCK_CSS = `
   width: min(100%, var(--fxp-tab-w));
   margin-top: clamp(16px, 3.4dvh, 32px);
   padding: clamp(12px, 1.8dvh, 16px) 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
   background-image: linear-gradient(180deg, rgb(16 32 70 / 0.94), rgb(8 17 42 / 0.96));
   box-shadow:
     inset 0 0 0 1px rgb(143 203 255 / 0.16),
@@ -2375,7 +2375,7 @@ const BLOCK_CSS = `
   width: min(100%, var(--fxp-tab-w));
   margin-top: clamp(16px, 3.4dvh, 32px);
   padding: clamp(12px, 1.8dvh, 16px) 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
   background-image: linear-gradient(180deg, rgb(16 32 70 / 0.94), rgb(8 17 42 / 0.96));
   box-shadow:
     inset 0 0 0 1px rgb(143 203 255 / 0.16),
