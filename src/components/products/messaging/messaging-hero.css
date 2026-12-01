@@ -4,6 +4,120 @@
   padding: 0;
 }
 
+/* Light panel: soft edge against the page */
+.messaging-flux-hero .fxp-panel {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+/* Badge → light primary pill */
+.messaging-flux-hero .fxp-badge {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, transparent);
+  color: var(--color-accent-foreground);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.messaging-flux-hero .fxp-badge-dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 8px 1px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+/* Title → dark indigo gradient (readable on white) */
+.messaging-flux-hero .fxp-title {
+  filter: none;
+}
+
+.messaging-flux-hero .fxp-title-line {
+  background-image: linear-gradient(
+    180deg,
+    #0f172a 12%,
+    #1e1b4b 48%,
+    #4f46e5 100%
+  );
+}
+
+/* Primary CTA solid on light */
+.messaging-flux-hero .fxp-btn-primary {
+  background-color: var(--color-primary);
+  background-image: none;
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 10px 28px -12px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+.messaging-flux-hero .fxp-btn-primary:is(:hover, :focus-visible) {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent),
+    0 14px 34px -12px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+.messaging-flux-hero .fxp-btn-primary::before {
+  background-image: linear-gradient(
+    105deg,
+    color-mix(in oklab, white 0%, transparent) 22%,
+    color-mix(in oklab, white 28%, transparent) 44%,
+    color-mix(in oklab, white 38%, transparent) 50%,
+    color-mix(in oklab, white 28%, transparent) 56%,
+    color-mix(in oklab, white 0%, transparent) 78%
+  );
+}
+
+/* Secondary → outline on light */
+.messaging-flux-hero .fxp-btn-secondary {
+  background-color: var(--color-background);
+  background-image: none;
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.messaging-flux-hero .fxp-btn-secondary:is(:hover, :focus-visible) {
+  background-color: var(--color-muted);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, var(--color-border)),
+    0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
+}
+
+/* Live inbox card → light surface */
+.messaging-flux-hero .fxp-msg {
+  background-image: none;
+  background-color: var(--color-card);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border),
+    0 24px 48px -28px color-mix(in oklab, var(--color-primary) 28%, transparent);
+}
+
+.messaging-flux-hero .fxp-msg-live {
+  color: var(--color-foreground);
+}
+
+.messaging-flux-hero .fxp-msg-live-dot {
+  background-color: var(--color-primary);
+}
+
+.messaging-flux-hero .fxp-msg-live-dot::after {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+.messaging-flux-hero .fxp-msg-platform {
+  color: var(--color-muted-foreground);
+}
+
+.messaging-flux-hero .fxp-msg-icon {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, transparent);
+}
+
+.messaging-flux-hero .fxp-msg-text {
+  color: var(--color-muted-foreground);
+}
+
+.messaging-flux-hero .fxp-msg-time {
+  color: var(--color-muted-foreground);
+}
+
 /* Meta Tech Provider mark inside the stats shelf */
 .messaging-flux-hero .fxp-stat-custom {
   flex-direction: row;

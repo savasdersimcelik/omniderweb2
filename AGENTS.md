@@ -1,14 +1,44 @@
-<!-- BEGIN:reui-agent-rules -->
-## ReUI design rules (every UI edit, follow-ups included)
+# Agent notes — omniderweb2
 
-This project uses an existing design system: ReUI on shadcn/ui. Keep its look. Generic frontend advice (vary fonts or themes, gradients, page-load or staggered reveals, "2-3 intentional motions", Framer Motion) does not apply here, and other design skills lose where they disagree.
+## UI research before coding (mandatory)
 
-1. Use installed components first (`components/ui`, `components/reui`): tables `data-grid`, filtering `filters`, boards `kanban`, modals `Dialog` or `AlertDialog`, toasts `sonner`. Never set height, radius, padding, shadow or motion on them; use `size`, `variant`, `spacing`.
-2. Color: semantic tokens. State: `<Badge variant="success-light">` from `@/components/reui/badge` at default size, or Alert variants. Raw palette only for categorical identity, with its `dark:` pair.
-3. Spacing: `gap-*` on the parent: `gap-1` to `gap-2` in a row, `gap-3` to `gap-4` between groups, `gap-6` to `gap-8` between sections. Type: `text-sm` body, `text-xs` meta, nothing smaller; never resize FrameTitle or CardTitle.
-4. Motion: installed parts already animate; never retime them. Yours: hover `transition-colors`; reveal `duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]`; transform and opacity only; never `transition-all`, bounce, or a stagger on table rows or lists of 20+; at most 1 entrance per view; `MotionConfig reducedMotion="user"` plus `motion-reduce:`.
-5. Every data region: empty state with an action, `Skeleton` loading, inline error with Retry.
-6. Before UI code, write the plan from `.agents/skills/reui/SKILL.md` in your reply. Before you finish, run its self-check on the files you changed and fix every hit (2 rounds at most). Full rules: `.agents/skills/reui/SKILL.md`. If that folder is missing, call the `reui` MCP tool `get_agent_skill`.
+When building or redesigning **marketing / landing UI** (heroes, sections, feature grids, CTAs, testimonials, pricing, footers, etc.), do **not** invent from scratch first. Research and compare real registry options, then adapt the best fit into this project's design language.
 
-Managed by the ReUI installer. Edits between the markers are replaced on the next run.
-<!-- END:reui-agent-rules -->
+### Primary registries (use MCP + skills)
+
+| Source | When | How |
+| --- | --- | --- |
+| **21st.dev** | Heroes, sections, themes, component inspiration | MCP `plugin-21st-21st` / CLI `21st search` · skills `21st-cli-use`, `21st-ui-build`, `21st-ui-explore`, `21st-ui-review` |
+| **magicui.design** | Motion-rich UI (marquees, blur-fade, shiny buttons, animated heroes) | MCP `@magicuidesign/mcp` · skill `magic-ui` · `npx shadcn@latest add @magicui/...` |
+| **reui.io** | App/admin primitives, blocks, scored search, install APIs | MCP `user-reui` · skill `reui` |
+
+### Workflow by surface
+
+1. **Hero**
+   - Search all three for hero patterns that match product + brand.
+   - Prefer strong composition: brand-first, one headline, one support line, one CTA group, one dominant visual — not a dashboard of chips/stats.
+   - Pull previews / code when useful; adapt to existing tokens, copy, and layout — do not dump foreign design systems wholesale.
+
+2. **Section** (features, social proof, inbox demos, pricing, FAQ, …)
+   - Search by section intent (e.g. "feature grid", "logo cloud", "testimonials", "inbox", "CTA").
+   - Compose from the strongest matches; raise the bar to **premium** quality: hierarchy, density, empty/loading/error where interactive, responsive, intentional motion (not decoration spam).
+
+3. **App / product UI** (tables, filters, dialogs, boards)
+   - Prefer ReUI / existing `components/ui` first; still consult 21st / Magic UI when a pattern clearly improves UX.
+
+### Not limited to these three
+
+Also use other installed skills and MCPs whenever they improve the result, for example:
+
+- **Motion / craft:** `animate`, `choreograph`, `emil-design-eng`, `animation-performance`, `find-animation-opportunities`, `gestures`, `mobile-native`
+- **Taste / critique:** `impeccable`, `design-taste-frontend`, `web-design-guidelines`, `21st-ui-review`, `break-ui`
+- Any other project skill under `.agents/skills/` that fits the task
+
+Pick the best tool for the job. Registry research is the default for marketing UI; skills/MCPs are helpers, not a closed allowlist of three vendors.
+
+### Quality bar
+
+- Output should feel **premium** (production marketing / product grade), not generic AI layout.
+- Respect this repo's existing visual language, tokens, and components when adapting external code.
+- Prefer install-from-registry + adapt over hand-rolling duplicates of what already exists in a registry.
+- After UI work, spot-check a11y, responsive behavior, and motion performance when motion was added.

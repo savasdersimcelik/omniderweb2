@@ -2,6 +2,10 @@
   "mcpServers": {
     "reui": {
       "url": "https://mcp.reui.io/api/mcp"
+    },
+    "@magicuidesign/mcp": {
+      "command": "npx",
+      "args": ["-y", "@magicuidesign/mcp@latest"]
     }
   }
 }

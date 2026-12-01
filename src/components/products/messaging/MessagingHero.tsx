@@ -97,14 +97,23 @@ export function MessagingHero({ copy }: MessagingHeroProps) {
         mono: "var(--font-mono, ui-monospace, monospace)",
       }}
       palette={{
-        night: "#070f2e",
-        restColor: "#2a3f8f",
-        litColor: "#818cf8",
+        night: "#ffffff",
+        ink: "#0f172a",
+        restColor: "#c7d2fe",
+        litColor: "#6366f1",
         paleColor: "#e0e7ff",
-        rippleColor: "#6366f1",
+        rippleColor: "#4f46e5",
+        rippleWhite: "#eef2ff",
         glowCore: "#eef2ff",
-        glowMid: "#818cf8",
-        glowWash: "#4338ca",
+        glowMid: "#a5b4fc",
+        glowWash: "#818cf8",
+      }}
+      field={{
+        restOpacity: 0.75,
+        paleOpacity: 0.55,
+      }}
+      glow={{
+        strength: 0.55,
       }}
     />
   );
