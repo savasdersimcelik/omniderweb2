@@ -47,6 +47,21 @@ const iconIdBySlug: Record<PlatformPageSlug, string> = {
   sms: "sms",
 };
 
+const coverImageBySlug: Record<PlatformPageSlug, string> = {
+  "whatsapp-business": "/images/platforms/whatsapp/hero-woman.jpg",
+  "whatsapp-personal": "/images/platforms/whatsapp/hero-personal-v3.jpg",
+  instagram: "/images/platforms/instagram/hero-woman.png",
+  messenger: "/images/platforms/messenger/hero-woman.jpg",
+  telegram: "/images/platforms/telegram/hero-woman.jpg",
+  line: "/images/platforms/line/hero-woman.jpg",
+  webchat: "/images/platforms/webchat/hero-woman.jpg",
+  email: "/images/platforms/email/hero-desk.jpg",
+  gmail: "/images/platforms/gmail/hero-desk.jpg",
+  outlook: "/images/platforms/outlook/hero-desk.jpg",
+  "google-business": "/images/platforms/google-business/hero-desk.jpg",
+  sms: "/images/platforms/sms/hero-desk.jpg",
+};
+
 export async function PlatformsIndexPage() {
   const t = await getTranslations("PlatformsIndexPage");
   const tNav = await getTranslations("Nav");
@@ -60,6 +75,7 @@ export async function PlatformsIndexPage() {
       slug,
       name: tNav(`items.${navKey}`),
       iconSrc: getPlatformIconSrc(iconIdBySlug[slug]),
+      coverImageSrc: coverImageBySlug[slug],
       promise: t(`sections.${slug}.title`),
       desc: t(`sections.${slug}.desc`),
       cards: [1, 2, 3, 4].map((n) => ({

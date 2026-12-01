@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   BadgeCheckIcon,
   BotIcon,
   Building2Icon,
@@ -43,6 +44,7 @@ export type PlatformSectionItem = {
   slug: PlatformPageSlug;
   name: string;
   iconSrc: string | null;
+  coverImageSrc: string;
   promise: string;
   desc: string;
   cards: ReadonlyArray<{ title: string; body: string }>;
@@ -95,119 +97,122 @@ export function PlatformsDirectory({
   startFreeLabel,
 }: Props) {
   return (
-    <>
-      {items.map((item, idx) => {
-        const isAlt = idx % 2 === 1;
-        const num = String(idx + 1).padStart(2, "0");
-        const icons = cardIconsBySlug[item.slug];
+    <section className="platforms-directory" aria-label="Platforms directory">
+      <div className="platforms-directory__wash" aria-hidden />
 
-        return (
-          <section
-            key={item.slug}
-            id={`platform-${item.slug}`}
-            data-platform={item.slug}
-            className={`platform-section${isAlt ? " is-alt" : ""}`}
-            aria-labelledby={`platform-title-${item.slug}`}
+      <Container className="platforms-directory__inner">
+        <div className="platforms-grid">
+          {items.map((item, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            const icons = cardIconsBySlug[item.slug];
+
+            return (
+              <Link
+                key={item.slug}
+                id={`platform-${item.slug}`}
+                data-platform={item.slug}
+                href={`/platforms/${item.slug}`}
+                className="platform-card"
+              >
+                {/* Cover image + floating brand icon */}
+                <div className="platform-card__media">
+                  <Image
+                    src={item.coverImageSrc}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    className="platform-card__image"
+                  />
+                  <div className="platform-card__scrim" aria-hidden />
+
+                  <span className="platform-card__index" aria-hidden>
+                    {num}
+                  </span>
+
+                  <span className="platform-card__corner-arrow" aria-hidden>
+                    <ArrowUpRightIcon size={16} strokeWidth={2} />
+                  </span>
+
+                  {item.iconSrc ? (
+                    <span className="platform-card__brand-badge">
+                      <Image
+                        src={item.iconSrc}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="platform-card__brand-icon"
+                        unoptimized
+                      />
+                    </span>
+                  ) : null}
+                </div>
+
+                {/* Body */}
+                <div className="platform-card__body">
+                  <div className="platform-card__heading">
+                    <h2 className="platform-card__name">{item.name}</h2>
+                    <p className="platform-card__promise">{item.promise}</p>
+                  </div>
+
+                  <p className="platform-card__desc">{item.desc}</p>
+
+                  {/* 4 key capabilities */}
+                  <ul className="platform-card__features">
+                    {item.cards.map((card, cardIdx) => {
+                      const Icon = icons[cardIdx] ?? SparklesIcon;
+                      return (
+                        <li
+                          key={card.title}
+                          className="platform-card__feature"
+                          title={card.body}
+                        >
+                          <span
+                            className="platform-card__feature-icon"
+                            aria-hidden
+                          >
+                            <Icon size={13} strokeWidth={2.1} />
+                          </span>
+                          <span className="platform-card__feature-title">
+                            {card.title}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  {/* Card Footer */}
+                  <div className="platform-card__footer">
+                    <span className="platform-card__cta">
+                      <span>{learnMoreLabel}</span>
+                      <ArrowRightIcon
+                        size={15}
+                        strokeWidth={2.1}
+                        className="platform-card__cta-arrow"
+                        aria-hidden
+                      />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Bottom conversion bar */}
+        <div className="platforms-directory__closing">
+          <DemoRequestButton
+            source="platforms-directory-bottom"
+            className="platform-block__cta-secondary"
           >
-            <div className="platform-section__wash" aria-hidden />
-            {item.iconSrc ? (
-              <Image
-                src={item.iconSrc}
-                alt=""
-                width={280}
-                height={280}
-                className="platform-section__watermark"
-                aria-hidden
-                unoptimized
-              />
-            ) : null}
-
-            <Container className="platform-block">
-              {/* Top row: Left Icon + Title | Right Description */}
-              <div className="platform-block__head">
-                <div className="platform-block__brand">
-                  <span className="platform-block__num">{num}</span>
-                  <h2
-                    id={`platform-title-${item.slug}`}
-                    className="platform-block__title"
-                  >
-                    <Link
-                      href={`/platforms/${item.slug}`}
-                      className="platform-block__title-link"
-                    >
-                      {item.iconSrc ? (
-                        <span className="platform-block__mark-wrap">
-                          <Image
-                            src={item.iconSrc}
-                            alt=""
-                            width={26}
-                            height={26}
-                            className="platform-block__mark"
-                            unoptimized
-                          />
-                        </span>
-                      ) : null}
-                      <span>{item.name}</span>
-                    </Link>
-                  </h2>
-                </div>
-
-                <div className="platform-block__summary">
-                  <p className="platform-block__promise">{item.promise}</p>
-                  <p className="platform-block__desc">{item.desc}</p>
-                </div>
-              </div>
-
-              {/* Center: 3 CTAs */}
-              <div className="platform-block__ctas">
-                <DemoRequestButton
-                  source={`platforms-${item.slug}`}
-                  className="platform-block__cta-secondary"
-                >
-                  <PhoneCallIcon size={15} aria-hidden />
-                  {callYouLabel}
-                </DemoRequestButton>
-                <Link href="/register" className="platform-block__cta-primary">
-                  {startFreeLabel}
-                  <ArrowRightIcon size={15} aria-hidden />
-                </Link>
-                <Link
-                  href={`/platforms/${item.slug}`}
-                  className="platform-block__cta-outline"
-                >
-                  {learnMoreLabel}
-                  <ArrowRightIcon size={15} aria-hidden />
-                </Link>
-              </div>
-
-              {/* Bottom: 4 Premium Feature Cards */}
-              <ul className="platform-block__grid">
-                {item.cards.map((card, cardIdx) => {
-                  const Icon = icons[cardIdx] ?? SparklesIcon;
-                  const cardNum = String(cardIdx + 1).padStart(2, "0");
-                  return (
-                    <li key={card.title} className="platform-block__card">
-                      <div className="platform-block__card-top">
-                        <span className="platform-block__card-icon" aria-hidden>
-                          <Icon size={19} strokeWidth={1.9} />
-                        </span>
-                        <span className="platform-block__card-num" aria-hidden>
-                          {cardNum}
-                        </span>
-                      </div>
-                      <h3>{card.title}</h3>
-                      <p>{card.body}</p>
-                      <span className="platform-block__card-watermark" aria-hidden>
-                        <Icon size={68} strokeWidth={1.25} />
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Container>
-          </section>
-        );
-      })}
-    </>
+            <PhoneCallIcon size={15} aria-hidden />
+            {callYouLabel}
+          </DemoRequestButton>
+          <Link href="/register" className="platform-block__cta-primary">
+            {startFreeLabel}
+            <ArrowRightIcon size={15} aria-hidden />
+          </Link>
+        </div>
+      </Container>
+    </section>
   );
 }
