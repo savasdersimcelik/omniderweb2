@@ -7445,6 +7445,7 @@
       "titleLine1": "Site sohbeti,",
       "titleLine2": "tek gelen kutu",
       "description": "Widget’tan gelen ziyaretçi mesajları Omnider gelen kutusunda toplanır. Her mesajda kaynak sayfa görünür; yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "cta": "Sizi arayalım",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gelen kutusu",

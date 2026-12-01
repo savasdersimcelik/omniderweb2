@@ -7445,6 +7445,7 @@
       "titleLine1": "Site chat,",
       "titleLine2": "one inbox",
       "description": "Visitor messages from the widget land in the Omnider inbox. Every message shows its source page; AI sends the first reply, and your team takes over when it matters.",
+      "cta": "We'll call you",
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Inbox",

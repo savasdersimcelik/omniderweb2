@@ -8,6 +8,7 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { ArrowUpRight, Bot, Pause, Play, RotateCcw, Sparkles, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -333,7 +334,7 @@ function useInboxPlayback(steps: Step[], active: boolean, reduced: boolean) {
   const preview = reduced ? previewOf(full, "") : shotMatches ? shot.preview : previewOf(open, "");
 
   useEffect(() => {
-    if (reduced || !active || steps.length === 0) return;
+    if (reduced || !active || userPaused || steps.length === 0) return;
     const scriptChanged =
       !generation.current.ready ||
       generation.current.steps !== steps ||
@@ -405,7 +406,7 @@ function useInboxPlayback(steps: Step[], active: boolean, reduced: boolean) {
       alive = false;
       window.clearTimeout(timer);
     };
-  }, [active, reduced, steps, runId]);
+  }, [active, reduced, steps, runId, userPaused]);
 
   return {
     visible,
@@ -486,7 +487,7 @@ export function InboxSection({ namespace }: InboxSectionProps) {
   );
 
   const playback = useInboxPlayback(steps, !reduced && onScreen && tabOn, reduced);
-  const frameDelay = config.showCta ? "310ms" : "230ms";
+  const frameDelay = "310ms";
 
   useLayoutEffect(() => {
     const node = sectionRef.current;
@@ -569,44 +570,16 @@ export function InboxSection({ namespace }: InboxSectionProps) {
           <p className="inbox-section__desc inbox-enter" style={enterStyle("155ms", "8px", "380ms")}>
             {tInbox("description")}
           </p>
-          {config.showCta ? (
-            <div className="inbox-section__actions inbox-enter" style={enterStyle("230ms", "8px", "360ms")}>
-              <DemoRequestButton source={config.ctaSource!} className="btn-primary">
-                {tInbox("cta")}
-                <ArrowUpRight className="size-4" aria-hidden />
-              </DemoRequestButton>
-              <Link href="/register" className="btn-secondary">
-                {nav("startFree")}
-              </Link>
-            </div>
-          ) : null}
+          <div className="inbox-section__actions inbox-enter" style={enterStyle("230ms", "8px", "360ms")}>
+            <DemoRequestButton source={config.ctaSource ?? `${config.platform}-inbox`} className="btn-primary">
+              {tInbox("cta")}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </DemoRequestButton>
+            <Link href="/register" className="btn-secondary">
+              {nav("startFree")}
+            </Link>
+          </div>
           <p className="sr-only">{tDemo("summary", { script: scriptOf(steps) })}</p>
-          {reduced ? null : (
-            <div
-              className="inbox-transport inbox-enter"
-              style={enterStyle(frameDelay, "12px", "440ms")}
-              role="group"
-              aria-label={tDemo("controls")}
-            >
-              <button
-                type="button"
-                className="inbox-transport__btn"
-                aria-pressed={playback.userPaused}
-                onClick={playback.toggle}
-              >
-                {playback.userPaused ? (
-                  <Play className="size-4" aria-hidden />
-                ) : (
-                  <Pause className="size-4" aria-hidden />
-                )}
-                {playback.userPaused ? tDemo("resume") : tDemo("pause")}
-              </button>
-              <button type="button" className="inbox-transport__btn" onClick={playback.replay}>
-                <RotateCcw className="size-4" aria-hidden />
-                {tDemo("replay")}
-              </button>
-            </div>
-          )}
         </div>
 
         <div
@@ -627,6 +600,33 @@ export function InboxSection({ namespace }: InboxSectionProps) {
             replyOn={playback.replyOn}
             reduced={reduced}
             onGlowEnd={playback.clearReply}
+            controls={
+              reduced ? null : (
+                <div className="inbox-transport" role="group" aria-label={tDemo("controls")}>
+                  <button
+                    type="button"
+                    className="inbox-transport__btn"
+                    aria-pressed={playback.userPaused}
+                    aria-label={playback.userPaused ? tDemo("resume") : tDemo("pause")}
+                    onClick={playback.toggle}
+                  >
+                    {playback.userPaused ? (
+                      <Play className="size-4" aria-hidden />
+                    ) : (
+                      <Pause className="size-4" aria-hidden />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    className="inbox-transport__btn"
+                    aria-label={tDemo("replay")}
+                    onClick={playback.replay}
+                  >
+                    <RotateCcw className="size-4" aria-hidden />
+                  </button>
+                </div>
+              )
+            }
           />
         </div>
       </div>
@@ -648,6 +648,7 @@ function InboxFrame({
   replyOn,
   reduced,
   onGlowEnd,
+  controls,
 }: {
   browserUrl: string;
   inboxTitle: string;
@@ -662,6 +663,7 @@ function InboxFrame({
   replyOn: boolean;
   reduced: boolean;
   onGlowEnd: () => void;
+  controls: ReactNode;
 }) {
   const threadRef = useRef<HTMLDivElement>(null);
   const speaker = speakerOf(visible);
@@ -747,6 +749,7 @@ function InboxFrame({
           </div>
         </div>
       </div>
+      {controls}
     </div>
   );
 }
