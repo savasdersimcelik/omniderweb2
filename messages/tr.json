@@ -102,6 +102,17 @@
     "privacyNote": "Bilgileriniz demo ve iletişim amaçlı kullanılır. Telefon ve WhatsApp üzerinden, e-posta adresiniz varsa e-posta ile de sizinle iletişime geçebiliriz.",
     "recaptchaNotice": "Bu site reCAPTCHA ile korunmaktadır."
   },
+  "PlatformInbox": {
+    "fallbackCustomer": "Merhaba!",
+    "fallbackAi": "Tabii, nasıl devam edelim?",
+    "fallbackAgent": "Memnuniyetle yardımcı olurum. Nasıl destek olayım?",
+    "controls": "Demo kontrolleri",
+    "pause": "Demoyu duraklat",
+    "resume": "Demoyu sürdür",
+    "replay": "Demoyu baştan oynat",
+    "summary": "Ürün demosu. {script}",
+    "composerHint": "Mesaj"
+  },
   "Nav": {
     "main": "Ana menü",
     "menu": "Menü",

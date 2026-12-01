@@ -102,6 +102,17 @@
     "privacyNote": "Your details are used for demo and contact purposes. We may reach you by phone, WhatsApp, and email if provided.",
     "recaptchaNotice": "This site is protected by reCAPTCHA."
   },
+  "PlatformInbox": {
+    "fallbackCustomer": "Hi!",
+    "fallbackAi": "Sure — how would you like to continue?",
+    "fallbackAgent": "Happy to help — what do you need?",
+    "controls": "Demo controls",
+    "pause": "Pause the demo",
+    "resume": "Resume the demo",
+    "replay": "Replay the demo",
+    "summary": "Product demo. {script}",
+    "composerHint": "Message"
+  },
   "Nav": {
     "main": "Main navigation",
     "menu": "Menu",
