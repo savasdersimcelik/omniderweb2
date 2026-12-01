@@ -1,0 +1,66 @@
+/* Full-bleed under site header: no outer frame, sharp corners */
+.messaging-flux-hero.fxp {
+  --fxp-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Meta Tech Provider mark inside the stats shelf */
+.messaging-flux-hero .fxp-stat-custom {
+  flex-direction: row;
+  justify-content: center;
+  padding-inline: clamp(6px, 0.9vw, 14px);
+}
+
+.messaging-flux-hero .messaging-flux-meta {
+  gap: 0.45rem;
+  color: var(--color-foreground);
+}
+
+.messaging-flux-hero .messaging-flux-meta .meta-tech-provider__mark {
+  width: clamp(1.35rem, 2.2vw, 1.75rem);
+  height: clamp(1.35rem, 2.2vw, 1.75rem);
+  color: #0081fb;
+}
+
+.messaging-flux-hero .messaging-flux-meta strong {
+  font-size: clamp(0.95rem, 0.5rem + 0.7vw, 1.15rem);
+  color: var(--color-foreground);
+}
+
+.messaging-flux-hero .messaging-flux-meta strong + span {
+  margin-top: 0.12rem;
+  font-size: clamp(0.62rem, 0.4rem + 0.35vw, 0.72rem);
+  color: var(--color-muted-foreground);
+}
+
+.messaging-flux-hero.fxp .fxp-panel,
+.messaging-flux-hero.fxp .fxp-logo,
+.messaging-flux-hero.fxp .fxp-nav-link,
+.messaging-flux-hero.fxp .fxp-nav-pill,
+.messaging-flux-hero.fxp .fxp-menu-btn,
+.messaging-flux-hero.fxp .fxp-menu,
+.messaging-flux-hero.fxp .fxp-menu-link,
+.messaging-flux-hero.fxp .fxp-badge,
+.messaging-flux-hero.fxp .fxp-btn,
+.messaging-flux-hero.fxp .fxp-msg,
+.messaging-flux-hero.fxp .fxp-tx,
+.messaging-flux-hero.fxp .fxp-msg-icon,
+.messaging-flux-hero.fxp .fxp-tx-coin,
+.messaging-flux-hero.fxp .fxp-tx-rate,
+.messaging-flux-hero.fxp .fxp-tx-run,
+.messaging-flux-hero.fxp .fxp-tx-progress {
+  border-radius: 0;
+}
+
+@media (min-width: 640px) {
+  .messaging-flux-hero.fxp .fxp-badge {
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .messaging-flux-hero.fxp {
+    padding: 0;
+  }
+}

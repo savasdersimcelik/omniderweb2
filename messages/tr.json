@@ -1896,9 +1896,75 @@
     "eyebrow": "Ürünler",
     "title": "Mesajlaşma",
     "subtitle": "Tüm mesajlaşma kanallarını tek gelen kutusunda birleştirin. Ortak inbox, atama ve yanıtlar tek yerde.",
-    "ctaPrimary": "14 gün ücretsiz dene",
-    "ctaSecondary": "Platformlara göz at",
-    "comingSoon": "Ürün sayfası içeriği yakında."
+    "ctaPrimary": "Sizi Arayalım",
+    "ctaSecondary": "Ücretsiz Başla",
+    "comingSoon": "Ürün sayfası içeriği yakında.",
+    "hero": {
+      "badge": "Tüm kanallar, tek gelen kutusu",
+      "titleLine1": "Tüm mesajlar için,",
+      "titleLine2": "*tek gelen kutusu*",
+      "titleLinePhone1": "Tüm mesajlar için,",
+      "titleLinePhone2": "*tek gelen*",
+      "titleLinePhone3": "*kutusu*",
+      "liveInbox": "Canlı gelen kutusu",
+      "liveInboxLabel": "WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat ve SMS üzerinden gelen örnek müşteri mesajları",
+      "stats": {
+        "channelsValue": "12",
+        "channelsLabel": "mesajlaşma kanalı",
+        "replyValue": "12 sn",
+        "replyLabel": "ortalama cevap süresi"
+      },
+      "messages": {
+        "whatsapp-business": {
+          "platform": "WhatsApp Business",
+          "sender": "Elif Kaya",
+          "text": "Merhaba — #4821 siparişimin kargo linkini alabilir miyim?",
+          "time": "az önce"
+        },
+        "whatsapp-personal": {
+          "platform": "WhatsApp",
+          "sender": "Murat Yılmaz",
+          "text": "Kapıdayız. Kısa bir görüşme için müsait misiniz?",
+          "time": "12 sn önce"
+        },
+        "instagram": {
+          "platform": "Instagram",
+          "sender": "@denizstudio",
+          "text": "Reels çok iyiydi — lacivert set İzmir’e gidiyor mu?",
+          "time": "28 sn önce"
+        },
+        "messenger": {
+          "platform": "Messenger",
+          "sender": "Ayşe Demir",
+          "text": "Perşembe için aldım. 16:00’a alabilir miyiz?",
+          "time": "41 sn önce"
+        },
+        "telegram": {
+          "platform": "Telegram",
+          "sender": "Destek Bot → Temsilci",
+          "text": "VIP müşteri bekliyor — faturalandırmaya yükseltelim mi?",
+          "time": "1 dk önce"
+        },
+        "line": {
+          "platform": "LINE",
+          "sender": "Kenji Sato",
+          "text": "Teşekkürler! Yarınki mağaza teslimini onaylar mısınız?",
+          "time": "1 dk önce"
+        },
+        "webchat": {
+          "platform": "Webchat",
+          "sender": "Ziyaretçi · site",
+          "text": "Hafta sonları aynı gün yanıt veriyor musunuz?",
+          "time": "2 dk önce"
+        },
+        "sms": {
+          "platform": "SMS",
+          "sender": "+90 532 ··· 4412",
+          "text": "Kod 849201 — randevu doğrulaması.",
+          "time": "2 dk önce"
+        }
+      }
+    }
   },
   "EmailProductPage": {
     "eyebrow": "Ürünler",

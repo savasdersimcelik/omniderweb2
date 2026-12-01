@@ -1896,9 +1896,75 @@
     "eyebrow": "Products",
     "title": "Messaging",
     "subtitle": "Unify every messaging channel in one inbox. Shared inbox, assignment, and replies in one place.",
-    "ctaPrimary": "Start free for 14 days",
-    "ctaSecondary": "Browse platforms",
-    "comingSoon": "Product page content coming soon."
+    "ctaPrimary": "We'll call you",
+    "ctaSecondary": "Start for free",
+    "comingSoon": "Product page content coming soon.",
+    "hero": {
+      "badge": "Unified inbox across every channel",
+      "titleLine1": "For every message,",
+      "titleLine2": "*one shared inbox*",
+      "titleLinePhone1": "For every message,",
+      "titleLinePhone2": "*one shared*",
+      "titleLinePhone3": "*inbox*",
+      "liveInbox": "Live inbox",
+      "liveInboxLabel": "Sample customer messages arriving from WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat and SMS",
+      "stats": {
+        "channelsValue": "12",
+        "channelsLabel": "messaging channels",
+        "replyValue": "12s",
+        "replyLabel": "avg. reply time"
+      },
+      "messages": {
+        "whatsapp-business": {
+          "platform": "WhatsApp Business",
+          "sender": "Emma Collins",
+          "text": "Hi — can I get the tracking link for order #4821?",
+          "time": "just now"
+        },
+        "whatsapp-personal": {
+          "platform": "WhatsApp",
+          "sender": "James Walker",
+          "text": "We're outside. Is someone free for a quick call?",
+          "time": "12s ago"
+        },
+        "instagram": {
+          "platform": "Instagram",
+          "sender": "@studiojade",
+          "text": "Loved the reel — do you ship the navy set to Austin?",
+          "time": "28s ago"
+        },
+        "messenger": {
+          "platform": "Messenger",
+          "sender": "Sophie Martin",
+          "text": "Booked for Thursday. Can we move it to 4:00 PM?",
+          "time": "41s ago"
+        },
+        "telegram": {
+          "platform": "Telegram",
+          "sender": "Support Bot → Agent",
+          "text": "VIP customer waiting — escalate to billing?",
+          "time": "1m ago"
+        },
+        "line": {
+          "platform": "LINE",
+          "sender": "Kenji Sato",
+          "text": "Thanks! Please confirm the store pickup for tomorrow.",
+          "time": "1m ago"
+        },
+        "webchat": {
+          "platform": "Webchat",
+          "sender": "Guest · site",
+          "text": "Do you offer same-day replies on weekends?",
+          "time": "2m ago"
+        },
+        "sms": {
+          "platform": "SMS",
+          "sender": "+1 415 ··· 8821",
+          "text": "Code 849201 — verification for my appointment.",
+          "time": "2m ago"
+        }
+      }
+    }
   },
   "EmailProductPage": {
     "eyebrow": "Products",
