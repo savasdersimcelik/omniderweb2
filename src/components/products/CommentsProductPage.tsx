@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 
-export async function AiAssistantProductPage() {
-  const t = await getTranslations("AiAssistantProductPage");
+export async function CommentsProductPage() {
+  const t = await getTranslations("CommentsProductPage");
 
   return (
     <Container as="section" className="section">

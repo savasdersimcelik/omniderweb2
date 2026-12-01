@@ -53,7 +53,7 @@
       "description": "Gelen kutusu, şablonlar ve e-posta yanıtlarını Omnider’da yönetin."
     },
     "campaigns": {
-      "title": "Kampanya Yönetimi — Omnider",
+      "title": "Kampanyalar — Omnider",
       "description": "Çok kanallı kampanyaları planlayın, gönderin ve Omnider’da ölçün."
     },
     "appointments": {
@@ -64,9 +64,9 @@
       "title": "AI Aramalar — Omnider",
       "description": "Yapay zekâ destekli aramalarla müşteri iletişiminizi otomatikleştirin."
     },
-    "aiAssistant": {
-      "title": "AI Asistan — Omnider",
-      "description": "Yapay zekâ asistanıyla müşteri sorularını otomatik yanıtlayın."
+    "comments": {
+      "title": "Yorumlar — Omnider",
+      "description": "Sosyal medya yorumlarını ve Google değerlendirmelerini Omnider’da yanıtlayın."
     },
     "linkShortener": {
       "title": "Link Kısaltma — Omnider",
@@ -176,14 +176,14 @@
       "messagingFeaturedDesc": "Tüm kanalları tek yerden yönetin.",
       "email": "E-posta",
       "emailDesc": "Güçlü e-posta altyapısı ve şablonlar.",
-      "campaigns": "Kampanya yönetimi",
+      "campaigns": "Kampanyalar",
       "campaignsDesc": "E-posta, SMS ve otomasyon kampanyaları.",
       "appointments": "Randevu",
       "appointmentsDesc": "Zamanlama, rezervasyon ve hatırlatmalar.",
       "aiCalls": "AI aramalar",
       "aiCallsDesc": "Gelen ve giden telefon aramalarını yapay zeka ile yönetin.",
-      "aiAssistant": "AI asistan",
-      "aiAssistantDesc": "Yapay zeka yanıtları ve chatbot akışları.",
+      "comments": "Yorumlar",
+      "commentsDesc": "Sosyal medya yorumları ve Google değerlendirmeleri.",
       "linkShortener": "Link kısaltma",
       "linkShortenerDesc": "Kısa linkler oluşturun ve takip edin.",
       "analytics": "Analitik",
@@ -1907,7 +1907,7 @@
   },
   "CampaignsProductPage": {
     "eyebrow": "Ürünler",
-    "title": "Kampanya Yönetimi",
+    "title": "Kampanyalar",
     "comingSoon": "İçerik yakında."
   },
   "AppointmentsProductPage": {
@@ -1920,9 +1920,9 @@
     "title": "AI Aramalar",
     "comingSoon": "İçerik yakında."
   },
-  "AiAssistantProductPage": {
+  "CommentsProductPage": {
     "eyebrow": "Ürünler",
-    "title": "AI Asistan",
+    "title": "Yorumlar",
     "comingSoon": "İçerik yakında."
   },
   "LinkShortenerProductPage": {

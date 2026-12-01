@@ -27,7 +27,7 @@ export const sitemapRoutes: SitemapRoute[] = [
   { href: "/campaigns", changeFrequency: "weekly", priority: 0.8 },
   { href: "/appointments", changeFrequency: "weekly", priority: 0.8 },
   { href: "/ai-calls", changeFrequency: "weekly", priority: 0.8 },
-  { href: "/ai-assistant", changeFrequency: "weekly", priority: 0.8 },
+  { href: "/comments", changeFrequency: "weekly", priority: 0.8 },
   { href: "/link-shortener", changeFrequency: "weekly", priority: 0.8 },
   { href: "/analytics", changeFrequency: "weekly", priority: 0.8 },
   { href: "/marketplace", changeFrequency: "weekly", priority: 0.8 },

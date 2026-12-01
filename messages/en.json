@@ -53,7 +53,7 @@
       "description": "Manage inbox, templates, and email replies with Omnider."
     },
     "campaigns": {
-      "title": "Campaign Management — Omnider",
+      "title": "Campaigns — Omnider",
       "description": "Plan, send, and measure multi-channel campaigns with Omnider."
     },
     "appointments": {
@@ -64,9 +64,9 @@
       "title": "AI Calls — Omnider",
       "description": "Automate customer outreach with AI-powered calls."
     },
-    "aiAssistant": {
-      "title": "AI Assistant — Omnider",
-      "description": "Answer customer questions automatically with an AI assistant."
+    "comments": {
+      "title": "Comments — Omnider",
+      "description": "Reply to social comments and Google reviews in Omnider."
     },
     "linkShortener": {
       "title": "Link Shortener — Omnider",
@@ -176,14 +176,14 @@
       "messagingFeaturedDesc": "Manage every channel from one place.",
       "email": "Email",
       "emailDesc": "Strong email infrastructure and templates.",
-      "campaigns": "Campaign management",
+      "campaigns": "Campaigns",
       "campaignsDesc": "Email, SMS, and automation campaigns.",
       "appointments": "Appointments",
       "appointmentsDesc": "Scheduling, bookings, and reminders.",
       "aiCalls": "AI calls",
       "aiCallsDesc": "Handle inbound and outbound phone calls with AI.",
-      "aiAssistant": "AI assistant",
-      "aiAssistantDesc": "AI replies and chatbot flows.",
+      "comments": "Comments",
+      "commentsDesc": "Social comments and Google reviews.",
       "linkShortener": "Link shortener",
       "linkShortenerDesc": "Create short links and track clicks.",
       "analytics": "Analytics",
@@ -1907,7 +1907,7 @@
   },
   "CampaignsProductPage": {
     "eyebrow": "Products",
-    "title": "Campaign Management",
+    "title": "Campaigns",
     "comingSoon": "Content coming soon."
   },
   "AppointmentsProductPage": {
@@ -1920,9 +1920,9 @@
     "title": "AI Calls",
     "comingSoon": "Content coming soon."
   },
-  "AiAssistantProductPage": {
+  "CommentsProductPage": {
     "eyebrow": "Products",
-    "title": "AI Assistant",
+    "title": "Comments",
     "comingSoon": "Content coming soon."
   },
   "LinkShortenerProductPage": {
