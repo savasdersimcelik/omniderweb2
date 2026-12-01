@@ -994,8 +994,8 @@
         ]
       },
       "lead": "WhatsApp, Instagram, Messenger and the rest share one inbox. AI sends the first reply, and your team takes over when it matters.",
-      "ctaPrimary": "Start free — 14 days",
-      "ctaSecondary": "See messaging",
+      "ctaPrimary": "We'll call you",
+      "ctaSecondary": "Start free — 14 days",
       "reaches": [
         {
           "tag": "WhatsApp",
@@ -1957,7 +1957,7 @@
     "ctaSecondary": "Start for free",
     "comingSoon": "Product page content coming soon.",
     "hero": {
-      "badge": "Unified inbox across every channel",
+      "badge": "Omnider Multichannel Chatbot",
       "titleLine1": "For every message,",
       "titleLine2": "*one shared inbox*",
       "titleLinePhone1": "For every message,",

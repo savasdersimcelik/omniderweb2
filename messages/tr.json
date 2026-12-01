@@ -994,8 +994,8 @@
         ]
       },
       "lead": "WhatsApp, Instagram, Messenger ve diğer kanallar tek gelen kutusunda. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
-      "ctaPrimary": "14 gün ücretsiz başla",
-      "ctaSecondary": "Mesajlaşmayı gör",
+      "ctaPrimary": "Sizi arayalım",
+      "ctaSecondary": "14 gün ücretsiz başla",
       "reaches": [
         {
           "tag": "WhatsApp",
@@ -1957,7 +1957,7 @@
     "ctaSecondary": "Ücretsiz Başla",
     "comingSoon": "Ürün sayfası içeriği yakında.",
     "hero": {
-      "badge": "Tüm kanallar, tek gelen kutusu",
+      "badge": "Omnider Çok Kanallı Chatbot",
       "titleLine1": "Tüm mesajlar için,",
       "titleLine2": "*tek gelen kutusu*",
       "titleLinePhone1": "Tüm mesajlar için,",

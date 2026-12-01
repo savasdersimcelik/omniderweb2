@@ -44,10 +44,10 @@ export function HomeHero() {
       }}
       secondaryCta={{
         label: t("ctaSecondary"),
-        href: "/messaging",
+        href: "/register",
         onClick: (event) => {
           event.preventDefault();
-          router.push("/messaging");
+          router.push("/register");
         },
       }}
       data={data}
