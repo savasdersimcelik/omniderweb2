@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { HomeHero } from "@/components/home/HomeHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/routing";
 import {
@@ -22,16 +23,19 @@ export default async function HomePage() {
   const meta = await getTranslations("Meta");
 
   return (
-    <JsonLd
-      data={[
-        buildOrganizationJsonLd(),
-        buildWebSiteJsonLd({
-          locale,
-          title: meta("home.title"),
-          description: meta("home.description"),
-          pathname: "/",
-        }),
-      ]}
-    />
+    <>
+      <JsonLd
+        data={[
+          buildOrganizationJsonLd(),
+          buildWebSiteJsonLd({
+            locale,
+            title: meta("home.title"),
+            description: meta("home.description"),
+            pathname: "/",
+          }),
+        ]}
+      />
+      <HomeHero />
+    </>
   );
 }

@@ -981,6 +981,63 @@
           "state": "clicked"
         }
       ]
+    },
+    "crowdHero": {
+      "title": {
+        "phrase1": [
+          "Müşteri",
+          "yazsın,"
+        ],
+        "phrase2": [
+          "Omnider",
+          "yanıtlasın."
+        ]
+      },
+      "lead": "WhatsApp, Instagram, Messenger ve diğer kanallar tek gelen kutusunda. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde devralır.",
+      "ctaPrimary": "14 gün ücretsiz başla",
+      "ctaSecondary": "Mesajlaşmayı gör",
+      "reaches": [
+        {
+          "tag": "WhatsApp",
+          "tc": "route",
+          "signal": "WhatsApp Business’tan yeni lead",
+          "lab": "YZ · İlk yanıt",
+          "line": "Yazınız için teşekkürler — nasıl yardımcı olalım?",
+          "rtag": "İlgili",
+          "rc": "route",
+          "reply": "Yarın saat 14:00’te arayabilir miyiz?"
+        },
+        {
+          "tag": "Instagram",
+          "tc": "caution",
+          "signal": "Birisi fiyatı 3 kez DM ile sordu",
+          "lab": "YZ · İlk yanıt",
+          "line": "Planları karşılaştırdığınızı gördük — anlatmaya hazırız.",
+          "rtag": "Soru",
+          "rc": "plain",
+          "reply": "3 kişilik paket fiyatı nasıl?"
+        },
+        {
+          "tag": "Pazar yeri",
+          "tc": "caution",
+          "signal": "Trendyol sipariş #4821 yanıt bekliyor",
+          "lab": "YZ · Neden şimdi",
+          "line": "Sipariş güncellemeniz hazır —",
+          "rtag": "Çözüldü",
+          "rc": "route",
+          "reply": "Teşekkürler, bu yeterli oldu!"
+        },
+        {
+          "tag": "Web chat",
+          "tc": "plain",
+          "signal": "Ziyaretçi randevu saati sordu",
+          "lab": "YZ · İlk yanıt",
+          "line": "Bu hafta uygun saatlerimiz var —",
+          "rtag": "Alındı",
+          "rc": "route",
+          "reply": "Perşembe 14:00 bana uyar."
+        }
+      ]
     }
   },
   "PrivacyPolicyPage": {
