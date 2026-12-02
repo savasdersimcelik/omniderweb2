@@ -1,58 +1,133 @@
 "use client";
 
-import type { ComponentType } from "react";
+import { useEffect, useState, useSyncExternalStore, type ComponentType } from "react";
 import {
+  Building2Icon,
   GitBranchIcon,
-  GitForkIcon,
   HelpCircleIcon,
+  MessageSquareIcon,
   PackageIcon,
+  PlayIcon,
+  SparklesIcon,
   UserRoundIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import "./messaging-flow-system.css";
 
-const PIPELINE_NODES = [
-  { key: "start", type: "start" },
-  { key: "condition", type: "condition" },
-  { key: "ai", type: "aiResponse", hub: true },
-] as const;
+type NodeIcon = ComponentType<{
+  className?: string;
+  "aria-hidden"?: boolean | "true";
+}>;
 
-const OUTPUT_NODES = [
-  { key: "faq", type: "faq", Icon: HelpCircleIcon },
-  { key: "product", type: "productList", Icon: PackageIcon },
-  { key: "transfer", type: "transferAgent", Icon: UserRoundIcon },
-] as const;
+type StepId = "start" | "condition" | "a" | "b";
 
-const GROUPS = [
+const PATHS = [
   {
-    key: "decide",
-    chips: ["condition", "contains", "exact", "validation"],
+    key: "support",
+    a: {
+      id: "faq",
+      type: "faq",
+      Icon: HelpCircleIcon,
+      tone: "knowledge",
+    },
+    b: {
+      id: "ai",
+      type: "aiResponse",
+      Icon: SparklesIcon,
+      tone: "ai",
+    },
   },
   {
-    key: "ai",
-    chips: ["aiResponse", "aiMediaAnalysis", "faq"],
-  },
-  {
-    key: "message",
-    chips: ["customMessage", "buttonList", "templateMessage"],
-  },
-  {
-    key: "commerce",
-    chips: ["productList", "orderDetail", "appointmentCreate"],
+    key: "sales",
+    a: {
+      id: "product",
+      type: "productList",
+      Icon: PackageIcon,
+      tone: "commerce",
+    },
+    b: {
+      id: "message",
+      type: "templateMessage",
+      Icon: MessageSquareIcon,
+      tone: "message",
+    },
   },
   {
     key: "handoff",
-    chips: ["transferDepartment", "transferAgent"],
-  },
-  {
-    key: "connect",
-    chips: ["restApi", "webhook", "waitDelay", "setVariable"],
+    a: {
+      id: "dept",
+      type: "transferDepartment",
+      Icon: Building2Icon,
+      tone: "team",
+    },
+    b: {
+      id: "agent",
+      type: "transferAgent",
+      Icon: UserRoundIcon,
+      tone: "agent",
+    },
   },
 ] as const;
 
+const STEP_ORDER: readonly StepId[] = ["start", "condition", "a", "b"];
+
+const FAN_EDGES = [
+  {
+    key: "support",
+    d: "M 474 8 L 474 28 L 158 28 Q 142 28 142 44 L 142 72",
+  },
+  {
+    key: "sales",
+    d: "M 474 8 L 474 72",
+  },
+  {
+    key: "handoff",
+    d: "M 474 8 L 474 28 L 790 28 Q 806 28 806 44 L 806 72",
+  },
+] as const;
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+}
+
 export function MessagingFlowSystemSection() {
   const t = useTranslations("MessagingProductPage.flowSystem");
+  const reduced = usePrefersReducedMotion();
+
+  const [pathIndex, setPathIndex] = useState(0);
+  const [stepIndex, setStepIndex] = useState(0);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setStepIndex((current) => {
+        if (current + 1 < STEP_ORDER.length) return current + 1;
+        setPathIndex((p) => (p + 1) % PATHS.length);
+        return 0;
+      });
+    }, 1100);
+    return () => window.clearInterval(id);
+  }, [reduced]);
+
+  const activePath = reduced ? 0 : pathIndex;
+  const activeStep = reduced ? "start" : STEP_ORDER[stepIndex];
+  const livePath = PATHS[activePath];
+
+  const trunkHot =
+    activeStep === "condition" || activeStep === "a" || activeStep === "b";
+  const fanHot = activeStep === "a" || activeStep === "b";
+  const laneHot = activeStep === "b";
 
   return (
     <section
@@ -79,111 +154,217 @@ export function MessagingFlowSystemSection() {
           </div>
         </header>
 
-        <div className="messaging-flow-system__canvas" aria-label={t("canvasLabel")}>
+        <div
+          className="messaging-flow-system__canvas"
+          aria-label={t("canvasLabel")}
+        >
           <div className="messaging-flow-system__canvas-bar">
             <p className="messaging-flow-system__live">
-              <span className="messaging-flow-system__live-dot" aria-hidden="true" />
+              <span
+                className="messaging-flow-system__live-dot"
+                aria-hidden="true"
+              />
               {t("liveLabel")}
             </p>
-            <p className="messaging-flow-system__canvas-meta">{t("canvasMeta")}</p>
+            <p className="messaging-flow-system__canvas-meta">
+              {t("pipeline.start.title")}
+              {" → "}
+              {t("pipeline.condition.title")}
+              {" → "}
+              {t(`branches.${livePath.key}.label`)}
+              {" → "}
+              {t(`outputs.${livePath.a.id}.title`)}
+              {" → "}
+              {t(`outputs.${livePath.b.id}.title`)}
+            </p>
           </div>
 
-          <div className="messaging-flow-system__pipeline">
-            <div className="messaging-flow-system__chain">
-              {PIPELINE_NODES.map((node, index) => (
-                <div key={node.key} className="contents">
-                  {index > 0 ? (
-                    <span className="messaging-flow-system__arrow" aria-hidden="true" />
-                  ) : null}
+          <div className="messaging-flow-system__board">
+            <div className="messaging-flow-system__trunk-col">
+              <FlowNodeCard
+                Icon={PlayIcon}
+                kind={t("pipeline.start.kind")}
+                title={t("pipeline.start.title")}
+                type="start"
+                tone="trigger"
+                variant="start"
+                active={activeStep === "start"}
+                handle="bottom"
+              />
+
+              <Connector
+                hot={trunkHot}
+                pulse={!reduced && activeStep === "condition"}
+              />
+
+              <FlowNodeCard
+                Icon={GitBranchIcon}
+                kind={t("pipeline.condition.kind")}
+                title={t("pipeline.condition.title")}
+                type="condition"
+                tone="branch"
+                variant="condition"
+                active={activeStep === "condition"}
+                handle="both"
+              />
+            </div>
+
+            <div className="messaging-flow-system__fan-mobile">
+              <Connector hot={fanHot} pulse={!reduced && activeStep === "a"} />
+            </div>
+
+            <div className="messaging-flow-system__fan" aria-hidden="true">
+              <svg
+                className="messaging-flow-system__fan-svg"
+                viewBox="0 0 948 80"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                {FAN_EDGES.map((edge, index) => {
+                  const hot = fanHot && index === activePath;
+                  return (
+                    <path
+                      key={edge.key}
+                      d={edge.d}
+                      className={
+                        hot
+                          ? "messaging-flow-system__wire messaging-flow-system__wire--hot"
+                          : "messaging-flow-system__wire"
+                      }
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  );
+                })}
+                {!reduced && fanHot ? (
+                  <path
+                    d={FAN_EDGES[activePath].d}
+                    className="messaging-flow-system__wire-pulse"
+                    strokeLinecap="round"
+                    pathLength={1}
+                  />
+                ) : null}
+              </svg>
+            </div>
+
+            <div className="messaging-flow-system__paths">
+              {PATHS.map((path, index) => {
+                const live = index === activePath;
+                return (
                   <div
-                    className={
-                      node.hub
-                        ? "messaging-flow-system__node messaging-flow-system__node--hub"
-                        : "messaging-flow-system__node"
-                    }
+                    key={path.key}
+                    className="messaging-flow-system__lane"
+                    aria-label={t(`branches.${path.key}.label`)}
                   >
-                    <span className="messaging-flow-system__node-kind">
-                      {t(`pipeline.${node.key}.kind`)}
-                    </span>
-                    <p className="messaging-flow-system__node-title">
-                      {t(`pipeline.${node.key}.title`)}
-                    </p>
-                    <span className="messaging-flow-system__node-type">
-                      {node.type}
-                    </span>
+                    <FlowNodeCard
+                      Icon={path.a.Icon}
+                      kind={t(`outputs.${path.a.id}.kind`)}
+                      title={t(`outputs.${path.a.id}.title`)}
+                      type={path.a.type}
+                      tone={path.a.tone}
+                      active={live && activeStep === "a"}
+                      dimmed={!live}
+                      handle="both"
+                    />
+                    <Connector
+                      hot={live && laneHot}
+                      pulse={!reduced && live && activeStep === "b"}
+                    />
+                    <FlowNodeCard
+                      Icon={path.b.Icon}
+                      kind={t(`outputs.${path.b.id}.kind`)}
+                      title={t(`outputs.${path.b.id}.title`)}
+                      type={path.b.type}
+                      tone={path.b.tone}
+                      active={live && activeStep === "b"}
+                      dimmed={!live}
+                      handle="top"
+                    />
                   </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="messaging-flow-system__branch-col" aria-hidden="true">
-              <GitForkIcon className="size-5" />
-            </div>
-
-            <div className="messaging-flow-system__outputs">
-              {OUTPUT_NODES.map(({ key, type, Icon }) => (
-                <OutputRow
-                  key={key}
-                  Icon={Icon}
-                  title={t(`outputs.${key}.title`)}
-                  type={type}
-                />
-              ))}
+                );
+              })}
             </div>
           </div>
-
-          <div className="messaging-flow-system__log">
-            <p className="messaging-flow-system__log-label">{t("logLabel")}</p>
-            <p className="messaging-flow-system__log-text">{t("logText")}</p>
-          </div>
-        </div>
-
-        <div className="messaging-flow-system__toolkit">
-          {GROUPS.map((group) => (
-            <article
-              key={group.key}
-              className="messaging-flow-system__group"
-              aria-label={t(`groups.${group.key}.title`)}
-            >
-              <h3 className="messaging-flow-system__group-title">
-                {t(`groups.${group.key}.title`)}
-              </h3>
-              <p className="messaging-flow-system__group-desc">
-                {t(`groups.${group.key}.desc`)}
-              </p>
-              <div className="messaging-flow-system__chips">
-                {group.chips.map((chip) => (
-                  <span key={chip} className="messaging-flow-system__chip">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
         </div>
       </Container>
     </section>
   );
 }
 
-function OutputRow({
+function Connector({ hot, pulse }: { hot?: boolean; pulse?: boolean }) {
+  return (
+    <div
+      className={
+        hot
+          ? "messaging-flow-system__connector messaging-flow-system__connector--hot"
+          : "messaging-flow-system__connector"
+      }
+      aria-hidden="true"
+    >
+      <span className="messaging-flow-system__connector-line" />
+      {pulse ? (
+        <span className="messaging-flow-system__connector-pulse" />
+      ) : null}
+    </div>
+  );
+}
+
+function FlowNodeCard({
   Icon,
+  kind,
   title,
   type,
+  tone,
+  active,
+  dimmed,
+  variant = "default",
+  handle,
 }: {
-  Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
+  Icon: NodeIcon;
+  kind: string;
   title: string;
   type: string;
+  tone: string;
+  active?: boolean;
+  dimmed?: boolean;
+  variant?: "default" | "start" | "condition";
+  handle?: "top" | "bottom" | "both";
 }) {
   return (
-    <div className="messaging-flow-system__output">
-      <span className="messaging-flow-system__output-icon">
-        <Icon className="size-3.5" aria-hidden="true" />
-      </span>
-      <span className="messaging-flow-system__output-copy">
-        <span className="messaging-flow-system__output-title">{title}</span>
-        <span className="messaging-flow-system__output-type">{type}</span>
-      </span>
+    <div
+      className={[
+        "messaging-flow-system__node",
+        variant === "start" ? "messaging-flow-system__node--start" : "",
+        variant === "condition" ? "messaging-flow-system__node--condition" : "",
+        active ? "messaging-flow-system__node--active" : "",
+        dimmed ? "messaging-flow-system__node--dimmed" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      data-tone={tone}
+      data-active={active ? "true" : undefined}
+    >
+      {(handle === "top" || handle === "both") && (
+        <span
+          className="messaging-flow-system__handle messaging-flow-system__handle--top"
+          aria-hidden="true"
+        />
+      )}
+      <div className="messaging-flow-system__node-top">
+        <span className="messaging-flow-system__node-icon" aria-hidden="true">
+          <Icon className="size-3.5" />
+        </span>
+        <span className="messaging-flow-system__node-kind">{kind}</span>
+        <span className="messaging-flow-system__node-pulse" aria-hidden="true" />
+      </div>
+      <p className="messaging-flow-system__node-title">{title}</p>
+      <span className="messaging-flow-system__node-type">{type}</span>
+      {(handle === "bottom" || handle === "both") && (
+        <span
+          className="messaging-flow-system__handle messaging-flow-system__handle--bottom"
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 }

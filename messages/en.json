@@ -2043,9 +2043,47 @@
       "subtitle": "Omnider chatflows are graphs of the same nodes that power production replies — start a path, branch with conditions, answer with AI or FAQ, sell with products, then hand off to a department or agent.",
       "canvasLabel": "Example chatflow pipeline",
       "liveLabel": "Flow graph",
-      "canvasMeta": "start → condition → aiResponse → branch",
-      "logLabel": "What this path does",
-      "logText": "Inbound message hits start, condition routes intent, aiResponse drafts the reply, then faq / productList / transferAgent finish the turn.",
+      "canvasMeta": "start → condition → branch path",
+      "outputs": {
+        "faq": {
+          "kind": "Knowledge",
+          "title": "Answer from FAQ"
+        },
+        "ai": {
+          "kind": "AI",
+          "title": "Refine the reply"
+        },
+        "product": {
+          "kind": "Commerce",
+          "title": "Show products"
+        },
+        "message": {
+          "kind": "Message",
+          "title": "Send a template"
+        },
+        "dept": {
+          "kind": "Team",
+          "title": "Route to department"
+        },
+        "agent": {
+          "kind": "Agent",
+          "title": "Live agent handoff"
+        }
+      },
+      "branches": {
+        "support": {
+          "label": "Support",
+          "match": "intent = help"
+        },
+        "sales": {
+          "label": "Sales",
+          "match": "intent = buy"
+        },
+        "handoff": {
+          "label": "Handoff",
+          "match": "intent = agent"
+        }
+      },
       "pipeline": {
         "start": {
           "kind": "Trigger",
@@ -2054,47 +2092,6 @@
         "condition": {
           "kind": "Branch",
           "title": "Match the intent"
-        },
-        "ai": {
-          "kind": "AI",
-          "title": "Generate the reply"
-        }
-      },
-      "outputs": {
-        "faq": {
-          "title": "Answer from knowledge"
-        },
-        "product": {
-          "title": "Show matching products"
-        },
-        "transfer": {
-          "title": "Hand off to an agent"
-        }
-      },
-      "groups": {
-        "decide": {
-          "title": "Decide & validate",
-          "desc": "Route traffic with rules, keyword match, and field checks."
-        },
-        "ai": {
-          "title": "AI & knowledge",
-          "desc": "Generate replies, analyze media, or pull FAQ answers."
-        },
-        "message": {
-          "title": "Messages & buttons",
-          "desc": "Send text, button lists, and WhatsApp templates."
-        },
-        "commerce": {
-          "title": "Commerce & booking",
-          "desc": "Lists, recommendations, orders, and appointments."
-        },
-        "handoff": {
-          "title": "Team handoff",
-          "desc": "Move the chat to a department or a named agent."
-        },
-        "connect": {
-          "title": "Integrations & state",
-          "desc": "Call APIs, webhooks, wait, and set variables mid-flow."
         }
       }
     },

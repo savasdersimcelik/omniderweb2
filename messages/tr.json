@@ -2043,9 +2043,47 @@
       "subtitle": "Omnider chatflow’ları üretimdeki yanıt motorunun aynı node’larından oluşan grafikler — yolu başlat, koşulla dallandır, AI veya FAQ ile cevapla, ürün göster, sonra departmana ya da temsilciye aktar.",
       "canvasLabel": "Örnek chatflow hattı",
       "liveLabel": "Akış grafiği",
-      "canvasMeta": "start → condition → aiResponse → dal",
-      "logLabel": "Bu yol ne yapar",
-      "logText": "Gelen mesaj start’a düşer, condition niyeti ayırır, aiResponse yanıtı yazar; faq / productList / transferAgent turu tamamlar.",
+      "canvasMeta": "start → condition → dal yolu",
+      "outputs": {
+        "faq": {
+          "kind": "Bilgi",
+          "title": "FAQ cevabı"
+        },
+        "ai": {
+          "kind": "AI",
+          "title": "Yanıtı rafine et"
+        },
+        "product": {
+          "kind": "Ticaret",
+          "title": "Ürün listesi"
+        },
+        "message": {
+          "kind": "Mesaj",
+          "title": "Şablon gönder"
+        },
+        "dept": {
+          "kind": "Ekip",
+          "title": "Departmana aktar"
+        },
+        "agent": {
+          "kind": "Temsilci",
+          "title": "Canlı temsilci"
+        }
+      },
+      "branches": {
+        "support": {
+          "label": "Destek",
+          "match": "intent = yardım"
+        },
+        "sales": {
+          "label": "Satış",
+          "match": "intent = satın al"
+        },
+        "handoff": {
+          "label": "Aktarım",
+          "match": "intent = temsilci"
+        }
+      },
       "pipeline": {
         "start": {
           "kind": "Tetikleyici",
@@ -2054,47 +2092,6 @@
         "condition": {
           "kind": "Dal",
           "title": "Niyeti eşle"
-        },
-        "ai": {
-          "kind": "AI",
-          "title": "Yanıtı üret"
-        }
-      },
-      "outputs": {
-        "faq": {
-          "title": "Bilgi bankasından cevap"
-        },
-        "product": {
-          "title": "Uygun ürünleri göster"
-        },
-        "transfer": {
-          "title": "Temsilciye aktar"
-        }
-      },
-      "groups": {
-        "decide": {
-          "title": "Karar & doğrulama",
-          "desc": "Kurallar, anahtar kelime ve alan kontrolleriyle yönlendir."
-        },
-        "ai": {
-          "title": "AI & bilgi",
-          "desc": "Yanıt üret, medya analiz et veya FAQ çek."
-        },
-        "message": {
-          "title": "Mesaj & butonlar",
-          "desc": "Metin, buton listesi ve WhatsApp şablonları gönder."
-        },
-        "commerce": {
-          "title": "Ticaret & randevu",
-          "desc": "Liste, öneri, sipariş ve randevu adımları."
-        },
-        "handoff": {
-          "title": "Ekibe aktarım",
-          "desc": "Sohbeti departmana veya seçili temsilciye ver."
-        },
-        "connect": {
-          "title": "Entegrasyon & durum",
-          "desc": "API, webhook, bekleme ve değişken set et."
         }
       }
     },
