@@ -2037,8 +2037,185 @@
         "sms": "SMS"
       }
     },
-    "chatflow": {
-      "eyebrow": "Chatflow automation",
+    "flowSystem": {
+      "eyebrow": "Chatflow builder",
+      "title": "Wire nodes,\nrun real conversations",
+      "subtitle": "Omnider chatflows are graphs of the same nodes that power production replies — start a path, branch with conditions, answer with AI or FAQ, sell with products, then hand off to a department or agent.",
+      "canvasLabel": "Example chatflow pipeline",
+      "liveLabel": "Flow graph",
+      "canvasMeta": "start → condition → aiResponse → branch",
+      "logLabel": "What this path does",
+      "logText": "Inbound message hits start, condition routes intent, aiResponse drafts the reply, then faq / productList / transferAgent finish the turn.",
+      "pipeline": {
+        "start": {
+          "kind": "Trigger",
+          "title": "Conversation starts"
+        },
+        "condition": {
+          "kind": "Branch",
+          "title": "Match the intent"
+        },
+        "ai": {
+          "kind": "AI",
+          "title": "Generate the reply"
+        }
+      },
+      "outputs": {
+        "faq": {
+          "title": "Answer from knowledge"
+        },
+        "product": {
+          "title": "Show matching products"
+        },
+        "transfer": {
+          "title": "Hand off to an agent"
+        }
+      },
+      "groups": {
+        "decide": {
+          "title": "Decide & validate",
+          "desc": "Route traffic with rules, keyword match, and field checks."
+        },
+        "ai": {
+          "title": "AI & knowledge",
+          "desc": "Generate replies, analyze media, or pull FAQ answers."
+        },
+        "message": {
+          "title": "Messages & buttons",
+          "desc": "Send text, button lists, and WhatsApp templates."
+        },
+        "commerce": {
+          "title": "Commerce & booking",
+          "desc": "Lists, recommendations, orders, and appointments."
+        },
+        "handoff": {
+          "title": "Team handoff",
+          "desc": "Move the chat to a department or a named agent."
+        },
+        "connect": {
+          "title": "Integrations & state",
+          "desc": "Call APIs, webhooks, wait, and set variables mid-flow."
+        }
+      }
+    },
+    "ads": {
+      "eyebrow": "Click to message",
+      "title": "See which ad\nsent them",
+      "subtitle": "A “Send message” tap on Instagram, Facebook, or WhatsApp ads lands in Omnider with the campaign and ad_id — AI answers first, and the sales source never goes missing.",
+      "tiles": {
+        "feedTitle": "Live ad → inbox",
+        "feedDesc": "Each click-to-message lead arrives tagged with campaign and ad_id.",
+        "beamTitle": "Ads into one inbox",
+        "beamDesc": "WhatsApp, Instagram, Messenger, and Webchat ads converge, then AI picks up first reply.",
+        "referralTitle": "Referral stays attached",
+        "referralDesc": "The sponsored card travels with the chat — no lost source."
+      },
+      "feed": {
+        "wa": {
+          "platform": "WhatsApp",
+          "platformId": "whatsapp-business",
+          "name": "Studio No.4",
+          "preview": "CTWA: interested in the office pack from the ad.",
+          "campaign": "Office Pack Q2",
+          "adId": "884201193",
+          "time": "now"
+        },
+        "ig": {
+          "platform": "Instagram",
+          "platformId": "instagram",
+          "name": "Ece Yılmaz",
+          "preview": "Saw your Reels ad — can I get a quote for 20 desks?",
+          "campaign": "Summer · Espresso",
+          "adId": "120384756",
+          "time": "12s"
+        },
+        "ms": {
+          "platform": "Messenger",
+          "platformId": "messenger",
+          "name": "Can Demir",
+          "preview": "Came from Facebook Ads. Do you ship same week?",
+          "campaign": "FB · Same-week",
+          "adId": "551902441",
+          "time": "41s"
+        },
+        "wc": {
+          "platform": "Webchat",
+          "platformId": "webchat",
+          "name": "North Café",
+          "preview": "Clicked the site widget after the ad — need 3 machines.",
+          "campaign": "Site · Retarget",
+          "adId": "339110872",
+          "time": "1m"
+        }
+      },
+      "visual": {
+        "hub": "Omnider Inbox",
+        "aiNode": "AI reply",
+        "adId": "120384756",
+        "referralBadge": "Ad referral",
+        "campaign": "Summer Campaign · Espresso",
+        "source": "Instagram Reels · click-to-message"
+      }
+    },
+    "mediaAi": {
+      "eyebrow": "Multimodal AI",
+      "title": "Photo, voice, file, or video —\nAI reads it and replies",
+      "subtitle": "When a customer sends an image, voice note, document, or video, Omnider AI analyzes the media, understands the request, and answers with the right next step — without waiting for an agent.",
+      "customerRole": "Customer",
+      "aiRole": "Omnider AI",
+      "panels": {
+        "sendTitle": "Customer sends media",
+        "sendDesc": "Image, audio, document, or video lands in the same inbox thread.",
+        "analyzeTitle": "AI analyzes it",
+        "analyzeDesc": "Vision, speech, and document understanding extract what matters.",
+        "replyTitle": "AI replies in context",
+        "replyDesc": "The answer matches both the media and the customer’s request."
+      },
+      "media": {
+        "image": {
+          "label": "Image",
+          "example": "damaged-box.jpg"
+        },
+        "audio": {
+          "label": "Audio",
+          "example": "voice-note.ogg · 0:24"
+        },
+        "document": {
+          "label": "Document",
+          "example": "invoice.pdf"
+        },
+        "video": {
+          "label": "Video",
+          "example": "setup-clip.mp4 · 0:18"
+        }
+      },
+      "steps": {
+        "receive": {
+          "title": "Receive the file",
+          "summary": "Attachment stays on the conversation."
+        },
+        "analyze": {
+          "title": "Read the content",
+          "summary": "OCR, speech-to-text, or video cues."
+        },
+        "intent": {
+          "title": "Detect the intent",
+          "summary": "Claim, booking, FAQ, or support path."
+        },
+        "reply": {
+          "title": "Draft the answer",
+          "summary": "Reply uses media + CRM context."
+        }
+      },
+      "example": {
+        "fileName": "damaged-box.jpg",
+        "fileMeta": "Image · 1.8 MB",
+        "message": "The package arrived like this — can you help?",
+        "reply": "Sorry about that. I can open a replacement for order #4821 today — same address?"
+      }
+    },
+    "aiHandoff": {
+      "eyebrow": "AI routing",
       "title": "Let AI answer incoming messages,\nhand off to your team when needed",
       "subtitle": "AI replies to messages from WhatsApp, Instagram, Messenger, or Telegram; special topics go to a department, and human support escalates to an agent.",
       "preview": {
@@ -2172,122 +2349,6 @@
           "priorityMedium": "Medium",
           "priorityHigh": "High"
         }
-      }
-    },
-    "ads": {
-      "eyebrow": "Click to message",
-      "title": "See which ad\nsent them",
-      "subtitle": "A “Send message” tap on Instagram, Facebook, or WhatsApp ads lands in Omnider with the campaign and ad_id — AI answers first, and the sales source never goes missing.",
-      "tiles": {
-        "feedTitle": "Live ad → inbox",
-        "feedDesc": "Each click-to-message lead arrives tagged with campaign and ad_id.",
-        "beamTitle": "Ads into one inbox",
-        "beamDesc": "WhatsApp, Instagram, Messenger, and Webchat ads converge, then AI picks up first reply.",
-        "referralTitle": "Referral stays attached",
-        "referralDesc": "The sponsored card travels with the chat — no lost source."
-      },
-      "feed": {
-        "wa": {
-          "platform": "WhatsApp",
-          "platformId": "whatsapp-business",
-          "name": "Studio No.4",
-          "preview": "CTWA: interested in the office pack from the ad.",
-          "campaign": "Office Pack Q2",
-          "adId": "884201193",
-          "time": "now"
-        },
-        "ig": {
-          "platform": "Instagram",
-          "platformId": "instagram",
-          "name": "Ece Yılmaz",
-          "preview": "Saw your Reels ad — can I get a quote for 20 desks?",
-          "campaign": "Summer · Espresso",
-          "adId": "120384756",
-          "time": "12s"
-        },
-        "ms": {
-          "platform": "Messenger",
-          "platformId": "messenger",
-          "name": "Can Demir",
-          "preview": "Came from Facebook Ads. Do you ship same week?",
-          "campaign": "FB · Same-week",
-          "adId": "551902441",
-          "time": "41s"
-        },
-        "wc": {
-          "platform": "Webchat",
-          "platformId": "webchat",
-          "name": "North Café",
-          "preview": "Clicked the site widget after the ad — need 3 machines.",
-          "campaign": "Site · Retarget",
-          "adId": "339110872",
-          "time": "1m"
-        }
-      },
-      "visual": {
-        "hub": "Omnider Inbox",
-        "aiNode": "AI reply",
-        "adId": "120384756",
-        "referralBadge": "Ad referral",
-        "campaign": "Summer Campaign · Espresso",
-        "source": "Instagram Reels · click-to-message"
-      }
-    },
-    "mediaAi": {
-      "eyebrow": "Multimodal AI",
-      "title": "Photo, voice, file, or video —\nAI reads it and replies",
-      "subtitle": "When a customer sends an image, voice note, document, or video, Omnider AI analyzes the media, understands the request, and answers with the right next step — without waiting for an agent.",
-      "customerRole": "Customer",
-      "aiRole": "Omnider AI",
-      "panels": {
-        "sendTitle": "Customer sends media",
-        "sendDesc": "Image, audio, document, or video lands in the same inbox thread.",
-        "analyzeTitle": "AI analyzes it",
-        "analyzeDesc": "Vision, speech, and document understanding extract what matters.",
-        "replyTitle": "AI replies in context",
-        "replyDesc": "The answer matches both the media and the customer’s request."
-      },
-      "media": {
-        "image": {
-          "label": "Image",
-          "example": "damaged-box.jpg"
-        },
-        "audio": {
-          "label": "Audio",
-          "example": "voice-note.ogg · 0:24"
-        },
-        "document": {
-          "label": "Document",
-          "example": "invoice.pdf"
-        },
-        "video": {
-          "label": "Video",
-          "example": "setup-clip.mp4 · 0:18"
-        }
-      },
-      "steps": {
-        "receive": {
-          "title": "Receive the file",
-          "summary": "Attachment stays on the conversation."
-        },
-        "analyze": {
-          "title": "Read the content",
-          "summary": "OCR, speech-to-text, or video cues."
-        },
-        "intent": {
-          "title": "Detect the intent",
-          "summary": "Claim, booking, FAQ, or support path."
-        },
-        "reply": {
-          "title": "Draft the answer",
-          "summary": "Reply uses media + CRM context."
-        }
-      },
-      "example": {
-        "fileName": "damaged-box.jpg",
-        "fileMeta": "Image · 1.8 MB",
-        "message": "The package arrived like this — can you help?",
-        "reply": "Sorry about that. I can open a replacement for order #4821 today — same address?"
       }
     }
   },

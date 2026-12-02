@@ -1,8 +1,8 @@
 /**
- * Messaging product chatflow tokens.
+ * Messaging AI handoff section tokens (AI reply → dept → agent).
  * Brand-led --cf-* so the shared showcase follows Omnider, not a single channel.
  */
-.messaging-chatflow {
+.messaging-ai-handoff {
   --cf-primary: var(--color-brand-600, #4f46e5);
   --cf-secondary: var(--color-brand-700, #4338ca);
   --cf-tertiary: color-mix(in srgb, var(--color-brand-600, #4f46e5) 55%, #64748b);
@@ -13,34 +13,34 @@
   --cf-live: var(--cf-primary);
 }
 
-.messaging-chatflow__header {
+.messaging-ai-handoff__header {
   display: grid;
   align-items: end;
   gap: 1.25rem 3.5rem;
   margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
 }
 
-.messaging-chatflow__header .heading-section {
+.messaging-ai-handoff__header .heading-section {
   max-width: 22ch;
   white-space: pre-line;
 }
 
-.messaging-chatflow__header .text-body {
+.messaging-ai-handoff__header .text-body {
   max-width: 48ch;
 }
 
 @media (min-width: 900px) {
-  .messaging-chatflow__header {
+  .messaging-ai-handoff__header {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     justify-items: start;
   }
 }
 
-.messaging-chatflow .wa-section-label {
+.messaging-ai-handoff .wa-section-label {
   color: var(--cf-primary);
 }
 
-.messaging-chatflow__showcase {
+.messaging-ai-handoff__showcase {
   --cf-hub-from: color-mix(in srgb, var(--cf-deep) 52%, white);
   --cf-hub-via: var(--cf-deep);
   --cf-hub-to: color-mix(in srgb, var(--cf-deep) 78%, black);
@@ -73,7 +73,7 @@
   box-shadow: 0 18px 50px -24px var(--cf-shadow);
 }
 
-.messaging-chatflow__showcase .cf-hub-face {
+.messaging-ai-handoff__showcase .cf-hub-face {
   background-color: var(--cf-deep);
   background-image: linear-gradient(
     to bottom,
@@ -83,7 +83,7 @@
   );
 }
 
-.messaging-chatflow__showcase .cf-card--trigger {
+.messaging-ai-handoff__showcase .cf-card--trigger {
   background-color: color-mix(in srgb, var(--cf-primary) 14%, white);
   background-image: linear-gradient(
     to bottom,
@@ -93,7 +93,7 @@
   );
 }
 
-.messaging-chatflow__showcase .cf-card--lookup {
+.messaging-ai-handoff__showcase .cf-card--lookup {
   background-color: color-mix(in srgb, var(--cf-secondary) 12%, white);
   background-image: linear-gradient(
     to bottom,
@@ -103,7 +103,7 @@
   );
 }
 
-.messaging-chatflow__showcase .cf-card--reply {
+.messaging-ai-handoff__showcase .cf-card--reply {
   background-color: color-mix(in srgb, var(--cf-wallpaper) 50%, white);
   background-image: linear-gradient(
     to bottom,

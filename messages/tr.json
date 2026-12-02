@@ -2037,8 +2037,185 @@
         "sms": "SMS"
       }
     },
-    "chatflow": {
-      "eyebrow": "Chatflow otomasyonu",
+    "flowSystem": {
+      "eyebrow": "Chatflow builder",
+      "title": "Node’ları bağla,\ngerçek sohbetleri çalıştır",
+      "subtitle": "Omnider chatflow’ları üretimdeki yanıt motorunun aynı node’larından oluşan grafikler — yolu başlat, koşulla dallandır, AI veya FAQ ile cevapla, ürün göster, sonra departmana ya da temsilciye aktar.",
+      "canvasLabel": "Örnek chatflow hattı",
+      "liveLabel": "Akış grafiği",
+      "canvasMeta": "start → condition → aiResponse → dal",
+      "logLabel": "Bu yol ne yapar",
+      "logText": "Gelen mesaj start’a düşer, condition niyeti ayırır, aiResponse yanıtı yazar; faq / productList / transferAgent turu tamamlar.",
+      "pipeline": {
+        "start": {
+          "kind": "Tetikleyici",
+          "title": "Sohbet başlar"
+        },
+        "condition": {
+          "kind": "Dal",
+          "title": "Niyeti eşle"
+        },
+        "ai": {
+          "kind": "AI",
+          "title": "Yanıtı üret"
+        }
+      },
+      "outputs": {
+        "faq": {
+          "title": "Bilgi bankasından cevap"
+        },
+        "product": {
+          "title": "Uygun ürünleri göster"
+        },
+        "transfer": {
+          "title": "Temsilciye aktar"
+        }
+      },
+      "groups": {
+        "decide": {
+          "title": "Karar & doğrulama",
+          "desc": "Kurallar, anahtar kelime ve alan kontrolleriyle yönlendir."
+        },
+        "ai": {
+          "title": "AI & bilgi",
+          "desc": "Yanıt üret, medya analiz et veya FAQ çek."
+        },
+        "message": {
+          "title": "Mesaj & butonlar",
+          "desc": "Metin, buton listesi ve WhatsApp şablonları gönder."
+        },
+        "commerce": {
+          "title": "Ticaret & randevu",
+          "desc": "Liste, öneri, sipariş ve randevu adımları."
+        },
+        "handoff": {
+          "title": "Ekibe aktarım",
+          "desc": "Sohbeti departmana veya seçili temsilciye ver."
+        },
+        "connect": {
+          "title": "Entegrasyon & durum",
+          "desc": "API, webhook, bekleme ve değişken set et."
+        }
+      }
+    },
+    "ads": {
+      "eyebrow": "Reklamdan sohbete",
+      "title": "Hangi reklamdan geldiğini\nanında görün",
+      "subtitle": "Instagram, Facebook veya WhatsApp reklamındaki “Mesaj Gönder” tıklaması, kampanya ve ad_id ile birlikte Omnider gelen kutusuna düşer — AI ilk cevabı verir, satış kaynağı kaybolmaz.",
+      "tiles": {
+        "feedTitle": "Canlı reklam → gelen kutusu",
+        "feedDesc": "Her click-to-message lead’i kampanya ve ad_id ile etiketlenerek düşer.",
+        "beamTitle": "Reklamlar tek gelen kutuda",
+        "beamDesc": "WhatsApp, Instagram, Messenger ve Webchat reklamları birleşir; AI ilk yanıtı alır.",
+        "referralTitle": "Referral sohbetle gelir",
+        "referralDesc": "Sponsorlu kart sohbetle birlikte taşınır — kaynak kaybolmaz."
+      },
+      "feed": {
+        "wa": {
+          "platform": "WhatsApp",
+          "platformId": "whatsapp-business",
+          "name": "Atölye No.4",
+          "preview": "CTWA: reklamdaki ofis paketini merak ediyorum.",
+          "campaign": "Ofis Paketi Q2",
+          "adId": "884201193",
+          "time": "şimdi"
+        },
+        "ig": {
+          "platform": "Instagram",
+          "platformId": "instagram",
+          "name": "Ece Yılmaz",
+          "preview": "Reels reklamınızdan geldim — 20 masa için teklif alabilir miyim?",
+          "campaign": "Yaz · Espresso",
+          "adId": "120384756",
+          "time": "12 sn"
+        },
+        "ms": {
+          "platform": "Messenger",
+          "platformId": "messenger",
+          "name": "Can Demir",
+          "preview": "Facebook Ads’ten yazıyorum. Aynı hafta kargo var mı?",
+          "campaign": "FB · Aynı hafta",
+          "adId": "551902441",
+          "time": "41 sn"
+        },
+        "wc": {
+          "platform": "Webchat",
+          "platformId": "webchat",
+          "name": "North Café",
+          "preview": "Reklam sonrası site widget’tan yazıyorum — 3 makine lazım.",
+          "campaign": "Site · Retarget",
+          "adId": "339110872",
+          "time": "1 dk"
+        }
+      },
+      "visual": {
+        "hub": "Omnider Gelen Kutusu",
+        "aiNode": "AI yanıt",
+        "adId": "120384756",
+        "referralBadge": "Reklam yönlendirmesi",
+        "campaign": "Yaz Kampanyası · Espresso",
+        "source": "Instagram Reels · click-to-message"
+      }
+    },
+    "mediaAi": {
+      "eyebrow": "Çoklu ortam AI",
+      "title": "Fotoğraf, ses, dosya veya video —\nAI okur ve yanıtlar",
+      "subtitle": "Müşteri görsel, ses kaydı, döküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
+      "customerRole": "Müşteri",
+      "aiRole": "Omnider AI",
+      "panels": {
+        "sendTitle": "Müşteri medya gönderir",
+        "sendDesc": "Görsel, ses, döküman veya video aynı sohbet thread’ine düşer.",
+        "analyzeTitle": "AI analiz eder",
+        "analyzeDesc": "Görüntü, konuşma ve belge anlayışı önemli noktaları çıkarır.",
+        "replyTitle": "AI bağlama göre yanıtlar",
+        "replyDesc": "Cevap hem medyaya hem müşterinin talebine oturur."
+      },
+      "media": {
+        "image": {
+          "label": "Görsel",
+          "example": "hasarli-kutu.jpg"
+        },
+        "audio": {
+          "label": "Ses",
+          "example": "sesli-not.ogg · 0:24"
+        },
+        "document": {
+          "label": "Döküman",
+          "example": "fatura.pdf"
+        },
+        "video": {
+          "label": "Video",
+          "example": "kurulum-klip.mp4 · 0:18"
+        }
+      },
+      "steps": {
+        "receive": {
+          "title": "Dosyayı alır",
+          "summary": "Ek sohbet kaydında kalır."
+        },
+        "analyze": {
+          "title": "İçeriği okur",
+          "summary": "OCR, konuşma→metin veya video ipuçları."
+        },
+        "intent": {
+          "title": "Niyeti bulur",
+          "summary": "Talep, randevu, SSS veya destek yolu."
+        },
+        "reply": {
+          "title": "Cevabı hazırlar",
+          "summary": "Yanıt medya + CRM bağlamını kullanır."
+        }
+      },
+      "example": {
+        "fileName": "hasarli-kutu.jpg",
+        "fileMeta": "Görsel · 1,8 MB",
+        "message": "Paket böyle geldi — yardımcı olabilir misiniz?",
+        "reply": "Üzgünüz. #4821 siparişi için bugün değişim açabilirim — aynı adres mi?"
+      }
+    },
+    "aiHandoff": {
+      "eyebrow": "AI yönlendirme",
       "title": "Gelen mesajları AI yanıtlasın,\ngerekirse ekibe aktarsın",
       "subtitle": "WhatsApp, Instagram, Messenger veya Telegram’dan gelen mesajlara yapay zeka cevap verir; konu özelse departmana, insan desteği gerekirse temsilciye aktarır.",
       "preview": {
@@ -2172,122 +2349,6 @@
           "priorityMedium": "Orta",
           "priorityHigh": "Yüksek"
         }
-      }
-    },
-    "ads": {
-      "eyebrow": "Reklamdan sohbete",
-      "title": "Hangi reklamdan geldiğini\nanında görün",
-      "subtitle": "Instagram, Facebook veya WhatsApp reklamındaki “Mesaj Gönder” tıklaması, kampanya ve ad_id ile birlikte Omnider gelen kutusuna düşer — AI ilk cevabı verir, satış kaynağı kaybolmaz.",
-      "tiles": {
-        "feedTitle": "Canlı reklam → gelen kutusu",
-        "feedDesc": "Her click-to-message lead’i kampanya ve ad_id ile etiketlenerek düşer.",
-        "beamTitle": "Reklamlar tek gelen kutuda",
-        "beamDesc": "WhatsApp, Instagram, Messenger ve Webchat reklamları birleşir; AI ilk yanıtı alır.",
-        "referralTitle": "Referral sohbetle gelir",
-        "referralDesc": "Sponsorlu kart sohbetle birlikte taşınır — kaynak kaybolmaz."
-      },
-      "feed": {
-        "wa": {
-          "platform": "WhatsApp",
-          "platformId": "whatsapp-business",
-          "name": "Atölye No.4",
-          "preview": "CTWA: reklamdaki ofis paketini merak ediyorum.",
-          "campaign": "Ofis Paketi Q2",
-          "adId": "884201193",
-          "time": "şimdi"
-        },
-        "ig": {
-          "platform": "Instagram",
-          "platformId": "instagram",
-          "name": "Ece Yılmaz",
-          "preview": "Reels reklamınızdan geldim — 20 masa için teklif alabilir miyim?",
-          "campaign": "Yaz · Espresso",
-          "adId": "120384756",
-          "time": "12 sn"
-        },
-        "ms": {
-          "platform": "Messenger",
-          "platformId": "messenger",
-          "name": "Can Demir",
-          "preview": "Facebook Ads’ten yazıyorum. Aynı hafta kargo var mı?",
-          "campaign": "FB · Aynı hafta",
-          "adId": "551902441",
-          "time": "41 sn"
-        },
-        "wc": {
-          "platform": "Webchat",
-          "platformId": "webchat",
-          "name": "North Café",
-          "preview": "Reklam sonrası site widget’tan yazıyorum — 3 makine lazım.",
-          "campaign": "Site · Retarget",
-          "adId": "339110872",
-          "time": "1 dk"
-        }
-      },
-      "visual": {
-        "hub": "Omnider Gelen Kutusu",
-        "aiNode": "AI yanıt",
-        "adId": "120384756",
-        "referralBadge": "Reklam yönlendirmesi",
-        "campaign": "Yaz Kampanyası · Espresso",
-        "source": "Instagram Reels · click-to-message"
-      }
-    },
-    "mediaAi": {
-      "eyebrow": "Çoklu ortam AI",
-      "title": "Fotoğraf, ses, dosya veya video —\nAI okur ve yanıtlar",
-      "subtitle": "Müşteri görsel, ses kaydı, döküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
-      "customerRole": "Müşteri",
-      "aiRole": "Omnider AI",
-      "panels": {
-        "sendTitle": "Müşteri medya gönderir",
-        "sendDesc": "Görsel, ses, döküman veya video aynı sohbet thread’ine düşer.",
-        "analyzeTitle": "AI analiz eder",
-        "analyzeDesc": "Görüntü, konuşma ve belge anlayışı önemli noktaları çıkarır.",
-        "replyTitle": "AI bağlama göre yanıtlar",
-        "replyDesc": "Cevap hem medyaya hem müşterinin talebine oturur."
-      },
-      "media": {
-        "image": {
-          "label": "Görsel",
-          "example": "hasarli-kutu.jpg"
-        },
-        "audio": {
-          "label": "Ses",
-          "example": "sesli-not.ogg · 0:24"
-        },
-        "document": {
-          "label": "Döküman",
-          "example": "fatura.pdf"
-        },
-        "video": {
-          "label": "Video",
-          "example": "kurulum-klip.mp4 · 0:18"
-        }
-      },
-      "steps": {
-        "receive": {
-          "title": "Dosyayı alır",
-          "summary": "Ek sohbet kaydında kalır."
-        },
-        "analyze": {
-          "title": "İçeriği okur",
-          "summary": "OCR, konuşma→metin veya video ipuçları."
-        },
-        "intent": {
-          "title": "Niyeti bulur",
-          "summary": "Talep, randevu, SSS veya destek yolu."
-        },
-        "reply": {
-          "title": "Cevabı hazırlar",
-          "summary": "Yanıt medya + CRM bağlamını kullanır."
-        }
-      },
-      "example": {
-        "fileName": "hasarli-kutu.jpg",
-        "fileMeta": "Görsel · 1,8 MB",
-        "message": "Paket böyle geldi — yardımcı olabilir misiniz?",
-        "reply": "Üzgünüz. #4821 siparişi için bugün değişim açabilirim — aynı adres mi?"
       }
     }
   },

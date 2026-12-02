@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   CameraIcon,
-  GitBranchIcon,
+  BotIcon,
   MessageCircleIcon,
   MessagesSquareIcon,
   SendIcon,
@@ -17,7 +17,7 @@ import {
   type FlowMetricItem,
   type LookupStatusItem,
 } from "@/components/ui/chatflow-solution-showcase";
-import "./messaging-chatflow.css";
+import "./messaging-ai-handoff.css";
 
 const PLATFORMS = [
   "whatsapp",
@@ -43,8 +43,8 @@ const PLATFORM_ACCENTS: Record<MessagingPlatformId, string> = {
   telegram: "#26A5E4",
 };
 
-export function MessagingChatflowSection() {
-  const t = useTranslations("MessagingProductPage.chatflow");
+export function MessagingAiHandoffSection() {
+  const t = useTranslations("MessagingProductPage.aiHandoff");
   const [platform, setPlatform] = useState<MessagingPlatformId>("whatsapp");
 
   const tools = useMemo<ChatflowToolNode[]>(
@@ -124,19 +124,19 @@ export function MessagingChatflowSection() {
 
   return (
     <section
-      id="chatflow"
-      className="messaging-chatflow border-t border-line"
-      aria-labelledby="messaging-chatflow-title"
+      id="ai-handoff"
+      className="messaging-ai-handoff border-t border-line"
+      aria-labelledby="messaging-ai-handoff-title"
     >
       <Container className="section">
-        <header className="messaging-chatflow__header">
+        <header className="messaging-ai-handoff__header">
           <div>
             <p className="wa-section-label">
-              <GitBranchIcon aria-hidden="true" />
+              <BotIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
             <h2
-              id="messaging-chatflow-title"
+              id="messaging-ai-handoff-title"
               className="heading-section mt-3 text-balance"
             >
               {t("title")}
@@ -195,7 +195,7 @@ export function MessagingChatflowSection() {
             priorityMedium: t("showcase.labels.priorityMedium"),
             priorityHigh: t("showcase.labels.priorityHigh"),
           }}
-          className="messaging-chatflow__showcase"
+          className="messaging-ai-handoff__showcase"
         />
       </Container>
     </section>
