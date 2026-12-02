@@ -1,0 +1,290 @@
+/**
+ * Messaging multimodal AI — glanceable 3-step story (send → analyze → reply).
+ */
+.messaging-media-ai {
+  --mma-primary: var(--color-brand-600, #4f46e5);
+  --mma-deep: var(--color-brand-800, #3730a3);
+  --mma-soft: color-mix(in srgb, var(--mma-primary) 12%, white);
+  --mma-line: var(--color-line, #e2e8f0);
+  --mma-ink: var(--color-ink, #0f172a);
+  --mma-muted: var(--color-ink-muted, #64748b);
+  --mma-surface: var(--color-surface, #ffffff);
+  --mma-surface-muted: var(--color-surface-muted, #f8fafc);
+  color: var(--mma-ink);
+}
+
+.messaging-media-ai__header {
+  display: grid;
+  align-items: end;
+  gap: 1.25rem 3.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.messaging-media-ai__header .heading-section {
+  max-width: 24ch;
+  white-space: pre-line;
+}
+
+.messaging-media-ai__header .text-body {
+  max-width: 48ch;
+}
+
+@media (min-width: 900px) {
+  .messaging-media-ai__header {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+.messaging-media-ai .wa-section-label {
+  color: var(--mma-primary);
+}
+
+.messaging-media-ai__story {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 960px) {
+  .messaging-media-ai__story {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
+.messaging-media-ai__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.05rem 1.05rem 1.15rem;
+  border: 1px solid var(--mma-line);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 100% 0%,
+      color-mix(in srgb, var(--mma-primary) 8%, transparent),
+      transparent 55%
+    ),
+    var(--mma-surface);
+}
+
+.messaging-media-ai__panel--center {
+  border-color: color-mix(in srgb, var(--mma-primary) 28%, var(--mma-line));
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 0% 0%,
+      color-mix(in srgb, var(--mma-primary) 12%, transparent),
+      transparent 55%
+    ),
+    var(--mma-surface);
+}
+
+.messaging-media-ai__step-index {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mma-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.messaging-media-ai__panel-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.messaging-media-ai__panel-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--mma-muted);
+}
+
+.messaging-media-ai__media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messaging-media-ai__media-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--mma-line);
+  border-radius: 0.85rem;
+  background: var(--mma-surface-muted);
+}
+
+.messaging-media-ai__media-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 0.55rem;
+  background: var(--mma-soft);
+  color: var(--mma-deep);
+}
+
+.messaging-media-ai__media-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.messaging-media-ai__media-name {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.messaging-media-ai__media-file {
+  font-size: 0.7rem;
+  color: var(--mma-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messaging-media-ai__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messaging-media-ai__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--mma-line);
+  border-radius: 0.8rem;
+  background: var(--mma-surface-muted);
+}
+
+.messaging-media-ai__step-mark {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  border-radius: 999px;
+  background: var(--mma-primary);
+  color: #fff;
+}
+
+.messaging-media-ai__step-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.messaging-media-ai__step-title {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.messaging-media-ai__step-summary {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--mma-muted);
+}
+
+.messaging-media-ai__example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+}
+
+.messaging-media-ai__bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.95rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.messaging-media-ai__bubble--in {
+  border-bottom-left-radius: 0.3rem;
+  background: #e8eef6;
+}
+
+.messaging-media-ai__bubble--out {
+  border-bottom-right-radius: 0.3rem;
+  background: color-mix(in srgb, var(--mma-primary) 88%, #0c1222);
+  color: #fff;
+}
+
+.messaging-media-ai__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.messaging-media-ai__attachment {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--mma-primary) 18%, var(--mma-line));
+  border-radius: 0.7rem;
+  background: var(--mma-surface);
+}
+
+.messaging-media-ai__attachment-icon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: var(--mma-soft);
+  color: var(--mma-deep);
+}
+
+.messaging-media-ai__attachment-meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.messaging-media-ai__attachment-name {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.messaging-media-ai__attachment-size {
+  font-size: 0.65rem;
+  color: var(--mma-muted);
+}

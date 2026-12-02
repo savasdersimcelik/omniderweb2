@@ -2217,6 +2217,63 @@
         "campaign": "Yaz Kampanyası · Espresso",
         "source": "Instagram Reels · click-to-message"
       }
+    },
+    "mediaAi": {
+      "eyebrow": "Çoklu ortam AI",
+      "title": "Fotoğraf, ses, dosya veya video —\nAI okur ve yanıtlar",
+      "subtitle": "Müşteri görsel, ses kaydı, döküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
+      "customerRole": "Müşteri",
+      "aiRole": "Omnider AI",
+      "panels": {
+        "sendTitle": "Müşteri medya gönderir",
+        "sendDesc": "Görsel, ses, döküman veya video aynı sohbet thread’ine düşer.",
+        "analyzeTitle": "AI analiz eder",
+        "analyzeDesc": "Görüntü, konuşma ve belge anlayışı önemli noktaları çıkarır.",
+        "replyTitle": "AI bağlama göre yanıtlar",
+        "replyDesc": "Cevap hem medyaya hem müşterinin talebine oturur."
+      },
+      "media": {
+        "image": {
+          "label": "Görsel",
+          "example": "hasarli-kutu.jpg"
+        },
+        "audio": {
+          "label": "Ses",
+          "example": "sesli-not.ogg · 0:24"
+        },
+        "document": {
+          "label": "Döküman",
+          "example": "fatura.pdf"
+        },
+        "video": {
+          "label": "Video",
+          "example": "kurulum-klip.mp4 · 0:18"
+        }
+      },
+      "steps": {
+        "receive": {
+          "title": "Dosyayı alır",
+          "summary": "Ek sohbet kaydında kalır."
+        },
+        "analyze": {
+          "title": "İçeriği okur",
+          "summary": "OCR, konuşma→metin veya video ipuçları."
+        },
+        "intent": {
+          "title": "Niyeti bulur",
+          "summary": "Talep, randevu, SSS veya destek yolu."
+        },
+        "reply": {
+          "title": "Cevabı hazırlar",
+          "summary": "Yanıt medya + CRM bağlamını kullanır."
+        }
+      },
+      "example": {
+        "fileName": "hasarli-kutu.jpg",
+        "fileMeta": "Görsel · 1,8 MB",
+        "message": "Paket böyle geldi — yardımcı olabilir misiniz?",
+        "reply": "Üzgünüz. #4821 siparişi için bugün değişim açabilirim — aynı adres mi?"
+      }
     }
   },
   "EmailProductPage": {
