@@ -1,8 +1,15 @@
 # Agent notes — omniderweb2
 
-## UI research before coding (mandatory)
+## UI / screen design — MCP + skills first (mandatory)
 
-When building or redesigning **marketing / landing UI** (heroes, sections, feature grids, CTAs, testimonials, pricing, footers, etc.), do **not** invent from scratch first. Research and compare real registry options, then adapt the best fit into this project's design language.
+Before writing or changing **any** screen, page, section, dialog, or product UI, you **must** use installed MCP tools and skills. Do **not** invent layouts from scratch or skip research because the change “looks small.”
+
+### Hard rules
+
+1. **Read the skill(s) first** — open and follow the relevant skill `SKILL.md` before coding.
+2. **Call MCP before coding** — search / fetch registry examples (21st, Magic UI, ReUI) for the surface you are building.
+3. **Adapt, don’t invent** — reuse registry patterns and this project’s tokens/components; do not hand-roll duplicates of what already exists.
+4. **No exceptions for “quick UI”** — polish, redesign, new screens, and non-trivial layout tweaks all require MCP + skill use.
 
 ### Primary registries (use MCP + skills)
 
@@ -14,27 +21,26 @@ When building or redesigning **marketing / landing UI** (heroes, sections, featu
 
 ### Workflow by surface
 
-1. **Hero**
-   - Search all three for hero patterns that match product + brand.
+1. **Hero / marketing**
+   - Search all three for patterns that match product + brand.
    - Prefer strong composition: brand-first, one headline, one support line, one CTA group, one dominant visual — not a dashboard of chips/stats.
-   - Pull previews / code when useful; adapt to existing tokens, copy, and layout — do not dump foreign design systems wholesale.
+   - Pull previews / code when useful; adapt to existing tokens, copy, and layout.
 
 2. **Section** (features, social proof, inbox demos, pricing, FAQ, …)
    - Search by section intent (e.g. "feature grid", "logo cloud", "testimonials", "inbox", "CTA").
-   - Compose from the strongest matches; raise the bar to **premium** quality: hierarchy, density, empty/loading/error where interactive, responsive, intentional motion (not decoration spam).
+   - Compose from the strongest matches; raise the bar to **premium** quality.
 
-3. **App / product UI** (tables, filters, dialogs, boards)
-   - Prefer ReUI / existing `components/ui` first; still consult 21st / Magic UI when a pattern clearly improves UX.
+3. **App / product UI** (tables, filters, dialogs, boards, settings, flows)
+   - Prefer ReUI / existing `components/ui` first via MCP `user-reui` + skill `reui`.
+   - Still consult 21st / Magic UI when a pattern clearly improves UX.
 
-### Not limited to these three
-
-Also use other installed skills and MCPs whenever they improve the result, for example:
+### Also use (when they fit)
 
 - **Motion / craft:** `animate`, `choreograph`, `emil-design-eng`, `animation-performance`, `find-animation-opportunities`, `gestures`, `mobile-native`
 - **Taste / critique:** `impeccable`, `design-taste-frontend`, `web-design-guidelines`, `21st-ui-review`, `break-ui`
-- Any other project skill under `.agents/skills/` that fits the task
+- Any other project skill under `.agents/skills/` / `.cursor/skills/` that fits the task
 
-Pick the best tool for the job. Registry research is the default for marketing UI; skills/MCPs are helpers, not a closed allowlist of three vendors.
+Pick the best tool for the job. Skills/MCPs are required helpers, not an optional allowlist of three vendors.
 
 ### Quality bar
 
