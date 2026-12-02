@@ -1,19 +1,6 @@
 /**
  * Messaging platforms marquee — center title/copy on mobile only.
  */
-.messaging-platforms-marquee__eyebrow {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-@media (min-width: 1024px) {
-  .messaging-platforms-marquee__eyebrow {
-    justify-content: flex-start;
-    margin-bottom: 2rem;
-  }
-}
-
 .messaging-platforms-marquee .marquee-logo-scroller h2,
 .messaging-platforms-marquee .marquee-logo-scroller .text-body {
   text-align: center;

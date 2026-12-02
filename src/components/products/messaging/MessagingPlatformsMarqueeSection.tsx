@@ -1,6 +1,5 @@
 "use client";
 
-import { MessagesSquareIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import {
@@ -68,12 +67,6 @@ export function MessagingPlatformsMarqueeSection() {
       aria-labelledby="messaging-platforms-marquee-title"
     >
       <Container className="section">
-        <div className="messaging-platforms-marquee__eyebrow">
-          <p className="wa-section-label text-brand-600">
-            <MessagesSquareIcon aria-hidden="true" />
-            {t("eyebrow")}
-          </p>
-        </div>
         <MarqueeLogoScroller
           id="messaging-platforms-marquee-title"
           title={t("title")}

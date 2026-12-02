@@ -65,13 +65,13 @@ const MarqueeLogoScroller = React.forwardRef<
         ref={ref}
         aria-label={title}
         className={cn(
-          "marquee-logo-scroller w-full overflow-hidden rounded-2xl border border-line bg-background text-foreground",
+          "marquee-logo-scroller w-full overflow-hidden bg-background text-foreground",
           className,
         )}
         {...props}
       >
-        <div className="flex flex-col gap-6 p-6 md:gap-8 md:p-8 lg:p-10">
-          <div className="grid grid-cols-1 gap-6 border-b border-line pb-6 lg:grid-cols-[3fr_2fr] lg:gap-8 md:pb-8">
+        <div className="flex flex-col gap-6 md:gap-8">
+          <div className="grid grid-cols-1 gap-6 pb-6 lg:grid-cols-[3fr_2fr] lg:gap-8 md:pb-8">
             <h2 className="heading-section text-balance whitespace-pre-line tracking-tight">
               {title}
             </h2>
