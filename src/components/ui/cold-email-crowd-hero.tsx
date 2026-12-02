@@ -118,12 +118,15 @@ const CSS = `
 @keyframes rch-d2{to{transform:translate(-8%,-5%) scale(1.1)}}
 @keyframes rch-d3{to{transform:translate(-7%,6%) scale(1.06)}}
 .rch .fx{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(15,23,42,.1);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14.5px;font-weight:500;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
-.rch .btn:hover{background:#fff}
+.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(15,23,42,.1);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14.5px;font-weight:500;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.rch .btn:active{transform:scale(.97)}
 .rch .btn.pri{border-color:transparent;background:var(--route);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -10px rgba(var(--ac),.75)}
-.rch .btn.pri:hover{background:var(--route2);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -10px rgba(var(--ac),.8)}
+@media (hover:hover) and (pointer:fine){
+  .rch .btn:hover{background:#fff}
+  .rch .btn.pri:hover{background:var(--route2);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -10px rgba(var(--ac),.8)}
+}
 .rch .hero{position:absolute;z-index:6;left:0;right:0;top:clamp(28px,4vh,48px);text-align:center;padding:0 20px}
-.rch h1{margin:0;font-family:var(--font-heading),ui-serif,Georgia,serif;font-size:clamp(42px,7.2vw,88px);line-height:1.05;letter-spacing:-.03em;font-weight:400}
+.rch h1{margin:0;font-family:var(--font-heading),ui-serif,Georgia,serif;font-size:clamp(42px,7.2vw,88px);line-height:1.05;letter-spacing:-.03em;font-weight:400;text-wrap:balance}
 .rch h1 .w{display:inline-block}
 .rch h1 em{font-style:italic;color:var(--route);font-weight:400}
 .rch .ph{position:relative;white-space:nowrap}
@@ -153,18 +156,39 @@ const CSS = `
 .rch .pw.done .ok{transform:scale(1)}
 .rch .tip{position:absolute;z-index:4;left:0;top:0;pointer-events:none;will-change:transform}
 .rch .tip .cen{top:auto;bottom:0}
-.rch .tbox{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 13px 0 7px;border-radius:12px;background:var(--panel);border:1px solid rgba(15,23,42,.08);box-shadow:0 18px 40px -16px rgba(15,23,42,.35),0 2px 6px -2px rgba(15,23,42,.1);font-size:13px;font-weight:600;white-space:nowrap;transform:scale(0);transform-origin:50% 100%}
+.rch .tbox{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 13px 0 7px;border-radius:12px;background:var(--panel);border:1px solid rgba(15,23,42,.08);box-shadow:0 18px 40px -16px rgba(15,23,42,.35),0 2px 6px -2px rgba(15,23,42,.1);font-size:13px;font-weight:600;white-space:nowrap;max-width:min(340px,calc(100vw - 32px));overflow:hidden;transform:scale(0);transform-origin:50% 100%}
 .rch .tbox::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-5px;background:var(--panel);border-right:1px solid rgba(15,23,42,.08);border-bottom:1px solid rgba(15,23,42,.08);transform:rotate(45deg)}
 .rch .tbox.reply{font-weight:500}
-.rch .tg{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:500}
+.rch .tg{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:500;flex:none}
 .rch .tg.caution{color:#7a5a12;background:#fbf3db}
 .rch .tg.route{color:#3730a3;background:#e0e7ff}
 .rch .tg.plain{color:#334155;background:#f1f5f9}
 @media (max-width:720px){
-  .rch{min-height:720px}
-  .rch h1{letter-spacing:-.02em}
+  .rch{height:calc(100svh - var(--header-height, 3.5rem));min-height:560px;padding-bottom:env(safe-area-inset-bottom, 0px)}
+  .rch .hero{top:clamp(14px,2.8vh,24px);padding:0 16px}
+  .rch h1{font-size:clamp(28px,8.2vw,38px);line-height:1.12;letter-spacing:-.02em}
   .rch .ph{white-space:normal}
-  .rch .ctas .btn{width:100%;max-width:320px}
+  .rch .lead{margin-top:12px;font-size:15px;line-height:1.5;max-width:34rem}
+  .rch .ctas{margin-top:16px;flex-direction:column;align-items:center;gap:8px}
+  .rch .ctas .btn{width:100%;max-width:320px;height:46px;font-size:15px}
+  .rch .beacon{top:clamp(268px,46vh,340px);width:48px;height:48px;margin-left:-24px}
+  .rch .btile{border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 4px rgba(255,255,255,.6),0 0 0 5px rgba(var(--ac),.16),0 14px 26px -12px rgba(var(--ac),.7)}
+  .rch .btile img{width:28px;height:28px;padding:4px;border-radius:10px}
+  .rch .compose{top:clamp(324px,54vh,400px)}
+  .rch .cbox{max-width:min(240px,calc(100vw - 28px));overflow:hidden;font-size:12px}
+  .rch .cbox .txt{overflow:hidden;text-overflow:ellipsis}
+  .rch .crowd{top:clamp(360px,58vh,440px);height:260px}
+  .rch .tbox{max-width:min(240px,calc(100vw - 28px));height:auto;min-height:34px;padding:7px 10px 7px 6px;font-size:12px;gap:6px}
+  .rch .ok{width:18px;height:18px;left:60%;top:6%}
+  .rch .ok svg{width:10px;height:10px}
+  .rch .b1,.rch .b2,.rch .b3,.rch .b4{filter:blur(64px);opacity:.18}
+}
+@media (max-width:380px){
+  .rch{min-height:520px}
+  .rch h1{font-size:clamp(26px,8vw,32px)}
+  .rch .beacon{top:clamp(250px,48vh,310px)}
+  .rch .compose{top:clamp(300px,56vh,360px)}
+  .rch .crowd{top:clamp(340px,60vh,400px);height:220px}
 }
 @media (prefers-reduced-motion:reduce){.rch *{animation:none!important;transition:none!important}}
 `;
@@ -264,9 +288,10 @@ export function ColdEmailCrowdHero({
     const fade = (p: any) =>
       `blur(${Math.max(0, (74 - p.t) * 0.045).toFixed(2)}px) contrast(${(0.36 + 0.3 * p.depth).toFixed(2)}) brightness(${(1 / (0.68 + 0.15 * p.depth)).toFixed(2)})`;
     function place(p: any, anywhere: boolean) {
+      const peepScale = W < 720 ? Math.max(0.46, Math.min(0.72, W / 980)) : 1;
       p.t = 31 + rnd() * 54;
       p.depth = (p.t - 31) / 54;
-      p.w = 146 + (p.t - 31.8) * 2.62;
+      p.w = (146 + (p.t - 31.8) * 2.62) * peepScale;
       p.h = p.w * 1.35;
       p.dir = rnd() < 0.5 ? 1 : -1;
       p.speed = 108 / (12 + rnd() * 26);
@@ -284,7 +309,8 @@ export function ColdEmailCrowdHero({
       p.img.style.filter = fade(p);
       p.img.style.transform = `scaleX(${p.dir})`;
     }
-    for (let i = 0; i < 42; i++) {
+    const peepCount = W < 720 ? 18 : 42;
+    for (let i = 0; i < peepCount; i++) {
       const el = document.createElement("div");
       el.innerHTML =
         '<div class="pe"><div class="hp"><img alt="" draggable="false" decoding="async"><i class="ok"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div></div>';
