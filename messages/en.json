@@ -2158,6 +2158,55 @@
           "priorityHigh": "High"
         }
       }
+    },
+    "ads": {
+      "eyebrow": "Click to message",
+      "title": "See which ad\nsent them",
+      "subtitle": "A “Send message” tap on Instagram, Facebook, or WhatsApp ads lands in Omnider with the campaign and ad_id — AI answers first, and the sales source never goes missing.",
+      "stepsLabel": "Ad journey",
+      "pause": "Pause",
+      "resume": "Resume",
+      "steps": {
+        "click": {
+          "title": "They tap the ad",
+          "body": "The customer hits Send message on sponsored creative — WhatsApp, Instagram, or Messenger."
+        },
+        "arrive": {
+          "title": "Referral arrives with them",
+          "body": "As soon as chat opens, the ad card, campaign name, and ad_id show up in the inbox."
+        },
+        "resolve": {
+          "title": "AI replies, source sticks",
+          "body": "AI handles the first reply while the lead is stored in CRM with the ad attribution intact."
+        }
+      },
+      "visual": {
+        "hub": "Omnider Inbox",
+        "hubMeta": "One inbox, every ad",
+        "sponsored": "Sponsored",
+        "platforms": {
+          "instagram": "Instagram Ads",
+          "messenger": "Facebook Ads",
+          "whatsapp": "WhatsApp CTWA"
+        },
+        "inboxTitle": "New conversation",
+        "threadTitle": "Studio No.4 · Lead",
+        "adId": "120384756",
+        "referralBadge": "Ad referral",
+        "campaign": "Summer Campaign · Espresso",
+        "source": "Instagram Reels · click-to-message",
+        "bubble": "Hi — I came from this ad. Can I get a quote for a 20-person office?",
+        "replyRole": "Omnider AI",
+        "reply": "Absolutely. How many machines are you considering, and roughly how many cups per day?",
+        "metrics": {
+          "leadsValue": "58%",
+          "leadsLabel": "Lead conversion",
+          "replyValue": "12s",
+          "replyLabel": "First reply",
+          "attribValue": "ad_id",
+          "attribLabel": "Source linked"
+        }
+      }
     }
   },
   "EmailProductPage": {

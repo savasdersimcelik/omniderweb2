@@ -4,6 +4,7 @@ import {
   type MessagingHeroCopy,
 } from "@/components/products/messaging/MessagingHero";
 import { MessagingChatflowSection } from "@/components/products/messaging/MessagingChatflowSection";
+import { MessagingAdsSection } from "@/components/products/messaging/MessagingAdsSection";
 
 const MESSAGE_PLATFORMS = [
   "whatsapp-business",
@@ -63,6 +64,7 @@ export async function MessagingPage() {
     <>
       <MessagingHero copy={copy} />
       <MessagingChatflowSection />
+      <MessagingAdsSection />
     </>
   );
 }

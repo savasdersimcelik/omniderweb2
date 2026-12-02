@@ -2158,6 +2158,55 @@
           "priorityHigh": "Yüksek"
         }
       }
+    },
+    "ads": {
+      "eyebrow": "Reklamdan sohbete",
+      "title": "Hangi reklamdan geldiğini\nanında görün",
+      "subtitle": "Instagram, Facebook veya WhatsApp reklamındaki “Mesaj Gönder” tıklaması, kampanya ve ad_id ile birlikte Omnider gelen kutusuna düşer — AI ilk cevabı verir, satış kaynağı kaybolmaz.",
+      "stepsLabel": "Reklam yolculuğu",
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "steps": {
+        "click": {
+          "title": "Reklama tıklar",
+          "body": "Müşteri sponsorlu içerikteki Mesaj Gönder butonuna basar — WhatsApp, Instagram veya Messenger."
+        },
+        "arrive": {
+          "title": "Referral ile gelir",
+          "body": "Sohbet açılır açılmaz reklam kartı, kampanya adı ve ad_id gelen kutuda görünür."
+        },
+        "resolve": {
+          "title": "AI yanıtlar, kaynak kalır",
+          "body": "Yapay zeka ilk mesajı karşılar; lead CRM’e reklam kaynağıyla birlikte işlenir."
+        }
+      },
+      "visual": {
+        "hub": "Omnider Gelen Kutusu",
+        "hubMeta": "Tek kanal, tüm reklamlar",
+        "sponsored": "Sponsorlu",
+        "platforms": {
+          "instagram": "Instagram Ads",
+          "messenger": "Facebook Ads",
+          "whatsapp": "WhatsApp CTWA"
+        },
+        "inboxTitle": "Yeni sohbet",
+        "threadTitle": "Atölye No.4 · Lead",
+        "adId": "120384756",
+        "referralBadge": "Reklam yönlendirmesi",
+        "campaign": "Yaz Kampanyası · Espresso",
+        "source": "Instagram Reels · click-to-message",
+        "bubble": "Merhaba, bu ilan üzerinden yazıyorum. 20 kişilik ofis için teklif alabilir miyim?",
+        "replyRole": "Omnider AI",
+        "reply": "Tabii! Kaç makine düşünüyorsunuz ve günlük yaklaşık kaç fincan tüketiminiz var?",
+        "metrics": {
+          "leadsValue": "58%",
+          "leadsLabel": "Lead dönüşüm",
+          "replyValue": "12 sn",
+          "replyLabel": "İlk yanıt",
+          "attribValue": "ad_id",
+          "attribLabel": "Kaynak bağlı"
+        }
+      }
     }
   },
   "EmailProductPage": {
