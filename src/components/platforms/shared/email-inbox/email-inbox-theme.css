@@ -137,25 +137,6 @@
   }
 }
 
-/* Desktop only: tilted brand slab. Mobile stays full-bleed. */
-@media (min-width: 64rem) {
-  .email-inbox-section__shell {
-    padding: 1.9rem 2rem 2.05rem 1.7rem;
-  }
-
-  .email-inbox-section__shell::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0.5rem 0.35rem 0.45rem 0.45rem;
-    border-radius: 1.65rem;
-    background: var(--email-inbox-primary);
-    transform: rotate(-2deg);
-    transform-origin: 50% 60%;
-    pointer-events: none;
-  }
-}
-
 /* —— Demo widget (Gmail-style list → open detail) —— */
 .email-inbox-demo {
   position: relative;
@@ -581,10 +562,4 @@
   border-color: transparent;
   background: var(--email-inbox-primary);
   color: #fff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .email-inbox-section__shell::before {
-    transform: rotate(-2deg);
-  }
 }

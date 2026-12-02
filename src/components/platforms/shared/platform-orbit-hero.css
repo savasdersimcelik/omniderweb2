@@ -37,21 +37,6 @@
   -webkit-mask-image: none !important;
 }
 
-/* Mobile / tablet: full-bleed widget, no slab padding */
-.platform-orbit-hero__demo .inbox-stage {
-  padding: 0 !important;
-}
-
-.platform-orbit-hero__demo .email-inbox-section__shell {
-  padding: 0 !important;
-}
-
-.platform-orbit-hero__demo .inbox-stage::before,
-.platform-orbit-hero__demo .email-inbox-section__shell::before {
-  content: none !important;
-  display: none !important;
-}
-
 .platform-orbit-hero__demo .inbox-frame,
 .platform-orbit-hero__demo .email-inbox-demo {
   height: 100%;
@@ -78,31 +63,5 @@
   .platform-orbit-hero__demo .email-inbox-section__shell {
     height: min(40rem, 62svh);
     min-height: 36rem;
-  }
-
-  /*
-   * Desktop only: OpenSlotBooking-style pad + tilted slab.
-   * Bottom stays open to the hero floor.
-   */
-  .platform-orbit-hero__demo .inbox-stage {
-    padding: 1.9rem 2rem 0 1.7rem !important;
-  }
-
-  .platform-orbit-hero__demo .email-inbox-section__shell {
-    padding: 1.9rem 2rem 0 1.7rem !important;
-  }
-
-  .platform-orbit-hero__demo .inbox-stage::before,
-  .platform-orbit-hero__demo .email-inbox-section__shell::before {
-    content: "" !important;
-    display: block !important;
-    inset: 0.5rem 0.35rem -1.5rem 0.45rem;
-    border-radius: 1.65rem;
-  }
-
-  .platform-orbit-hero__demo .inbox-transport {
-    top: 1.9rem;
-    right: calc(2rem + 0.55rem);
-    height: 2.85rem;
   }
 }
