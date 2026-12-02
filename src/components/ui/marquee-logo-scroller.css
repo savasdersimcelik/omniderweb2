@@ -1,0 +1,18 @@
+@keyframes marquee-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-logo-scroller__track {
+  animation: marquee-logo-scroll var(--marquee-duration, 40s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-logo-scroller__track {
+    animation: none;
+  }
+}

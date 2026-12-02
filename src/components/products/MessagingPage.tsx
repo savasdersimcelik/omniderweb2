@@ -3,6 +3,7 @@ import {
   MessagingHero,
   type MessagingHeroCopy,
 } from "@/components/products/messaging/MessagingHero";
+import { MessagingPlatformsMarqueeSection } from "@/components/products/messaging/MessagingPlatformsMarqueeSection";
 import { MessagingChatflowSection } from "@/components/products/messaging/MessagingChatflowSection";
 import { MessagingAdsSection } from "@/components/products/messaging/MessagingAdsSection";
 import { MessagingMediaAiSection } from "@/components/products/messaging/MessagingMediaAiSection";
@@ -64,6 +65,7 @@ export async function MessagingPage() {
   return (
     <>
       <MessagingHero copy={copy} />
+      <MessagingPlatformsMarqueeSection />
       <MessagingChatflowSection />
       <MessagingAdsSection />
       <MessagingMediaAiSection />

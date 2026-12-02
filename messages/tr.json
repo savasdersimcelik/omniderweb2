@@ -2022,6 +2022,21 @@
         }
       }
     },
+    "platformsMarquee": {
+      "eyebrow": "Kanallar",
+      "title": "Her mesajlaşma platformu,\ntek gelen kutusu",
+      "description": "WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat ve SMS — müşteri nerede yazarsa yazsın, ekibiniz Omnider’dan yanıtlar.",
+      "logos": {
+        "whatsapp-business": "WhatsApp Business",
+        "whatsapp-personal": "WhatsApp Personal",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "telegram": "Telegram",
+        "line": "LINE",
+        "webchat": "Webchat",
+        "sms": "SMS"
+      }
+    },
     "chatflow": {
       "eyebrow": "Chatflow otomasyonu",
       "title": "Gelen mesajları AI yanıtlasın,\ngerekirse ekibe aktarsın",

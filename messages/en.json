@@ -2022,6 +2022,21 @@
         }
       }
     },
+    "platformsMarquee": {
+      "eyebrow": "Channels",
+      "title": "Every messaging platform,\none shared inbox",
+      "description": "WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat, and SMS — customers write where they already are; your team replies in Omnider.",
+      "logos": {
+        "whatsapp-business": "WhatsApp Business",
+        "whatsapp-personal": "WhatsApp Personal",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "telegram": "Telegram",
+        "line": "LINE",
+        "webchat": "Webchat",
+        "sms": "SMS"
+      }
+    },
     "chatflow": {
       "eyebrow": "Chatflow automation",
       "title": "Let AI answer incoming messages,\nhand off to your team when needed",
