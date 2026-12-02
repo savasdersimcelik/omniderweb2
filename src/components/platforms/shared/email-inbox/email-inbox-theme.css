@@ -1,11 +1,11 @@
 /**
  * Shared email inbox section.
- * Platforms set --email-inbox-primary (or inherit --an-primary).
+ * Platforms set --email-inbox-primary (or inherit --an-primary → system primary).
  */
 :root {
   --email-inbox-primary: var(
     --an-primary,
-    var(--color-brand-600, #4f46e5)
+    var(--color-primary, var(--color-brand-600, #4f46e5))
   );
   --email-inbox-primary-soft: color-mix(
     in srgb,
@@ -125,6 +125,7 @@
   flex: 1 1 auto;
   flex-direction: column;
   margin-top: 1.5rem;
+  padding: 0;
   overflow: hidden;
   mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
@@ -136,8 +137,29 @@
   }
 }
 
+/* Desktop only: tilted brand slab. Mobile stays full-bleed. */
+@media (min-width: 64rem) {
+  .email-inbox-section__shell {
+    padding: 1.9rem 2rem 2.05rem 1.7rem;
+  }
+
+  .email-inbox-section__shell::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0.5rem 0.35rem 0.45rem 0.45rem;
+    border-radius: 1.65rem;
+    background: var(--email-inbox-primary);
+    transform: rotate(-2deg);
+    transform-origin: 50% 60%;
+    pointer-events: none;
+  }
+}
+
 /* —— Demo widget (Gmail-style list → open detail) —— */
 .email-inbox-demo {
+  position: relative;
+  z-index: 1;
   display: flex;
   width: 100%;
   height: 100%;
@@ -559,4 +581,10 @@
   border-color: transparent;
   background: var(--email-inbox-primary);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-inbox-section__shell::before {
+    transform: rotate(-2deg);
+  }
 }

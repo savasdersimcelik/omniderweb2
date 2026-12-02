@@ -107,11 +107,6 @@ body:has(.wa-biz-page) {
   box-shadow: none;
 }
 
-.wa-biz-page .wa-biz-hero__inbox .inbox-stage::before,
-.wa-biz-page .wa-biz-hero__inbox .inbox-stage::after {
-  display: none;
-}
-
 
 .wa-biz-page .wa-inbox.inbox-section--copy .inbox-section__inner {
   height: auto;

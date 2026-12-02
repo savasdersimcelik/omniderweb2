@@ -1,10 +1,13 @@
 /**
  * Shared inbox demo.
- * Glow color: var(--inbox-primary, var(--an-primary, var(--color-brand-600))).
+ * Glow / slab: platform --inbox-primary → --an-primary → system --color-primary.
  * Motion is transform/opacity only. Section height stays fixed; the thread scrolls.
  */
 .inbox-section {
-  --inbox-glow: var(--inbox-primary, var(--an-primary, var(--color-brand-600)));
+  --inbox-glow: var(
+    --inbox-primary,
+    var(--an-primary, var(--color-primary, var(--color-brand-600)))
+  );
   --inbox-ai: color-mix(in srgb, var(--inbox-glow) 46%, #0c1222);
   --inbox-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --inbox-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -233,17 +236,30 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
-  padding: 0.85rem;
+  padding: 0;
 }
 
+/* Desktop only: tilted brand slab (OpenSlotBooking .osb-slab). Mobile stays full-bleed. */
 @media (min-width: 64rem) {
   .inbox-stage {
-    padding: 1.05rem 0.85rem 0.85rem;
+    padding: 1.9rem 2rem 2.05rem 1.7rem;
+  }
+
+  .inbox-stage::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0.5rem 0.35rem 0.45rem 0.45rem;
+    border-radius: 1.65rem;
+    background: var(--inbox-glow);
+    transform: rotate(-2deg);
+    transform-origin: 50% 60%;
+    pointer-events: none;
   }
 
   .inbox-transport {
-    top: 1.05rem;
-    right: 0.85rem;
+    top: 1.9rem;
+    right: 2rem;
   }
 }
 
@@ -768,9 +784,12 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
     translate: none;
   }
 
-  .inbox-chat__typing-dot,
-  .inbox-stage.is-reply::before {
+  .inbox-chat__typing-dot {
     animation: none;
+  }
+
+  .inbox-stage::before {
+    transform: rotate(-2deg);
   }
 
   .inbox-transport__btn {
