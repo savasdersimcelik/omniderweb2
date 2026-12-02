@@ -2347,6 +2347,255 @@
           "priorityHigh": "Yüksek"
         }
       }
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Müşteri hangi dilde yazarsa,\nAI o dilde cevaplar.",
+      "subtitle": "Müşteri Türkçe, İngilizce, Arapça, Almanca veya başka bir dilde yazsa da Omnider AI dili algılar ve aynı dilde yanıtlar — dil menüsü veya temsilciye geçiş gerekmez.",
+      "canvasLabel": "Çok dilli AI yanıt önizlemesi",
+      "aiRole": "Omnider AI",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": {
+          "title": "Otomatik algıla",
+          "desc": "İlk mesaj dili belirler — müşteri dil seçmez."
+        },
+        "match": {
+          "title": "Aynı dilde yanıt",
+          "desc": "AI, yazılan dilde cevaplar; kanallar karışık olsa da."
+        },
+        "noSwitch": {
+          "title": "Dil için aktarım yok",
+          "desc": "Sadece çeviri için temsilciye düşmez — bot akışta kalır."
+        },
+        "channels": {
+          "title": "Her kanal",
+          "desc": "WhatsApp, Instagram, webchat — tümünde aynı dil motoru."
+        }
+      },
+      "langs": {
+        "ja": {
+          "code": "JP",
+          "name": "Japonca",
+          "city": "Tokyo",
+          "customer": "注文の状況を教えてください。",
+          "ai": "はい — ご注文は発送済みです。追跡番号をすぐにお伝えします。"
+        },
+        "zh": {
+          "code": "CN",
+          "name": "Çince",
+          "city": "Şanghay",
+          "customer": "我的订单到哪一步了？",
+          "ai": "当然 — 您的订单已发货。我现在可以把运单号发给您。"
+        },
+        "kz": {
+          "code": "KZ",
+          "name": "Kazakça",
+          "city": "Almatı",
+          "customer": "Тапсырысым қайда?",
+          "ai": "Әрине — тапсырысыңыз жөнелтілді. Қазір бақылау нөмірін жіберейін."
+        },
+        "uz": {
+          "code": "UZ",
+          "name": "Özbekçe",
+          "city": "Taşkent",
+          "customer": "Buyurtmam qayerda?",
+          "ai": "Albatta — buyurtmangiz jo‘natildi. Hozir kuzatuv raqamini yuboraman."
+        },
+        "ar": {
+          "code": "AE",
+          "name": "Arapça",
+          "city": "Dubai",
+          "customer": "مرحبا، أين طلبي؟",
+          "ai": "بالتأكيد — تم شحن طلبك. يمكنني إرسال رقم التتبع الآن."
+        },
+        "ru": {
+          "code": "RU",
+          "name": "Rusça",
+          "city": "Moskova",
+          "customer": "Подскажите, где мой заказ?",
+          "ai": "Конечно — ваш заказ отправлен. Сейчас пришлю номер отслеживания."
+        },
+        "eg": {
+          "code": "EG",
+          "name": "Arapça",
+          "city": "Kahire",
+          "customer": "فين طلبي دلوقتي؟",
+          "ai": "تمام — طلبك اتشحن. هبعتلك رقم التتبع دلوقتي."
+        },
+        "tr": {
+          "code": "TR",
+          "name": "Türkçe",
+          "city": "İstanbul",
+          "customer": "Merhaba, siparişimin durumunu öğrenebilir miyim?",
+          "ai": "Tabii — siparişiniz kargoya verildi. Takip numaranızı hemen paylaşayım."
+        },
+        "ke": {
+          "code": "KE",
+          "name": "İngilizce",
+          "city": "Nairobi",
+          "customer": "Hi, can you tell me where my order is?",
+          "ai": "Sure — your order has shipped. I can share the tracking number now."
+        },
+        "za": {
+          "code": "ZA",
+          "name": "İngilizce",
+          "city": "Cape Town",
+          "customer": "Hi, can you tell me where my order is?",
+          "ai": "Sure — your order has shipped. I can share the tracking number now."
+        },
+        "ng": {
+          "code": "NG",
+          "name": "İngilizce",
+          "city": "Lagos",
+          "customer": "Hi, can you tell me where my order is?",
+          "ai": "Sure — your order has shipped. I can share the tracking number now."
+        },
+        "de": {
+          "code": "DE",
+          "name": "Almanca",
+          "city": "Berlin",
+          "customer": "Hallo, wo ist meine Bestellung?",
+          "ai": "Klar — Ihre Bestellung wurde versendet. Ich sende Ihnen die Sendungsnummer."
+        },
+        "it": {
+          "code": "IT",
+          "name": "İtalyanca",
+          "city": "Roma",
+          "customer": "Ciao, dove si trova il mio ordine?",
+          "ai": "Certo — il tuo ordine è stato spedito. Ti mando subito il numero di tracking."
+        },
+        "fr": {
+          "code": "FR",
+          "name": "Fransızca",
+          "city": "Paris",
+          "customer": "Bonjour, où en est ma commande ?",
+          "ai": "Bien sûr — votre commande a été expédiée. Je vous envoie le numéro de suivi."
+        },
+        "es": {
+          "code": "ES",
+          "name": "İspanyolca",
+          "city": "Madrid",
+          "customer": "Hola, ¿dónde está mi pedido?",
+          "ai": "Claro — tu pedido ya se envió. Te paso el número de seguimiento."
+        },
+        "pt": {
+          "code": "PT",
+          "name": "Portekizce",
+          "city": "Lizbon",
+          "customer": "Olá, onde está a minha encomenda?",
+          "ai": "Claro — a sua encomenda já foi enviada. Posso partilhar o número de rastreio agora."
+        },
+        "br": {
+          "code": "BR",
+          "name": "Portekizce",
+          "city": "São Paulo",
+          "customer": "Oi, onde está o meu pedido?",
+          "ai": "Claro — seu pedido já foi enviado. Posso te passar o código de rastreio agora."
+        },
+        "en": {
+          "code": "US",
+          "name": "İngilizce",
+          "city": "New York",
+          "customer": "Hi, can you tell me where my order is?",
+          "ai": "Sure — your order has shipped. I can share the tracking number now."
+        },
+        "mx": {
+          "code": "MX",
+          "name": "İspanyolca",
+          "city": "Mexico City",
+          "customer": "Hola, ¿dónde está mi pedido?",
+          "ai": "Claro — tu pedido ya se envió. Te paso el número de seguimiento."
+        }
+      },
+      "hub": "Omnider AI",
+      "labels": {
+        "previous": "Önceki dil",
+        "next": "Sonraki dil",
+        "pin": "Yanıtı göster:"
+      },
+      "stats": {
+        "languages": "dil",
+        "countries": "ülke"
+      },
+      "people": {
+        "ja": {
+          "name": "Yuki Tanaka",
+          "role": "Müşteri · Japonya"
+        },
+        "zh": {
+          "name": "Wei Chen",
+          "role": "Müşteri · Çin"
+        },
+        "kz": {
+          "name": "Aigerim Nurlanova",
+          "role": "Müşteri · Kazakistan"
+        },
+        "uz": {
+          "name": "Dilshod Karimov",
+          "role": "Müşteri · Özbekistan"
+        },
+        "ar": {
+          "name": "Omar Hassan",
+          "role": "Müşteri · BAE"
+        },
+        "ru": {
+          "name": "Anna Petrova",
+          "role": "Müşteri · Rusya"
+        },
+        "eg": {
+          "name": "Nour El-Sayed",
+          "role": "Müşteri · Mısır"
+        },
+        "tr": {
+          "name": "Elif Yılmaz",
+          "role": "Müşteri · Türkiye"
+        },
+        "ke": {
+          "name": "Amina Otieno",
+          "role": "Müşteri · Kenya"
+        },
+        "za": {
+          "name": "Thabo Nkosi",
+          "role": "Müşteri · Güney Afrika"
+        },
+        "ng": {
+          "name": "Chioma Okeke",
+          "role": "Müşteri · Nijerya"
+        },
+        "de": {
+          "name": "Lukas Weber",
+          "role": "Müşteri · Almanya"
+        },
+        "it": {
+          "name": "Giulia Rossi",
+          "role": "Müşteri · İtalya"
+        },
+        "fr": {
+          "name": "Camille Dubois",
+          "role": "Müşteri · Fransa"
+        },
+        "es": {
+          "name": "Sofía Ruiz",
+          "role": "Müşteri · İspanya"
+        },
+        "pt": {
+          "name": "Inês Costa",
+          "role": "Müşteri · Portekiz"
+        },
+        "br": {
+          "name": "Ana Souza",
+          "role": "Müşteri · Brezilya"
+        },
+        "en": {
+          "name": "Jordan Lee",
+          "role": "Müşteri · Amerika"
+        },
+        "mx": {
+          "name": "Valentina Ruiz",
+          "role": "Müşteri · Meksika"
+        }
+      }
     }
   },
   "EmailProductPage": {

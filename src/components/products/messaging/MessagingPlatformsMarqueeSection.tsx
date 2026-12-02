@@ -8,6 +8,7 @@ import {
   type MarqueeLogo,
 } from "@/components/ui/marquee-logo-scroller";
 import { getPlatformIconSrc } from "@/config/platforms";
+import "./messaging-platforms-marquee.css";
 
 /** Messaging channels only — no email/Gmail/Outlook. */
 const MESSAGING_LOGOS = [
@@ -63,11 +64,11 @@ export function MessagingPlatformsMarqueeSection() {
   return (
     <section
       id="messaging-platforms"
-      className="border-t border-line"
+      className="messaging-platforms-marquee border-t border-line"
       aria-labelledby="messaging-platforms-marquee-title"
     >
       <Container className="section">
-        <div className="mb-6 flex items-center gap-2 md:mb-8">
+        <div className="messaging-platforms-marquee__eyebrow">
           <p className="wa-section-label text-brand-600">
             <MessagesSquareIcon aria-hidden="true" />
             {t("eyebrow")}

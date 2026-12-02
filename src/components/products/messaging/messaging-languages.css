@@ -1,0 +1,149 @@
+/**
+ * Messaging multilingual AI — section header above TestimonialGlobe widget.
+ */
+.messaging-languages {
+  --ml-primary: var(--color-brand-600, #4f46e5);
+  --ml-deep: var(--color-brand-800, #3730a3);
+  --ml-line: var(--color-line, #e2e8f0);
+  --ml-ink: var(--color-ink, #0f172a);
+  --ml-muted: var(--color-ink-muted, #64748b);
+  --ml-surface: var(--color-surface, #ffffff);
+  color: var(--ml-ink);
+}
+
+.messaging-languages__shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.messaging-languages__header {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  gap: 1.25rem 3.5rem;
+  margin-bottom: clamp(0.5rem, 2vw, 1.25rem);
+  text-align: center;
+}
+
+.messaging-languages__header .heading-section {
+  max-width: 26ch;
+  margin-inline: auto;
+  white-space: pre-line;
+}
+
+.messaging-languages__header .text-body {
+  max-width: 48ch;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .messaging-languages__header {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+  }
+
+  .messaging-languages__header .heading-section,
+  .messaging-languages__header .text-body {
+    margin-inline: 0;
+  }
+}
+
+.messaging-languages .wa-section-label {
+  color: var(--ml-primary);
+}
+
+.messaging-languages__widget {
+  position: relative;
+}
+
+.messaging-languages__globe {
+  overflow: hidden;
+  border: 1px solid var(--ml-line);
+  border-radius: 1.5rem;
+  background: var(--color-surface-muted, #f8fafc);
+  box-shadow: 0 24px 48px -36px rgb(15 23 42 / 0.35);
+}
+
+/* Title lives in the section header — drop in-widget chrome. */
+.messaging-languages__globe > div > header {
+  display: none;
+}
+
+/* Without the in-widget header, lift the quote card next to the globe. */
+.messaging-languages__globe [data-layout="wide"] > .relative.w-full.min-w-0 {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+/* 2×2 hint badges near the quote card. */
+.messaging-languages__hints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 960px) {
+  .messaging-languages__hints {
+    position: absolute;
+    z-index: 5;
+    top: 1.15rem;
+    right: 1.25rem;
+    width: min(32rem, 52%);
+    margin: 0;
+    pointer-events: none;
+  }
+}
+
+.messaging-languages__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--ml-line);
+  border-radius: 0.9rem;
+  background: var(--ml-surface);
+}
+
+@media (min-width: 960px) {
+  .messaging-languages__hint {
+    background: color-mix(in srgb, var(--ml-surface) 94%, transparent);
+    box-shadow: 0 12px 28px -22px rgb(15 23 42 / 0.45);
+  }
+}
+
+.messaging-languages__hint-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--ml-primary) 12%, white);
+  color: var(--ml-primary);
+}
+
+.messaging-languages__hint-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.messaging-languages__hint-title {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ml-deep);
+}
+
+.messaging-languages__hint-desc {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--ml-muted);
+}
