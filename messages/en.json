@@ -2021,6 +2021,143 @@
           "time": "2m ago"
         }
       }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow automation",
+      "title": "Let AI answer incoming messages,\nhand off to your team when needed",
+      "subtitle": "AI replies to messages from WhatsApp, Instagram, Messenger, or Telegram; special topics go to a department, and human support escalates to an agent.",
+      "preview": {
+        "live": "Live preview",
+        "time": "14:22"
+      },
+      "scenarios": {
+        "whatsapp": {
+          "one": {
+            "title": "AI answers first",
+            "body": "Repeating WhatsApp questions — orders, shipping, FAQs — get answered in seconds so customers are never left waiting."
+          },
+          "two": {
+            "title": "Routes to a department when needed",
+            "body": "Returns, billing, or technical topics are detected and sent to the right department queue."
+          },
+          "three": {
+            "title": "Escalates to an agent when needed",
+            "body": "High emotion or unresolved requests hand the chat to a live agent with a ready summary."
+          },
+          "sim": {
+            "user": "Where is my order #4829?",
+            "bot": "Order #4829 is out for delivery — estimated before 17:00 today.",
+            "btn1": "Tracking link",
+            "btn2": "Talk to an agent"
+          }
+        },
+        "instagram": {
+          "one": {
+            "title": "AI answers first",
+            "body": "Product, stock, and shipping DMs are answered automatically from your catalog."
+          },
+          "two": {
+            "title": "Routes to a department when needed",
+            "body": "Wholesale or partnership requests go to Sales / Influencer queues."
+          },
+          "three": {
+            "title": "Escalates to an agent when needed",
+            "body": "Custom pricing or complaints are handed to the right agent with full context."
+          },
+          "sim": {
+            "user": "Do you ship the navy set to Austin?",
+            "bot": "Yes — the navy set ships same day to Austin. Shall we pick a size?",
+            "btn1": "See sizes",
+            "btn2": "Connect to sales"
+          }
+        },
+        "messenger": {
+          "one": {
+            "title": "AI answers first",
+            "body": "Appointment, hours, and common Messenger questions are handled automatically."
+          },
+          "two": {
+            "title": "Routes to a department when needed",
+            "body": "Reschedules or invoicing topics are sent to Operations / Billing."
+          },
+          "three": {
+            "title": "Escalates to an agent when needed",
+            "body": "When the customer asks for a human — or AI stalls — the chat is raised to a live agent."
+          },
+          "sim": {
+            "user": "Can we move Thursday to 4:00 PM?",
+            "bot": "Thursday at 4:00 PM is free. Should I update the appointment?",
+            "btn1": "Yes, update",
+            "btn2": "Ask an agent"
+          }
+        },
+        "telegram": {
+          "one": {
+            "title": "AI answers first",
+            "body": "Status, invoice, and account questions on Telegram are answered from your knowledge base."
+          },
+          "two": {
+            "title": "Routes to a department when needed",
+            "body": "VIP or billing intent sends the chat to Billing / Account Management."
+          },
+          "three": {
+            "title": "Escalates to an agent when needed",
+            "body": "Critical customers or approval steps connect an agent immediately."
+          },
+          "sim": {
+            "user": "VIP waiting — escalate to billing?",
+            "bot": "VIP priority flagged. Sending to Billing — an agent will join in about a minute.",
+            "btn1": "Send to Billing",
+            "btn2": "Call an agent"
+          }
+        }
+      },
+      "showcase": {
+        "hubLabel": "Inbox",
+        "responseMs": "0.8s",
+        "platforms": {
+          "whatsapp": "WhatsApp",
+          "instagram": "Instagram",
+          "messenger": "Messenger",
+          "telegram": "Telegram"
+        },
+        "intents": {
+          "whatsapp": "shipping_status",
+          "instagram": "product_stock",
+          "messenger": "reschedule",
+          "telegram": "vip_billing"
+        },
+        "metrics": {
+          "ai": "AI reply",
+          "dept": "Department",
+          "agent": "Agent",
+          "channels": "Channel"
+        },
+        "lookup": {
+          "intent": "Intent match",
+          "kb": "Knowledge base",
+          "dept": "Dept rules",
+          "queue": "Agent queue"
+        },
+        "labels": {
+          "flowHealth": "Flow health",
+          "matchedIntent": "Matched intent",
+          "avgReply": "Avg reply",
+          "priority": "Priority",
+          "assignee": "Assignee",
+          "lookupSteps": "Check steps",
+          "preview": {
+            "whatsapp": "WhatsApp preview",
+            "instagram": "Instagram preview",
+            "messenger": "Messenger preview",
+            "telegram": "Telegram preview"
+          },
+          "autoResolve": "Auto resolve",
+          "autoResolveHint": "without agent handoff",
+          "priorityMedium": "Medium",
+          "priorityHigh": "High"
+        }
+      }
     }
   },
   "EmailProductPage": {

@@ -1,0 +1,110 @@
+/**
+ * Messaging product chatflow tokens.
+ * Brand-led --cf-* so the shared showcase follows Omnider, not a single channel.
+ */
+.messaging-chatflow {
+  --cf-primary: var(--color-brand-600, #4f46e5);
+  --cf-secondary: var(--color-brand-700, #4338ca);
+  --cf-tertiary: color-mix(in srgb, var(--color-brand-600, #4f46e5) 55%, #64748b);
+  --cf-quaternary: color-mix(in srgb, var(--color-brand-600, #4f46e5) 35%, #94a3b8);
+  --cf-deep: var(--color-brand-800, #3730a3);
+  --cf-wallpaper: var(--color-surface-muted, #f8fafc);
+  --cf-bubble-out: var(--color-surface-subtle, #f1f5f9);
+  --cf-live: var(--cf-primary);
+}
+
+.messaging-chatflow__header {
+  display: grid;
+  align-items: end;
+  gap: 1.25rem 3.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.messaging-chatflow__header .heading-section {
+  max-width: 22ch;
+  white-space: pre-line;
+}
+
+.messaging-chatflow__header .text-body {
+  max-width: 48ch;
+}
+
+@media (min-width: 900px) {
+  .messaging-chatflow__header {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+.messaging-chatflow__showcase {
+  --cf-hub-from: color-mix(in srgb, var(--cf-deep) 52%, white);
+  --cf-hub-via: var(--cf-deep);
+  --cf-hub-to: color-mix(in srgb, var(--cf-deep) 78%, black);
+
+  --cf-card-1-from: color-mix(in srgb, var(--cf-primary) 14%, white);
+  --cf-card-1-via: color-mix(in srgb, var(--cf-primary) 20%, white);
+  --cf-card-1-to: color-mix(in srgb, var(--cf-primary) 28%, white);
+
+  --cf-card-2-from: color-mix(in srgb, var(--cf-secondary) 12%, white);
+  --cf-card-2-via: color-mix(in srgb, var(--cf-secondary) 18%, white);
+  --cf-card-2-to: color-mix(in srgb, var(--cf-secondary) 26%, white);
+
+  --cf-card-3-from: color-mix(in srgb, var(--cf-wallpaper) 40%, white);
+  --cf-card-3-via: color-mix(in srgb, var(--cf-tertiary) 10%, white);
+  --cf-card-3-to: color-mix(in srgb, var(--cf-wallpaper) 70%, white);
+
+  --cf-mesh-1: color-mix(in srgb, var(--cf-primary) 22%, transparent);
+  --cf-mesh-2: color-mix(in srgb, var(--cf-secondary) 20%, transparent);
+  --cf-mesh-3: color-mix(in srgb, var(--cf-tertiary) 16%, transparent);
+
+  --cf-shadow: color-mix(in srgb, var(--cf-deep) 24%, transparent);
+
+  border-color: var(--color-line, #e2e8f0);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-muted, #f8fafc),
+    color-mix(in srgb, var(--cf-wallpaper) 40%, var(--color-surface-muted, #f8fafc))
+  );
+  color: var(--color-ink, #0f172a);
+  box-shadow: 0 18px 50px -24px var(--cf-shadow);
+}
+
+.messaging-chatflow__showcase .cf-hub-face {
+  background-color: var(--cf-deep);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--cf-deep) 52%, white),
+    var(--cf-deep),
+    color-mix(in srgb, var(--cf-deep) 78%, black)
+  );
+}
+
+.messaging-chatflow__showcase .cf-card--trigger {
+  background-color: color-mix(in srgb, var(--cf-primary) 14%, white);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--cf-primary) 12%, white),
+    color-mix(in srgb, var(--cf-primary) 18%, white),
+    color-mix(in srgb, var(--cf-primary) 28%, white)
+  );
+}
+
+.messaging-chatflow__showcase .cf-card--lookup {
+  background-color: color-mix(in srgb, var(--cf-secondary) 12%, white);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--cf-secondary) 10%, white),
+    color-mix(in srgb, var(--cf-secondary) 16%, white),
+    color-mix(in srgb, var(--cf-secondary) 24%, white)
+  );
+}
+
+.messaging-chatflow__showcase .cf-card--reply {
+  background-color: color-mix(in srgb, var(--cf-wallpaper) 50%, white);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--cf-wallpaper) 35%, white),
+    color-mix(in srgb, var(--cf-tertiary) 8%, white),
+    color-mix(in srgb, var(--cf-wallpaper) 65%, white)
+  );
+}

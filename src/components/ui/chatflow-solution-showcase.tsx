@@ -21,7 +21,13 @@ export type ChatflowToolId =
   | "lead"
   | "restaurant"
   | "education"
-  | "travel";
+  | "travel"
+  | "whatsapp"
+  | "instagram"
+  | "messenger"
+  | "telegram"
+  | "webchat"
+  | "sms";
 export type FeatureCardId = "trigger" | "lookup" | "reply";
 
 export interface FlowMetricItem {

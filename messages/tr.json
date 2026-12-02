@@ -2021,6 +2021,143 @@
           "time": "2 dk önce"
         }
       }
+    },
+    "chatflow": {
+      "eyebrow": "Chatflow otomasyonu",
+      "title": "Gelen mesajları AI yanıtlasın,\ngerekirse ekibe aktarsın",
+      "subtitle": "WhatsApp, Instagram, Messenger veya Telegram’dan gelen mesajlara yapay zeka cevap verir; konu özelse departmana, insan desteği gerekirse temsilciye aktarır.",
+      "preview": {
+        "live": "Canlı önizleme",
+        "time": "14:22"
+      },
+      "scenarios": {
+        "whatsapp": {
+          "one": {
+            "title": "Yapay zeka cevap verir",
+            "body": "Sipariş, kargo ve SSS gibi tekrarlayan WhatsApp sorularını saniyeler içinde yanıtlar; müşteri bekletilmez."
+          },
+          "two": {
+            "title": "Gerekirse departmana aktarır",
+            "body": "İade, fatura veya teknik konular tespit edilince sohbeti doğru departman kuyruğuna yönlendirir."
+          },
+          "three": {
+            "title": "Gerekirse temsilciye aktarır",
+            "body": "Duygu yoğunluğu veya çözülemeyen isteklerde görüşmeyi hazır özetle canlı temsilciye bağlar."
+          },
+          "sim": {
+            "user": "#4829 numaralı siparişim nerede?",
+            "bot": "Siparişiniz (#4829) dağıtıma çıktı. Tahmini teslimat bugün 17:00 öncesi.",
+            "btn1": "Kargo takip linki",
+            "btn2": "Temsilciye bağlan"
+          }
+        },
+        "instagram": {
+          "one": {
+            "title": "Yapay zeka cevap verir",
+            "body": "DM’deki ürün, stok ve teslimat sorularını katalog bilginizle otomatik yanıtlar."
+          },
+          "two": {
+            "title": "Gerekirse departmana aktarır",
+            "body": "Toptan satış veya iş birliği taleplerini Satış / Influencer departmanına yönlendirir."
+          },
+          "three": {
+            "title": "Gerekirse temsilciye aktarır",
+            "body": "Özel fiyat veya şikayetlerde konuşmayı ilgili temsilciye özetle birlikte aktarır."
+          },
+          "sim": {
+            "user": "Lacivert set İzmir’e gidiyor mu?",
+            "bot": "Evet — lacivert set İzmir’e aynı gün kargoya veriliyor. Beden seçelim mi?",
+            "btn1": "Bedenleri gör",
+            "btn2": "Satışa bağlan"
+          }
+        },
+        "messenger": {
+          "one": {
+            "title": "Yapay zeka cevap verir",
+            "body": "Randevu, çalışma saati ve sık sorulan Messenger mesajlarını otomatik karşılar."
+          },
+          "two": {
+            "title": "Gerekirse departmana aktarır",
+            "body": "Rezervasyon değişikliği veya faturalama gibi konuları Operasyon / Muhasebe kuyruğuna yollar."
+          },
+          "three": {
+            "title": "Gerekirse temsilciye aktarır",
+            "body": "Müşteri insan istediğinde veya AI takıldığında sohbeti canlı temsilciye yükseltir."
+          },
+          "sim": {
+            "user": "Perşembe randevumu 16:00’a alabilir miyiz?",
+            "bot": "Perşembe 16:00 müsait. Randevuyu bu saate taşıyayım mı?",
+            "btn1": "Evet, güncelle",
+            "btn2": "Temsilciye sor"
+          }
+        },
+        "telegram": {
+          "one": {
+            "title": "Yapay zeka cevap verir",
+            "body": "Telegram’daki durum, fatura ve hesap sorularını bilgi tabanınızla yanıtlar."
+          },
+          "two": {
+            "title": "Gerekirse departmana aktarır",
+            "body": "VIP veya faturalama niyeti görünce sohbeti Billing / Hesap Yönetimi departmanına aktarır."
+          },
+          "three": {
+            "title": "Gerekirse temsilciye aktarır",
+            "body": "Kritik müşterilerde veya onay gereken adımlarda temsilciyi anında bağlar."
+          },
+          "sim": {
+            "user": "VIP müşteri bekliyor — faturalandırmaya yükseltelim mi?",
+            "bot": "VIP önceliği işaretlendi. Billing kuyruğuna alıyorum; temsilci 1 dk içinde katılacak.",
+            "btn1": "Billing’e aktar",
+            "btn2": "Temsilci çağır"
+          }
+        }
+      },
+      "showcase": {
+        "hubLabel": "Gelen kutusu",
+        "responseMs": "0.8 sn",
+        "platforms": {
+          "whatsapp": "WhatsApp",
+          "instagram": "Instagram",
+          "messenger": "Messenger",
+          "telegram": "Telegram"
+        },
+        "intents": {
+          "whatsapp": "kargo_durumu",
+          "instagram": "urun_stok",
+          "messenger": "randevu_degisikligi",
+          "telegram": "vip_fatura"
+        },
+        "metrics": {
+          "ai": "AI yanıt",
+          "dept": "Departman",
+          "agent": "Temsilci",
+          "channels": "Kanal"
+        },
+        "lookup": {
+          "intent": "Niyet eşleme",
+          "kb": "Bilgi tabanı",
+          "dept": "Departman kuralı",
+          "queue": "Temsilci kuyruğu"
+        },
+        "labels": {
+          "flowHealth": "Akış sağlığı",
+          "matchedIntent": "Eşleşen niyet",
+          "avgReply": "Ort. yanıt",
+          "priority": "Öncelik",
+          "assignee": "Atanan",
+          "lookupSteps": "Kontrol adımları",
+          "preview": {
+            "whatsapp": "WhatsApp önizleme",
+            "instagram": "Instagram önizleme",
+            "messenger": "Messenger önizleme",
+            "telegram": "Telegram önizleme"
+          },
+          "autoResolve": "Otomatik çözüm",
+          "autoResolveHint": "temsilciye düşmeden",
+          "priorityMedium": "Orta",
+          "priorityHigh": "Yüksek"
+        }
+      }
     }
   },
   "EmailProductPage": {
