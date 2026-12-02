@@ -42,398 +42,247 @@
   color: var(--ma-primary);
 }
 
-.messaging-ads__layout {
+.messaging-ads__bento {
   display: grid;
-  gap: 1.75rem;
-  align-items: stretch;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
 }
 
-@media (min-width: 64rem) {
-  .messaging-ads__layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 2.5rem;
-    align-items: center;
+@media (min-width: 720px) {
+  .messaging-ads__bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.messaging-ads__steps {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+@media (min-width: 1024px) {
+  .messaging-ads__bento {
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+
+  .messaging-ads__tile--feed {
+    grid-row: 1 / span 2;
+  }
 }
 
-.messaging-ads__step {
+.messaging-ads__tile {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 0.85rem;
-  width: 100%;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid transparent;
-  border-radius: 1rem;
-  background: transparent;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
-  transition: background-color 150ms, border-color 150ms, opacity 150ms;
-}
-
-.messaging-ads__step:hover {
-  background: var(--ma-surface-muted);
-}
-
-.messaging-ads__step:focus-visible {
-  outline: 2px solid var(--ma-primary);
-  outline-offset: 3px;
-}
-
-.messaging-ads__step[aria-current="step"] {
-  border-color: color-mix(in srgb, var(--ma-primary) 28%, var(--ma-line));
-  background: color-mix(in srgb, var(--ma-primary) 6%, white);
-}
-
-.messaging-ads__step:not([aria-current="step"]) {
-  opacity: 0.55;
-}
-
-.messaging-ads__step:not([aria-current="step"]):hover {
-  opacity: 0.85;
-}
-
-.messaging-ads__index {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
-  border: 1.5px solid var(--ma-line);
-  border-radius: 999px;
-  background: var(--ma-surface);
-  color: var(--ma-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-  transition: background-color 150ms, border-color 150ms, color 150ms;
-}
-
-.messaging-ads__step[aria-current="step"] .messaging-ads__index,
-.messaging-ads__step.is-done .messaging-ads__index {
-  border-color: var(--ma-primary);
-  background: var(--ma-primary);
-  color: #fff;
-}
-
-.messaging-ads__step-copy {
-  display: flex;
   min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.2rem;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 100% 0%,
+      color-mix(in srgb, var(--ma-primary) 8%, transparent),
+      transparent 55%
+    ),
+    var(--ma-surface);
 }
 
-.messaging-ads__step-title {
+.messaging-ads__tile-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.messaging-ads__tile-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
 
-.messaging-ads__step-body {
+.messaging-ads__tile-desc {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--ma-muted);
 }
 
-.messaging-ads__progress {
-  margin-top: 0.45rem;
-  height: 3px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ma-primary) 14%, var(--ma-line));
-}
-
-.messaging-ads__progress > span {
-  display: block;
-  height: 100%;
-  width: var(--ma-progress, 0%);
-  border-radius: inherit;
-  background: var(--ma-primary);
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .messaging-ads__progress > span {
-    width: 100%;
-  }
-}
-
-.messaging-ads__toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-}
-
-.messaging-ads__pause {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--ma-line);
-  border-radius: 999px;
-  background: var(--ma-surface);
-  color: var(--ma-ink);
-  font-size: 0.75rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color 150ms, border-color 150ms;
-}
-
-.messaging-ads__pause:hover {
-  background: var(--ma-surface-muted);
-}
-
-.messaging-ads__pause:focus-visible {
-  outline: 2px solid var(--ma-primary);
-  outline-offset: 3px;
-}
-
-.messaging-ads__stage {
+.messaging-ads__feed {
+  --ma-feed-gap: 0.65rem;
+  --ma-feed-card-h: 5.85rem;
   position: relative;
-  min-height: 22rem;
-  overflow: hidden;
-  border: 1px solid var(--ma-line);
-  border-radius: 1.35rem;
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 100% 0%,
-      color-mix(in srgb, var(--ma-primary) 10%, transparent),
-      transparent 60%
-    ),
-    var(--ma-surface-muted);
-}
-
-.messaging-ads__panel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-}
-
-.messaging-ads__panel[data-active="false"] {
-  pointer-events: none;
-  opacity: 0;
-}
-
-.messaging-ads__panel[data-active="true"] {
-  opacity: 1;
-  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .messaging-ads__panel[data-active="true"] {
-    transition: none;
-  }
-}
-
-/* —— Beam diagram —— */
-.messaging-ads__beam {
-  position: relative;
-  display: flex;
-  width: 100%;
-  max-width: 28rem;
-  height: 16rem;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 0.5rem;
-}
-
-.messaging-ads__beam-col {
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.messaging-ads__node {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 8.5rem;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--ma-line);
-  border-radius: 0.85rem;
-  background: var(--ma-surface);
-  box-shadow: 0 10px 28px -18px rgb(15 23 42 / 0.28);
-}
-
-.messaging-ads__node--hub {
-  min-width: 9.5rem;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.9rem 1rem;
-  border-color: color-mix(in srgb, var(--ma-primary) 30%, var(--ma-line));
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--ma-primary) 10%, white),
-    var(--ma-surface)
+  flex: 0 0 auto;
+  height: calc(
+    (4 * var(--ma-feed-card-h)) + (3 * var(--ma-feed-gap)) + 1.7rem
   );
-  text-align: center;
+  overflow: hidden;
+  border: 1px solid var(--ma-line);
+  border-radius: 1rem;
+  background: var(--ma-surface-muted);
+  padding: 0.85rem;
 }
 
-.messaging-ads__node-label {
-  font-size: 0.78rem;
+.messaging-ads__feed-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ma-feed-gap) !important;
+  align-items: stretch !important;
+  height: 100%;
+}
+
+.messaging-ads__feed-card {
+  display: flex;
+  gap: 0.7rem;
+  width: 100%;
+  height: var(--ma-feed-card-h);
+  flex: 0 0 var(--ma-feed-card-h);
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 0.9rem;
+  background: var(--ma-surface);
+  box-shadow: 0 10px 28px -22px rgb(15 23 42 / 0.35);
+  overflow: hidden;
+}
+
+.messaging-ads__feed-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.messaging-ads__feed-name {
+  font-size: 0.82rem;
   font-weight: 650;
-  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-.messaging-ads__node-meta {
+.messaging-ads__feed-time {
+  flex-shrink: 0;
   font-size: 0.68rem;
   color: var(--ma-muted);
 }
 
-/* —— Referral inbox mock —— */
-.messaging-ads__inbox {
-  display: flex;
-  width: 100%;
-  max-width: 24rem;
-  flex-direction: column;
+.messaging-ads__feed-preview {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ma-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  border: 1px solid var(--ma-line);
-  border-radius: 1rem;
-  background: var(--ma-surface);
-  box-shadow: 0 18px 40px -24px rgb(15 23 42 / 0.3);
 }
 
-.messaging-ads__inbox-bar {
+.messaging-ads__feed-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid var(--ma-line);
-  background: var(--ma-surface-muted);
-  font-size: 0.75rem;
-  font-weight: 650;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
 }
 
-.messaging-ads__referral {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin: 0.85rem;
-  padding: 0.75rem;
-  border: 1px dashed color-mix(in srgb, var(--ma-primary) 35%, var(--ma-line));
-  border-radius: 0.85rem;
-  background: var(--ma-soft);
+.messaging-ads__feed-campaign {
+  font-size: 0.68rem;
+  color: var(--ma-muted);
 }
 
 .messaging-ads__chip {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 0.2rem 0.5rem;
+  padding: 0.18rem 0.48rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ma-primary) 16%, white);
   color: var(--ma-deep);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
 }
 
-.messaging-ads__ad-id {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.68rem;
-  color: var(--ma-muted);
+.messaging-ads__beam {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 14.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+}
+
+.messaging-ads__beam-sources {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.messaging-ads__beam-node {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--ma-line);
+  border-radius: 0.85rem;
+  background: var(--ma-surface);
+  box-shadow: 0 8px 22px -16px rgb(15 23 42 / 0.3);
+}
+
+.messaging-ads__beam-hub,
+.messaging-ads__beam-node--ai {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;
+  min-height: 3.1rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ma-primary) 28%, var(--ma-line));
+  border-radius: 0.95rem;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--ma-primary) 10%, white),
+    var(--ma-surface)
+  );
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 10px 28px -18px rgb(15 23 42 / 0.28);
+}
+
+.messaging-ads__beam-node--ai {
+  min-width: 4.5rem;
+  border-color: var(--ma-line);
+  background: var(--ma-surface);
+  color: var(--ma-deep);
+}
+
+.messaging-ads__referral {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding: 0.85rem;
+  border: 1px dashed color-mix(in srgb, var(--ma-primary) 35%, var(--ma-line));
+  border-radius: 0.95rem;
+  background: var(--ma-soft);
 }
 
 .messaging-ads__campaign {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 650;
 }
 
 .messaging-ads__source {
-  margin: 0.15rem 0 0;
+  margin: 0;
   font-size: 0.72rem;
   color: var(--ma-muted);
 }
 
-.messaging-ads__thread {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding: 0 0.9rem 1rem;
-}
-
-.messaging-ads__thread--solo {
-  padding-top: 0.85rem;
-}
-
-.messaging-ads__bubble {
-  max-width: 92%;
-  padding: 0.55rem 0.7rem;
-  border-radius: 0.9rem;
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-.messaging-ads__bubble--in {
-  align-self: flex-start;
-  border-bottom-left-radius: 0.3rem;
-  background: #e8eef6;
-}
-
-.messaging-ads__bubble--out {
-  align-self: flex-end;
-  border-bottom-right-radius: 0.3rem;
-  background: color-mix(in srgb, var(--ma-primary) 88%, #0c1222);
-  color: #fff;
-}
-
-.messaging-ads__role {
-  display: block;
-  margin-bottom: 0.15rem;
-  font-size: 0.65rem;
-  font-weight: 700;
-  opacity: 0.9;
-}
-
-/* —— Attribution strip —— */
-.messaging-ads__attr {
-  display: flex;
-  width: 100%;
-  max-width: 24rem;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.messaging-ads__metric-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.messaging-ads__metric {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.7rem 0.75rem;
-  border: 1px solid var(--ma-line);
-  border-radius: 0.85rem;
-  background: var(--ma-surface);
-}
-
-.messaging-ads__metric strong {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.messaging-ads__metric span {
+.messaging-ads__ad-id {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.68rem;
   color: var(--ma-muted);
 }

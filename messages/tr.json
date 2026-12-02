@@ -2163,49 +2163,59 @@
       "eyebrow": "Reklamdan sohbete",
       "title": "Hangi reklamdan geldiğini\nanında görün",
       "subtitle": "Instagram, Facebook veya WhatsApp reklamındaki “Mesaj Gönder” tıklaması, kampanya ve ad_id ile birlikte Omnider gelen kutusuna düşer — AI ilk cevabı verir, satış kaynağı kaybolmaz.",
-      "stepsLabel": "Reklam yolculuğu",
-      "pause": "Duraklat",
-      "resume": "Devam et",
-      "steps": {
-        "click": {
-          "title": "Reklama tıklar",
-          "body": "Müşteri sponsorlu içerikteki Mesaj Gönder butonuna basar — WhatsApp, Instagram veya Messenger."
+      "tiles": {
+        "feedTitle": "Canlı reklam → gelen kutusu",
+        "feedDesc": "Her click-to-message lead’i kampanya ve ad_id ile etiketlenerek düşer.",
+        "beamTitle": "Reklamlar tek gelen kutuda",
+        "beamDesc": "WhatsApp, Instagram, Messenger ve Webchat reklamları birleşir; AI ilk yanıtı alır.",
+        "referralTitle": "Referral sohbetle gelir",
+        "referralDesc": "Sponsorlu kart sohbetle birlikte taşınır — kaynak kaybolmaz."
+      },
+      "feed": {
+        "wa": {
+          "platform": "WhatsApp",
+          "platformId": "whatsapp-business",
+          "name": "Atölye No.4",
+          "preview": "CTWA: reklamdaki ofis paketini merak ediyorum.",
+          "campaign": "Ofis Paketi Q2",
+          "adId": "884201193",
+          "time": "şimdi"
         },
-        "arrive": {
-          "title": "Referral ile gelir",
-          "body": "Sohbet açılır açılmaz reklam kartı, kampanya adı ve ad_id gelen kutuda görünür."
+        "ig": {
+          "platform": "Instagram",
+          "platformId": "instagram",
+          "name": "Ece Yılmaz",
+          "preview": "Reels reklamınızdan geldim — 20 masa için teklif alabilir miyim?",
+          "campaign": "Yaz · Espresso",
+          "adId": "120384756",
+          "time": "12 sn"
         },
-        "resolve": {
-          "title": "AI yanıtlar, kaynak kalır",
-          "body": "Yapay zeka ilk mesajı karşılar; lead CRM’e reklam kaynağıyla birlikte işlenir."
+        "ms": {
+          "platform": "Messenger",
+          "platformId": "messenger",
+          "name": "Can Demir",
+          "preview": "Facebook Ads’ten yazıyorum. Aynı hafta kargo var mı?",
+          "campaign": "FB · Aynı hafta",
+          "adId": "551902441",
+          "time": "41 sn"
+        },
+        "wc": {
+          "platform": "Webchat",
+          "platformId": "webchat",
+          "name": "North Café",
+          "preview": "Reklam sonrası site widget’tan yazıyorum — 3 makine lazım.",
+          "campaign": "Site · Retarget",
+          "adId": "339110872",
+          "time": "1 dk"
         }
       },
       "visual": {
         "hub": "Omnider Gelen Kutusu",
-        "hubMeta": "Tek kanal, tüm reklamlar",
-        "sponsored": "Sponsorlu",
-        "platforms": {
-          "instagram": "Instagram Ads",
-          "messenger": "Facebook Ads",
-          "whatsapp": "WhatsApp CTWA"
-        },
-        "inboxTitle": "Yeni sohbet",
-        "threadTitle": "Atölye No.4 · Lead",
+        "aiNode": "AI yanıt",
         "adId": "120384756",
         "referralBadge": "Reklam yönlendirmesi",
         "campaign": "Yaz Kampanyası · Espresso",
-        "source": "Instagram Reels · click-to-message",
-        "bubble": "Merhaba, bu ilan üzerinden yazıyorum. 20 kişilik ofis için teklif alabilir miyim?",
-        "replyRole": "Omnider AI",
-        "reply": "Tabii! Kaç makine düşünüyorsunuz ve günlük yaklaşık kaç fincan tüketiminiz var?",
-        "metrics": {
-          "leadsValue": "58%",
-          "leadsLabel": "Lead dönüşüm",
-          "replyValue": "12 sn",
-          "replyLabel": "İlk yanıt",
-          "attribValue": "ad_id",
-          "attribLabel": "Kaynak bağlı"
-        }
+        "source": "Instagram Reels · click-to-message"
       }
     }
   },

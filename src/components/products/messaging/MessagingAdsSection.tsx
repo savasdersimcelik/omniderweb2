@@ -1,30 +1,32 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-import {
-  CheckIcon,
-  MousePointerClickIcon,
-  PauseIcon,
-  PlayIcon,
-} from "lucide-react";
+import { useRef, useSyncExternalStore } from "react";
+import { MousePointerClickIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { PlatformIcon } from "@/components/ui/PlatformIcon";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
-import { cn } from "@/lib/utils";
+import { AnimatedList } from "@/components/ui/animated-list";
 import "./messaging-ads.css";
 
-const STEP_IDS = ["click", "arrive", "resolve"] as const;
+const FEED_KEYS = ["wa", "ig", "ms", "wc"] as const;
+const CHANNEL_IDS = [
+  "whatsapp-business",
+  "instagram",
+  "messenger",
+  "webchat",
+] as const;
 
-const AUTO_MS = 4200;
-const TICK_MS = 50;
+type FeedItem = {
+  key: string;
+  platform: string;
+  platformId: string;
+  name: string;
+  preview: string;
+  campaign: string;
+  adId: string;
+  time: string;
+};
 
 function subscribeReducedMotion(onChange: () => void) {
   const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,36 +45,17 @@ function usePrefersReducedMotion(): boolean {
 export function MessagingAdsSection() {
   const t = useTranslations("MessagingProductPage.ads");
   const reduced = usePrefersReducedMotion();
-  const [step, setStep] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
 
-  const autoplay = !reduced && !paused && !hovered;
-
-  useEffect(() => {
-    if (!autoplay) return;
-    const id = window.setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + 100 / (AUTO_MS / TICK_MS);
-        if (next >= 100) {
-          setStep((current) => (current + 1) % STEP_IDS.length);
-          return 0;
-        }
-        return next;
-      });
-    }, TICK_MS);
-    return () => window.clearInterval(id);
-  }, [autoplay]);
-
-  useEffect(() => {
-    if (reduced) setProgress(100);
-  }, [reduced, step]);
-
-  const selectStep = (index: number) => {
-    setStep(index);
-    setProgress(reduced ? 100 : 0);
-  };
+  const feed: FeedItem[] = FEED_KEYS.map((key) => ({
+    key,
+    platform: t(`feed.${key}.platform`),
+    platformId: t(`feed.${key}.platformId`),
+    name: t(`feed.${key}.name`),
+    preview: t(`feed.${key}.preview`),
+    campaign: t(`feed.${key}.campaign`),
+    adId: t(`feed.${key}.adId`),
+    time: t(`feed.${key}.time`),
+  }));
 
   return (
     <section
@@ -99,261 +82,225 @@ export function MessagingAdsSection() {
           </div>
         </header>
 
-        <div className="messaging-ads__layout">
-          <div>
-            <div
-              className="messaging-ads__steps"
-              role="list"
-              aria-label={t("stepsLabel")}
-              onMouseEnter={() => setHovered(true)}
-              onMouseLeave={() => setHovered(false)}
-              onFocusCapture={() => setHovered(true)}
-              onBlurCapture={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-                  setHovered(false);
-                }
-              }}
-            >
-              {STEP_IDS.map((id, index) => {
-                const active = index === step;
-                const done = index < step;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="listitem"
-                    className={cn("messaging-ads__step", done && "is-done")}
-                    aria-current={active ? "step" : undefined}
-                    onClick={() => selectStep(index)}
-                  >
-                    <span className="messaging-ads__index" aria-hidden>
-                      {done || active ? (
-                        <CheckIcon className="size-3.5" />
-                      ) : (
-                        index + 1
-                      )}
-                    </span>
-                    <span className="messaging-ads__step-copy">
-                      <span className="messaging-ads__step-title">
-                        {t(`steps.${id}.title`)}
-                      </span>
-                      <span className="messaging-ads__step-body">
-                        {t(`steps.${id}.body`)}
-                      </span>
-                      {active && !reduced ? (
-                        <span
-                          className="messaging-ads__progress"
-                          aria-hidden
-                        >
-                          <span
-                            style={
-                              {
-                                "--ma-progress": `${progress}%`,
-                              } as CSSProperties
-                            }
-                          />
-                        </span>
-                      ) : null}
-                    </span>
-                  </button>
-                );
-              })}
+        <div className="messaging-ads__bento">
+          <article
+            className="messaging-ads__tile messaging-ads__tile--feed"
+            aria-label={t("tiles.feedTitle")}
+          >
+            <div className="messaging-ads__tile-head">
+              <p className="messaging-ads__tile-title">
+                {t("tiles.feedTitle")}
+              </p>
+              <p className="messaging-ads__tile-desc">{t("tiles.feedDesc")}</p>
             </div>
 
-            {!reduced ? (
-              <div className="messaging-ads__toolbar">
-                <button
-                  type="button"
-                  className="messaging-ads__pause"
-                  aria-pressed={paused}
-                  onClick={() => setPaused((value) => !value)}
+            <div className="messaging-ads__feed" aria-live="polite">
+              {reduced ? (
+                <div className="messaging-ads__feed-stack">
+                  {[...feed].reverse().map((item) => (
+                    <FeedCard
+                      key={item.key}
+                      item={item}
+                      badge={t("visual.referralBadge")}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <AnimatedList
+                  delay={1600}
+                  loop
+                  className="messaging-ads__feed-stack"
                 >
-                  {paused ? (
-                    <PlayIcon className="size-3.5" aria-hidden />
-                  ) : (
-                    <PauseIcon className="size-3.5" aria-hidden />
-                  )}
-                  {paused ? t("resume") : t("pause")}
-                </button>
-              </div>
-            ) : null}
-          </div>
+                  {feed.map((item) => (
+                    <FeedCard
+                      key={item.key}
+                      item={item}
+                      badge={t("visual.referralBadge")}
+                    />
+                  ))}
+                </AnimatedList>
+              )}
+            </div>
+          </article>
 
-          <div className="messaging-ads__stage" aria-live="polite">
-            <AdsPanel active={STEP_IDS[step] === "click"}>
-              <BeamDiagram
-                inboxLabel={t("visual.hub")}
-                inboxMeta={t("visual.hubMeta")}
-                nodes={[
-                  {
-                    id: "instagram",
-                    label: t("visual.platforms.instagram"),
-                    meta: t("visual.sponsored"),
-                  },
-                  {
-                    id: "messenger",
-                    label: t("visual.platforms.messenger"),
-                    meta: t("visual.sponsored"),
-                  },
-                  {
-                    id: "whatsapp-business",
-                    label: t("visual.platforms.whatsapp"),
-                    meta: t("visual.sponsored"),
-                  },
-                ]}
-              />
-            </AdsPanel>
+          <article
+            className="messaging-ads__tile messaging-ads__tile--beam"
+            aria-label={t("tiles.beamTitle")}
+          >
+            <div className="messaging-ads__tile-head">
+              <p className="messaging-ads__tile-title">{t("tiles.beamTitle")}</p>
+              <p className="messaging-ads__tile-desc">{t("tiles.beamDesc")}</p>
+            </div>
+            <AdsBeamDiagram
+              hubLabel={t("visual.hub")}
+              aiLabel={t("visual.aiNode")}
+              reduced={reduced}
+            />
+          </article>
 
-            <AdsPanel active={STEP_IDS[step] === "arrive"}>
-              <div className="messaging-ads__inbox">
-                <div className="messaging-ads__inbox-bar">
-                  <span>{t("visual.inboxTitle")}</span>
-                  <span className="messaging-ads__ad-id">
-                    ad_id: {t("visual.adId")}
-                  </span>
-                </div>
-                <div className="messaging-ads__referral">
-                  <span className="messaging-ads__chip">
-                    {t("visual.referralBadge")}
-                  </span>
-                  <div>
-                    <p className="messaging-ads__campaign">
-                      {t("visual.campaign")}
-                    </p>
-                    <p className="messaging-ads__source">{t("visual.source")}</p>
-                  </div>
-                </div>
-                <div className="messaging-ads__thread">
-                  <div className="messaging-ads__bubble messaging-ads__bubble--in">
-                    {t("visual.bubble")}
-                  </div>
-                </div>
-              </div>
-            </AdsPanel>
-
-            <AdsPanel active={STEP_IDS[step] === "resolve"}>
-              <div className="messaging-ads__attr">
-                <div className="messaging-ads__inbox">
-                  <div className="messaging-ads__inbox-bar">
-                    <span>{t("visual.threadTitle")}</span>
-                    <span className="messaging-ads__chip">
-                      {t("visual.referralBadge")}
-                    </span>
-                  </div>
-                  <div className="messaging-ads__thread messaging-ads__thread--solo">
-                    <div className="messaging-ads__bubble messaging-ads__bubble--in">
-                      {t("visual.bubble")}
-                    </div>
-                    <div className="messaging-ads__bubble messaging-ads__bubble--out">
-                      <span className="messaging-ads__role">
-                        {t("visual.replyRole")}
-                      </span>
-                      {t("visual.reply")}
-                    </div>
-                  </div>
-                </div>
-                <div className="messaging-ads__metric-row">
-                  <div className="messaging-ads__metric">
-                    <strong>{t("visual.metrics.leadsValue")}</strong>
-                    <span>{t("visual.metrics.leadsLabel")}</span>
-                  </div>
-                  <div className="messaging-ads__metric">
-                    <strong>{t("visual.metrics.replyValue")}</strong>
-                    <span>{t("visual.metrics.replyLabel")}</span>
-                  </div>
-                  <div className="messaging-ads__metric">
-                    <strong>{t("visual.metrics.attribValue")}</strong>
-                    <span>{t("visual.metrics.attribLabel")}</span>
-                  </div>
-                </div>
-              </div>
-            </AdsPanel>
-          </div>
+          <article
+            className="messaging-ads__tile messaging-ads__tile--referral"
+            aria-label={t("tiles.referralTitle")}
+          >
+            <div className="messaging-ads__tile-head">
+              <p className="messaging-ads__tile-title">
+                {t("tiles.referralTitle")}
+              </p>
+              <p className="messaging-ads__tile-desc">
+                {t("tiles.referralDesc")}
+              </p>
+            </div>
+            <div className="messaging-ads__referral">
+              <span className="messaging-ads__chip">
+                {t("visual.referralBadge")}
+              </span>
+              <p className="messaging-ads__campaign">{t("visual.campaign")}</p>
+              <p className="messaging-ads__source">{t("visual.source")}</p>
+              <p className="messaging-ads__ad-id">
+                ad_id: {t("visual.adId")}
+              </p>
+            </div>
+          </article>
         </div>
       </Container>
     </section>
   );
 }
 
-function AdsPanel({
-  active,
-  children,
+function FeedCard({
+  item,
+  badge,
 }: {
-  active: boolean;
-  children: ReactNode;
+  item: FeedItem;
+  badge: string;
 }) {
   return (
-    <div
-      className="messaging-ads__panel"
-      data-active={active ? "true" : "false"}
-      aria-hidden={!active}
-    >
-      {children}
+    <div className="messaging-ads__feed-card">
+      <PlatformIcon
+        name={item.platformId}
+        size={18}
+        frameClassName="h-8 w-8"
+      />
+      <div className="min-w-0 flex-1">
+        <div className="messaging-ads__feed-top">
+          <span className="messaging-ads__feed-name">{item.name}</span>
+          <span className="messaging-ads__feed-time">{item.time}</span>
+        </div>
+        <p className="messaging-ads__feed-preview">{item.preview}</p>
+        <div className="messaging-ads__feed-meta">
+          <span className="messaging-ads__chip">{badge}</span>
+          <span className="messaging-ads__feed-campaign">
+            {item.campaign} · {item.adId}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
 
-function BeamDiagram({
-  inboxLabel,
-  inboxMeta,
-  nodes,
+function AdsBeamDiagram({
+  hubLabel,
+  aiLabel,
+  reduced,
 }: {
-  inboxLabel: string;
-  inboxMeta: string;
-  nodes: Array<{ id: string; label: string; meta: string }>;
+  hubLabel: string;
+  aiLabel: string;
+  reduced: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const waRef = useRef<HTMLDivElement>(null);
+  const igRef = useRef<HTMLDivElement>(null);
+  const msRef = useRef<HTMLDivElement>(null);
+  const wcRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
-  const firstRef = useRef<HTMLDivElement>(null);
-  const secondRef = useRef<HTMLDivElement>(null);
-  const thirdRef = useRef<HTMLDivElement>(null);
-  const fromRefs = [firstRef, secondRef, thirdRef];
+  const aiRef = useRef<HTMLDivElement>(null);
+
+  const channelNodes = [
+    { id: CHANNEL_IDS[0], ref: waRef },
+    { id: CHANNEL_IDS[1], ref: igRef },
+    { id: CHANNEL_IDS[2], ref: msRef },
+    { id: CHANNEL_IDS[3], ref: wcRef },
+  ] as const;
 
   return (
     <div ref={containerRef} className="messaging-ads__beam">
-      <div className="messaging-ads__beam-col">
-        {nodes.map((node, index) => (
-          <div
-            key={node.id}
-            ref={fromRefs[index]}
-            className="messaging-ads__node"
-          >
-            <PlatformIcon name={node.id} size={18} frameClassName="h-7 w-7" />
-            <span className="min-w-0">
-              <span className="messaging-ads__node-label block truncate">
-                {node.label}
-              </span>
-              <span className="messaging-ads__node-meta block truncate">
-                {node.meta}
-              </span>
-            </span>
+      <div className="messaging-ads__beam-sources">
+        {channelNodes.map(({ id, ref }) => (
+          <div key={id} ref={ref} className="messaging-ads__beam-node">
+            <PlatformIcon name={id} size={18} frameClassName="h-7 w-7" />
           </div>
         ))}
       </div>
 
-      <div ref={hubRef} className="messaging-ads__node messaging-ads__node--hub">
-        <span className="messaging-ads__node-label">{inboxLabel}</span>
-        <span className="messaging-ads__node-meta">{inboxMeta}</span>
+      <div ref={hubRef} className="messaging-ads__beam-hub">
+        <span>{hubLabel}</span>
       </div>
 
-      {nodes.map((node, index) => {
-        const fromRef = fromRefs[index];
-        if (!fromRef) return null;
-        return (
+      <div
+        ref={aiRef}
+        className="messaging-ads__beam-node messaging-ads__beam-node--ai"
+      >
+        <span>{aiLabel}</span>
+      </div>
+
+      {!reduced ? (
+        <>
           <AnimatedBeam
-            key={`beam-${node.id}`}
             containerRef={containerRef}
-            fromRef={fromRef}
+            fromRef={waRef}
             toRef={hubRef}
-            curvature={index === 1 ? 0 : index === 0 ? 40 : -40}
-            delay={index * 0.35}
-            duration={4.5}
-            pathColor="color-mix(in srgb, var(--ma-primary) 28%, #cbd5e1)"
+            curvature={48}
+            delay={0.15}
+            duration={4}
+            pathColor="color-mix(in srgb, var(--ma-primary) 25%, #cbd5e1)"
             gradientStartColor="var(--ma-primary)"
             gradientStopColor="var(--ma-deep)"
           />
-        );
-      })}
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={igRef}
+            toRef={hubRef}
+            curvature={16}
+            delay={0.35}
+            duration={4}
+            pathColor="color-mix(in srgb, var(--ma-primary) 25%, #cbd5e1)"
+            gradientStartColor="var(--ma-primary)"
+            gradientStopColor="var(--ma-deep)"
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={msRef}
+            toRef={hubRef}
+            curvature={-16}
+            delay={0.55}
+            duration={4}
+            pathColor="color-mix(in srgb, var(--ma-primary) 25%, #cbd5e1)"
+            gradientStartColor="var(--ma-primary)"
+            gradientStopColor="var(--ma-deep)"
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={wcRef}
+            toRef={hubRef}
+            curvature={-48}
+            delay={0.75}
+            duration={4}
+            pathColor="color-mix(in srgb, var(--ma-primary) 25%, #cbd5e1)"
+            gradientStartColor="var(--ma-primary)"
+            gradientStopColor="var(--ma-deep)"
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={hubRef}
+            toRef={aiRef}
+            delay={1.1}
+            duration={3.6}
+            pathColor="color-mix(in srgb, var(--ma-primary) 25%, #cbd5e1)"
+            gradientStartColor="var(--ma-deep)"
+            gradientStopColor="var(--ma-primary)"
+          />
+        </>
+      ) : null}
     </div>
   );
 }

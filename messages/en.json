@@ -2163,49 +2163,59 @@
       "eyebrow": "Click to message",
       "title": "See which ad\nsent them",
       "subtitle": "A “Send message” tap on Instagram, Facebook, or WhatsApp ads lands in Omnider with the campaign and ad_id — AI answers first, and the sales source never goes missing.",
-      "stepsLabel": "Ad journey",
-      "pause": "Pause",
-      "resume": "Resume",
-      "steps": {
-        "click": {
-          "title": "They tap the ad",
-          "body": "The customer hits Send message on sponsored creative — WhatsApp, Instagram, or Messenger."
+      "tiles": {
+        "feedTitle": "Live ad → inbox",
+        "feedDesc": "Each click-to-message lead arrives tagged with campaign and ad_id.",
+        "beamTitle": "Ads into one inbox",
+        "beamDesc": "WhatsApp, Instagram, Messenger, and Webchat ads converge, then AI picks up first reply.",
+        "referralTitle": "Referral stays attached",
+        "referralDesc": "The sponsored card travels with the chat — no lost source."
+      },
+      "feed": {
+        "wa": {
+          "platform": "WhatsApp",
+          "platformId": "whatsapp-business",
+          "name": "Studio No.4",
+          "preview": "CTWA: interested in the office pack from the ad.",
+          "campaign": "Office Pack Q2",
+          "adId": "884201193",
+          "time": "now"
         },
-        "arrive": {
-          "title": "Referral arrives with them",
-          "body": "As soon as chat opens, the ad card, campaign name, and ad_id show up in the inbox."
+        "ig": {
+          "platform": "Instagram",
+          "platformId": "instagram",
+          "name": "Ece Yılmaz",
+          "preview": "Saw your Reels ad — can I get a quote for 20 desks?",
+          "campaign": "Summer · Espresso",
+          "adId": "120384756",
+          "time": "12s"
         },
-        "resolve": {
-          "title": "AI replies, source sticks",
-          "body": "AI handles the first reply while the lead is stored in CRM with the ad attribution intact."
+        "ms": {
+          "platform": "Messenger",
+          "platformId": "messenger",
+          "name": "Can Demir",
+          "preview": "Came from Facebook Ads. Do you ship same week?",
+          "campaign": "FB · Same-week",
+          "adId": "551902441",
+          "time": "41s"
+        },
+        "wc": {
+          "platform": "Webchat",
+          "platformId": "webchat",
+          "name": "North Café",
+          "preview": "Clicked the site widget after the ad — need 3 machines.",
+          "campaign": "Site · Retarget",
+          "adId": "339110872",
+          "time": "1m"
         }
       },
       "visual": {
         "hub": "Omnider Inbox",
-        "hubMeta": "One inbox, every ad",
-        "sponsored": "Sponsored",
-        "platforms": {
-          "instagram": "Instagram Ads",
-          "messenger": "Facebook Ads",
-          "whatsapp": "WhatsApp CTWA"
-        },
-        "inboxTitle": "New conversation",
-        "threadTitle": "Studio No.4 · Lead",
+        "aiNode": "AI reply",
         "adId": "120384756",
         "referralBadge": "Ad referral",
         "campaign": "Summer Campaign · Espresso",
-        "source": "Instagram Reels · click-to-message",
-        "bubble": "Hi — I came from this ad. Can I get a quote for a 20-person office?",
-        "replyRole": "Omnider AI",
-        "reply": "Absolutely. How many machines are you considering, and roughly how many cups per day?",
-        "metrics": {
-          "leadsValue": "58%",
-          "leadsLabel": "Lead conversion",
-          "replyValue": "12s",
-          "replyLabel": "First reply",
-          "attribValue": "ad_id",
-          "attribLabel": "Source linked"
-        }
+        "source": "Instagram Reels · click-to-message"
       }
     }
   },
