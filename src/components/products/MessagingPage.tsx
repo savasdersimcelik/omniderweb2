@@ -9,6 +9,8 @@ import { MessagingLanguagesSection } from "@/components/products/messaging/Messa
 import { MessagingFlowSystemSection } from "@/components/products/messaging/MessagingFlowSystemSection";
 import { MessagingAdsSection } from "@/components/products/messaging/MessagingAdsSection";
 import { MessagingMediaAiSection } from "@/components/products/messaging/MessagingMediaAiSection";
+import { MessagingCrmExportSection } from "@/components/products/messaging/MessagingCrmExportSection";
+import { MessagingRestApiSection } from "@/components/products/messaging/MessagingRestApiSection";
 
 const MESSAGE_PLATFORMS = [
   "whatsapp-business",
@@ -73,6 +75,8 @@ export async function MessagingPage() {
       <MessagingFlowSystemSection />
       <MessagingAdsSection />
       <MessagingMediaAiSection />
+      <MessagingCrmExportSection />
+      <MessagingRestApiSection />
     </>
   );
 }

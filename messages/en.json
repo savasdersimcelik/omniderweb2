@@ -2211,6 +2211,94 @@
         "reply": "Sorry about that. I can open a replacement for order #4821 today — same address?"
       }
     },
+    "crmExport": {
+      "eyebrow": "Your CRM",
+      "title": "Push chats, contacts,\nand leads into your CRM",
+      "subtitle": "Messages arrive from WhatsApp, Instagram, Messenger, and Telegram into Omnider — then push conversations, contacts, and leads into HubSpot, Google Sheets, Salesforce, or your own API whenever you want.",
+      "hubLabel": "Omnider",
+      "syncIdle": "Ready to sync",
+      "capabilities": {
+        "conversations": {
+          "title": "Conversations",
+          "desc": "Export full threads with channel, tags, and AI summary into the deal or ticket."
+        },
+        "contacts": {
+          "title": "Contacts",
+          "desc": "Map phone, email, and profile fields so every messenger identity becomes a CRM person."
+        },
+        "leads": {
+          "title": "Leads",
+          "desc": "Send hot intent, ad referral, and score into your pipeline the moment they convert."
+        }
+      },
+      "platforms": {
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "telegram": "Telegram"
+      },
+      "destinations": {
+        "hubspot": "HubSpot",
+        "sheets": "Google Sheets",
+        "salesforce": "Salesforce",
+        "webhook": "Your API"
+      },
+      "sourcesLabel": "Inbox channels",
+      "destsLabel": "Your systems",
+      "syncFlow": "{from} → Omnider → {to}"
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Send from your CRM\nthrough Omnider",
+      "subtitle": "A deal closes or an order ships in your system — one API call sends WhatsApp, SMS, or email through Omnider. The conversation stays in the shared inbox.",
+      "hubLabel": "Omnider API",
+      "sourcesLabel": "Your systems",
+      "channelsLabel": "Outbound channels",
+      "syncIdle": "Ready to send",
+      "syncFlow": "{from} → API → {to}",
+      "requestLabel": "Sample call",
+      "sources": {
+        "crm": "Your CRM",
+        "erp": "ERP / OMS",
+        "app": "Your app"
+      },
+      "channels": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "sms": "SMS"
+      },
+      "calls": {
+        "whatsapp": {
+          "method": "POST",
+          "path": "/conversations/send",
+          "preview": "Your order is ready."
+        },
+        "email": {
+          "method": "POST",
+          "path": "/emails/send",
+          "preview": "Subject: Your order is ready"
+        },
+        "sms": {
+          "method": "POST",
+          "path": "/conversations/send",
+          "preview": "Your order shipped."
+        }
+      },
+      "steps": {
+        "trigger": {
+          "title": "1. Your system triggers",
+          "desc": "CRM automation, ERP event, or custom backend fires when you want to notify the customer."
+        },
+        "api": {
+          "title": "2. One REST call",
+          "desc": "Authenticate with Bearer or API token, then POST the message or email payload."
+        },
+        "deliver": {
+          "title": "3. Omnider delivers",
+          "desc": "WhatsApp, SMS, or email goes out on your connected channels — and lands in the shared inbox."
+        }
+      }
+    },
     "aiHandoff": {
       "eyebrow": "AI routing",
       "title": "Let AI answer incoming messages,\nhand off to your team when needed",

@@ -2211,6 +2211,94 @@
         "reply": "Üzgünüz. #4821 siparişi için bugün değişim açabilirim — aynı adres mi?"
       }
     },
+    "crmExport": {
+      "eyebrow": "Kendi CRM’iniz",
+      "title": "Sohbet, kişi ve lead’leri\nCRM’inize aktarın",
+      "subtitle": "Mesajlar WhatsApp, Instagram, Messenger ve Telegram’dan Omnider’a düşer — ardından konuşma, kişi ve lead’leri istediğiniz zaman HubSpot, Google Sheets, Salesforce veya kendi API’nize aktarabilirsiniz.",
+      "hubLabel": "Omnider",
+      "syncIdle": "Senkron için hazır",
+      "capabilities": {
+        "conversations": {
+          "title": "Konuşmalar",
+          "desc": "Kanal, etiket ve AI özetiyle tam thread’i fırsat veya ticket’a aktarın."
+        },
+        "contacts": {
+          "title": "Kişiler",
+          "desc": "Telefon, e-posta ve profil alanlarını eşleyin; her messenger kimliği CRM kişisi olsun."
+        },
+        "leads": {
+          "title": "Lead’ler",
+          "desc": "Sıcak niyet, reklam kaynağı ve skoru dönüşüm anında pipeline’ınıza gönderin."
+        }
+      },
+      "platforms": {
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "telegram": "Telegram"
+      },
+      "destinations": {
+        "hubspot": "HubSpot",
+        "sheets": "Google Sheets",
+        "salesforce": "Salesforce",
+        "webhook": "Kendi API’niz"
+      },
+      "sourcesLabel": "Gelen kanallar",
+      "destsLabel": "Sizin sistemler",
+      "syncFlow": "{from} → Omnider → {to}"
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "CRM’inizden Omnider\nüzerinden gönderin",
+      "subtitle": "Sisteminizde sipariş çıktı veya fırsat kapandı — tek bir API çağrısıyla WhatsApp, SMS veya e-posta Omnider üzerinden gider. Sohbet paylaşılan gelen kutusunda kalır.",
+      "hubLabel": "Omnider API",
+      "sourcesLabel": "Sizin sistemler",
+      "channelsLabel": "Çıkış kanalları",
+      "syncIdle": "Gönderime hazır",
+      "syncFlow": "{from} → API → {to}",
+      "requestLabel": "Örnek çağrı",
+      "sources": {
+        "crm": "CRM’iniz",
+        "erp": "ERP / OMS",
+        "app": "Uygulamanız"
+      },
+      "channels": {
+        "whatsapp": "WhatsApp",
+        "email": "E-posta",
+        "sms": "SMS"
+      },
+      "calls": {
+        "whatsapp": {
+          "method": "POST",
+          "path": "/conversations/send",
+          "preview": "Siparişiniz hazır."
+        },
+        "email": {
+          "method": "POST",
+          "path": "/emails/send",
+          "preview": "Konu: Siparişiniz hazır"
+        },
+        "sms": {
+          "method": "POST",
+          "path": "/conversations/send",
+          "preview": "Siparişiniz kargoda."
+        }
+      },
+      "steps": {
+        "trigger": {
+          "title": "1. Sisteminiz tetikler",
+          "desc": "CRM otomasyonu, ERP olayı veya kendi backend’iniz müşteriye haber vermek istediğinde çalışır."
+        },
+        "api": {
+          "title": "2. Tek REST çağrısı",
+          "desc": "Bearer veya API token ile kimlik doğrulayın; mesaj veya e-posta gövdesini POST edin."
+        },
+        "deliver": {
+          "title": "3. Omnider iletir",
+          "desc": "WhatsApp, SMS veya e-posta bağlı kanallarınızdan çıkar — paylaşılan gelen kutusuna da düşer."
+        }
+      }
+    },
     "aiHandoff": {
       "eyebrow": "AI yönlendirme",
       "title": "Gelen mesajları AI yanıtlasın,\ngerekirse ekibe aktarsın",
