@@ -2689,7 +2689,24 @@
   "EmailProductPage": {
     "eyebrow": "Ürünler",
     "title": "E-posta",
-    "comingSoon": "İçerik yakında."
+    "ctaPrimary": "Sizi Arayalım",
+    "ctaSecondary": "Hemen Başla",
+    "comingSoon": "İçerik yakında.",
+    "hero": {
+      "eyebrow": "Omnider Ortak E-posta Gelen Kutusu",
+      "title": "Her müşteri e-postası, *tek ortak gelen kutusu.*",
+      "description": "Alan adınızı veya SMTP kutunuzu bağlayın. AI her konuşmayı doğru klasöre alır, ekibiniz birlikte yanıtlar, gönderim DKIM ile güvenilir kalır.",
+      "stats": {
+        "mailboxesValue": "40",
+        "mailboxesLabel": "bağlı posta kutusu",
+        "foldersValue": "12",
+        "foldersLabel": "AI sistem klasörü",
+        "deliveryValue": "99.4",
+        "deliveryLabel": "güvenilir teslimat",
+        "routeValue": "2",
+        "routeLabel": "ort. klasör yönlendirme"
+      }
+    }
   },
   "CampaignsProductPage": {
     "eyebrow": "Ürünler",

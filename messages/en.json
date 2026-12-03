@@ -2689,7 +2689,24 @@
   "EmailProductPage": {
     "eyebrow": "Products",
     "title": "Email",
-    "comingSoon": "Content coming soon."
+    "ctaPrimary": "We'll call you",
+    "ctaSecondary": "Start now",
+    "comingSoon": "Content coming soon.",
+    "hero": {
+      "eyebrow": "Omnider Shared Email Inbox",
+      "title": "Every customer email, *one shared inbox.*",
+      "description": "Connect your domain or SMTP mailbox. AI files each thread into the right folder, your team replies together, and delivery stays DKIM-trusted.",
+      "stats": {
+        "mailboxesValue": "40",
+        "mailboxesLabel": "mailboxes connected",
+        "foldersValue": "12",
+        "foldersLabel": "AI system folders",
+        "deliveryValue": "99.4",
+        "deliveryLabel": "trusted delivery rate",
+        "routeValue": "2",
+        "routeLabel": "avg. folder route"
+      }
+    }
   },
   "CampaignsProductPage": {
     "eyebrow": "Products",
