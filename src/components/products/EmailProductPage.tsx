@@ -1,3 +1,59 @@
+import { getTranslations } from "next-intl/server";
+import {
+  EmailHero,
+  type EmailHeroCopy,
+} from "@/components/products/email/EmailHero";
+
+const EMAIL_INBOX = [
+  { id: "gmailInvoice", platform: "gmail" },
+  { id: "outlookNotes", platform: "outlook" },
+  { id: "domainOrder", platform: "email" },
+  { id: "gmailReturn", platform: "gmail" },
+  { id: "outlookAccess", platform: "outlook" },
+  { id: "domainQuote", platform: "email" },
+] as const;
+
 export async function EmailProductPage() {
-  return null;
+  const t = await getTranslations("EmailProductPage");
+
+  const copy: EmailHeroCopy = {
+    badge: t("hero.badge"),
+    titleLines: [t("hero.titleLine1"), t("hero.titleLine2")],
+    titleLinesPhone: [
+      t("hero.titleLinePhone1"),
+      t("hero.titleLinePhone2"),
+      t("hero.titleLinePhone3"),
+    ],
+    primaryAction: {
+      label: t("ctaPrimary"),
+    },
+    secondaryAction: {
+      label: t("ctaSecondary"),
+      href: "/register",
+    },
+    messageTitle: t("hero.liveInbox"),
+    messageLabel: t("hero.liveInboxLabel"),
+    messages: EMAIL_INBOX.map(({ id, platform }) => ({
+      platform,
+      platformLabel: t(`hero.messages.${id}.platform`),
+      sender: t(`hero.messages.${id}.sender`),
+      text: t(`hero.messages.${id}.text`),
+      time: t(`hero.messages.${id}.time`),
+    })),
+    providers: {
+      title: t("hero.providers.title"),
+      label: t("hero.providers.label"),
+    },
+    mailboxStat: {
+      value: Number(t("hero.stats.mailboxesValue")),
+      suffix: "+",
+      label: t("hero.stats.mailboxesLabel"),
+    },
+    deliveryStat: {
+      text: t("hero.stats.deliveryValue"),
+      label: t("hero.stats.deliveryLabel"),
+    },
+  };
+
+  return <EmailHero copy={copy} />;
 }

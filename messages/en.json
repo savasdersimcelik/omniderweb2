@@ -2693,18 +2693,61 @@
     "ctaSecondary": "Start now",
     "comingSoon": "Content coming soon.",
     "hero": {
-      "eyebrow": "Omnider Shared Email Inbox",
-      "title": "Every customer email, *one shared inbox.*",
-      "description": "Connect your domain or SMTP mailbox. AI files each thread into the right folder, your team replies together, and delivery stays DKIM-trusted.",
+      "badge": "Omnider Shared Email Inbox",
+      "titleLine1": "Every customer email,",
+      "titleLine2": "*one shared inbox*",
+      "titleLinePhone1": "Every customer email,",
+      "titleLinePhone2": "*one shared*",
+      "titleLinePhone3": "*inbox*",
+      "liveInbox": "Live inbox",
+      "liveInboxLabel": "Sample customer emails arriving from Gmail, Outlook, and a custom domain mailbox",
+      "providers": {
+        "title": "Gmail",
+        "label": "Outlook and domain"
+      },
       "stats": {
         "mailboxesValue": "40",
         "mailboxesLabel": "mailboxes connected",
-        "foldersValue": "12",
-        "foldersLabel": "AI system folders",
-        "deliveryValue": "99.4",
-        "deliveryLabel": "trusted delivery rate",
-        "routeValue": "2",
-        "routeLabel": "avg. folder route"
+        "deliveryValue": "99.4%",
+        "deliveryLabel": "trusted delivery"
+      },
+      "messages": {
+        "gmailInvoice": {
+          "platform": "Gmail",
+          "sender": "Emma Collins",
+          "text": "Invoice #1042 is attached — is Friday the due date?",
+          "time": "just now"
+        },
+        "outlookNotes": {
+          "platform": "Outlook",
+          "sender": "James Walker",
+          "text": "Dropped the meeting notes into the shared mailbox.",
+          "time": "18s ago"
+        },
+        "domainOrder": {
+          "platform": "Domain",
+          "sender": "support@customer.com",
+          "text": "Order #7731 still shows as in transit.",
+          "time": "34s ago"
+        },
+        "gmailReturn": {
+          "platform": "Gmail",
+          "sender": "Sophie Martin",
+          "text": "Did you file my return into the Support folder?",
+          "time": "1m ago"
+        },
+        "outlookAccess": {
+          "platform": "Outlook",
+          "sender": "HR · Northwind",
+          "text": "Please open the shared inbox for the new agent.",
+          "time": "1m ago"
+        },
+        "domainQuote": {
+          "platform": "Domain",
+          "sender": "info@studio.co",
+          "text": "The quote PDF landed in Spam — move it to Inbox?",
+          "time": "2m ago"
+        }
       }
     }
   },

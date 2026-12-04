@@ -1,0 +1,208 @@
+/* Full-bleed under site header: no outer frame.
+   Specificity uses `.email-flux-hero.fxp` so overrides beat FluxPay's
+   runtime-injected `.fxp …` stylesheet. */
+
+.email-flux-hero.fxp {
+  margin: 0;
+  padding: 0;
+}
+
+/* Light panel: soft edge against the page */
+.email-flux-hero.fxp .fxp-panel {
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+.email-flux-hero.fxp :is(a, button):focus-visible {
+  outline-color: var(--color-primary);
+}
+
+/* Badge → light primary pill */
+.email-flux-hero.fxp .fxp-badge {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, transparent);
+  color: var(--color-accent-foreground);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.email-flux-hero.fxp .fxp-badge-dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 8px 1px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+/* Title → dark indigo gradient (readable on white) */
+.email-flux-hero.fxp .fxp-title {
+  color: var(--color-foreground);
+  filter: none;
+}
+
+.email-flux-hero.fxp .fxp-title-line {
+  background-image: linear-gradient(
+    180deg,
+    #0f172a 12%,
+    #1e1b4b 48%,
+    #4f46e5 100%
+  );
+  color: transparent;
+}
+
+/* Primary CTA solid on light */
+.email-flux-hero.fxp .fxp-btn-primary {
+  background-color: var(--color-primary);
+  background-image: none;
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 10px 28px -12px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-btn-primary:is(:hover, :focus-visible) {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent),
+    0 14px 34px -12px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-btn-primary::before {
+  background-image: linear-gradient(
+    105deg,
+    color-mix(in oklab, white 0%, transparent) 22%,
+    color-mix(in oklab, white 28%, transparent) 44%,
+    color-mix(in oklab, white 38%, transparent) 50%,
+    color-mix(in oklab, white 28%, transparent) 56%,
+    color-mix(in oklab, white 0%, transparent) 78%
+  );
+}
+
+/* Secondary → outline on light */
+.email-flux-hero.fxp .fxp-btn-secondary {
+  background-color: var(--color-background);
+  background-image: none;
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.email-flux-hero.fxp .fxp-btn-secondary:is(:hover, :focus-visible) {
+  background-color: var(--color-muted);
+  color: var(--color-foreground);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, var(--color-border)),
+    0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
+}
+
+/* Live inbox card → light surface + readable copy */
+.email-flux-hero.fxp .fxp-msg {
+  background-image: none;
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border),
+    0 24px 48px -28px color-mix(in oklab, var(--color-primary) 28%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-msg-live {
+  color: var(--color-foreground);
+}
+
+.email-flux-hero.fxp .fxp-msg-live-dot {
+  background-color: var(--color-primary);
+}
+
+.email-flux-hero.fxp .fxp-msg-live-dot::after {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-msg-platform,
+.email-flux-hero.fxp .fxp-msg-channel {
+  color: var(--color-muted-foreground);
+}
+
+.email-flux-hero.fxp .fxp-msg-icon {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-msg-name {
+  color: var(--color-foreground);
+}
+
+.email-flux-hero.fxp .fxp-msg-text {
+  color: var(--color-muted-foreground);
+}
+
+.email-flux-hero.fxp .fxp-msg-time {
+  color: var(--color-muted-foreground);
+}
+
+/* Logo / menu leftovers if FluxPay chrome renders */
+.email-flux-hero.fxp .fxp-logo,
+.email-flux-hero.fxp .fxp-menu-btn {
+  color: var(--color-foreground);
+  background-color: color-mix(in oklab, var(--color-primary) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 14%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-menu-btn:hover {
+  background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+.email-flux-hero.fxp .fxp-menu-btn:active {
+  background-color: color-mix(in oklab, var(--color-primary) 16%, transparent);
+}
+
+/* Email provider marks inside the stats shelf */
+.email-flux-hero.fxp .fxp-stat-custom {
+  flex-direction: row;
+  justify-content: center;
+  padding-inline: clamp(6px, 0.9vw, 14px);
+}
+
+.email-flux-hero.fxp .email-flux-providers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--color-foreground);
+}
+
+.email-flux-hero.fxp .email-flux-providers__marks {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.email-flux-hero.fxp .email-flux-providers__marks img {
+  width: clamp(1.35rem, 2.2vw, 1.75rem);
+  height: clamp(1.35rem, 2.2vw, 1.75rem);
+  border-radius: 999px;
+  background-color: #fff;
+  object-fit: contain;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-border) 80%, transparent);
+}
+
+.email-flux-hero.fxp .email-flux-providers__marks img + img {
+  margin-left: -0.42rem;
+}
+
+.email-flux-hero.fxp .email-flux-providers strong {
+  display: block;
+  font-size: clamp(0.95rem, 0.5rem + 0.7vw, 1.15rem);
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.email-flux-hero.fxp .email-flux-providers strong + span {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: clamp(0.62rem, 0.4rem + 0.35vw, 0.72rem);
+  color: var(--color-muted-foreground);
+}
+
+@media (min-width: 1024px) {
+  .email-flux-hero.fxp {
+    padding: 0;
+  }
+}

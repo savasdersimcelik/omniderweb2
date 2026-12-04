@@ -2693,18 +2693,61 @@
     "ctaSecondary": "Hemen Başla",
     "comingSoon": "İçerik yakında.",
     "hero": {
-      "eyebrow": "Omnider Ortak E-posta Gelen Kutusu",
-      "title": "Her müşteri e-postası, *tek ortak gelen kutusu.*",
-      "description": "Alan adınızı veya SMTP kutunuzu bağlayın. AI her konuşmayı doğru klasöre alır, ekibiniz birlikte yanıtlar, gönderim DKIM ile güvenilir kalır.",
+      "badge": "Omnider Ortak E-posta Gelen Kutusu",
+      "titleLine1": "Her müşteri e-postası için,",
+      "titleLine2": "*tek gelen kutusu*",
+      "titleLinePhone1": "Her müşteri e-postası,",
+      "titleLinePhone2": "*tek gelen*",
+      "titleLinePhone3": "*kutusu*",
+      "liveInbox": "Canlı gelen kutusu",
+      "liveInboxLabel": "Gmail, Outlook ve alan adı kutularından gelen örnek müşteri e-postaları",
+      "providers": {
+        "title": "Gmail",
+        "label": "Outlook ve alan adı"
+      },
       "stats": {
         "mailboxesValue": "40",
         "mailboxesLabel": "bağlı posta kutusu",
-        "foldersValue": "12",
-        "foldersLabel": "AI sistem klasörü",
-        "deliveryValue": "99.4",
-        "deliveryLabel": "güvenilir teslimat",
-        "routeValue": "2",
-        "routeLabel": "ort. klasör yönlendirme"
+        "deliveryValue": "%99.4",
+        "deliveryLabel": "güvenilir teslimat"
+      },
+      "messages": {
+        "gmailInvoice": {
+          "platform": "Gmail",
+          "sender": "Ayşe Yılmaz",
+          "text": "Fatura #1042 ekte — ödeme tarihi bu cuma mı?",
+          "time": "az önce"
+        },
+        "outlookNotes": {
+          "platform": "Outlook",
+          "sender": "Mehmet Kaya",
+          "text": "Toplantı notlarını ortak kutuya düşürdüm.",
+          "time": "18 sn önce"
+        },
+        "domainOrder": {
+          "platform": "Alan adı",
+          "sender": "destek@musteri.com",
+          "text": "Sipariş #7731 hâlâ kargoda görünüyor.",
+          "time": "34 sn önce"
+        },
+        "gmailReturn": {
+          "platform": "Gmail",
+          "sender": "Selin Arslan",
+          "text": "İade talebimi Destek klasörüne aldınız mı?",
+          "time": "1 dk önce"
+        },
+        "outlookAccess": {
+          "platform": "Outlook",
+          "sender": "İK · Northwind",
+          "text": "Yeni temsilciye gelen kutusuna erişim açalım.",
+          "time": "1 dk önce"
+        },
+        "domainQuote": {
+          "platform": "Alan adı",
+          "sender": "info@atolye.co",
+          "text": "Teklif PDF’i Spam’e düşmüş, Gelen’e taşır mısınız?",
+          "time": "2 dk önce"
+        }
       }
     }
   },
