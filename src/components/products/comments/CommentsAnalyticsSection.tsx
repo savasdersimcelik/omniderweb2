@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumnIcon } from "lucide-react";
+import { ChartColumnIcon, ClockIcon, InboxIcon, MessagesSquareIcon, SparklesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { PlatformIcon } from "@/components/ui/PlatformIcon";
@@ -40,47 +40,61 @@ export function CommentsAnalyticsSection() {
 
         <div className="cm-stats">
           <article className="cm-stat">
-            <h3 className="cm-stat__label">{t("response.label")}</h3>
+            <ClockIcon aria-hidden="true" />
             <p className="cm-stat__value">{t("response.value")}</p>
+            <h3 className="cm-stat__label">{t("response.label")}</h3>
             <p className="cm-stat__hint">{t("response.hint")}</p>
           </article>
+
           <article className="cm-stat">
-            <h3 className="cm-stat__label">{t("rate.label")}</h3>
+            <SparklesIcon aria-hidden="true" />
             <p className="cm-stat__value">{t("rate.value")}</p>
+            <h3 className="cm-stat__label">{t("rate.label")}</h3>
             <p className="cm-stat__hint">{t("rate.hint")}</p>
           </article>
-          <article className="cm-stat">
-            <h3 className="cm-stat__label">{t("queue.label")}</h3>
+
+          <article className="cm-stat cm-stat--tall">
+            <InboxIcon aria-hidden="true" />
             <p className="cm-stat__value">{t("queue.value")}</p>
-            <div className="cm-bar" role="img" aria-label={t("queue.barLabel")}>
+            <h3 className="cm-stat__label">{t("queue.label")}</h3>
+            <p className="cm-stat__hint">{t("queue.hint")}</p>
+            <div className="cm-chart" role="img" aria-label={t("queue.barLabel")}>
               {SEGMENTS.map((id) => (
-                <span key={id} className={`is-${id === "auto_replied" ? "auto" : id}`} />
+                <div key={id} className={`cm-col is-${id === "auto_replied" ? "auto" : id}`}>
+                  <span className="cm-col__track">
+                    <span className="cm-col__bar" />
+                  </span>
+                  <span className="cm-col__count tabular-nums">{t(`queue.segments.${id}.count`)}</span>
+                  <span className="cm-col__name">{t(`queue.segments.${id}.label`)}</span>
+                </div>
               ))}
             </div>
-            <ul className="cm-legend">
-              {SEGMENTS.map((id) => (
-                <li key={id}>
-                  <span>{t(`queue.segments.${id}.label`)}</span>
-                  <span className="tabular-nums">{t(`queue.segments.${id}.count`)}</span>
-                </li>
-              ))}
-            </ul>
           </article>
+
           <article className="cm-stat">
-            <h3 className="cm-stat__label">{t("total.label")}</h3>
+            <MessagesSquareIcon aria-hidden="true" />
             <p className="cm-stat__value">{t("total.value")}</p>
+            <h3 className="cm-stat__label">{t("total.label")}</h3>
+            <p className="cm-stat__hint">{t("total.hint")}</p>
+          </article>
+
+          <article className="cm-stat">
             <ul className="cm-channel">
               {CHANNELS.map((channel) => (
                 <li key={channel.id} className="cm-channel__row">
                   <PlatformIcon name={channel.icon} alt="" size={16} frameClassName="h-5 w-5" />
-                  <span className="cm-channel__track" aria-hidden="true">
-                    <span style={{ width: channel.width }} />
+                  <span className="min-w-0">
+                    <span className="cm-channel__name">{t(`total.names.${channel.id}`)}</span>
+                    <span className="cm-channel__track" aria-hidden="true">
+                      <span style={{ width: channel.width }} />
+                    </span>
                   </span>
-                  <span className="text-xs tabular-nums">{t(`total.channels.${channel.id}`)}</span>
+                  <span className="text-sm font-medium tabular-nums">
+                    {t(`total.channels.${channel.id}`)}
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="cm-stat__hint">{t("total.hint")}</p>
           </article>
         </div>
       </Container>

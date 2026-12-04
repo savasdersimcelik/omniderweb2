@@ -1,31 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SparklesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { cn } from "@/lib/utils";
 
 import "./comments-section.css";
 import "./comments-ai.css";
 
-type Mode = "ai" | "static";
-type Model = "tenant" | "system";
-
 export function CommentsAiAutoReplySection() {
   const t = useTranslations("CommentsProductPage.ai");
-  const [mode, setMode] = useState<Mode>("ai");
-  const [model, setModel] = useState<Model>("tenant");
-  const [analyze, setAnalyze] = useState(true);
-  const [topLevel, setTopLevel] = useState(true);
-  const [depth, setDepth] = useState(1);
-  const [template, setTemplate] = useState(t("templateDefault"));
+  const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const stageRef = useRef<HTMLDivElement>(null);
 
-  const reply = mode === "static"
-    ? template
-    : analyze
-      ? t("preview.visualReply")
-      : t("preview.textReply");
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOnScreen(entry.isIntersecting),
+      { threshold: 0.3 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const playing = onScreen && !paused;
 
   return (
     <section
@@ -47,147 +49,77 @@ export function CommentsAiAutoReplySection() {
           <p className="text-body text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div className="cm-board cm-ai">
-          <div className="cm-ai__panel" aria-label={t("settingsLabel")}>
-            <div className="cm-ai__field">
-              <span>{t("modeLabel")}</span>
-              <div className="cm-ai__modes" role="radiogroup" aria-label={t("modeLabel")}>
-                {(["ai", "static"] as const).map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    role="radio"
-                    aria-checked={mode === id}
-                    className={cn("cm-ai__mode", mode === id && "is-on")}
-                    onClick={() => setMode(id)}
-                  >
-                    {t(id === "ai" ? "modeAi" : "modeStatic")}
-                  </button>
-                ))}
-              </div>
-            </div>
+        <div
+          ref={stageRef}
+          className={cn("cm-board cm-ai", paused && "is-paused", !onScreen && "is-off")}
+        >
+          <ol className="cm-ai__steps">
+            <li>
+              <strong>{t("stages.comment")}</strong>
+              <span>{t("steps.comment")}</span>
+            </li>
+            <li>
+              <strong>{t("stages.vision")}</strong>
+              <span>{t("steps.vision")}</span>
+            </li>
+            <li>
+              <strong>{t("stages.reply")}</strong>
+              <span>{t("steps.reply")}</span>
+            </li>
+          </ol>
 
-            {mode === "ai" ? (
-              <>
-                <div className="cm-ai__field">
-                  <span>{t("modelLabel")}</span>
-                  <div className="cm-ai__models" role="radiogroup" aria-label={t("modelLabel")}>
-                    {(["tenant", "system"] as const).map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        role="radio"
-                        aria-checked={model === id}
-                        className={cn("cm-ai__model", model === id && "is-on")}
-                        onClick={() => setModel(id)}
-                      >
-                        {t(id === "tenant" ? "modelTenant" : "modelSystem")}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <Switch
-                  checked={analyze}
-                  label={t("analyzeLabel")}
-                  hint={t("analyzeHint")}
-                  onChange={setAnalyze}
-                />
-              </>
-            ) : (
-              <label className="cm-ai__field">
-                <span>{t("templateLabel")}</span>
-                <textarea
-                  rows={4}
-                  value={template}
-                  onChange={(event) => setTemplate(event.target.value)}
-                />
-              </label>
-            )}
-
-            <Switch
-              checked={topLevel}
-              label={t("topLabel")}
-              hint={t("topHint")}
-              onChange={setTopLevel}
-            />
-            <label className="cm-ai__field">
-              <span>{t("depthLabel")}</span>
-              <span className="cm-ai__depth">
-                <input
-                  type="range"
-                  min={0}
-                  max={5}
-                  step={1}
-                  value={depth}
-                  aria-valuemin={0}
-                  aria-valuemax={5}
-                  aria-valuenow={depth}
-                  onChange={(event) => setDepth(Number(event.target.value))}
-                />
-                <strong className="tabular-nums">{t("depthValue", { value: depth })}</strong>
-              </span>
-            </label>
-          </div>
-
-          <div className="cm-ai__preview" aria-live="polite" aria-label={t("previewLabel")}>
-            {mode === "ai" && analyze ? (
-              <div className="cm-ai__shot">
-                <strong>{t("preview.scan")}</strong>
-              </div>
+          <div className="cm-ai__stage" aria-label={t("previewLabel")}>
+            {playing ? (
+              <BorderBeam
+                className="motion-reduce:hidden"
+                size={92}
+                duration={8}
+                colorFrom="#6366f1"
+                colorTo="#4f46e5"
+              />
             ) : null}
+            <div className="cm-ai__shot" aria-hidden="true">
+              <span className="cm-ai__garment" />
+              <span className="cm-ai__scanline" />
+              <strong>{t("preview.scan")}</strong>
+            </div>
             <article className="cm-ai__comment">
               <p className="text-xs font-semibold">{t("preview.author")}</p>
-              <p className="mt-1 text-sm leading-6">{t("preview.comment")}</p>
+              <p className="text-sm leading-6">{t("preview.comment")}</p>
             </article>
             <article className="cm-ai__reply">
-              <p className="flex flex-wrap items-center gap-2">
-                <span className="cm-badge is-auto">
-                  {mode === "ai" ? t("preview.badge") : t("preview.staticBadge")}
-                </span>
-                {mode === "ai" ? (
-                  <span className="text-xs text-ink-subtle">
-                    {model === "tenant" ? t("modelTenant") : t("modelSystem")}
-                  </span>
-                ) : null}
+              <p className="cm-ai__reply-meta">
+                <span className="cm-badge is-auto">{t("preview.badge")}</span>
+                <span className="text-xs text-ink-subtle">{t("modelTenant")}</span>
               </p>
-              <p className="mt-2 text-sm leading-6">{reply}</p>
-              <p className="mt-2 text-xs text-ink-subtle">
-                {topLevel ? t("topLabel") : t("depthLabel")}
-                {" · "}
-                {t("depthValue", { value: depth })}
-              </p>
+              <p className="text-sm leading-6">{t("preview.visualReply")}</p>
             </article>
+            <button
+              type="button"
+              className="cm-ai__pause"
+              aria-pressed={paused}
+              onClick={() => setPaused((value) => !value)}
+            >
+              {paused ? t("play") : t("pause")}
+            </button>
           </div>
+
+          <ul className="cm-ai__facts">
+            <li>
+              <strong>{t("modeLabel")}</strong>
+              <span>{t("modeAi")} · {t("modeStatic")}</span>
+            </li>
+            <li>
+              <strong>{t("modelLabel")}</strong>
+              <span>{t("modelTenant")} · {t("modelSystem")}</span>
+            </li>
+            <li>
+              <strong>{t("depthLabel")}</strong>
+              <span>{t("topLabel")} · {t("depthValue", { value: 1 })}</span>
+            </li>
+          </ul>
         </div>
       </Container>
     </section>
-  );
-}
-
-function Switch({
-  checked,
-  label,
-  hint,
-  onChange,
-}: {
-  checked: boolean;
-  label: string;
-  hint: string;
-  onChange: (next: boolean) => void;
-}) {
-  return (
-    <div className="cm-ai__switch">
-      <p>
-        <strong>{label}</strong>
-        <span className="mt-0.5 block">{hint}</span>
-      </p>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-      />
-    </div>
   );
 }

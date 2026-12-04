@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ShieldCheckIcon } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { EyeOffIcon, FlagIcon, PencilIcon, ShieldCheckIcon, StarIcon, Trash2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/button";
@@ -44,62 +44,97 @@ export function CommentsModerationSection() {
         </header>
 
         <div className="cm-mod" aria-label={t("boardLabel")}>
-          <article className={cn("cm-mod__card", igHidden && "is-hidden", igDeleted && "is-deleted")}>
-            <CardHead icon="instagram" title={t("cards.instagram.title")} />
-            <p className="text-sm leading-6">{t("cards.instagram.body")}</p>
-            <p className="cm-mod__note">{t("cards.instagram.note")}</p>
-            <Status
-              hidden={igHidden}
-              deleted={igDeleted}
-              hiddenLabel={t("states.hidden")}
-              deletedLabel={t("states.deleted")}
+          <article className={cn("cm-mod__card is-ig", igHidden && "is-hidden", igDeleted && "is-deleted")}>
+            <CardHead
+              icon="instagram"
+              title={t("cards.instagram.title")}
+              badge={
+                <Status
+                  hidden={igHidden}
+                  deleted={igDeleted}
+                  hiddenLabel={t("states.hidden")}
+                  deletedLabel={t("states.deleted")}
+                />
+              }
             />
+            <div className="cm-mod__main">
+              <p className={cn("cm-mod__quote", (igHidden || igDeleted) && "is-muted")}>{t("cards.instagram.body")}</p>
+              <p className="cm-mod__note">{t("cards.instagram.note")}</p>
+              <p className="cm-mod__panel">
+                <span>{t("cards.instagram.visibilityLabel")}</span>
+                {igDeleted
+                  ? t("cards.instagram.deletedDetail")
+                  : igHidden
+                    ? t("cards.instagram.hiddenDetail")
+                    : t("cards.instagram.public")}
+              </p>
+            </div>
             <div className="cm-mod__actions">
               <Button type="button" size="sm" variant="outline" disabled={igDeleted} onClick={() => setIgHidden((value) => !value)}>
+                <EyeOffIcon aria-hidden="true" />
                 {igHidden ? t("actions.unhide") : t("actions.hide")}
               </Button>
               <Button type="button" size="sm" variant="destructive" disabled={igDeleted} onClick={() => setIgDeleted(true)}>
+                <Trash2Icon aria-hidden="true" />
                 {t("actions.delete")}
               </Button>
             </div>
           </article>
 
-          <article className={cn("cm-mod__card", fbHidden && "is-hidden", fbDeleted && "is-deleted")}>
-            <CardHead icon="facebook" title={t("cards.facebook.title")} />
-            <p className="text-sm leading-6">{t("cards.facebook.body")}</p>
-            <p className="cm-mod__note">{t("cards.facebook.note")}</p>
-            {fbReplied ? <p className="cm-mod__reply">{t("cards.facebook.replyText")}</p> : null}
-            <Status
-              hidden={fbHidden}
-              deleted={fbDeleted}
-              extra={fbReplied ? t("states.replied") : null}
-              hiddenLabel={t("states.hidden")}
-              deletedLabel={t("states.deleted")}
+          <article className={cn("cm-mod__card is-fb", fbHidden && "is-hidden", fbDeleted && "is-deleted")}>
+            <CardHead
+              icon="facebook"
+              title={t("cards.facebook.title")}
+              badge={
+                <Status
+                  hidden={fbHidden}
+                  deleted={fbDeleted}
+                  extra={fbReplied ? t("states.replied") : null}
+                  hiddenLabel={t("states.hidden")}
+                  deletedLabel={t("states.deleted")}
+                />
+              }
             />
+            <div className="cm-mod__main">
+              <p className={cn("cm-mod__quote", (fbHidden || fbDeleted) && "is-muted")}>{t("cards.facebook.body")}</p>
+              <p className="cm-mod__note">{t("cards.facebook.note")}</p>
+              <p className="cm-mod__panel">
+                <span>{fbReplied ? t("states.replied") : t("cards.facebook.awaiting")}</span>
+                {fbReplied ? t("cards.facebook.replyText") : t("cards.facebook.replyEmpty")}
+              </p>
+            </div>
             <div className="cm-mod__actions">
               <Button type="button" size="sm" variant="outline" disabled={fbDeleted || fbHidden} onClick={() => setFbReplied(true)}>
+                <PencilIcon aria-hidden="true" />
                 {t("actions.reply")}
               </Button>
               <Button type="button" size="sm" variant="outline" disabled={fbDeleted} onClick={() => setFbHidden((value) => !value)}>
+                <EyeOffIcon aria-hidden="true" />
                 {fbHidden ? t("actions.unhide") : t("actions.hide")}
               </Button>
               <Button type="button" size="sm" variant="destructive" disabled={fbDeleted} onClick={() => setFbDeleted(true)}>
+                <Trash2Icon aria-hidden="true" />
                 {t("actions.delete")}
               </Button>
             </div>
           </article>
 
-          <article className="cm-mod__card">
-            <CardHead icon="google-business" title={t("cards.google.title")} />
-            <p className="text-sm leading-6">
-              <span aria-label={t("cards.google.starsLabel")}>★★☆☆☆ </span>
-              {t("cards.google.body")}
-            </p>
-            <p className="cm-mod__note">{t("cards.google.note")}</p>
-            {googleReply ? <p className="cm-mod__reply">{googleReply}</p> : (
-              <p className="cm-mod__note">{t("states.replyCleared")}</p>
-            )}
-            {flagged ? <span className="cm-badge is-awaiting">{t("states.flagged")}</span> : null}
+          <article className="cm-mod__card is-google">
+            <CardHead
+              icon="google-business"
+              title={t("cards.google.title")}
+              badge={flagged ? <span className="cm-badge is-awaiting">{t("states.flagged")}</span> : null}
+            />
+            <div className="cm-mod__main">
+              <p className="cm-mod__quote">
+                <Stars label={t("cards.google.starsLabel")} />
+                {t("cards.google.body")}
+              </p>
+              <p className="cm-mod__note">{t("cards.google.note")}</p>
+              {googleReply ? <p className="cm-mod__panel">{googleReply}</p> : (
+                <p className="cm-mod__panel">{t("states.replyCleared")}</p>
+              )}
+            </div>
             {editing ? (
               <form
                 className="cm-mod__editor"
@@ -129,12 +164,13 @@ export function CommentsModerationSection() {
                   setEditing(true);
                 }}
               >
+                <PencilIcon aria-hidden="true" />
                 {t("actions.editReply")}
               </Button>
               <Button
                 type="button"
                 size="sm"
-                variant="outline"
+                variant="destructive"
                 disabled={!googleReply}
                 onClick={() => {
                   setGoogleReply("");
@@ -142,9 +178,11 @@ export function CommentsModerationSection() {
                   setEditing(false);
                 }}
               >
+                <Trash2Icon aria-hidden="true" />
                 {t("actions.deleteReply")}
               </Button>
               <Button type="button" size="sm" variant="outline" aria-pressed={flagged} onClick={() => setFlagged(true)}>
+                <FlagIcon aria-hidden="true" />
                 {t("actions.flag")}
               </Button>
             </div>
@@ -155,12 +193,31 @@ export function CommentsModerationSection() {
   );
 }
 
-function CardHead({ icon, title }: { icon: string; title: string }) {
+function CardHead({
+  icon,
+  title,
+  badge,
+}: {
+  icon: string;
+  title: string;
+  badge?: ReactNode;
+}) {
   return (
     <div className="cm-mod__head">
-      <PlatformIcon name={icon} alt="" size={22} frameClassName="h-8 w-8" />
+      <PlatformIcon name={icon} alt="" size={22} frameClassName="h-9 w-9" />
       <h3 className="text-sm font-semibold">{title}</h3>
+      {badge ? <div className="cm-mod__status">{badge}</div> : null}
     </div>
+  );
+}
+
+function Stars({ label }: { label: string }) {
+  return (
+    <span className="cm-mod__stars" aria-label={label}>
+      {Array.from({ length: 5 }, (_, index) => (
+        <StarIcon key={index} className={index < 2 ? "is-on" : undefined} aria-hidden="true" />
+      ))}
+    </span>
   );
 }
 

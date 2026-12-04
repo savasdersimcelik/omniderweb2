@@ -3669,6 +3669,20 @@
       "depthValue": "{value} / 5",
       "templateLabel": "Sabit yanıt metni",
       "templateDefault": "Teşekkürler, ekibimiz en kısa sürede dönüş yapacak.",
+      "live": "Canlı",
+      "pause": "Animasyonu duraklat",
+      "play": "Animasyonu oynat",
+      "thinking": "Yanıt yazılıyor",
+      "stages": {
+        "comment": "Yorum",
+        "vision": "Görsel",
+        "reply": "Yanıt"
+      },
+      "steps": {
+        "comment": "Yorum tek kuyruğa düşer.",
+        "vision": "Ürün fotoğrafındaki renk ve beden okunur.",
+        "reply": "AI, seçilen model ve derinlikle yanıtlar."
+      },
       "preview": {
         "author": "@maya.r",
         "comment": "Lacivert rengi 42 numara var mı?",
@@ -3691,8 +3705,8 @@
         "reply": "Yanıtla",
         "editReply": "Yanıtı düzenle",
         "saveReply": "Yanıtı kaydet",
-        "deleteReply": "İşletme yanıtını sil",
-        "flag": "Uygunsuz bildir"
+        "deleteReply": "Yanıtı sil",
+        "flag": "Bildir"
       },
       "states": {
         "hidden": "Gizlendi",
@@ -3708,13 +3722,19 @@
         "instagram": {
           "title": "Instagram yorumu",
           "body": "Bu linke tıklayın, bedava takipçi kazanın.",
-          "note": "Yorum gizlenebilir, yeniden gösterilebilir veya silinebilir."
+          "note": "Yorum gizlenebilir, yeniden gösterilebilir veya silinebilir.",
+          "visibilityLabel": "Görünürlük",
+          "public": "Herkese açık. Gizlenince yorum yayından kalkar.",
+          "hiddenDetail": "Gizlendi. Yalnızca ekip görür; yeniden gösterilebilir.",
+          "deletedDetail": "Silindi. Bu örnek yorum artık yok."
         },
         "facebook": {
           "title": "Facebook yorumu",
           "body": "Aynı gün kargo var mı? Kapıda kart geçiyor mu?",
           "note": "Sayfa yorumuna yanıt verilebilir, gizlenebilir veya silinebilir.",
-          "replyText": "Aynı gün kargo 16:00’a kadar. Kapıda kart da geçiyor."
+          "replyText": "Aynı gün kargo 16:00’a kadar. Kapıda kart da geçiyor.",
+          "awaiting": "Yanıt bekliyor",
+          "replyEmpty": "Henüz işletme yanıtı yok. Yanıtla ile örnek cevap eklenir."
         },
         "google": {
           "title": "Google Business değerlendirmesi",
@@ -3803,6 +3823,11 @@
         "label": "Toplam değerlendirme ve yorum",
         "value": "24",
         "hint": "Instagram, Facebook ve Google Business.",
+        "names": {
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "google": "Google Business"
+        },
         "channels": {
           "instagram": "11",
           "facebook": "8",

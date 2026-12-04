@@ -3669,6 +3669,20 @@
       "depthValue": "{value} / 5",
       "templateLabel": "Fixed reply text",
       "templateDefault": "Thanks — our team will get back to you shortly.",
+      "live": "Live",
+      "pause": "Pause animation",
+      "play": "Play animation",
+      "thinking": "Writing the reply",
+      "stages": {
+        "comment": "Comment",
+        "vision": "Image",
+        "reply": "Reply"
+      },
+      "steps": {
+        "comment": "The comment lands in one queue.",
+        "vision": "Color and size are read from the product photo.",
+        "reply": "AI replies with the chosen model and depth."
+      },
       "preview": {
         "author": "@maya.r",
         "comment": "Do you have the navy color in size 42?",
@@ -3708,13 +3722,19 @@
         "instagram": {
           "title": "Instagram comment",
           "body": "Click this link for free followers.",
-          "note": "The comment can be hidden, shown again, or deleted."
+          "note": "The comment can be hidden, shown again, or deleted.",
+          "visibilityLabel": "Visibility",
+          "public": "Public. Hiding it removes the comment from the feed.",
+          "hiddenDetail": "Hidden. Only the team can see it, and it can be shown again.",
+          "deletedDetail": "Deleted. This sample comment is gone."
         },
         "facebook": {
           "title": "Facebook comment",
           "body": "Do you ship the same day? Can I pay by card at the door?",
           "note": "A Page comment can be replied to, hidden, or deleted.",
-          "replyText": "Same-day shipping until 16:00. Card on delivery is available."
+          "replyText": "Same-day shipping until 16:00. Card on delivery is available.",
+          "awaiting": "Awaiting a reply",
+          "replyEmpty": "No business reply yet. Reply adds the sample answer."
         },
         "google": {
           "title": "Google Business review",
@@ -3803,6 +3823,11 @@
         "label": "Total reviews and comments",
         "value": "24",
         "hint": "Instagram, Facebook, and Google Business.",
+        "names": {
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "google": "Google Business"
+        },
         "channels": {
           "instagram": "11",
           "facebook": "8",
