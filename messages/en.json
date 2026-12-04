@@ -3532,6 +3532,307 @@
           "time": "2m ago"
         }
       }
+    },
+    "inbox": {
+      "eyebrow": "Unified inbox",
+      "title": "Every comment and review in one stream",
+      "subtitle": "Collect Instagram post comments, Facebook Page interactions, and Google Business Profile reviews in one queue. Separate awaiting, AI-replied, and hidden items immediately.",
+      "tabsLabel": "Reply status",
+      "platformsLabel": "Platform",
+      "listLabel": "Sample comment stream",
+      "emptyTitle": "No sample comments in this filter",
+      "emptyBody": "Clear the status or platform filter to see the stream again.",
+      "clearFilters": "Clear filters",
+      "filterStatus": "{count} comments listed",
+      "statuses": {
+        "all": "All",
+        "awaiting": "Awaiting",
+        "replied": "Replied",
+        "auto_replied": "AI replied",
+        "hidden": "Hidden"
+      },
+      "summary": {
+        "all": "24",
+        "awaiting": "6",
+        "replied": "11",
+        "auto_replied": "5",
+        "hidden": "2"
+      },
+      "platforms": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "google-business": "Google Business"
+      },
+      "drawer": {
+        "close": "Close",
+        "hint": "Post, comment, and saved reply",
+        "postLabel": "Related post",
+        "bot": "AI reply",
+        "agent": "Agent reply",
+        "placeholder": "Write a quick reply",
+        "send": "Send reply",
+        "hiddenNote": "A hidden comment cannot be replied to. Make it visible first.",
+        "stars": "{count} stars"
+      },
+      "items": {
+        "igSize": {
+          "sender": "@maya.r",
+          "text": "Do you have the navy color in size 42?",
+          "time": "just now",
+          "post": "IG Reels · New season",
+          "reply": ""
+        },
+        "googleStars": {
+          "sender": "Emma Collins",
+          "text": "Someone replied before I left the store. The fitting room was spotless.",
+          "time": "18s ago",
+          "post": "Google · Kadıköy store",
+          "reply": "Thank you Emma — we hope to see you again."
+        },
+        "fbQuestion": {
+          "sender": "Sophie Martin",
+          "text": "Could you check the size chart under yesterday’s post?",
+          "time": "34s ago",
+          "post": "Facebook · Launch post",
+          "reply": "The size chart is on the second frame. Navy in 42 is in stock."
+        },
+        "igStock": {
+          "sender": "@studiojade",
+          "text": "Is black still in stock?",
+          "time": "1m ago",
+          "post": "IG post · Black set",
+          "reply": "The black style is in stock. Add your size to the order note."
+        },
+        "fbSpam": {
+          "sender": "Kenji Sato",
+          "text": "Please hide the spam under the launch post.",
+          "time": "2m ago",
+          "post": "Facebook · Launch post",
+          "reply": ""
+        }
+      }
+    },
+    "connect": {
+      "eyebrow": "Quick setup",
+      "title": "Connect in minutes and pull in past comments",
+      "subtitle": "Authorize your pages and business locations with the official Meta and Google Business Profile connections. Existing posts and reviews sync in automatically.",
+      "flowLabel": "Channel connection and sync",
+      "oauth": "OAuth connected",
+      "hub": "Omnider Sync",
+      "hubHint": "Webhook and history sync engine",
+      "sources": {
+        "instagram": {
+          "title": "Instagram Business",
+          "body": "Posts, Reels, and comments"
+        },
+        "facebook": {
+          "title": "Facebook Page / Messenger",
+          "body": "Page post comments"
+        },
+        "google": {
+          "title": "Google Business Profile",
+          "body": "Business location and starred reviews"
+        }
+      },
+      "sinks": {
+        "posts": {
+          "title": "Post and Reels sync",
+          "body": "Instagram and Facebook posts come in with their comments."
+        },
+        "reviews": {
+          "title": "Google Business reviews and star rating",
+          "body": "Past reviews and owner replies for the selected location are synced."
+        },
+        "webhook": {
+          "title": "Live webhook listening",
+          "body": "New Instagram and Facebook comments land in the same queue through webhooks."
+        }
+      }
+    },
+    "ai": {
+      "eyebrow": "Smart automation",
+      "title": "An AI engine that reads the image and replies in your brand voice",
+      "subtitle": "Reply instantly with a fixed template, or with the AI model and custom instructions you choose. Image analysis reads the product photo and produces the right answer.",
+      "settingsLabel": "Auto-reply settings",
+      "previewLabel": "Live preview",
+      "modeLabel": "Reply mode",
+      "modeAi": "AI reply",
+      "modeStatic": "Fixed template",
+      "modelLabel": "AI model",
+      "modelTenant": "Your own AI model",
+      "modelSystem": "System model",
+      "analyzeLabel": "Analyze the post image",
+      "analyzeHint": "When analyze_images is on, the product photo is part of the reply.",
+      "topLabel": "Top-level comments only",
+      "topHint": "When off, replies continue down to the selected depth.",
+      "depthLabel": "Reply depth",
+      "depthValue": "{value} / 5",
+      "templateLabel": "Fixed reply text",
+      "templateDefault": "Thanks — our team will get back to you shortly.",
+      "preview": {
+        "author": "@maya.r",
+        "comment": "Do you have the navy color in size 42?",
+        "visualReply": "Yes — the navy style in the photo is in stock in size 42. It is the same shade as the picture.",
+        "textReply": "Hello, we are checking stock for the navy style and will reply right away.",
+        "badge": "AI replied",
+        "staticBadge": "Fixed template",
+        "scan": "Image read · navy, size 42"
+      }
+    },
+    "moderation": {
+      "eyebrow": "Moderation and safety",
+      "title": "Hide spam, manage Google replies, protect your reputation",
+      "subtitle": "Hide unwanted Instagram and Facebook comments without deleting them, or make them visible again. Update the reply on a Google Business review and report a review that breaks the rules.",
+      "boardLabel": "Moderation examples",
+      "actions": {
+        "hide": "Hide",
+        "unhide": "Unhide",
+        "delete": "Delete",
+        "reply": "Reply",
+        "editReply": "Edit reply",
+        "saveReply": "Save reply",
+        "deleteReply": "Delete business reply",
+        "flag": "Report review"
+      },
+      "states": {
+        "hidden": "Hidden",
+        "deleted": "Deleted",
+        "replied": "Replied",
+        "flagged": "Reported",
+        "replyCleared": "The business reply was removed. The customer review stays."
+      },
+      "google": {
+        "replyDefault": "Thank you for the feedback. Our team will contact you."
+      },
+      "cards": {
+        "instagram": {
+          "title": "Instagram comment",
+          "body": "Click this link for free followers.",
+          "note": "The comment can be hidden, shown again, or deleted."
+        },
+        "facebook": {
+          "title": "Facebook comment",
+          "body": "Do you ship the same day? Can I pay by card at the door?",
+          "note": "A Page comment can be replied to, hidden, or deleted.",
+          "replyText": "Same-day shipping until 16:00. Card on delivery is available."
+        },
+        "google": {
+          "title": "Google Business review",
+          "body": "Nobody was there at the appointment time. I came back a second time.",
+          "note": "The customer review cannot be deleted. The business reply can be updated or removed, and the review can be reported.",
+          "starsLabel": "2 stars"
+        }
+      }
+    },
+    "context": {
+      "eyebrow": "Content context",
+      "title": "Every comment stays with its post",
+      "subtitle": "See which Reel, ad post, or Google store location a comment belongs to. Give campaign and product posts their own auto-reply rules.",
+      "tabsLabel": "Post or location",
+      "ruleLabel": "Custom AI rule for this post",
+      "ruleOn": "Custom rule on",
+      "ruleOff": "The channel’s general auto-reply is used.",
+      "ruleOffShort": "Channel rule",
+      "studio": "Open in Content Studio",
+      "openPost": "Go to post",
+      "openedStudio": "Content Studio opens for this post.",
+      "openedPost": "The post or business location opens in a new tab.",
+      "posts": {
+        "reels": {
+          "label": "IG Reels: New season",
+          "hint": "Instagram",
+          "title": "New season navy set",
+          "body": "Comments under the Reel open with this post’s thumbnail and its own AI rule.",
+          "rule": "On size and color questions, analyze the image and answer stock in the brand voice."
+        },
+        "ad": {
+          "label": "FB ad post",
+          "hint": "Facebook",
+          "title": "Launch ad",
+          "body": "Comments on the ad appear with the campaign copy. With the custom rule off, the channel setting applies.",
+          "rule": "On shipping questions, answer with the same delivery promise as the ad."
+        },
+        "place": {
+          "label": "Google: Kadıköy store",
+          "hint": "Google Business",
+          "title": "Kadıköy store location",
+          "body": "Reviews for this location are listed with the branch name. The custom rule applies only to these owner replies.",
+          "rule": "On a low-star review, add an apology and the branch contact line."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch reply speed and AI efficiency",
+      "subtitle": "Follow the waiting queue, the share of auto-replied interactions, and review volume by channel so no customer question is missed.",
+      "response": {
+        "label": "Avg. first reply",
+        "value": "< 1 min",
+        "hint": "First reply on an open comment."
+      },
+      "rate": {
+        "label": "AI auto-reply rate",
+        "value": "78%",
+        "hint": "Comments closed by the bot."
+      },
+      "queue": {
+        "label": "Awaiting queue",
+        "value": "6",
+        "hint": "Status mix",
+        "barLabel": "6 awaiting, 11 replied, 5 AI replied, 2 hidden",
+        "segments": {
+          "awaiting": {
+            "label": "Awaiting",
+            "count": "6"
+          },
+          "replied": {
+            "label": "Replied",
+            "count": "11"
+          },
+          "auto_replied": {
+            "label": "AI replied",
+            "count": "5"
+          },
+          "hidden": {
+            "label": "Hidden",
+            "count": "2"
+          }
+        }
+      },
+      "total": {
+        "label": "Total reviews and comments",
+        "value": "24",
+        "hint": "Instagram, Facebook, and Google Business.",
+        "channels": {
+          "instagram": "11",
+          "facebook": "8",
+          "google": "5"
+        }
+      }
+    },
+    "languages": {
+      "eyebrow": "Every language",
+      "title": "Whatever language the comment uses,\nthe AI replies in that language",
+      "subtitle": "On Instagram, Facebook, and Google reviews the comment’s language is read. The auto-reply is written in that language and is not handed off just for translation.",
+      "pointsLabel": "How it works",
+      "points": {
+        "detect": {
+          "title": "Read from the comment",
+          "desc": "The first comment sets the language. The customer does not pick one."
+        },
+        "match": {
+          "title": "Reply in the same language",
+          "desc": "The AI or template flow answers in the comment’s language."
+        },
+        "noSwitch": {
+          "title": "No handoff for language",
+          "desc": "A thread is not passed to an agent only to translate it."
+        },
+        "channels": {
+          "title": "Three sources",
+          "desc": "Instagram, Facebook, and Google Business share the same language engine."
+        }
+      }
     }
   },
   "LinkShortenerProductPage": {

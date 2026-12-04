@@ -1,8 +1,15 @@
 import { getTranslations } from "next-intl/server";
+import { CommentsAiAutoReplySection } from "@/components/products/comments/CommentsAiAutoReplySection";
+import { CommentsAnalyticsSection } from "@/components/products/comments/CommentsAnalyticsSection";
+import { CommentsConnectSection } from "@/components/products/comments/CommentsConnectSection";
 import {
   CommentsHero,
   type CommentsHeroCopy,
 } from "@/components/products/comments/CommentsHero";
+import { CommentsModerationSection } from "@/components/products/comments/CommentsModerationSection";
+import { CommentsPostContextSection } from "@/components/products/comments/CommentsPostContextSection";
+import { CommentsUnifiedInboxSection } from "@/components/products/comments/CommentsUnifiedInboxSection";
+import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
 
 const COMMENT_INBOX = [
   { id: "igPrice", platform: "instagram" },
@@ -54,5 +61,16 @@ export async function CommentsProductPage() {
     },
   };
 
-  return <CommentsHero copy={copy} />;
+  return (
+    <>
+      <CommentsHero copy={copy} />
+      <CommentsUnifiedInboxSection />
+      <CommentsConnectSection />
+      <CommentsAiAutoReplySection />
+      <CommentsModerationSection />
+      <CommentsPostContextSection />
+      <CommentsAnalyticsSection />
+      <ProductLanguagesSection kind="comments" />
+    </>
+  );
 }

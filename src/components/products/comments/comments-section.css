@@ -1,0 +1,111 @@
+/* Shared chrome for comment product sections. Palette continues the hero:
+   white, slate-900, indigo. */
+.cm-section {
+  --cm-primary: #4f46e5;
+  --cm-indigo: #6366f1;
+  --cm-ink: #0f172a;
+  --cm-muted: var(--color-ink-muted, #64748b);
+  --cm-line: var(--color-line, #e2e8f0);
+  --cm-surface: #ffffff;
+  --cm-muted-bg: #f8fafc;
+  color: var(--cm-ink);
+}
+
+.dark .cm-section {
+  --cm-ink: #f8fafc;
+  --cm-muted: #94a3b8;
+  --cm-line: color-mix(in srgb, #6366f1 28%, #1e293b);
+  --cm-surface: #0f172a;
+  --cm-muted-bg: #1e293b;
+}
+
+.cm-section .wa-section-label {
+  color: var(--cm-primary);
+}
+
+.cm-section__header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.cm-section__header .heading-section {
+  max-width: 22em;
+}
+
+.cm-section__header .text-body {
+  max-width: 48ch;
+}
+
+@media (min-width: 900px) {
+  .cm-section__header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 1rem 3rem;
+  }
+}
+
+.cm-section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-board {
+  min-width: 0;
+  border: 1px solid var(--cm-line);
+  border-radius: 1.25rem;
+  background: var(--cm-surface);
+  padding: 0.85rem;
+}
+
+.cm-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.cm-badge.is-awaiting {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cm-badge.is-replied {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.cm-badge.is-auto {
+  background: color-mix(in srgb, #6366f1 16%, white);
+  color: #3730a3;
+}
+
+.cm-badge.is-hidden {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.dark .cm-badge.is-awaiting {
+  background: #451a03;
+  color: #fde68a;
+}
+
+.dark .cm-badge.is-replied {
+  background: #022c22;
+  color: #a7f3d0;
+}
+
+.dark .cm-badge.is-auto {
+  background: #312e81;
+  color: #e0e7ff;
+}
+
+.dark .cm-badge.is-hidden {
+  background: #334155;
+  color: #e2e8f0;
+}

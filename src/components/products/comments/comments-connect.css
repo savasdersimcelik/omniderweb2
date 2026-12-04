@@ -1,0 +1,70 @@
+.cm-connect__flow {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.cm-connect__col {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.cm-connect__card,
+.cm-connect__hub {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--cm-line);
+  border-radius: 1rem;
+  background: var(--cm-surface);
+  padding: 0.8rem;
+}
+
+.cm-connect__hub {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #6366f1 14%, white), var(--cm-surface));
+}
+
+.dark .cm-connect__hub {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #6366f1 28%, #0f172a), var(--cm-surface));
+}
+
+.cm-connect__copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cm-connect__copy strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cm-connect__copy span,
+.cm-connect__hub p {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--cm-muted);
+}
+
+.cm-connect__hub strong {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .cm-connect__flow {
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem) minmax(0, 1fr);
+    align-items: center;
+  }
+}

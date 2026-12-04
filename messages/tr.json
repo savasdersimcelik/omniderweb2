@@ -3532,6 +3532,307 @@
           "time": "2 dk önce"
         }
       }
+    },
+    "inbox": {
+      "eyebrow": "Birleşik Gelen Kutusu",
+      "title": "Tüm yorum ve değerlendirmeler tek akışta",
+      "subtitle": "Instagram gönderi yorumlarını, Facebook sayfa etkileşimlerini ve Google İşletme Profili değerlendirmelerini tek kuyrukta toplayın. Yanıt bekleyenleri, AI ile yanıtlananları ve gizlenenleri anında ayırın.",
+      "tabsLabel": "Yanıt durumu",
+      "platformsLabel": "Platform",
+      "listLabel": "Örnek yorum akışı",
+      "emptyTitle": "Bu süzgeçte örnek yorum yok",
+      "emptyBody": "Durum veya platform seçimini temizleyince akış yeniden görünür.",
+      "clearFilters": "Süzgeçleri temizle",
+      "filterStatus": "{count} yorum listeleniyor",
+      "statuses": {
+        "all": "Tümü",
+        "awaiting": "Yanıt bekleyen",
+        "replied": "Yanıtlanan",
+        "auto_replied": "AI yanıtlı",
+        "hidden": "Gizlenen"
+      },
+      "summary": {
+        "all": "24",
+        "awaiting": "6",
+        "replied": "11",
+        "auto_replied": "5",
+        "hidden": "2"
+      },
+      "platforms": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "google-business": "Google Business"
+      },
+      "drawer": {
+        "close": "Kapat",
+        "hint": "Gönderi, yorum ve kayıtlı yanıt",
+        "postLabel": "İlgili gönderi",
+        "bot": "AI yanıtı",
+        "agent": "Temsilci yanıtı",
+        "placeholder": "Hızlı yanıt yazın",
+        "send": "Yanıtı gönder",
+        "hiddenNote": "Gizlenen yoruma yanıt verilemez. Önce yeniden görünür yapın.",
+        "stars": "{count} yıldız"
+      },
+      "items": {
+        "igSize": {
+          "sender": "@maya.r",
+          "text": "Lacivert rengi 42 numara var mı?",
+          "time": "az önce",
+          "post": "IG Reels · Yeni sezon",
+          "reply": ""
+        },
+        "googleStars": {
+          "sender": "Ayşe Yılmaz",
+          "text": "Mağazadan çıkmadan yanıt geldi. Deneme kabini çok düzenliydi.",
+          "time": "18 sn önce",
+          "post": "Google · Kadıköy şubesi",
+          "reply": "Teşekkürler Ayşe, sizi yeniden görmek isteriz."
+        },
+        "fbQuestion": {
+          "sender": "Elif Kaya",
+          "text": "Dünkü gönderinin altındaki beden tablosuna bakabilir misiniz?",
+          "time": "34 sn önce",
+          "post": "Facebook · Lansman gönderisi",
+          "reply": "Beden tablosu gönderinin ikinci karesinde. 42 numara lacivert stokta."
+        },
+        "igStock": {
+          "sender": "@studiojade",
+          "text": "Siyah hâlâ stokta mı?",
+          "time": "1 dk önce",
+          "post": "IG gönderi · Siyah takım",
+          "reply": "Siyah model stokta. Sipariş notuna bedeninizi yazmanız yeterli."
+        },
+        "fbSpam": {
+          "sender": "Can Öztürk",
+          "text": "Lansman gönderisinin altındaki spam yorumu gizler misiniz?",
+          "time": "2 dk önce",
+          "post": "Facebook · Lansman gönderisi",
+          "reply": ""
+        }
+      }
+    },
+    "connect": {
+      "eyebrow": "Hızlı Kurulum",
+      "title": "Dakikalar içinde bağlayın, geçmiş yorumları içeri alın",
+      "subtitle": "Resmi Meta ve Google Business Profile bağlantılarıyla sayfalarınızı ve işletme konumlarınızı yetkilendirin. Mevcut gönderi ve değerlendirmeler otomatik olarak senkronize edilir.",
+      "flowLabel": "Kanal bağlantısı ve senkron",
+      "oauth": "OAuth bağlı",
+      "hub": "Omnider Sync",
+      "hubHint": "Webhook ve geçmiş senkron motoru",
+      "sources": {
+        "instagram": {
+          "title": "Instagram Business",
+          "body": "Gönderi, Reels ve yorumlar"
+        },
+        "facebook": {
+          "title": "Facebook Sayfa / Messenger",
+          "body": "Sayfa gönderisi yorumları"
+        },
+        "google": {
+          "title": "Google Business Profile",
+          "body": "İşletme konumu ve yıldızlı değerlendirme"
+        }
+      },
+      "sinks": {
+        "posts": {
+          "title": "Gönderi ve Reels senkronu",
+          "body": "Instagram ve Facebook gönderileri yorumlarıyla birlikte içeri alınır."
+        },
+        "reviews": {
+          "title": "Google işletme yorumları ve yıldız puanı",
+          "body": "Seçili konumun geçmiş değerlendirmeleri ve işletme yanıtları senkronize edilir."
+        },
+        "webhook": {
+          "title": "Anlık webhook dinleme",
+          "body": "Yeni Instagram ve Facebook yorumları webhook ile aynı kuyruğa düşer."
+        }
+      }
+    },
+    "ai": {
+      "eyebrow": "Akıllı Otomasyon",
+      "title": "Görseli anlayan, marka dilinizde yanıtlayan AI motoru",
+      "subtitle": "İster hazır şablonlarla, ister seçtiğiniz yapay zeka modeli ve özel yönergelerle yorumlara anında yanıt verin. Görsel analizi sayesinde ürün fotoğrafındaki detayı okuyarak doğru cevabı üretir.",
+      "settingsLabel": "Otomatik yanıt ayarları",
+      "previewLabel": "Canlı önizleme",
+      "modeLabel": "Yanıt modu",
+      "modeAi": "AI yanıt",
+      "modeStatic": "Sabit şablon",
+      "modelLabel": "AI modeli",
+      "modelTenant": "Kendi AI modeliniz",
+      "modelSystem": "Sistem modeli",
+      "analyzeLabel": "Gönderi görselini analiz et",
+      "analyzeHint": "analyze_images açıkken ürün fotoğrafı yanıta dahil edilir.",
+      "topLabel": "Yalnızca ana yorumlar",
+      "topHint": "Kapalıyken alt yorumlar da seçilen derinliğe kadar yanıtlanır.",
+      "depthLabel": "Alt yorum derinliği",
+      "depthValue": "{value} / 5",
+      "templateLabel": "Sabit yanıt metni",
+      "templateDefault": "Teşekkürler, ekibimiz en kısa sürede dönüş yapacak.",
+      "preview": {
+        "author": "@maya.r",
+        "comment": "Lacivert rengi 42 numara var mı?",
+        "visualReply": "Evet — gönderideki lacivert model 42 numarada stokta. Fotoğraftaki tonla aynı renk.",
+        "textReply": "Merhaba, lacivert model için stok durumunu kontrol edip hemen yazıyoruz.",
+        "badge": "AI yanıtlı",
+        "staticBadge": "Sabit şablon",
+        "scan": "Görsel okundu · lacivert, 42 numara"
+      }
+    },
+    "moderation": {
+      "eyebrow": "Moderasyon ve Güvenlik",
+      "title": "Spamı gizleyin, Google yanıtlarınızı yönetin, itibarınızı koruyun",
+      "subtitle": "Instagram ve Facebook'ta istenmeyen yorumları silmeden gizleyin veya tekrar görünür yapın. Google İşletme değerlendirmelerine verdiğiniz yanıtları güncelleyin, uygunsuz yorumları doğrudan bildirin.",
+      "boardLabel": "Moderasyon örnekleri",
+      "actions": {
+        "hide": "Gizle",
+        "unhide": "Göster",
+        "delete": "Sil",
+        "reply": "Yanıtla",
+        "editReply": "Yanıtı düzenle",
+        "saveReply": "Yanıtı kaydet",
+        "deleteReply": "İşletme yanıtını sil",
+        "flag": "Uygunsuz bildir"
+      },
+      "states": {
+        "hidden": "Gizlendi",
+        "deleted": "Silindi",
+        "replied": "Yanıtlandı",
+        "flagged": "Bildirildi",
+        "replyCleared": "İşletme yanıtı kaldırıldı. Müşteri değerlendirmesi duruyor."
+      },
+      "google": {
+        "replyDefault": "Geri bildiriminiz için teşekkürler. Ekibimiz sizinle iletişime geçecek."
+      },
+      "cards": {
+        "instagram": {
+          "title": "Instagram yorumu",
+          "body": "Bu linke tıklayın, bedava takipçi kazanın.",
+          "note": "Yorum gizlenebilir, yeniden gösterilebilir veya silinebilir."
+        },
+        "facebook": {
+          "title": "Facebook yorumu",
+          "body": "Aynı gün kargo var mı? Kapıda kart geçiyor mu?",
+          "note": "Sayfa yorumuna yanıt verilebilir, gizlenebilir veya silinebilir.",
+          "replyText": "Aynı gün kargo 16:00’a kadar. Kapıda kart da geçiyor."
+        },
+        "google": {
+          "title": "Google Business değerlendirmesi",
+          "body": "Randevu saatinde kimse yoktu, ikinci kez geldim.",
+          "note": "Müşteri değerlendirmesi silinemez. İşletme yanıtı güncellenir veya silinir; değerlendirme bildirilebilir.",
+          "starsLabel": "2 yıldız"
+        }
+      }
+    },
+    "context": {
+      "eyebrow": "İçerik Bağlamı",
+      "title": "Her yorum, ait olduğu gönderiyle birlikte",
+      "subtitle": "Yorumun hangi Reels, reklam gönderisi veya Google mağaza lokasyonu altına yazıldığını tek bakışta görün. Gönderi bazlı özel otomatik yanıt kurallarıyla kampanya ve ürün gönderilerinize farklı AI davranışları tanımlayın.",
+      "tabsLabel": "Gönderi veya konum",
+      "ruleLabel": "Bu gönderi için özel AI kuralı",
+      "ruleOn": "Özel kural açık",
+      "ruleOff": "Kanalın genel otomatik yanıtı kullanılır.",
+      "ruleOffShort": "Genel kural",
+      "studio": "İçerik Stüdyosunda aç",
+      "openPost": "Gönderiye git",
+      "openedStudio": "İçerik Stüdyosu bu gönderi için açılır.",
+      "openedPost": "Gönderi veya işletme konumu yeni sekmede açılır.",
+      "posts": {
+        "reels": {
+          "label": "IG Reels: Yeni Sezon",
+          "hint": "Instagram",
+          "title": "Yeni sezon lacivert takım",
+          "body": "Reels altındaki yorumlar bu gönderinin küçük resmi ve özel AI kuralıyla açılır.",
+          "rule": "Beden ve renk sorularında görseli analiz et, stok cevabını marka dilinde yaz."
+        },
+        "ad": {
+          "label": "FB Reklam Gönderisi",
+          "hint": "Facebook",
+          "title": "Lansman reklamı",
+          "body": "Reklam gönderisinin yorumları kampanya metniyle birlikte görünür. Özel kural kapalıyken kanal ayarı geçerlidir.",
+          "rule": "Kargo sorularında teslim süresini reklam vaadiyle aynı cümlede yanıtla."
+        },
+        "place": {
+          "label": "Google: Kadıköy Şubesi",
+          "hint": "Google Business",
+          "title": "Kadıköy mağaza konumu",
+          "body": "Bu konumun değerlendirmeleri şube adıyla listelenir. Özel kural yalnızca bu işletme yanıtlarında kullanılır.",
+          "rule": "Düşük puanlı değerlendirmede özür ve şube iletişim cümlesi ekle."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Yanıt hızınızı ve AI verimliliğini izleyin",
+      "subtitle": "Bekleyen yorum kuyruğunu, otomatik yanıtlanan etkileşim oranını ve kanal bazlı değerlendirme hacmini anlık takip edin; hiçbir müşteri sorusu gözden kaçmasın.",
+      "response": {
+        "label": "Ort. ilk yanıt süresi",
+        "value": "< 1 dk",
+        "hint": "Açık yorumlara ilk yanıt."
+      },
+      "rate": {
+        "label": "AI otomatik yanıt oranı",
+        "value": "%78",
+        "hint": "Bot tarafından kapanan yorumlar."
+      },
+      "queue": {
+        "label": "Yanıt bekleyen kuyruk",
+        "value": "6",
+        "hint": "Durum dağılımı",
+        "barLabel": "6 yanıt bekleyen, 11 yanıtlanan, 5 AI yanıtlı, 2 gizlenen",
+        "segments": {
+          "awaiting": {
+            "label": "Yanıt bekleyen",
+            "count": "6"
+          },
+          "replied": {
+            "label": "Yanıtlanan",
+            "count": "11"
+          },
+          "auto_replied": {
+            "label": "AI yanıtlı",
+            "count": "5"
+          },
+          "hidden": {
+            "label": "Gizlenen",
+            "count": "2"
+          }
+        }
+      },
+      "total": {
+        "label": "Toplam değerlendirme ve yorum",
+        "value": "24",
+        "hint": "Instagram, Facebook ve Google Business.",
+        "channels": {
+          "instagram": "11",
+          "facebook": "8",
+          "google": "5"
+        }
+      }
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Yorum hangi dildeyse,\nAI aynı dilde yanıtlar",
+      "subtitle": "Instagram, Facebook ve Google değerlendirmelerinde yorumun dili okunur. Otomatik yanıt aynı dilde yazılır; yalnızca çeviri için temsilciye düşmez.",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": {
+          "title": "Yorumdan algılanır",
+          "desc": "İlk yorumun dili yanıtı belirler. Müşteri dil seçmez."
+        },
+        "match": {
+          "title": "Aynı dilde yanıt",
+          "desc": "AI veya şablon akışı, yorumun dilinde cevap üretir."
+        },
+        "noSwitch": {
+          "title": "Dil için aktarım yok",
+          "desc": "Sadece çeviri için temsilciye düşmez."
+        },
+        "channels": {
+          "title": "Üç kaynak",
+          "desc": "Instagram, Facebook ve Google Business aynı dil motorunu kullanır."
+        }
+      }
     }
   },
   "LinkShortenerProductPage": {

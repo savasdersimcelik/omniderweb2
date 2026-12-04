@@ -1,0 +1,79 @@
+.cm-mod {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cm-mod__card {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  border: 1px solid var(--cm-line);
+  border-radius: 1rem;
+  background: var(--cm-surface);
+  padding: 0.9rem;
+}
+
+.cm-mod__card.is-hidden {
+  background: var(--cm-muted-bg);
+}
+
+.cm-mod__card.is-deleted {
+  opacity: 0.72;
+}
+
+.cm-mod__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cm-mod__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cm-mod__note,
+.cm-mod__reply {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--cm-muted);
+}
+
+.cm-mod__reply {
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--cm-indigo) 8%, var(--cm-surface));
+  padding: 0.55rem 0.7rem;
+  color: var(--cm-ink);
+  font-size: 0.875rem;
+}
+
+.cm-mod__editor {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cm-mod__editor textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--cm-line);
+  border-radius: 0.7rem;
+  background: var(--cm-surface);
+  padding: 0.5rem 0.65rem;
+  color: var(--cm-ink);
+  font-size: 0.875rem;
+}
+
+.cm-mod__editor textarea:focus-visible,
+.cm-mod__actions button:focus-visible {
+  outline: 2px solid var(--cm-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .cm-mod {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
