@@ -418,11 +418,25 @@ function MobileItem({
     </>
   );
 
+  if (href?.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface-subtle"
+        onClick={onNavigate}
+      >
+        {content}
+      </a>
+    );
+  }
+
   if (href) {
     return (
       <Link
         href={href}
-        className="flex items-start gap-3 rounded-lg px-2 py-2 transition hover:bg-surface-subtle"
+        className="flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface-subtle"
         onClick={onNavigate}
       >
         {content}

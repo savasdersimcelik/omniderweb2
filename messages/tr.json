@@ -2875,6 +2875,7 @@
       "subtitle": "Konu ve metin taranır. Eşleşen yazışma Siparişler, Finans, Kişiler veya sizin klasörünüze konur. Yoksa gelen kutusunda kalır.",
       "listLabel": "Dosyalanan yazışmalar",
       "filesInto": "Dosyalanır",
+      "reading": "Konu ve metin okunuyor",
       "sources": {
         "gmail": "Gmail",
         "outlook": "Outlook",

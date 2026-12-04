@@ -291,33 +291,67 @@ function ProductsLayout({ entry, t }: { entry: NavMega; t: TNav }) {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-3 sm:justify-end">
-            {appsGroup.items.map((item) => (
-              <div
-                key={item.key}
-                className="flex w-14 flex-col items-center gap-1.5"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-line shadow-sm">
-                  {item.logo ? (
-                    <Image
-                      src={item.logo}
-                      alt=""
-                      width={22}
-                      height={22}
-                      className="h-[22px] w-[22px] object-contain"
-                      unoptimized
-                    />
-                  ) : (
-                    <NavIcon
-                      name={item.icon}
-                      className="h-7 w-7 text-ink-muted"
-                    />
-                  )}
-                </span>
-                <span className="text-[11px] font-medium text-ink-subtle">
-                  {t(`items.${item.key}`)}
-                </span>
-              </div>
-            ))}
+            {appsGroup.items.map((item) => {
+              const tile = (
+                <>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-line shadow-sm transition-colors group-hover/app:ring-brand-200">
+                    {item.logo ? (
+                      <Image
+                        src={item.logo}
+                        alt=""
+                        width={22}
+                        height={22}
+                        className="h-[22px] w-[22px] object-contain"
+                        unoptimized
+                      />
+                    ) : (
+                      <NavIcon
+                        name={item.icon}
+                        className="h-7 w-7 text-ink-muted"
+                      />
+                    )}
+                  </span>
+                  <span className="text-[11px] font-medium text-ink-subtle">
+                    {t(`items.${item.key}`)}
+                  </span>
+                </>
+              );
+
+              if (item.href?.startsWith("http")) {
+                return (
+                  <a
+                    key={item.key}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/app flex w-14 flex-col items-center gap-1.5 rounded-xl"
+                  >
+                    {tile}
+                  </a>
+                );
+              }
+
+              if (item.href) {
+                return (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="group/app flex w-14 flex-col items-center gap-1.5 rounded-xl"
+                  >
+                    {tile}
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={item.key}
+                  className="flex w-14 flex-col items-center gap-1.5"
+                >
+                  {tile}
+                </div>
+              );
+            })}
           </div>
         </div>
       ) : null}

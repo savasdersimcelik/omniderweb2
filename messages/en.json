@@ -2875,6 +2875,7 @@
       "subtitle": "Subject and body are scanned. A match is placed in Orders, Finance, People, or your own folder. No match stays in the inbox.",
       "listLabel": "Threads being filed",
       "filesInto": "Files into",
+      "reading": "Subject and body are being read",
       "sources": {
         "gmail": "Gmail",
         "outlook": "Outlook",

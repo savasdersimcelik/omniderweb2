@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   FolderKanbanIcon,
@@ -67,11 +67,68 @@ function SourceMark({ id }: { id: SourceId }) {
   );
 }
 
+const STEP_MS = 1800;
+
+type Hold = {
+  reduced: boolean;
+  hover: boolean;
+  hidden: boolean;
+  visible: boolean;
+};
+
 export function EmailFoldersSection() {
   const t = useTranslations("EmailProductPage.folders");
-  const [threadId, setThreadId] = useState<ThreadId>("orders");
-  const active = THREADS.find((item) => item.id === threadId) ?? THREADS[0];
+  const boardRef = useRef<HTMLDivElement>(null);
+  const hold = useRef<Hold>({
+    reduced: false,
+    hover: false,
+    hidden: false,
+    visible: true,
+  });
+  const [step, setStep] = useState(1);
+  const index = Math.floor(step / 2) % THREADS.length;
+  const phase = step % 2 === 0 ? "reading" : "filed";
+  const active = THREADS[index] ?? THREADS[0];
   const FolderIcon = active.FolderIcon;
+  const arrived = step > 1;
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      hold.current.reduced = media.matches;
+    };
+    syncMotion();
+    media.addEventListener("change", syncMotion);
+
+    const node = boardRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        hold.current.visible = entry?.isIntersecting ?? true;
+      },
+      { threshold: 0.25 },
+    );
+    if (node) observer.observe(node);
+
+    const onVisibility = () => {
+      hold.current.hidden = document.hidden;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const id = window.setInterval(() => {
+      const gate = hold.current;
+      if (gate.reduced || gate.hover || gate.hidden || !gate.visible) {
+        return;
+      }
+      setStep((current) => current + 1);
+    }, STEP_MS);
+
+    return () => {
+      window.clearInterval(id);
+      media.removeEventListener("change", syncMotion);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   return (
     <section
@@ -93,64 +150,88 @@ export function EmailFoldersSection() {
           <p className="text-body text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div className="ep-folders__board">
-          <div
-            id="email-folder-detail"
-            role="tabpanel"
-            aria-labelledby={`email-folder-tab-${active.id}`}
-            className="ep-folders__mail"
-          >
-            <p className="ep-folders__source">
-              <SourceMark id={active.source} />
-              {t(`sources.${active.source}`)}
+        <div
+          ref={boardRef}
+          className="ep-folders__board"
+          onMouseEnter={() => {
+            hold.current.hover = true;
+          }}
+          onMouseLeave={() => {
+            hold.current.hover = false;
+          }}
+        >
+          <div className="ep-folders__toolbar">
+            <p className="ep-folders__live">
+              <SparklesIcon className="h-4 w-4" aria-hidden="true" />
+              {phase === "reading" ? t("reading") : t("filesInto")}
             </p>
-            <div>
-              <p className="ep-folders__from">{t(`threads.${active.id}.from`)}</p>
-              <p className="ep-folders__subject">
-                {t(`threads.${active.id}.subject`)}
-              </p>
-              <p className="ep-folders__preview">
-                {t(`threads.${active.id}.preview`)}
-              </p>
-            </div>
-            <div className="ep-folders__dest">
-              <FolderIcon className="h-4 w-4" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="ep-folders__dest-label">{t("filesInto")}</span>
-                <strong>{t(`threads.${active.id}.folder`)}</strong>
-              </span>
-            </div>
           </div>
 
-          <div
-            className="ep-folders__list"
-            role="tablist"
-            aria-label={t("listLabel")}
-          >
-            {THREADS.map(({ id, source }) => {
-              const selected = id === active.id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  id={`email-folder-tab-${id}`}
-                  aria-selected={selected}
-                  aria-controls="email-folder-detail"
-                  className={cn("ep-folders__row", selected && "is-on")}
-                  onClick={() => setThreadId(id)}
-                >
-                  <SourceMark id={source} />
-                  <span className="ep-folders__row-copy">
-                    <small>{t(`threads.${id}.from`)}</small>
-                    <span>{t(`threads.${id}.subject`)}</span>
+          <div className="ep-folders__stage">
+            <div
+              id="email-folder-detail"
+              role="tabpanel"
+              aria-labelledby={`email-folder-tab-${active.id}`}
+              key={active.id}
+              className={cn(
+                "ep-folders__mail",
+                arrived && phase === "reading" && "ep-folders__arrive",
+              )}
+            >
+              <p className="ep-folders__source">
+                <SourceMark id={active.source} />
+                {t(`sources.${active.source}`)}
+              </p>
+              <div>
+                <p className="ep-folders__from">{t(`threads.${active.id}.from`)}</p>
+                <p className="ep-folders__subject">{t(`threads.${active.id}.subject`)}</p>
+                <p className="ep-folders__preview">{t(`threads.${active.id}.preview`)}</p>
+              </div>
+              {phase === "filed" ? (
+                <div className={cn("ep-folders__dest", arrived && "ep-folders__arrive")}>
+                  <FolderIcon className="h-4 w-4" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="ep-folders__dest-label">{t("filesInto")}</span>
+                    <strong>{t(`threads.${active.id}.folder`)}</strong>
                   </span>
-                  <span className="ep-folders__folder">
-                    {t(`threads.${id}.folder`)}
-                  </span>
-                </button>
-              );
-            })}
+                </div>
+              ) : (
+                <p className="ep-folders__reading">
+                  <SparklesIcon className="h-4 w-4" aria-hidden="true" />
+                  {t("reading")}
+                </p>
+              )}
+            </div>
+
+            <div className="ep-folders__list" role="tablist" aria-label={t("listLabel")}>
+              {THREADS.map(({ id, source }, rowIndex) => {
+                const selected = id === active.id;
+                const showFolder = !selected || phase === "filed";
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    id={`email-folder-tab-${id}`}
+                    aria-selected={selected}
+                    aria-controls="email-folder-detail"
+                    className={cn("ep-folders__row", selected && "is-on")}
+                    onClick={() => {
+                      setStep(rowIndex * 2 + 1);
+                    }}
+                  >
+                    <SourceMark id={source} />
+                    <span className="ep-folders__row-copy">
+                      <small>{t(`threads.${id}.from`)}</small>
+                      <span>{t(`threads.${id}.subject`)}</span>
+                    </span>
+                    <span className="ep-folders__folder">
+                      {showFolder ? t(`threads.${id}.folder`) : t("reading")}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -165,7 +246,9 @@ export function EmailFoldersSection() {
         </ul>
 
         <p className="sr-only" aria-live="polite">
-          {t(`status.${active.id}`)}
+          {phase === "reading"
+            ? `${t(`threads.${active.id}.from`)}. ${t("reading")}`
+            : t(`status.${active.id}`)}
         </p>
       </Container>
     </section>

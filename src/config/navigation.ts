@@ -155,10 +155,26 @@ export const navigation: NavEntry[] = [
       {
         key: "apps",
         items: [
-          { key: "android", logo: "/icons/apps/android.svg" },
-          { key: "ios", logo: "/icons/apps/ios.svg" },
-          { key: "chrome", logo: "/icons/apps/chrome.svg" },
-          { key: "firefox", logo: "/icons/apps/firefox.svg" },
+          {
+            key: "android",
+            logo: "/icons/apps/android.svg",
+            href: "https://play.google.com/store/apps/details?id=com.omnider.tech&hl=uz",
+          },
+          {
+            key: "ios",
+            logo: "/icons/apps/ios.svg",
+            href: "https://apps.apple.com/tr/app/omnider/id6790152248?l=tr",
+          },
+          {
+            key: "chrome",
+            logo: "/icons/apps/chrome.svg",
+            href: "https://chromewebstore.google.com/detail/omnider/lbgkbadmaihldebjplimcoaffhifcbha",
+          },
+          {
+            key: "firefox",
+            logo: "/icons/apps/firefox.svg",
+            href: "https://addons.mozilla.org/tr/firefox/addon/omnider/",
+          },
           { key: "opera", logo: "/icons/apps/opera.svg" },
           { key: "windows", logo: "/icons/apps/windows.svg" },
           { key: "mac", logo: "/icons/apps/mac.svg" },
