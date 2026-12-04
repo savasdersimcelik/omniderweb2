@@ -1,0 +1,214 @@
+"use client";
+
+import type { ComponentType, CSSProperties } from "react";
+import {
+  BotIcon,
+  ChartColumnIcon,
+  ClockIcon,
+  InboxIcon,
+  MailIcon,
+  MessagesSquareIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Container } from "@/components/layout/Container";
+import { PlatformIcon } from "@/components/ui/PlatformIcon";
+import type { PlatformIconId } from "@/config/platforms";
+
+import "./analytics-theme.css";
+
+type ProductAnalyticsKind = "message" | "email" | "comments";
+type Tone = "awaiting" | "replied" | "auto" | "muted";
+type Icon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
+
+type SegmentConfig = {
+  id: string;
+  tone: Tone;
+  height: number;
+};
+
+type ChannelConfig = {
+  id: string;
+  icon: PlatformIconId;
+  width: string;
+};
+
+type KindConfig = {
+  sectionId: string;
+  titleId: string;
+  SpeedIcon: Icon;
+  RateIcon: Icon;
+  MixIcon: Icon;
+  TotalIcon: Icon;
+  segments: readonly SegmentConfig[];
+  channels: readonly ChannelConfig[];
+};
+
+const CONFIG = {
+  comments: {
+    sectionId: "comments-analytics",
+    titleId: "comments-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: SparklesIcon,
+    MixIcon: InboxIcon,
+    TotalIcon: MessagesSquareIcon,
+    segments: [
+      { id: "awaiting", tone: "awaiting", height: 0.55 },
+      { id: "replied", tone: "replied", height: 1 },
+      { id: "auto_replied", tone: "auto", height: 0.45 },
+      { id: "hidden", tone: "muted", height: 0.18 },
+    ],
+    channels: [
+      { id: "instagram", icon: "instagram", width: "46%" },
+      { id: "facebook", icon: "facebook", width: "33%" },
+      { id: "google", icon: "google-business", width: "21%" },
+    ],
+  },
+  message: {
+    sectionId: "messaging-analytics",
+    titleId: "messaging-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: BotIcon,
+    MixIcon: InboxIcon,
+    TotalIcon: MessagesSquareIcon,
+    segments: [
+      { id: "waiting", tone: "awaiting", height: 0.72 },
+      { id: "agent", tone: "replied", height: 1 },
+      { id: "bot", tone: "auto", height: 0.56 },
+      { id: "closed", tone: "muted", height: 0.36 },
+    ],
+    channels: [
+      { id: "whatsapp-business", icon: "whatsapp-business", width: "42%" },
+      { id: "instagram", icon: "instagram", width: "24%" },
+      { id: "messenger", icon: "messenger", width: "18%" },
+      { id: "sms", icon: "sms", width: "15%" },
+    ],
+  },
+  email: {
+    sectionId: "email-analytics",
+    titleId: "email-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: ShieldCheckIcon,
+    MixIcon: InboxIcon,
+    TotalIcon: MailIcon,
+    segments: [
+      { id: "waiting", tone: "awaiting", height: 0.34 },
+      { id: "replied", tone: "replied", height: 1 },
+      { id: "auto", tone: "auto", height: 0.59 },
+      { id: "agent", tone: "muted", height: 0.17 },
+    ],
+    channels: [
+      { id: "gmail", icon: "gmail", width: "45%" },
+      { id: "outlook", icon: "outlook", width: "34%" },
+      { id: "email", icon: "email", width: "21%" },
+    ],
+  },
+} as const satisfies Record<ProductAnalyticsKind, KindConfig>;
+
+function barStyle(height: number): CSSProperties {
+  return { "--h": height } as CSSProperties;
+}
+
+function chartStyle(columns: number): CSSProperties {
+  return { "--cols": columns } as CSSProperties;
+}
+
+export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }) {
+  const messaging = useTranslations("MessagingProductPage.analytics");
+  const email = useTranslations("EmailProductPage.analytics");
+  const comments = useTranslations("CommentsProductPage.analytics");
+  const t = kind === "email" ? email : kind === "comments" ? comments : messaging;
+  const config = CONFIG[kind];
+  const { SpeedIcon, RateIcon, MixIcon, TotalIcon } = config;
+
+  return (
+    <section
+      id={config.sectionId}
+      className="pd-stats border-t border-line"
+      aria-labelledby={config.titleId}
+    >
+      <Container className="section">
+        <header className="pd-stats__header">
+          <div>
+            <p className="wa-section-label">
+              <ChartColumnIcon aria-hidden="true" />
+              {t("eyebrow")}
+            </p>
+            <h2 id={config.titleId} className="heading-section mt-3">
+              {t("title")}
+            </h2>
+          </div>
+          <p className="text-body text-pretty">{t("subtitle")}</p>
+        </header>
+
+        <div className="pd-stats__grid">
+          <article className="pd-stats__card">
+            <SpeedIcon aria-hidden="true" />
+            <p className="pd-stats__value">{t("response.value")}</p>
+            <h3 className="pd-stats__label">{t("response.label")}</h3>
+            <p className="pd-stats__hint">{t("response.hint")}</p>
+          </article>
+
+          <article className="pd-stats__card">
+            <RateIcon aria-hidden="true" />
+            <p className="pd-stats__value">{t("rate.value")}</p>
+            <h3 className="pd-stats__label">{t("rate.label")}</h3>
+            <p className="pd-stats__hint">{t("rate.hint")}</p>
+          </article>
+
+          <article className="pd-stats__card pd-stats__card--tall">
+            <MixIcon aria-hidden="true" />
+            <p className="pd-stats__value">{t("queue.value")}</p>
+            <h3 className="pd-stats__label">{t("queue.label")}</h3>
+            <p className="pd-stats__hint">{t("queue.hint")}</p>
+            <div
+              className="pd-stats__chart"
+              role="img"
+              aria-label={t("queue.barLabel")}
+              style={chartStyle(config.segments.length)}
+            >
+              {config.segments.map((segment) => (
+                <div key={segment.id} className={`pd-stats__col is-${segment.tone}`}>
+                  <span className="pd-stats__track">
+                    <span className="pd-stats__bar" style={barStyle(segment.height)} />
+                  </span>
+                  <span className="pd-stats__count tabular-nums">
+                    {t(`queue.segments.${segment.id}.count`)}
+                  </span>
+                  <span className="pd-stats__name">{t(`queue.segments.${segment.id}.label`)}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="pd-stats__card">
+            <TotalIcon aria-hidden="true" />
+            <p className="pd-stats__value">{t("total.value")}</p>
+            <h3 className="pd-stats__label">{t("total.label")}</h3>
+            <p className="pd-stats__hint">{t("total.hint")}</p>
+          </article>
+
+          <article className="pd-stats__card">
+            <ul className="pd-stats__channels">
+              {config.channels.map((channel) => (
+                <li key={channel.id} className="pd-stats__channel">
+                  <PlatformIcon name={channel.icon} alt="" size={16} frameClassName="h-5 w-5" />
+                  <span className="min-w-0">
+                    <span className="pd-stats__channel-name">{t(`total.names.${channel.id}`)}</span>
+                    <span className="pd-stats__meter" aria-hidden="true">
+                      <span style={{ width: channel.width }} />
+                    </span>
+                  </span>
+                  <span className="text-sm font-medium tabular-nums">
+                    {t(`total.channels.${channel.id}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </Container>
+    </section>
+  );
+}

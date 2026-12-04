@@ -7,6 +7,7 @@ import { EmailDeliverabilitySection } from "@/components/products/email/EmailDel
 import { EmailFoldersSection } from "@/components/products/email/EmailFoldersSection";
 import { EmailLanguagesSection } from "@/components/products/email/EmailLanguagesSection";
 import { EmailLifecycleSection } from "@/components/products/email/EmailLifecycleSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
 import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 import {
   EmailHero,
@@ -74,6 +75,7 @@ export async function EmailProductPage() {
       <EmailComposerSection />
       <EmailCampaignSection />
       <EmailLifecycleSection />
+      <ProductAnalyticsSection kind="email" />
       <EmailLanguagesSection />
       <ProductRestApiSection kind="email" />
     </>

@@ -2817,6 +2817,62 @@
         "sms": "SMS · 3 hata kayıtta görünür",
         "meta": "Başarısız gönderimler sohbet kaydında kalır."
       }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Sohbet hızını ve bot verimini izleyin",
+      "subtitle": "Açık sohbetleri, botun kapattığı payı ve kanal hacmini aynı bakışta görün; bekleyen müşteri sırada kalmasın.",
+      "response": {
+        "label": "Ort. ilk yanıt",
+        "value": "12 sn",
+        "hint": "Açık sohbetlere ilk cevap."
+      },
+      "rate": {
+        "label": "Botun çözdüğü sohbet",
+        "value": "%61",
+        "hint": "Temsilciye düşmeden kapananlar."
+      },
+      "queue": {
+        "label": "Bekleyen sohbet",
+        "value": "18",
+        "hint": "Durum dağılımı",
+        "barLabel": "18 bekleyen, 25 temsilcide, 14 botta, 9 kapanan",
+        "segments": {
+          "waiting": {
+            "label": "Bekleyen",
+            "count": "18"
+          },
+          "agent": {
+            "label": "Temsilcide",
+            "count": "25"
+          },
+          "bot": {
+            "label": "Botta",
+            "count": "14"
+          },
+          "closed": {
+            "label": "Kapanan",
+            "count": "9"
+          }
+        }
+      },
+      "total": {
+        "label": "Bugünkü sohbet",
+        "value": "66",
+        "hint": "WhatsApp, Instagram, Messenger ve SMS.",
+        "names": {
+          "whatsapp-business": "WhatsApp Business",
+          "instagram": "Instagram",
+          "messenger": "Messenger",
+          "sms": "SMS"
+        },
+        "channels": {
+          "whatsapp-business": "28",
+          "instagram": "16",
+          "messenger": "12",
+          "sms": "10"
+        }
+      }
     }
   },
   "EmailProductPage": {
@@ -3450,6 +3506,60 @@
         "channels": {
           "title": "Her kutu",
           "desc": "Gmail, Outlook, alan adı ve SMTP aynı dil motorunu kullanır."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Gelen kutusu hızını ve teslimatı izleyin",
+      "subtitle": "Yanıt bekleyen postayı, teslim oranını ve kutulara göre hacmi aynı bakışta görün.",
+      "response": {
+        "label": "Ort. ilk yanıt",
+        "value": "4 dk",
+        "hint": "Gelen postaya ilk cevap."
+      },
+      "rate": {
+        "label": "Teslim oranı",
+        "value": "%99,4",
+        "hint": "Kuyruktan kutuya ulaşan iletiler."
+      },
+      "queue": {
+        "label": "Yanıt bekleyen",
+        "value": "14",
+        "hint": "Gelen posta dağılımı",
+        "barLabel": "14 bekleyen, 41 yanıtlanan, 24 AI yanıtlı, 7 temsilcide",
+        "segments": {
+          "waiting": {
+            "label": "Bekleyen",
+            "count": "14"
+          },
+          "replied": {
+            "label": "Yanıtlanan",
+            "count": "41"
+          },
+          "auto": {
+            "label": "AI yanıtlı",
+            "count": "24"
+          },
+          "agent": {
+            "label": "Temsilcide",
+            "count": "7"
+          }
+        }
+      },
+      "total": {
+        "label": "Bugünkü posta",
+        "value": "86",
+        "hint": "Gmail, Outlook ve alan adı.",
+        "names": {
+          "gmail": "Gmail",
+          "outlook": "Outlook",
+          "email": "Alan adı"
+        },
+        "channels": {
+          "gmail": "39",
+          "outlook": "29",
+          "email": "18"
         }
       }
     }

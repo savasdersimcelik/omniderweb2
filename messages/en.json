@@ -2817,6 +2817,62 @@
         "sms": "SMS · 3 failures visible in the log",
         "meta": "Failed sends stay attached to the thread."
       }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch chat speed and bot yield",
+      "subtitle": "See open chats, the share the bot closes, and volume by channel in one view so a waiting customer does not sit in line.",
+      "response": {
+        "label": "Avg. first reply",
+        "value": "12s",
+        "hint": "First reply on an open chat."
+      },
+      "rate": {
+        "label": "Chats closed by the bot",
+        "value": "61%",
+        "hint": "Closed without an agent."
+      },
+      "queue": {
+        "label": "Waiting chats",
+        "value": "18",
+        "hint": "Status mix",
+        "barLabel": "18 waiting, 25 with an agent, 14 with the bot, 9 closed",
+        "segments": {
+          "waiting": {
+            "label": "Waiting",
+            "count": "18"
+          },
+          "agent": {
+            "label": "With an agent",
+            "count": "25"
+          },
+          "bot": {
+            "label": "With the bot",
+            "count": "14"
+          },
+          "closed": {
+            "label": "Closed",
+            "count": "9"
+          }
+        }
+      },
+      "total": {
+        "label": "Chats today",
+        "value": "66",
+        "hint": "WhatsApp, Instagram, Messenger, and SMS.",
+        "names": {
+          "whatsapp-business": "WhatsApp Business",
+          "instagram": "Instagram",
+          "messenger": "Messenger",
+          "sms": "SMS"
+        },
+        "channels": {
+          "whatsapp-business": "28",
+          "instagram": "16",
+          "messenger": "12",
+          "sms": "10"
+        }
+      }
     }
   },
   "EmailProductPage": {
@@ -3450,6 +3506,60 @@
         "channels": {
           "title": "Every mailbox",
           "desc": "Gmail, Outlook, domain, and SMTP use the same language engine."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch inbox speed and delivery",
+      "subtitle": "See mail waiting for a reply, the delivery rate, and volume by mailbox in one view.",
+      "response": {
+        "label": "Avg. first reply",
+        "value": "4 min",
+        "hint": "First reply on incoming mail."
+      },
+      "rate": {
+        "label": "Delivery rate",
+        "value": "99.4%",
+        "hint": "Messages that reach the inbox from the queue."
+      },
+      "queue": {
+        "label": "Awaiting reply",
+        "value": "14",
+        "hint": "Incoming mail mix",
+        "barLabel": "14 waiting, 41 replied, 24 AI replied, 7 with an agent",
+        "segments": {
+          "waiting": {
+            "label": "Waiting",
+            "count": "14"
+          },
+          "replied": {
+            "label": "Replied",
+            "count": "41"
+          },
+          "auto": {
+            "label": "AI replied",
+            "count": "24"
+          },
+          "agent": {
+            "label": "With an agent",
+            "count": "7"
+          }
+        }
+      },
+      "total": {
+        "label": "Mail today",
+        "value": "86",
+        "hint": "Gmail, Outlook, and domain.",
+        "names": {
+          "gmail": "Gmail",
+          "outlook": "Outlook",
+          "email": "Domain"
+        },
+        "channels": {
+          "gmail": "39",
+          "outlook": "29",
+          "email": "18"
         }
       }
     }

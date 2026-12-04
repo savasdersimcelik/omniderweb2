@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { CommentsAiAutoReplySection } from "@/components/products/comments/CommentsAiAutoReplySection";
-import { CommentsAnalyticsSection } from "@/components/products/comments/CommentsAnalyticsSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
 import { CommentsConnectSection } from "@/components/products/comments/CommentsConnectSection";
 import {
   CommentsHero,
@@ -69,7 +69,7 @@ export async function CommentsProductPage() {
       <CommentsAiAutoReplySection />
       <CommentsModerationSection />
       <CommentsPostContextSection />
-      <CommentsAnalyticsSection />
+      <ProductAnalyticsSection kind="comments" />
       <ProductLanguagesSection kind="comments" />
     </>
   );

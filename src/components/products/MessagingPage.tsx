@@ -14,6 +14,7 @@ import { MessagingAdsSection } from "@/components/products/messaging/MessagingAd
 import { MessagingMediaAiSection } from "@/components/products/messaging/MessagingMediaAiSection";
 import { MessagingHealthSection } from "@/components/products/messaging/MessagingHealthSection";
 import { MessagingCrmExportSection } from "@/components/products/messaging/MessagingCrmExportSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
 import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
 const MESSAGE_PLATFORMS = [
@@ -83,6 +84,7 @@ export async function MessagingPage() {
       <MessagingAdsSection />
       <MessagingMediaAiSection />
       <MessagingHealthSection />
+      <ProductAnalyticsSection kind="message" />
       <MessagingCrmExportSection />
       <ProductRestApiSection kind="message" />
     </>
