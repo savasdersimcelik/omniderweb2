@@ -4,11 +4,15 @@ import {
   type MessagingHeroCopy,
 } from "@/components/products/messaging/MessagingHero";
 import { MessagingPlatformsMarqueeSection } from "@/components/products/messaging/MessagingPlatformsMarqueeSection";
+import { MessagingConnectSection } from "@/components/products/messaging/MessagingConnectSection";
 import { MessagingAiHandoffSection } from "@/components/products/messaging/MessagingAiHandoffSection";
 import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
 import { MessagingFlowSystemSection } from "@/components/products/messaging/MessagingFlowSystemSection";
+import { MessagingRichInteractiveSection } from "@/components/products/messaging/MessagingRichInteractiveSection";
+import { MessagingCampaignSection } from "@/components/products/messaging/MessagingCampaignSection";
 import { MessagingAdsSection } from "@/components/products/messaging/MessagingAdsSection";
 import { MessagingMediaAiSection } from "@/components/products/messaging/MessagingMediaAiSection";
+import { MessagingHealthSection } from "@/components/products/messaging/MessagingHealthSection";
 import { MessagingCrmExportSection } from "@/components/products/messaging/MessagingCrmExportSection";
 import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
@@ -70,11 +74,15 @@ export async function MessagingPage() {
     <>
       <MessagingHero copy={copy} />
       <MessagingPlatformsMarqueeSection />
+      <MessagingConnectSection />
       <MessagingAiHandoffSection />
       <ProductLanguagesSection kind="message" />
       <MessagingFlowSystemSection />
+      <MessagingRichInteractiveSection />
+      <MessagingCampaignSection />
       <MessagingAdsSection />
       <MessagingMediaAiSection />
+      <MessagingHealthSection />
       <MessagingCrmExportSection />
       <ProductRestApiSection kind="message" />
     </>

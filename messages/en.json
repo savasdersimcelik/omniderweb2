@@ -2024,8 +2024,8 @@
     },
     "platformsMarquee": {
       "eyebrow": "Channels",
-      "title": "Every messaging platform,\none shared inbox",
-      "description": "WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat, and SMS — customers write where they already are; your team replies in Omnider.",
+      "title": "Official APIs and personal accounts,\nevery channel under one roof",
+      "description": "WhatsApp Business and Personal, Telegram Bot and Personal, Instagram, Messenger, LINE, Webchat, and 15+ SMS providers — wherever a customer writes, your team replies from one screen.",
       "logos": {
         "whatsapp-business": "WhatsApp Business",
         "whatsapp-personal": "WhatsApp Personal",
@@ -2038,9 +2038,9 @@
       }
     },
     "flowSystem": {
-      "eyebrow": "Chatflow builder",
-      "title": "Wire nodes,\nrun real conversations",
-      "subtitle": "Omnider chatflows are graphs of the same nodes that power production replies — start a path, branch with conditions, answer with AI or FAQ, sell with products, then hand off to a department or agent.",
+      "eyebrow": "Visual flow builder",
+      "title": "Design chat flows\nwith drag and drop",
+      "subtitle": "Design every scenario from the welcome step through conditional branches. Answer with AI or your knowledge base, recommend a product, or hand the chat to the right team.",
       "canvasLabel": "Example chatflow pipeline",
       "liveLabel": "Flow graph",
       "canvasMeta": "start → condition → branch path",
@@ -2098,13 +2098,13 @@
     "ads": {
       "eyebrow": "Click to message",
       "title": "See which ad\nsent them",
-      "subtitle": "A “Send message” tap on Instagram, Facebook, or WhatsApp ads lands in Omnider with the campaign and ad_id — AI answers first, and the sales source never goes missing.",
+      "subtitle": "“Send message” taps on Instagram, Facebook, or WhatsApp ads land in the inbox with the campaign and ad source — AI sends the first reply in seconds, and the sales source stays attached.",
       "tiles": {
         "feedTitle": "Live ad → inbox",
-        "feedDesc": "Each click-to-message lead arrives tagged with campaign and ad_id.",
+        "feedDesc": "Every lead from an ad is saved with its campaign and ad label.",
         "beamTitle": "Ads into one inbox",
         "beamDesc": "WhatsApp, Instagram, Messenger, and Webchat ads converge, then AI picks up first reply.",
-        "referralTitle": "Referral stays attached",
+        "referralTitle": "The ad source travels with the chat",
         "referralDesc": "The sponsored card travels with the chat — no lost source."
       },
       "feed": {
@@ -2166,7 +2166,7 @@
         "analyzeTitle": "AI analyzes it",
         "analyzeDesc": "Vision, speech, and document understanding extract what matters.",
         "replyTitle": "AI replies in context",
-        "replyDesc": "The answer matches both the media and the customer’s request."
+        "replyDesc": "The reply considers both the media that was sent and what the customer asked for."
       },
       "media": {
         "image": {
@@ -2214,7 +2214,7 @@
     "crmExport": {
       "eyebrow": "Your CRM",
       "title": "Push chats, contacts,\nand leads into your CRM",
-      "subtitle": "Messages arrive from WhatsApp, Instagram, Messenger, and Telegram into Omnider — then push conversations, contacts, and leads into HubSpot, Google Sheets, Salesforce, or your own API whenever you want.",
+      "subtitle": "Push chats, contacts, and leads from every messaging channel into HubSpot, Google Sheets, Salesforce, or your own API — in one click or automatically.",
       "hubLabel": "Omnider",
       "syncIdle": "Ready to sync",
       "capabilities": {
@@ -2224,7 +2224,7 @@
         },
         "contacts": {
           "title": "Contacts",
-          "desc": "Map phone, email, and profile fields so every messenger identity becomes a CRM person."
+          "desc": "Map phone, email, and profile fields so every channel identity merges into a single CRM contact."
         },
         "leads": {
           "title": "Leads",
@@ -2250,7 +2250,7 @@
     "restApi": {
       "eyebrow": "REST API",
       "title": "Send from your CRM\nthrough Omnider",
-      "subtitle": "A deal closes or an order ships in your system — one API call sends WhatsApp, SMS, or email through Omnider. The conversation stays in the shared inbox.",
+      "subtitle": "When a new order is created or a status changes, one API call sends the notice on WhatsApp, SMS, Telegram, or LINE. The whole conversation stays in the shared inbox.",
       "sample": {
         "title": "An order event becomes a message",
         "label": "Sample REST request",
@@ -2258,8 +2258,8 @@
       },
       "highlights": {
         "auth": {
-          "title": "The call carries a token",
-          "body": "A bearer token ties the request to your tenant. The channel id picks the connected WhatsApp, SMS, or email box."
+          "title": "Secure authorization with a bearer token",
+          "body": "A bearer token ties the request to your tenant. The channel id picks the connected WhatsApp, SMS, Telegram, or LINE line."
         }
       },
       "example": {
@@ -2273,7 +2273,7 @@
     "aiHandoff": {
       "eyebrow": "AI routing",
       "title": "Let AI answer incoming messages,\nhand off to your team when needed",
-      "subtitle": "AI replies to messages from WhatsApp, Instagram, Messenger, or Telegram; special topics go to a department, and human support escalates to an agent.",
+      "subtitle": "AI answers messages from WhatsApp, Instagram, Messenger, Telegram, Webchat, LINE, and SMS right away, and routes the thread to the right department or a live agent when it needs a specialist.",
       "preview": {
         "live": "Live preview",
         "time": "14:22"
@@ -2655,6 +2655,168 @@
           "role": "Customer · Mexico"
         }
       }
+    },
+    "connect": {
+      "eyebrow": "Connect",
+      "title": "From official APIs to a QR code,\ngo live in minutes",
+      "subtitle": "Connect with Meta-approved official APIs or the personal accounts you already use. Add Webchat to your site with one line of code, or pick one of 15+ local and global SMS providers.",
+      "toggleLabel": "Connection method",
+      "inbox": "Shared inbox",
+      "modes": {
+        "whatsapp": { "label": "WhatsApp", "hint": "Business and personal" },
+        "telegram": { "label": "Telegram", "hint": "Bot and personal" },
+        "social": { "label": "Social", "hint": "Instagram, Messenger, LINE" },
+        "site": { "label": "Webchat and SMS", "hint": "Site and SMS lines" }
+      },
+      "paths": {
+        "whatsapp": {
+          "cloud": {
+            "title": "Meta Cloud API",
+            "body": "Connect an approved WhatsApp Business number through the official Cloud API."
+          },
+          "qr": {
+            "title": "Personal line by QR",
+            "body": "Add the personal line you already use by scanning a QR code."
+          }
+        },
+        "telegram": {
+          "bot": {
+            "title": "BotFather token",
+            "body": "Paste the bot token and the bot starts answering in the same inbox."
+          },
+          "personal": {
+            "title": "Personal account",
+            "body": "Connect a personal Telegram account and keep the thread history on one screen."
+          }
+        },
+        "social": {
+          "oauth": {
+            "title": "One-tap authorization",
+            "body": "Approve Instagram, Messenger, or LINE with OAuth or the Messaging API."
+          },
+          "inbox": {
+            "title": "Same inbox",
+            "body": "Comments and messages land beside WhatsApp, ready for AI or an agent."
+          }
+        },
+        "site": {
+          "webchat": {
+            "title": "One script tag",
+            "body": "Add a single script to your site and the widget joins the shared inbox."
+          },
+          "sms": {
+            "title": "15+ providers",
+            "body": "Choose among Netgsm, İleti Merkezi, Verimor, Twilio, Infobip, and more."
+          }
+        }
+      },
+      "status": {
+        "whatsapp": "Showing WhatsApp connection methods",
+        "telegram": "Showing Telegram connection methods",
+        "social": "Showing social connections",
+        "site": "Showing Webchat and SMS connections"
+      }
+    },
+    "campaign": {
+      "eyebrow": "Campaigns",
+      "title": "Reach your audience with\napproved templates and SMS",
+      "subtitle": "Send approved WhatsApp Business templates or high-volume SMS campaigns to customer segments, and track opens, delivery, and replies from one screen.",
+      "toggleLabel": "Campaign type",
+      "fields": {
+        "audience": "Audience",
+        "schedule": "Schedule",
+        "status": "Send status",
+        "preview": "Preview"
+      },
+      "modes": {
+        "template": "WhatsApp template",
+        "sms": "SMS"
+      },
+      "template": {
+        "name": "Shipping notice",
+        "body": "Hi '{'name'}', order '{'order'}' is on the way. Open tracking below.",
+        "vars": "Variables: name, order number",
+        "buttonPrimary": "Track shipment",
+        "buttonSecondary": "Message us",
+        "audience": "Customers who ordered this week",
+        "schedule": "Tomorrow, 10:00",
+        "status": "Approved · ready to send"
+      },
+      "sms": {
+        "kind": "OTP",
+        "body": "Your verification code is 849201. It expires in 5 minutes.",
+        "providers": "Netgsm · İleti Merkezi · Verimor · Twilio · Infobip",
+        "audience": "Numbers waiting on verification",
+        "schedule": "Send now",
+        "status": "1,240 delivered · 3 failed"
+      },
+      "status": {
+        "template": "Showing the WhatsApp template campaign",
+        "sms": "Showing the SMS campaign"
+      }
+    },
+    "interactive": {
+      "eyebrow": "Rich messages",
+      "title": "Not plain text — buttons,\nproduct cards, and quick replies",
+      "subtitle": "Use list menus, one-tap quick replies, dynamic product cards, and location sharing on every supported channel, and turn the chat into a purchase.",
+      "toggleLabel": "Message type",
+      "customer": "Customer",
+      "modes": {
+        "replies": "Quick replies",
+        "catalog": "Catalog",
+        "location": "Location"
+      },
+      "replies": {
+        "title": "Quick replies and list menus",
+        "body": "Button flows on WhatsApp, Messenger, LINE, Webchat, and Telegram.",
+        "prompt": "How can we help?",
+        "one": "Track an order",
+        "two": "See products",
+        "three": "Talk to an agent"
+      },
+      "catalog": {
+        "title": "Product and catalog cards",
+        "body": "Recommend a product in the chat and send the customer to the cart.",
+        "product": "Navy set",
+        "price": "₺1,890",
+        "note": "In stock · same-day shipping",
+        "cta": "Add to cart"
+      },
+      "location": {
+        "title": "Location and rich attachments",
+        "body": "Share a map pin and media cards without leaving the thread.",
+        "place": "Store · Kadıköy",
+        "note": "Open until 20:00 today",
+        "media": "Storefront photo attached"
+      },
+      "status": {
+        "replies": "Showing the quick-reply preview",
+        "catalog": "Showing the product card preview",
+        "location": "Showing the location preview"
+      }
+    },
+    "health": {
+      "eyebrow": "Channel health",
+      "title": "Protect account health\nso no message stops halfway",
+      "subtitle": "Manage WhatsApp quality and the 24-hour window automatically, and keep messaging uninterrupted with provider-level delivery tracking.",
+      "window": {
+        "label": "24-hour window",
+        "value": "18h 42m",
+        "meta": "Customer-service window is open",
+        "alert": "When it closes, the next message goes out as an approved template."
+      },
+      "quality": {
+        "label": "Quality score",
+        "value": "High",
+        "tier": "Tier 2",
+        "meta": "1,000 business-initiated conversations / 24h"
+      },
+      "delivery": {
+        "label": "Delivery",
+        "whatsapp": "WhatsApp · 99.2% delivered",
+        "sms": "SMS · 3 failures visible in the log",
+        "meta": "Failed sends stay attached to the thread."
+      }
     }
   },
   "EmailProductPage": {
@@ -3002,6 +3164,269 @@
         "subject": "Your order is on the way",
         "message": "Hello, we handed order 4829 to the carrier.",
         "footer": "Delivery tracking"
+      }
+    },
+    "deliverability": {
+      "eyebrow": "Trust and deliverability",
+      "title": "Every mail reaches the inbox,\nand your domain reputation holds",
+      "subtitle": "Verify DKIM, SPF, and DMARC for your own domains automatically. Isolated tenant reputation and a smart send-rate limit keep delivery high.",
+      "verified": "Verified",
+      "copied": "Record copied",
+      "copy": "Copy the {name} record",
+      "domain": "marka.com",
+      "modes": {
+        "dns": "DNS and domain",
+        "reputation": "Reputation and rate"
+      },
+      "dns": {
+        "dkim": {
+          "name": "DKIM",
+          "host": "omnider._domainkey.marka.com",
+          "value": "TXT · public key published"
+        },
+        "spf": {
+          "name": "SPF",
+          "host": "marka.com",
+          "value": "TXT · include:amazonses.com"
+        },
+        "mailfrom": {
+          "name": "MX / MAIL FROM",
+          "host": "mail.marka.com",
+          "value": "MX · custom sender address"
+        },
+        "dmarc": {
+          "name": "DMARC",
+          "host": "_dmarc.marka.com",
+          "value": "TXT · p=quarantine"
+        }
+      },
+      "reputation": {
+        "pool": {
+          "label": "Sending pool",
+          "value": "Tenant · marka",
+          "meta": "Separate from other senders"
+        },
+        "rate": {
+          "label": "Domain rate limit",
+          "value": "420 / 1,000 per hour",
+          "meta": "Gradual ramp is on"
+        },
+        "bounce": {
+          "label": "Bounce threshold",
+          "value": "1.2%",
+          "meta": "Stop threshold 5%"
+        },
+        "complaint": {
+          "label": "Complaint threshold",
+          "value": "0.04%",
+          "meta": "Stop threshold 0.1%"
+        }
+      },
+      "points": {
+        "dns": {
+          "title": "Automatic DNS setup",
+          "body": "Records are copied from one screen and verified immediately."
+        },
+        "tenant": {
+          "title": "Isolated tenant reputation",
+          "body": "Each customer carries their own domain and tenant reputation."
+        },
+        "rate": {
+          "title": "Smart rate limit",
+          "body": "A sudden send spike is cut back, domain by domain, in steps."
+        },
+        "loop": {
+          "title": "Loop and spam protection",
+          "body": "Forwarded mail is checked for loops, bounces, and complaints as it arrives."
+        }
+      },
+      "status": {
+        "dns": "DNS verification selected",
+        "reputation": "Reputation and rate protection selected"
+      }
+    },
+    "aiHandoff": {
+      "eyebrow": "AI automation and human handoff",
+      "title": "Let AI run the inbox,\nand hand critical mail to the team",
+      "subtitle": "Label each incoming email by intent, draft or send a reply from your knowledge base, and pass conversations that need approval or a specialist to the right person.",
+      "stepsLabel": "Live scenario",
+      "mail": {
+        "from": "muhasebe@atolye.co",
+        "subject": "Invoice correction request",
+        "preview": "The VAT line on INV-2041 is wrong. Please send a corrected invoice."
+      },
+      "steps": {
+        "intent": "Intent",
+        "draft": "Draft",
+        "handoff": "Handoff"
+      },
+      "scenes": {
+        "intent": {
+          "hint": "Category and priority",
+          "categoryLabel": "Category",
+          "priorityLabel": "Priority",
+          "category": "Finance",
+          "priority": "High"
+        },
+        "draft": {
+          "hint": "Reply from the knowledge base",
+          "label": "AI draft",
+          "body": "Hello, we will send the corrected invoice for INV-2041 today. The payment date stays the same."
+        },
+        "handoff": {
+          "hint": "Pass to an agent",
+          "label": "Assignment",
+          "assignee": "Finance · Elif",
+          "summary": "VAT correction. The customer expects a corrected PDF today. The thread summary travels with the handoff.",
+          "stopped": "AI reply stopped"
+        }
+      },
+      "points": {
+        "folders": {
+          "title": "Rules and AI filing",
+          "body": "The thread lands in the shared folder that matches its intent."
+        },
+        "assign": {
+          "title": "Agent assignment rules",
+          "body": "When the department and channel match, the conversation goes to that person."
+        },
+        "stop": {
+          "title": "AI stops on handoff",
+          "body": "When a person takes over, the automatic reply stops at the same moment."
+        }
+      },
+      "status": {
+        "intent": "Intent detection step",
+        "draft": "AI draft step",
+        "handoff": "Human handoff step"
+      }
+    },
+    "composer": {
+      "eyebrow": "Editor and thread",
+      "title": "A rich editor, ready templates,\nand the full thread on one screen",
+      "subtitle": "The team uses the same clean editor whether mail leaves through Gmail, Outlook, or your own domain. Call a template, manage attachments, and follow replies and forwards on one timeline.",
+      "sheetLabel": "Compose",
+      "fields": {
+        "from": "From",
+        "to": "To",
+        "cc": "CC / BCC",
+        "subject": "Subject"
+      },
+      "sources": {
+        "gmail": "Gmail",
+        "outlook": "Outlook",
+        "domain": "Domain"
+      },
+      "from": {
+        "gmail": "destek@gmail.com",
+        "outlook": "destek@sirket.com",
+        "domain": "destek@marka.com"
+      },
+      "to": "ayse@atolye.co",
+      "cc": "finans@marka.com",
+      "subject": "INV-2041 correction",
+      "template": "Choose a template",
+      "templates": {
+        "plain": "Plain reply",
+        "quote": "Quote template"
+      },
+      "bodies": {
+        "plain": "Hello Ayşe, the corrected invoice is attached.",
+        "quote": "Hello, this quote is valid for 14 days. We open the order when you approve."
+      },
+      "attachmentsLabel": "Attachments",
+      "attachments": {
+        "invoice": "INV-2041.pdf",
+        "brief": "quote.pdf"
+      },
+      "threadLabel": "Thread history",
+      "thread": {
+        "inbound": {
+          "kind": "Inbound",
+          "text": "Invoice correction request",
+          "time": "09:04"
+        },
+        "reply": {
+          "kind": "Reply",
+          "text": "Corrected PDF is attached.",
+          "time": "09:18"
+        },
+        "forward": {
+          "kind": "Forward",
+          "text": "Forwarded to the finance team.",
+          "time": "09:19"
+        }
+      },
+      "points": {
+        "templates": {
+          "title": "Reusable templates",
+          "body": "Frequent replies and quotes drop into the body in one click."
+        },
+        "mime": {
+          "title": "Full MIME and attachments",
+          "body": "Inline images, PDFs, and document files go out safely."
+        },
+        "thread": {
+          "title": "Unbroken thread tracking",
+          "body": "Reply, reply all, and forward stay on the same conversation card."
+        }
+      }
+    },
+    "lifecycle": {
+      "eyebrow": "Live tracking and analytics",
+      "title": "Follow every step,\nfrom send to open, as it happens",
+      "subtitle": "Track delivery, opens, clicks, and failures for every queued email as they happen. Measure campaign performance and delivery health from one panel.",
+      "stepsLabel": "Send steps",
+      "modes": {
+        "healthy": "Delivered",
+        "issue": "Failure"
+      },
+      "steps": {
+        "queued": {
+          "label": "Queued",
+          "time": "09:12:04"
+        },
+        "sent": {
+          "label": "Sent",
+          "time": "09:12:06"
+        },
+        "delivered": {
+          "label": "Delivered",
+          "time": "09:12:41"
+        },
+        "opened": {
+          "label": "Opened",
+          "time": "09:18:12",
+          "meta": "Click 09:18:40"
+        },
+        "bounced": {
+          "label": "Bounced",
+          "time": "09:12:44"
+        }
+      },
+      "metrics": {
+        "delivery": {
+          "label": "Delivery rate",
+          "value": "99.4%",
+          "meta": "From queue to inbox"
+        },
+        "engagement": {
+          "label": "Opens and clicks",
+          "value": "46%",
+          "meta": "Clicks 12%"
+        },
+        "errors": {
+          "label": "Bounces and errors",
+          "value": "0.4%",
+          "meta": "Complaints 0.02%"
+        }
+      },
+      "status": {
+        "queued": "Message queued",
+        "sent": "Message sent",
+        "delivered": "Message delivered",
+        "opened": "Message opened",
+        "bounced": "Message bounced"
       }
     },
     "languages": {

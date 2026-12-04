@@ -2024,8 +2024,8 @@
     },
     "platformsMarquee": {
       "eyebrow": "Kanallar",
-      "title": "Her mesajlaşma platformu,\ntek gelen kutusu",
-      "description": "WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat ve SMS — müşteri nerede yazarsa yazsın, ekibiniz Omnider’dan yanıtlar.",
+      "title": "Resmi API’lerden kişisel hesaplara,\ntüm kanallar tek çatı altında",
+      "description": "WhatsApp Business ve Kişisel, Telegram Bot ve Kişisel, Instagram, Messenger, LINE, Webchat ve 15+ SMS sağlayıcısı — müşteri nereden yazarsa yazsın, ekibiniz tek ekrandan yanıtlar.",
       "logos": {
         "whatsapp-business": "WhatsApp Business",
         "whatsapp-personal": "WhatsApp Personal",
@@ -2038,9 +2038,9 @@
       }
     },
     "flowSystem": {
-      "eyebrow": "Chatflow builder",
-      "title": "Node’ları bağla,\ngerçek sohbetleri çalıştır",
-      "subtitle": "Omnider chatflow’ları üretimdeki yanıt motorunun aynı node’larından oluşan grafikler — yolu başlat, koşulla dallandır, AI veya FAQ ile cevapla, ürün göster, sonra departmana ya da temsilciye aktar.",
+      "eyebrow": "Görsel Akış Oluşturucu",
+      "title": "Sohbet akışlarını sürükle-bırak ile kurgulayın",
+      "subtitle": "Karşılama adımından koşul dallanmalarına kadar tüm sohbet senaryolarını görsel olarak tasarlayın; AI veya bilgi tabanıyla yanıtlayın, ürün önerin ya da doğru ekibe aktarın.",
       "canvasLabel": "Örnek chatflow hattı",
       "liveLabel": "Akış grafiği",
       "canvasMeta": "start → condition → dal yolu",
@@ -2098,13 +2098,13 @@
     "ads": {
       "eyebrow": "Reklamdan sohbete",
       "title": "Hangi reklamdan geldiğini\nanında görün",
-      "subtitle": "Instagram, Facebook veya WhatsApp reklamındaki “Mesaj Gönder” tıklaması, kampanya ve ad_id ile birlikte Omnider gelen kutusuna düşer — AI ilk cevabı verir, satış kaynağı kaybolmaz.",
+      "subtitle": "Instagram, Facebook veya WhatsApp reklamlarındaki “Mesaj Gönder” tıklamaları kampanya ve reklam kaynağı bilgisiyle birlikte gelen kutusuna düşer — AI ilk yanıtı saniyeler içinde verir, satış kaynağı kaybolmaz.",
       "tiles": {
         "feedTitle": "Canlı reklam → gelen kutusu",
-        "feedDesc": "Her click-to-message lead’i kampanya ve ad_id ile etiketlenerek düşer.",
+        "feedDesc": "Reklamdan gelen her potansiyel müşteri, kampanya ve reklam etiketiyle kaydedilir.",
         "beamTitle": "Reklamlar tek gelen kutuda",
         "beamDesc": "WhatsApp, Instagram, Messenger ve Webchat reklamları birleşir; AI ilk yanıtı alır.",
-        "referralTitle": "Referral sohbetle gelir",
+        "referralTitle": "Reklam kaynağı sohbetle taşınır",
         "referralDesc": "Sponsorlu kart sohbetle birlikte taşınır — kaynak kaybolmaz."
       },
       "feed": {
@@ -2157,16 +2157,16 @@
     "mediaAi": {
       "eyebrow": "Çoklu ortam AI",
       "title": "Fotoğraf, ses, dosya veya video —\nAI okur ve yanıtlar",
-      "subtitle": "Müşteri görsel, ses kaydı, döküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
+      "subtitle": "Müşteri görsel, ses kaydı, doküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
       "customerRole": "Müşteri",
       "aiRole": "Omnider AI",
       "panels": {
         "sendTitle": "Müşteri medya gönderir",
-        "sendDesc": "Görsel, ses, döküman veya video aynı sohbet thread’ine düşer.",
+        "sendDesc": "Görsel, ses, doküman veya video aynı sohbet thread’ine düşer.",
         "analyzeTitle": "AI analiz eder",
         "analyzeDesc": "Görüntü, konuşma ve belge anlayışı önemli noktaları çıkarır.",
         "replyTitle": "AI bağlama göre yanıtlar",
-        "replyDesc": "Cevap hem medyaya hem müşterinin talebine oturur."
+        "replyDesc": "Yanıt hem gönderilen medya içeriğini hem de müşterinin talebini dikkate alır."
       },
       "media": {
         "image": {
@@ -2178,7 +2178,7 @@
           "example": "sesli-not.ogg · 0:24"
         },
         "document": {
-          "label": "Döküman",
+          "label": "Doküman",
           "example": "fatura.pdf"
         },
         "video": {
@@ -2214,7 +2214,7 @@
     "crmExport": {
       "eyebrow": "Kendi CRM’iniz",
       "title": "Sohbet, kişi ve lead’leri\nCRM’inize aktarın",
-      "subtitle": "Mesajlar WhatsApp, Instagram, Messenger ve Telegram’dan Omnider’a düşer — ardından konuşma, kişi ve lead’leri istediğiniz zaman HubSpot, Google Sheets, Salesforce veya kendi API’nize aktarabilirsiniz.",
+      "subtitle": "Tüm mesajlaşma kanallarından gelen sohbet, kişi ve lead’leri tek tıkla veya otomatik olarak HubSpot, Google Sheets, Salesforce ya da kendi API’nize aktarın.",
       "hubLabel": "Omnider",
       "syncIdle": "Senkron için hazır",
       "capabilities": {
@@ -2224,7 +2224,7 @@
         },
         "contacts": {
           "title": "Kişiler",
-          "desc": "Telefon, e-posta ve profil alanlarını eşleyin; her messenger kimliği CRM kişisi olsun."
+          "desc": "Telefon, e-posta ve profil alanlarını eşleyin; her kanal kimliği tek bir CRM kişisinde birleşsin."
         },
         "leads": {
           "title": "Lead’ler",
@@ -2250,7 +2250,7 @@
     "restApi": {
       "eyebrow": "REST API",
       "title": "CRM’inizden Omnider\nüzerinden gönderin",
-      "subtitle": "Sisteminizde sipariş çıktı veya fırsat kapandı — tek bir API çağrısıyla WhatsApp, SMS veya e-posta Omnider üzerinden gider. Sohbet paylaşılan gelen kutusunda kalır.",
+      "subtitle": "Sisteminizde yeni bir sipariş oluştuğunda veya durum güncellendiğinde, tek bir API çağrısıyla WhatsApp, SMS, Telegram veya LINE üzerinden bildirim gönderin. Tüm konuşma ortak gelen kutusunda kayıtlı kalır.",
       "sample": {
         "title": "Sipariş olayı mesaja döner",
         "label": "Örnek REST isteği",
@@ -2258,8 +2258,8 @@
       },
       "highlights": {
         "auth": {
-          "title": "Çağrı token ile gider",
-          "body": "Bearer token isteği sizin tenant’ınıza bağlar. Kanal kimliği, bağlı WhatsApp, SMS veya e-posta kutusunu seçer."
+          "title": "Bearer Token ile güvenli yetkilendirme",
+          "body": "Bearer token isteği sizin tenant’ınıza bağlar. Kanal kimliği, bağlı WhatsApp, SMS, Telegram veya LINE hattını seçer."
         }
       },
       "example": {
@@ -2273,7 +2273,7 @@
     "aiHandoff": {
       "eyebrow": "AI yönlendirme",
       "title": "Gelen mesajları AI yanıtlasın,\ngerekirse ekibe aktarsın",
-      "subtitle": "WhatsApp, Instagram, Messenger veya Telegram’dan gelen mesajlara yapay zeka cevap verir; konu özelse departmana, insan desteği gerekirse temsilciye aktarır.",
+      "subtitle": "WhatsApp, Instagram, Messenger, Telegram, Webchat, LINE ve SMS’ten gelen mesajlara yapay zeka anında yanıt verir; konu uzmanlık gerektiriyorsa doğru departmana veya canlı temsilciye aktarır.",
       "preview": {
         "live": "Canlı önizleme",
         "time": "14:22"
@@ -2655,6 +2655,168 @@
           "role": "Müşteri · Meksika"
         }
       }
+    },
+    "connect": {
+      "eyebrow": "Bağlantı",
+      "title": "Resmi API’den QR bağlantıya,\ndakikalar içinde yayına alın",
+      "subtitle": "İster Meta onaylı resmi API’lerle ister mevcut kişisel hesaplarınızla bağlanın; web sitenize tek satır kodla Webchat ekleyin veya 15’ten fazla yerel ve global SMS sağlayıcısından birini seçin.",
+      "toggleLabel": "Bağlantı yöntemi",
+      "inbox": "Ortak gelen kutusu",
+      "modes": {
+        "whatsapp": { "label": "WhatsApp", "hint": "Business ve kişisel" },
+        "telegram": { "label": "Telegram", "hint": "Bot ve kişisel" },
+        "social": { "label": "Sosyal medya", "hint": "Instagram, Messenger, LINE" },
+        "site": { "label": "Webchat ve SMS", "hint": "Site ve SMS hatları" }
+      },
+      "paths": {
+        "whatsapp": {
+          "cloud": {
+            "title": "Meta Cloud API",
+            "body": "Onaylı WhatsApp Business numaranızı resmi Cloud API ile bağlayın."
+          },
+          "qr": {
+            "title": "QR ile kişisel hat",
+            "body": "Kullandığınız kişisel hattı QR kod okutarak saniyeler içinde ekleyin."
+          }
+        },
+        "telegram": {
+          "bot": {
+            "title": "BotFather token’ı",
+            "body": "Bot token’ını yapıştırın; bot aynı gelen kutusunda yanıtlamaya başlasın."
+          },
+          "personal": {
+            "title": "Kişisel hesap",
+            "body": "Kişisel Telegram hesabını bağlayın, mevcut sohbet geçmişi aynı ekranda kalsın."
+          }
+        },
+        "social": {
+          "oauth": {
+            "title": "Tek tıkla yetkilendirme",
+            "body": "Instagram, Messenger veya LINE’ı OAuth ya da Messaging API ile onaylayın."
+          },
+          "inbox": {
+            "title": "Aynı gelen kutu",
+            "body": "Yorumlar ve mesajlar WhatsApp’ın yanında düşer; AI veya temsilci devralır."
+          }
+        },
+        "site": {
+          "webchat": {
+            "title": "Tek satır script",
+            "body": "Siteye tek bir script ekleyin; widget ortak gelen kutuya katılsın."
+          },
+          "sms": {
+            "title": "15+ sağlayıcı",
+            "body": "Netgsm, İleti Merkezi, Verimor, Twilio, Infobip ve diğerleri arasından seçin."
+          }
+        }
+      },
+      "status": {
+        "whatsapp": "WhatsApp bağlantı yöntemleri gösteriliyor",
+        "telegram": "Telegram bağlantı yöntemleri gösteriliyor",
+        "social": "Sosyal medya bağlantıları gösteriliyor",
+        "site": "Webchat ve SMS bağlantıları gösteriliyor"
+      }
+    },
+    "campaign": {
+      "eyebrow": "Kampanyalar",
+      "title": "Onaylı şablonlar ve SMS ile\nhedef kitlenize toplu ulaşın",
+      "subtitle": "Müşteri segmentlerinize WhatsApp Business onaylı şablonları veya yüksek hızlı SMS kampanyaları gönderin; açılma, teslimat ve geri dönüşleri tek ekrandan takip edin.",
+      "toggleLabel": "Kampanya türü",
+      "fields": {
+        "audience": "Hedef kitle",
+        "schedule": "Zamanlama",
+        "status": "Gönderim durumu",
+        "preview": "Önizleme"
+      },
+      "modes": {
+        "template": "WhatsApp şablonu",
+        "sms": "SMS"
+      },
+      "template": {
+        "name": "Kargo bildirimi",
+        "body": "Merhaba '{'ad'}', '{'sipariş'}' numaralı siparişiniz yola çıktı. Takibi aşağıdan açabilirsiniz.",
+        "vars": "Değişkenler: ad, sipariş no",
+        "buttonPrimary": "Kargoyu takip et",
+        "buttonSecondary": "Bize yazın",
+        "audience": "Bu hafta sipariş veren müşteriler",
+        "schedule": "Yarın, 10:00",
+        "status": "Onaylı · gönderime hazır"
+      },
+      "sms": {
+        "kind": "OTP",
+        "body": "Doğrulama kodunuz 849201. Kod 5 dakika içinde geçersiz olur.",
+        "providers": "Netgsm · İleti Merkezi · Verimor · Twilio · Infobip",
+        "audience": "Doğrulama bekleyen numaralar",
+        "schedule": "Hemen gönder",
+        "status": "1.240 teslim · 3 hata"
+      },
+      "status": {
+        "template": "WhatsApp şablon kampanyası gösteriliyor",
+        "sms": "SMS kampanyası gösteriliyor"
+      }
+    },
+    "interactive": {
+      "eyebrow": "Zengin mesajlar",
+      "title": "Düz metin değil; butonlar,\nürün kartları ve hızlı yanıtlar",
+      "subtitle": "Sohbeti satın almaya dönüştüren liste menüleri, tek tıkla hızlı yanıt butonları, dinamik ürün kartları ve konum paylaşımını tüm desteklenen kanallarda kullanın.",
+      "toggleLabel": "Mesaj türü",
+      "customer": "Müşteri",
+      "modes": {
+        "replies": "Hızlı yanıt",
+        "catalog": "Katalog",
+        "location": "Konum"
+      },
+      "replies": {
+        "title": "Hızlı yanıtlar ve liste menüleri",
+        "body": "WhatsApp, Messenger, LINE, Webchat ve Telegram’da butonlu seçim akışları.",
+        "prompt": "Size nasıl yardımcı olalım?",
+        "one": "Siparişi takip et",
+        "two": "Ürünleri gör",
+        "three": "Temsilciye bağlan"
+      },
+      "catalog": {
+        "title": "Ürün ve katalog kartları",
+        "body": "Sohbet içinden ürün önerin, sepete veya siparişe yönlendirin.",
+        "product": "Lacivert set",
+        "price": "1.890 TL",
+        "note": "Stokta · aynı gün kargo",
+        "cta": "Sepete ekle"
+      },
+      "location": {
+        "title": "Konum ve zengin ekler",
+        "body": "Harita pin’i ve medya kartlarını sohbetten çıkmadan paylaşın.",
+        "place": "Mağaza · Kadıköy",
+        "note": "Bugün 20:00’a kadar açık",
+        "media": "Vitrin görseli eklendi"
+      },
+      "status": {
+        "replies": "Hızlı yanıt önizlemesi gösteriliyor",
+        "catalog": "Ürün kartı önizlemesi gösteriliyor",
+        "location": "Konum paylaşımı önizlemesi gösteriliyor"
+      }
+    },
+    "health": {
+      "eyebrow": "Kanal sağlığı",
+      "title": "Hesap sağlığınızı koruyun,\nhiçbir mesaj yarıda kalmasın",
+      "subtitle": "WhatsApp kalite puanını ve 24 saatlik pencere kurallarını otomatik yönetin; SMS ve mesajlaşma trafiğinizde sağlayıcı bazlı teslimat takibiyle kesintisiz iletişim kurun.",
+      "window": {
+        "label": "24 saatlik pencere",
+        "value": "18 sa 42 dk",
+        "meta": "Müşteri hizmetleri penceresi açık",
+        "alert": "Pencere kapanınca bir sonraki mesaj onaylı şablon olarak gider."
+      },
+      "quality": {
+        "label": "Kalite puanı",
+        "value": "Yüksek",
+        "tier": "Tier 2",
+        "meta": "24 saatte 1.000 işletme başlatmalı sohbet"
+      },
+      "delivery": {
+        "label": "Teslimat",
+        "whatsapp": "WhatsApp · %99,2 teslim",
+        "sms": "SMS · 3 hata kayıtta görünür",
+        "meta": "Başarısız gönderimler sohbet kaydında kalır."
+      }
     }
   },
   "EmailProductPage": {
@@ -3002,6 +3164,269 @@
         "subject": "Siparişiniz yola çıktı",
         "message": "Merhaba, 4829 numaralı siparişinizi kargoya verdik.",
         "footer": "Gönderim takibi"
+      }
+    },
+    "deliverability": {
+      "eyebrow": "Güven ve teslim edilebilirlik",
+      "title": "Her mail gelen kutusuna ulaşsın,\ndomain itibarınız korunsun",
+      "subtitle": "Özel domainleriniz için DKIM, SPF ve DMARC kayıtlarını otomatik doğrulayın. Tenant bazlı izole itibar yönetimi ve akıllı gönderim hız sınırlarıyla yüksek teslimat oranını koruyun.",
+      "verified": "Doğrulandı",
+      "copied": "Kayıt kopyalandı",
+      "copy": "{name} kaydını kopyala",
+      "domain": "marka.com",
+      "modes": {
+        "dns": "DNS ve domain",
+        "reputation": "İtibar ve hız"
+      },
+      "dns": {
+        "dkim": {
+          "name": "DKIM",
+          "host": "omnider._domainkey.marka.com",
+          "value": "TXT · genel anahtar yayında"
+        },
+        "spf": {
+          "name": "SPF",
+          "host": "marka.com",
+          "value": "TXT · include:amazonses.com"
+        },
+        "mailfrom": {
+          "name": "MX / MAIL FROM",
+          "host": "mail.marka.com",
+          "value": "MX · özel gönderen adresi"
+        },
+        "dmarc": {
+          "name": "DMARC",
+          "host": "_dmarc.marka.com",
+          "value": "TXT · p=quarantine"
+        }
+      },
+      "reputation": {
+        "pool": {
+          "label": "Gönderim havuzu",
+          "value": "Tenant · marka",
+          "meta": "Başka göndericilerden ayrı"
+        },
+        "rate": {
+          "label": "Domain hız sınırı",
+          "value": "Saatte 420 / 1.000",
+          "meta": "Kademeli artış açık"
+        },
+        "bounce": {
+          "label": "Geri dönüş eşiği",
+          "value": "%1,2",
+          "meta": "Durma eşiği %5"
+        },
+        "complaint": {
+          "label": "Şikayet eşiği",
+          "value": "%0,04",
+          "meta": "Durma eşiği %0,1"
+        }
+      },
+      "points": {
+        "dns": {
+          "title": "Otomatik DNS kurulumu",
+          "body": "Kayıtlar tek ekranda kopyalanır ve anında doğrulanır."
+        },
+        "tenant": {
+          "title": "İzole tenant itibarı",
+          "body": "Her müşteri kendi domain ve tenant itibarını taşır. Başka göndericilerden etkilenmez."
+        },
+        "rate": {
+          "title": "Akıllı hız limiti",
+          "body": "Ani gönderim sıçramasını domain bazında kademeli koruma keser."
+        },
+        "loop": {
+          "title": "Döngü ve spam koruması",
+          "body": "Gelen yönlendirmede döngü kontrolü, anlık geri dönüş ve şikayet filtresi."
+        }
+      },
+      "status": {
+        "dns": "DNS doğrulama seçili",
+        "reputation": "İtibar ve hız koruması seçili"
+      }
+    },
+    "aiHandoff": {
+      "eyebrow": "AI otomasyon ve insan devri",
+      "title": "Yapay zeka gelen kutunuzu yönetsin,\nkritik mailleri ekibinize devretsin",
+      "subtitle": "Gelen her e-postayı niyetine göre otomatik etiketleyin, bilgi tabanınızla taslak veya anlık yanıt üretin. Onay ya da uzmanlık gerektiren konuşmayı ilgili temsilciye aktarın.",
+      "stepsLabel": "Canlı senaryo",
+      "mail": {
+        "from": "muhasebe@atolye.co",
+        "subject": "Fatura düzeltme talebi",
+        "preview": "INV-2041’de KDV satırı yanlış. Düzeltilmiş faturayı rica ederiz."
+      },
+      "steps": {
+        "intent": "Niyet",
+        "draft": "Taslak",
+        "handoff": "Devir"
+      },
+      "scenes": {
+        "intent": {
+          "hint": "Kategori ve öncelik",
+          "categoryLabel": "Kategori",
+          "priorityLabel": "Öncelik",
+          "category": "Finans",
+          "priority": "Yüksek"
+        },
+        "draft": {
+          "hint": "Bilgi tabanından yanıt",
+          "label": "AI taslağı",
+          "body": "Merhaba, INV-2041 için düzeltilmiş faturayı bugün içinde ileteceğiz. Ödeme tarihi değişmez."
+        },
+        "handoff": {
+          "hint": "Temsilciye aktarım",
+          "label": "Atama",
+          "assignee": "Finans · Elif",
+          "summary": "KDV düzeltmesi. Müşteri bugün düzeltilmiş PDF bekliyor. Thread özeti devirle birlikte gider.",
+          "stopped": "AI yanıtı durdu"
+        }
+      },
+      "points": {
+        "folders": {
+          "title": "Kural ve AI klasörleme",
+          "body": "Yazışma niyete göre ortak klasöre kendiliğinden düşer."
+        },
+        "assign": {
+          "title": "Temsilci atama kuralları",
+          "body": "Departman ve kanal eşleşince konuşma ilgili kişiye gider."
+        },
+        "stop": {
+          "title": "Devirde AI durur",
+          "body": "İnsan devralınca otomatik yanıt aynı anda kesilir."
+        }
+      },
+      "status": {
+        "intent": "Niyet algılama adımı",
+        "draft": "AI taslağı adımı",
+        "handoff": "İnsan devri adımı"
+      }
+    },
+    "composer": {
+      "eyebrow": "Akıllı editör ve konuşma zinciri",
+      "title": "Zengin editör, hazır şablonlar\nve tek ekranda tam thread",
+      "subtitle": "Ekibiniz Gmail, Outlook veya özel domain üzerinden çıkarken aynı temiz editörü kullanır. Hazır şablonları çağırın, ekleri yönetin ve yanıt ile yönlendirme geçmişini tek zaman çizelgesinde takip edin.",
+      "sheetLabel": "Posta yazma",
+      "fields": {
+        "from": "Kimden",
+        "to": "Kime",
+        "cc": "CC / BCC",
+        "subject": "Konu"
+      },
+      "sources": {
+        "gmail": "Gmail",
+        "outlook": "Outlook",
+        "domain": "Alan adı"
+      },
+      "from": {
+        "gmail": "destek@gmail.com",
+        "outlook": "destek@sirket.com",
+        "domain": "destek@marka.com"
+      },
+      "to": "ayse@atolye.co",
+      "cc": "finans@marka.com",
+      "subject": "INV-2041 düzeltmesi",
+      "template": "Şablon seç",
+      "templates": {
+        "plain": "Düz yanıt",
+        "quote": "Teklif şablonu"
+      },
+      "bodies": {
+        "plain": "Merhaba Ayşe, düzeltilmiş faturayı ekte paylaşıyorum.",
+        "quote": "Merhaba, teklifimizin geçerliliği 14 gündür. Onayınızla siparişi açarız."
+      },
+      "attachmentsLabel": "Ek dosyalar",
+      "attachments": {
+        "invoice": "INV-2041.pdf",
+        "brief": "teklif.pdf"
+      },
+      "threadLabel": "Yazışma geçmişi",
+      "thread": {
+        "inbound": {
+          "kind": "Gelen",
+          "text": "Fatura düzeltme talebi",
+          "time": "09:04"
+        },
+        "reply": {
+          "kind": "Yanıtla",
+          "text": "Düzeltilmiş PDF ekte.",
+          "time": "09:18"
+        },
+        "forward": {
+          "kind": "İlet",
+          "text": "Finans ekibine yönlendirildi.",
+          "time": "09:19"
+        }
+      },
+      "points": {
+        "templates": {
+          "title": "Yeniden kullanılabilir şablonlar",
+          "body": "Sık yanıtlar ve teklifler tek tıkla gövdeye iner."
+        },
+        "mime": {
+          "title": "Tam MIME ve ek desteği",
+          "body": "Satır içi görseller, PDF ve belge ekleri güvenli gider."
+        },
+        "thread": {
+          "title": "Kesintisiz thread takibi",
+          "body": "Yanıtla, tümünü yanıtla ve ilet aynı konuşma kartında durur."
+        }
+      }
+    },
+    "lifecycle": {
+      "eyebrow": "Canlı takip ve analitik",
+      "title": "Gönderimden okunmaya\nher adımı gerçek zamanlı izleyin",
+      "subtitle": "Kuyruğa alınan her e-postanın teslimat, açılma, tıklama ve hata durumlarını anlık takip edin. Kampanya performansını ve teslimat sağlığını tek panelden ölçün.",
+      "stepsLabel": "Gönderim adımları",
+      "modes": {
+        "healthy": "Teslim",
+        "issue": "Hata"
+      },
+      "steps": {
+        "queued": {
+          "label": "Kuyrukta",
+          "time": "09:12:04"
+        },
+        "sent": {
+          "label": "Gönderildi",
+          "time": "09:12:06"
+        },
+        "delivered": {
+          "label": "Teslim edildi",
+          "time": "09:12:41"
+        },
+        "opened": {
+          "label": "Açıldı",
+          "time": "09:18:12",
+          "meta": "Tıklama 09:18:40"
+        },
+        "bounced": {
+          "label": "Geri döndü",
+          "time": "09:12:44"
+        }
+      },
+      "metrics": {
+        "delivery": {
+          "label": "Teslim oranı",
+          "value": "%99,4",
+          "meta": "Kuyruktan kutuya"
+        },
+        "engagement": {
+          "label": "Açılma ve tıklama",
+          "value": "%46",
+          "meta": "Tıklama %12"
+        },
+        "errors": {
+          "label": "Geri dönüş ve hata",
+          "value": "%0,4",
+          "meta": "Şikayet %0,02"
+        }
+      },
+      "status": {
+        "queued": "İleti kuyrukta",
+        "sent": "İleti gönderildi",
+        "delivered": "İleti teslim edildi",
+        "opened": "İleti açıldı",
+        "bounced": "İleti geri döndü"
       }
     },
     "languages": {

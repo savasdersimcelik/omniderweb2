@@ -1,0 +1,217 @@
+/**
+ * Shared boards for messaging product sections.
+ * Static marketing illustrations — not operational records.
+ */
+
+.mp-panel {
+  --mp-primary: var(--color-brand-600, #4f46e5);
+  --mp-deep: var(--color-brand-800, #3730a3);
+  --mp-soft: color-mix(in srgb, var(--mp-primary) 10%, white);
+  --mp-line: var(--color-line, #e2e8f0);
+  --mp-ink: var(--color-ink, #0f172a);
+  --mp-muted: var(--color-ink-muted, #64748b);
+  --mp-surface: var(--color-surface, #ffffff);
+  --mp-muted-bg: var(--color-surface-muted, #f8fafc);
+  color: var(--mp-ink);
+}
+
+.dark .mp-panel {
+  --mp-soft: color-mix(in srgb, var(--mp-primary) 22%, #1c1917);
+  --mp-surface: #1c1917;
+  --mp-muted-bg: #292524;
+}
+
+.mp-panel .wa-section-label {
+  color: var(--mp-primary);
+}
+
+.mp-panel__header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.mp-panel__title {
+  max-width: 18em;
+  white-space: pre-line;
+}
+
+.mp-panel__header .text-body {
+  max-width: 46ch;
+}
+
+@media (min-width: 900px) {
+  .mp-panel__header {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 1rem 3rem;
+  }
+}
+
+.mp-panel__board {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  border: 1px solid var(--mp-line);
+  border-radius: 1.25rem;
+  background: var(--mp-surface);
+  padding: 0.85rem;
+}
+
+.mp-panel__tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.25rem;
+  border-radius: 0.85rem;
+  background: var(--mp-muted-bg);
+}
+
+@media (min-width: 640px) {
+  .mp-panel__tabs.is-2,
+  .mp-panel__tabs.is-3,
+  .mp-panel__tabs.is-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .mp-panel__tabs.is-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mp-panel__tabs.is-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mp-panel__tab {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  color: var(--mp-muted);
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-panel__tab:focus-visible {
+  outline: 2px solid var(--mp-primary);
+  outline-offset: 2px;
+}
+
+.mp-panel__tab.is-on {
+  background: var(--mp-surface);
+  color: var(--mp-ink);
+  box-shadow: inset 0 0 0 1px var(--mp-line);
+}
+
+.mp-panel__tab-copy {
+  min-width: 0;
+}
+
+.mp-panel__tab-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-panel__stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .mp-panel__stage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+}
+
+.mp-panel__cards,
+.mp-panel__facts {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.mp-panel__card,
+.mp-panel__fact,
+.mp-panel__preview {
+  min-width: 0;
+  border-radius: 0.9rem;
+  background: var(--mp-muted-bg);
+  padding: 0.9rem 1rem;
+}
+
+.mp-panel__kicker {
+  color: var(--mp-muted);
+}
+
+.mp-panel__preview {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  background: var(--mp-soft);
+}
+
+.mp-panel__bubble {
+  max-width: 28rem;
+  border-radius: 0.9rem;
+  background: var(--mp-surface);
+  padding: 0.85rem 1rem;
+  box-shadow: inset 0 0 0 1px var(--mp-line);
+}
+
+.mp-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mp-panel__chip {
+  border-radius: 999px;
+  background: var(--mp-surface);
+  padding: 0.35rem 0.75rem;
+  color: var(--mp-deep);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mp-primary) 35%, var(--mp-line));
+}
+
+.mp-panel__meter {
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mp-primary) 16%, var(--mp-muted-bg));
+}
+
+.mp-panel__meter > span {
+  display: block;
+  height: 100%;
+  width: 78%;
+  border-radius: inherit;
+  background: var(--mp-primary);
+}
+
+.mp-panel__health {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .mp-panel__health {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-panel__tab {
+    transition: none;
+  }
+}
