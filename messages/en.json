@@ -2251,52 +2251,23 @@
       "eyebrow": "REST API",
       "title": "Send from your CRM\nthrough Omnider",
       "subtitle": "A deal closes or an order ships in your system — one API call sends WhatsApp, SMS, or email through Omnider. The conversation stays in the shared inbox.",
-      "hubLabel": "Omnider API",
-      "sourcesLabel": "Your systems",
-      "channelsLabel": "Outbound channels",
-      "syncIdle": "Ready to send",
-      "syncFlow": "{from} → API → {to}",
-      "requestLabel": "Sample call",
-      "sources": {
-        "crm": "Your CRM",
-        "erp": "ERP / OMS",
-        "app": "Your app"
+      "sample": {
+        "title": "An order event becomes a message",
+        "label": "Sample REST request",
+        "response": "The response returns message_id and send_status. You follow delivery from the same API with that message id."
       },
-      "channels": {
-        "whatsapp": "WhatsApp",
-        "email": "Email",
-        "sms": "SMS"
-      },
-      "calls": {
-        "whatsapp": {
-          "method": "POST",
-          "path": "/conversations/send",
-          "preview": "Your order is ready."
-        },
-        "email": {
-          "method": "POST",
-          "path": "/emails/send",
-          "preview": "Subject: Your order is ready"
-        },
-        "sms": {
-          "method": "POST",
-          "path": "/conversations/send",
-          "preview": "Your order shipped."
+      "highlights": {
+        "auth": {
+          "title": "The call carries a token",
+          "body": "A bearer token ties the request to your tenant. The channel id picks the connected WhatsApp, SMS, or email box."
         }
       },
-      "steps": {
-        "trigger": {
-          "title": "1. Your system triggers",
-          "desc": "CRM automation, ERP event, or custom backend fires when you want to notify the customer."
-        },
-        "api": {
-          "title": "2. One REST call",
-          "desc": "Authenticate with Bearer or API token, then POST the message or email payload."
-        },
-        "deliver": {
-          "title": "3. Omnider delivers",
-          "desc": "WhatsApp, SMS, or email goes out on your connected channels — and lands in the shared inbox."
-        }
+      "example": {
+        "order": "Order system",
+        "event": "Order handed to the carrier",
+        "preview": "Message sent to the customer",
+        "message": "Hello, we handed order 4829 to the carrier.",
+        "footer": "Delivery tracking"
       }
     },
     "aiHandoff": {
@@ -2747,6 +2718,312 @@
           "sender": "info@studio.co",
           "text": "The quote PDF landed in Spam — move it to Inbox?",
           "time": "2m ago"
+        }
+      }
+    },
+    "connect": {
+      "eyebrow": "Mailbox source",
+      "title": "Bring the inbox you already use",
+      "subtitle": "Gmail, Outlook, your own domain, or any SMTP host. All four land in the same shared inbox.",
+      "toggleLabel": "Mailbox source",
+      "stepsLabel": "What the team does",
+      "modes": {
+        "gmail": {
+          "short": "Gmail",
+          "title": "Google sign-in",
+          "cta": "Open the Gmail page"
+        },
+        "outlook": {
+          "short": "Outlook",
+          "title": "Microsoft sign-in",
+          "cta": "Open the Outlook page"
+        },
+        "domain": {
+          "short": "Domain",
+          "title": "Your brand address",
+          "cta": "Open the domain email page"
+        },
+        "smtp": {
+          "short": "SMTP",
+          "title": "Any mail host",
+          "cta": "Open the SMTP setup"
+        }
+      },
+      "steps": {
+        "gmail": [
+          {
+            "title": "Sign in with Google",
+            "body": "Authorize the Gmail or Workspace mailbox the team should share."
+          },
+          {
+            "title": "Pick the shared address",
+            "body": "A personal Gmail and a company Workspace inbox both work."
+          },
+          {
+            "title": "Reply from one desk",
+            "body": "Agents answer in Omnider. The thread stays in Gmail too."
+          }
+        ],
+        "outlook": [
+          {
+            "title": "Sign in with Microsoft",
+            "body": "Use the work or school account that owns the mailbox."
+          },
+          {
+            "title": "Share one Outlook inbox",
+            "body": "The team sees the mailbox together, not four separate copies."
+          },
+          {
+            "title": "Stay aligned with Outlook",
+            "body": "A reply from Outlook on the web still shows up in Omnider."
+          }
+        ],
+        "domain": [
+          {
+            "title": "Name the brand domain",
+            "body": "Add the address customers already write to, such as support@yourbrand.com."
+          },
+          {
+            "title": "Publish DNS once",
+            "body": "SPF, DKIM and MX tell receivers the mail belongs to you."
+          },
+          {
+            "title": "Send as the brand",
+            "body": "Inbound and outbound mail then run through the shared inbox."
+          }
+        ],
+        "smtp": [
+          {
+            "title": "Point at your host",
+            "body": "Host, port and the mailbox login you already have."
+          },
+          {
+            "title": "Bring the folders in",
+            "body": "IMAP pulls the existing mailbox into the shared inbox."
+          },
+          {
+            "title": "Leave DNS alone",
+            "body": "The current server keeps sending. Omnider is the shared desk."
+          }
+        ]
+      },
+      "compare": {
+        "label": "How the four differ",
+        "caption": {
+          "gmail": "Best when the team already lives in Gmail or Google Workspace. No DNS change.",
+          "outlook": "Best when mail sits in Microsoft 365 or Outlook. Sign-in is the whole setup.",
+          "domain": "Best when customers should write to your own domain and you can edit DNS.",
+          "smtp": "Best when the mailbox already lives on another host and you have its login."
+        },
+        "rows": {
+          "access": {
+            "label": "How you connect",
+            "gmail": "Google sign-in",
+            "outlook": "Microsoft sign-in",
+            "domain": "Domain + DNS",
+            "smtp": "Host login"
+          },
+          "change": {
+            "label": "What you change",
+            "gmail": "Nothing in DNS",
+            "outlook": "Nothing in DNS",
+            "domain": "SPF, DKIM, MX",
+            "smtp": "Nothing in DNS"
+          },
+          "fit": {
+            "label": "Fits when",
+            "gmail": "Mail is in Gmail",
+            "outlook": "Mail is in Microsoft 365",
+            "domain": "You send as your domain",
+            "smtp": "You already have a host"
+          }
+        }
+      },
+      "visual": {
+        "inbox": "Shared inbox",
+        "gmail": {
+          "source": "Gmail",
+          "bridge": "Google",
+          "message": "Is Friday the due date?"
+        },
+        "outlook": {
+          "source": "Outlook",
+          "bridge": "Microsoft",
+          "message": "Notes are in the shared mailbox."
+        },
+        "domain": {
+          "source": "yourbrand.com",
+          "bridge": "DNS",
+          "message": "Order #7731 is still in transit."
+        },
+        "smtp": {
+          "source": "Mail host",
+          "bridge": "IMAP",
+          "message": "The quote PDF landed in Spam."
+        }
+      },
+      "status": {
+        "gmail": "Gmail selected",
+        "outlook": "Outlook selected",
+        "domain": "Domain selected",
+        "smtp": "SMTP selected"
+      }
+    },
+    "folders": {
+      "eyebrow": "Folders",
+      "title": "Subject and body are read,\nthen matched to a folder",
+      "subtitle": "Subject and body are scanned. A match is placed in Orders, Finance, People, or your own folder. No match stays in the inbox.",
+      "listLabel": "Threads being filed",
+      "filesInto": "Files into",
+      "sources": {
+        "gmail": "Gmail",
+        "outlook": "Outlook",
+        "domain": "Domain",
+        "smtp": "SMTP"
+      },
+      "threads": {
+        "orders": {
+          "from": "shipping@store.com",
+          "subject": "Order #4829 has shipped",
+          "preview": "The tracking link is in the thread. It came through the brand domain.",
+          "folder": "Orders"
+        },
+        "finance": {
+          "from": "billing@vendor.com",
+          "subject": "Invoice INV-2041 is ready",
+          "preview": "Amount due for April. It arrived in the shared Gmail mailbox.",
+          "folder": "Finance"
+        },
+        "people": {
+          "from": "HR · Northwind",
+          "subject": "Open the inbox for the new agent",
+          "preview": "An access request from Outlook, filed with the other people mail.",
+          "folder": "People"
+        },
+        "inbox": {
+          "from": "ayse@clinic.com",
+          "subject": "Can we schedule a product demo?",
+          "preview": "Sent through the clinic's own mail host. No folder fits, so it stays in the inbox.",
+          "folder": "Inbox"
+        }
+      },
+      "points": {
+        "catalog": {
+          "title": "One catalog for every source",
+          "body": "Orders is Orders whether the thread came from Gmail, Outlook, your domain, or SMTP."
+        },
+        "arrival": {
+          "title": "Filed when it lands",
+          "body": "A new thread is scored once, against the shared folder list, as soon as it arrives."
+        },
+        "custom": {
+          "title": "Add a folder by describing it",
+          "body": "Write what belongs there. The match follows the description, not a rule per mailbox."
+        },
+        "hold": {
+          "title": "Unclear mail stays put",
+          "body": "No clear match remains in the inbox. Drafts, trash, and archive are never chosen automatically."
+        }
+      },
+      "status": {
+        "orders": "Orders thread selected",
+        "finance": "Finance thread selected",
+        "people": "People thread selected",
+        "inbox": "Inbox thread selected"
+      }
+    },
+    "campaigns": {
+      "eyebrow": "Campaign",
+      "title": "List and time are set,\nthe mailbox sends it",
+      "subtitle": "One send goes once. A repeat goes each day, week, or month at the same time. The mailbox is Gmail, Outlook, domain, or SMTP.",
+      "modes": {
+        "once": "One-time send",
+        "recurring": "Recurring send"
+      },
+      "fields": {
+        "list": "List",
+        "time": "Time",
+        "from": "Sending mailbox",
+        "to": "To",
+        "subject": "Subject",
+        "draft": "Campaign message"
+      },
+      "sources": {
+        "gmail": "Gmail",
+        "outlook": "Outlook",
+        "domain": "Domain",
+        "smtp": "SMTP"
+      },
+      "once": {
+        "list": "Ordered in the last 30 days",
+        "count": "1,240 addresses",
+        "time": "14 April 2026, 14:00",
+        "timeNote": "Once",
+        "from": "destek@marka.com",
+        "to": "Orders list",
+        "subject": "Orders handed to the carrier",
+        "body": "This message goes to the list once, today at 14:00. That time is not repeated."
+      },
+      "recurring": {
+        "list": "Weekly newsletter",
+        "count": "8,400 addresses",
+        "time": "Every Monday, 09:00",
+        "timeNote": "Again each period",
+        "from": "duyuru@sirket.com",
+        "to": "Newsletter list",
+        "subject": "This week's notice",
+        "body": "The same list receives it again every Monday at 09:00. The sending mailbox is the Gmail account."
+      },
+      "status": {
+        "once": "One-time send selected",
+        "recurring": "Recurring send selected"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "The order event is written,\nmail leaves the connected box",
+      "subtitle": "When the order is handed to the carrier, the system sends a POST. The message leaves through Gmail, Outlook, a domain, or SMTP. The thread stays in the shared inbox.",
+      "sample": {
+        "title": "An order event becomes mail",
+        "label": "Sample REST request",
+        "response": "The response returns a message_id. You follow delivery from the same API with that id."
+      },
+      "highlights": {
+        "auth": {
+          "title": "The call carries a token",
+          "body": "A bearer token ties the request to your tenant. The channel id picks the connected Gmail, Outlook, domain, or SMTP mailbox."
+        }
+      },
+      "example": {
+        "order": "Order system",
+        "event": "Order handed to the carrier",
+        "preview": "Mail sent to the customer",
+        "subject": "Your order is on the way",
+        "message": "Hello, we handed order 4829 to the carrier.",
+        "footer": "Delivery tracking"
+      }
+    },
+    "languages": {
+      "eyebrow": "Any language",
+      "title": "The mail arrives in a language,\nAI replies in that language",
+      "subtitle": "Subject and body are read, and the language is detected. The reply goes out in that language from the connected Gmail, Outlook, domain, or SMTP mailbox.",
+      "pointsLabel": "How it works",
+      "points": {
+        "detect": {
+          "title": "Detected from the mail",
+          "desc": "Subject and body set the language. The customer does not pick one."
+        },
+        "match": {
+          "title": "Reply in the same language",
+          "desc": "The answer is written in the language of the thread."
+        },
+        "noSwitch": {
+          "title": "No handoff for language",
+          "desc": "A translation alone does not send the thread to an agent."
+        },
+        "channels": {
+          "title": "Every mailbox",
+          "desc": "Gmail, Outlook, domain, and SMTP use the same language engine."
         }
       }
     }

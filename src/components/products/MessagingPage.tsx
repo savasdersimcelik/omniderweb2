@@ -5,12 +5,12 @@ import {
 } from "@/components/products/messaging/MessagingHero";
 import { MessagingPlatformsMarqueeSection } from "@/components/products/messaging/MessagingPlatformsMarqueeSection";
 import { MessagingAiHandoffSection } from "@/components/products/messaging/MessagingAiHandoffSection";
-import { MessagingLanguagesSection } from "@/components/products/messaging/MessagingLanguagesSection";
+import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
 import { MessagingFlowSystemSection } from "@/components/products/messaging/MessagingFlowSystemSection";
 import { MessagingAdsSection } from "@/components/products/messaging/MessagingAdsSection";
 import { MessagingMediaAiSection } from "@/components/products/messaging/MessagingMediaAiSection";
 import { MessagingCrmExportSection } from "@/components/products/messaging/MessagingCrmExportSection";
-import { MessagingRestApiSection } from "@/components/products/messaging/MessagingRestApiSection";
+import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
 const MESSAGE_PLATFORMS = [
   "whatsapp-business",
@@ -71,12 +71,12 @@ export async function MessagingPage() {
       <MessagingHero copy={copy} />
       <MessagingPlatformsMarqueeSection />
       <MessagingAiHandoffSection />
-      <MessagingLanguagesSection />
+      <ProductLanguagesSection kind="message" />
       <MessagingFlowSystemSection />
       <MessagingAdsSection />
       <MessagingMediaAiSection />
       <MessagingCrmExportSection />
-      <MessagingRestApiSection />
+      <ProductRestApiSection kind="message" />
     </>
   );
 }

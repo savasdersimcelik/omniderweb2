@@ -1,0 +1,309 @@
+/* Product email folders. Classes stay under .ep-folders so the
+   platform folder-routing stylesheet is left alone. */
+
+.ep-folders {
+  --ep-gmail: #ea4335;
+  --ep-gmail-ink: #9f1239;
+  --ep-outlook: #0f6cbd;
+  --ep-outlook-ink: #0c4a6e;
+  --ep-domain: #e11d48;
+  --ep-domain-ink: #881337;
+  --ep-smtp: #4f46e5;
+  --ep-smtp-ink: #312e81;
+  --ep-panel: #fff;
+  --ep-muted: #f8fafc;
+  --ep-active: var(--ep-domain-ink);
+}
+
+.ep-folders.is-gmail {
+  --ep-active: var(--ep-gmail-ink);
+}
+
+.ep-folders.is-outlook {
+  --ep-active: var(--ep-outlook-ink);
+}
+
+.ep-folders.is-domain {
+  --ep-active: var(--ep-domain-ink);
+}
+
+.ep-folders.is-smtp {
+  --ep-active: var(--ep-smtp-ink);
+}
+
+.dark .ep-folders {
+  --ep-gmail: #fca5a5;
+  --ep-gmail-ink: #fecaca;
+  --ep-outlook: #7dd3fc;
+  --ep-outlook-ink: #e0f2fe;
+  --ep-domain: #fda4af;
+  --ep-domain-ink: #ffe4e6;
+  --ep-smtp: #c4b5fd;
+  --ep-smtp-ink: #ede9fe;
+  --ep-panel: #1c1917;
+  --ep-muted: #292524;
+}
+
+.ep-folders__header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.ep-folders__title {
+  max-width: 16em;
+  white-space: pre-line;
+}
+
+.ep-folders__header .text-body {
+  max-width: 42ch;
+}
+
+.ep-folders__board {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--ep-panel);
+  padding: 1.1rem;
+  box-shadow: 0 18px 40px -28px rgb(15 23 42 / 0.22);
+}
+
+.ep-folders__mail,
+.ep-folders__list {
+  min-width: 0;
+}
+
+.ep-folders__mail {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      circle at top,
+      color-mix(in srgb, var(--ep-active) 14%, transparent),
+      transparent 62%
+    ),
+    var(--ep-muted);
+  padding: 1.1rem;
+}
+
+.ep-folders__source {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ep-active) 12%, var(--ep-panel));
+  padding: 0.2rem 0.55rem 0.2rem 0.35rem;
+  color: var(--ep-active);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ep-folders__from {
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.75rem;
+}
+
+.ep-folders__subject {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.ep-folders__preview {
+  margin: 0.35rem 0 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.ep-folders__dest {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--color-line);
+  background: var(--ep-panel);
+  padding: 0.7rem 0.8rem;
+  color: var(--color-ink);
+}
+
+.ep-folders__dest svg {
+  flex-shrink: 0;
+  color: var(--ep-active);
+}
+
+.ep-folders__dest-label {
+  display: block;
+  color: var(--color-ink-subtle);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ep-folders__dest strong {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+}
+
+.ep-folders__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-folders__row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: var(--ep-panel);
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  color: var(--color-ink);
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ep-folders__row:focus-visible {
+  outline: 2px solid var(--ep-active);
+  outline-offset: 2px;
+}
+
+.ep-folders__row.is-on {
+  border-color: color-mix(in srgb, var(--ep-active) 45%, transparent);
+  background: color-mix(in srgb, var(--ep-active) 10%, var(--ep-panel));
+}
+
+.ep-folders__row-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.ep-folders__row-copy small,
+.ep-folders__folder {
+  color: var(--color-ink-subtle);
+  font-size: 0.75rem;
+}
+
+.ep-folders__row-copy span,
+.ep-folders__folder {
+  overflow-wrap: anywhere;
+}
+
+.ep-folders__row-copy span {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ep-folders__row.is-on .ep-folders__folder {
+  color: var(--ep-active);
+  font-weight: 700;
+}
+
+.ep-folders__points {
+  display: grid;
+  gap: 1.5rem;
+  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-folders__points li {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.ep-folders__points svg {
+  color: var(--ep-domain);
+}
+
+.ep-folders__points h3 {
+  margin: 0.75rem 0 0.35rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.ep-folders__points p {
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.dark .ep-folders :is(.ep-folders__board, .ep-folders__dest, .ep-folders__row) {
+  color: #fafaf9;
+}
+
+.dark .ep-folders__subject,
+.dark .ep-folders__points h3,
+.dark .ep-folders__dest strong,
+.dark .ep-folders__row-copy span {
+  color: #fafaf9;
+}
+
+@media (min-width: 600px) {
+  .ep-folders__points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .ep-folders__header {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 1rem 3rem;
+  }
+
+  .ep-folders__board {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    padding: 1.25rem;
+  }
+
+  .ep-folders__mail {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ep-folders__points {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .ep-folders__row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ep-folders__folder {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-folders__row {
+    transition: none;
+  }
+}

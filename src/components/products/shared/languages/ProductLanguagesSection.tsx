@@ -15,7 +15,10 @@ import {
   type GlobeTestimonial,
 } from "@/components/ui/testimonial-globe";
 import { MESSAGING_LANGUAGE_GLOBE_ITEMS } from "@/components/ui/testimonial-globe-demo-data";
-import "./messaging-languages.css";
+
+import "./languages-theme.css";
+
+type ProductLanguageKind = "message" | "email";
 
 /** East → west pin order for smoother autoplay turns. */
 const LANG_ORDER = [
@@ -50,8 +53,11 @@ const HINTS = [
   Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
 }>;
 
-export function MessagingLanguagesSection() {
-  const t = useTranslations("MessagingProductPage.languages");
+export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind }) {
+  const messaging = useTranslations("MessagingProductPage.languages");
+  const email = useTranslations("EmailProductPage.languages");
+  const t = kind === "email" ? email : messaging;
+  const titleId = kind === "email" ? "email-languages-title" : "messaging-languages-title";
 
   const items = useMemo<GlobeTestimonial[]>(() => {
     const byId = new Map(
@@ -64,33 +70,30 @@ export function MessagingLanguagesSection() {
       return [
         {
           ...base,
-          quote: t(`langs.${key}.ai`),
-          name: t(`people.${key}.name`),
-          role: t(`people.${key}.role`),
-          city: t(`langs.${key}.city`),
-          company: t("aiRole"),
+          quote: messaging(`langs.${key}.ai`),
+          name: messaging(`people.${key}.name`),
+          role: messaging(`people.${key}.role`),
+          city: messaging(`langs.${key}.city`),
+          company: messaging("aiRole"),
         },
       ];
     });
-  }, [t]);
+  }, [messaging]);
 
   return (
     <section
       id="languages"
-      className="messaging-languages border-t border-line"
-      aria-labelledby="messaging-languages-title"
+      className="pd-lang border-t border-line"
+      aria-labelledby={titleId}
     >
-      <Container className="section messaging-languages__shell">
-        <header className="messaging-languages__header">
+      <Container className="section pd-lang__shell">
+        <header className="pd-lang__header">
           <div>
             <p className="wa-section-label">
               <LanguagesIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2
-              id="messaging-languages-title"
-              className="heading-section mt-3 text-balance"
-            >
+            <h2 id={titleId} className="heading-section mt-3">
               {t("title")}
             </h2>
           </div>
@@ -99,34 +102,30 @@ export function MessagingLanguagesSection() {
           </div>
         </header>
 
-        <div className="messaging-languages__widget">
+        <div className="pd-lang__widget">
           <TestimonialGlobe
-            className="messaging-languages__globe"
+            className="pd-lang__globe"
             items={items}
             autoRotate
             autoplay
             interval={3800}
             size={440}
             labels={{
-              previous: t("labels.previous"),
-              next: t("labels.next"),
-              pin: t("labels.pin"),
+              previous: messaging("labels.previous"),
+              next: messaging("labels.next"),
+              pin: messaging("labels.pin"),
             }}
           />
 
-          <ul className="messaging-languages__hints" aria-label={t("pointsLabel")}>
+          <ul className="pd-lang__hints" aria-label={t("pointsLabel")}>
             {HINTS.map(({ key, Icon }) => (
-              <li key={key} className="messaging-languages__hint">
-                <span className="messaging-languages__hint-icon" aria-hidden="true">
+              <li key={key} className="pd-lang__hint">
+                <span className="pd-lang__hint-icon" aria-hidden="true">
                   <Icon className="size-3.5" />
                 </span>
-                <span className="messaging-languages__hint-copy">
-                  <span className="messaging-languages__hint-title">
-                    {t(`points.${key}.title`)}
-                  </span>
-                  <span className="messaging-languages__hint-desc">
-                    {t(`points.${key}.desc`)}
-                  </span>
+                <span className="pd-lang__hint-copy">
+                  <span className="pd-lang__hint-title">{t(`points.${key}.title`)}</span>
+                  <span className="pd-lang__hint-desc">{t(`points.${key}.desc`)}</span>
                 </span>
               </li>
             ))}

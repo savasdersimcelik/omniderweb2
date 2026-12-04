@@ -1,0 +1,272 @@
+/* Product email campaigns. Classes stay under .ep-campaign so the
+   WhatsApp campaign stylesheet is left alone. */
+
+.ep-campaign {
+  --ep-gmail: #ea4335;
+  --ep-gmail-ink: #9f1239;
+  --ep-outlook: #0f6cbd;
+  --ep-outlook-ink: #0c4a6e;
+  --ep-domain: #e11d48;
+  --ep-domain-ink: #881337;
+  --ep-smtp: #4f46e5;
+  --ep-smtp-ink: #312e81;
+  --ep-panel: #fff;
+  --ep-muted: #f8fafc;
+  --ep-paper: #fffaf7;
+  --ep-active: var(--ep-domain);
+}
+
+.ep-campaign.is-gmail {
+  --ep-active: var(--ep-gmail);
+}
+
+.ep-campaign.is-outlook {
+  --ep-active: var(--ep-outlook);
+}
+
+.ep-campaign.is-domain {
+  --ep-active: var(--ep-domain);
+}
+
+.ep-campaign.is-smtp {
+  --ep-active: var(--ep-smtp);
+}
+
+.dark .ep-campaign {
+  --ep-gmail: #fca5a5;
+  --ep-gmail-ink: #fecaca;
+  --ep-outlook: #7dd3fc;
+  --ep-outlook-ink: #e0f2fe;
+  --ep-domain: #fda4af;
+  --ep-domain-ink: #ffe4e6;
+  --ep-smtp: #c4b5fd;
+  --ep-smtp-ink: #ede9fe;
+  --ep-panel: #1c1917;
+  --ep-muted: #292524;
+  --ep-paper: #292524;
+}
+
+.ep-campaign__header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.ep-campaign__title {
+  max-width: 16em;
+  white-space: pre-line;
+}
+
+.ep-campaign__header .text-body {
+  max-width: 42ch;
+}
+
+@media (min-width: 900px) {
+  .ep-campaign__header {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 1rem 3rem;
+  }
+}
+
+.ep-campaign__board {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--ep-panel);
+  padding: 1.1rem;
+  box-shadow: 0 18px 40px -28px rgb(15 23 42 / 0.22);
+}
+
+.ep-campaign__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 0.85rem;
+  background: var(--ep-muted);
+}
+
+.ep-campaign__mode {
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ep-campaign__mode.is-on {
+  background: var(--ep-panel);
+  color: var(--ep-active);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
+}
+
+.ep-campaign__mode:focus-visible {
+  outline: 2px solid var(--ep-active);
+  outline-offset: 2px;
+}
+
+.ep-campaign__panel {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .ep-campaign__panel {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: stretch;
+  }
+}
+
+.ep-campaign__steps {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-campaign__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--ep-muted);
+}
+
+.ep-campaign__step-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: var(--ep-panel);
+  color: var(--ep-active);
+}
+
+.ep-campaign__step-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ep-campaign__kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.ep-campaign__value {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.ep-campaign__meta {
+  margin-top: 0.1rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+
+.ep-campaign__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-campaign__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: var(--ep-panel);
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+}
+
+.ep-campaign__source.is-on {
+  color: var(--ep-active);
+  box-shadow: inset 0 0 0 1px var(--ep-active);
+}
+
+.ep-campaign__draft {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--ep-paper);
+}
+
+.ep-campaign__draft-head,
+.ep-campaign__draft-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ep-active);
+}
+
+.ep-campaign__draft-meta {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.ep-campaign__draft-meta div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.ep-campaign__draft-meta dt {
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
+
+.ep-campaign__draft-meta dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.ep-campaign__draft-body {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.ep-campaign__draft-foot {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-campaign__mode {
+    transition: none;
+  }
+}

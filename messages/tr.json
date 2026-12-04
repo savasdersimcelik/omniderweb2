@@ -2251,52 +2251,23 @@
       "eyebrow": "REST API",
       "title": "CRM’inizden Omnider\nüzerinden gönderin",
       "subtitle": "Sisteminizde sipariş çıktı veya fırsat kapandı — tek bir API çağrısıyla WhatsApp, SMS veya e-posta Omnider üzerinden gider. Sohbet paylaşılan gelen kutusunda kalır.",
-      "hubLabel": "Omnider API",
-      "sourcesLabel": "Sizin sistemler",
-      "channelsLabel": "Çıkış kanalları",
-      "syncIdle": "Gönderime hazır",
-      "syncFlow": "{from} → API → {to}",
-      "requestLabel": "Örnek çağrı",
-      "sources": {
-        "crm": "CRM’iniz",
-        "erp": "ERP / OMS",
-        "app": "Uygulamanız"
+      "sample": {
+        "title": "Sipariş olayı mesaja döner",
+        "label": "Örnek REST isteği",
+        "response": "message_id ve send_status döner. Teslimatı aynı API’den, mesaj kimliğiyle izlersiniz."
       },
-      "channels": {
-        "whatsapp": "WhatsApp",
-        "email": "E-posta",
-        "sms": "SMS"
-      },
-      "calls": {
-        "whatsapp": {
-          "method": "POST",
-          "path": "/conversations/send",
-          "preview": "Siparişiniz hazır."
-        },
-        "email": {
-          "method": "POST",
-          "path": "/emails/send",
-          "preview": "Konu: Siparişiniz hazır"
-        },
-        "sms": {
-          "method": "POST",
-          "path": "/conversations/send",
-          "preview": "Siparişiniz kargoda."
+      "highlights": {
+        "auth": {
+          "title": "Çağrı token ile gider",
+          "body": "Bearer token isteği sizin tenant’ınıza bağlar. Kanal kimliği, bağlı WhatsApp, SMS veya e-posta kutusunu seçer."
         }
       },
-      "steps": {
-        "trigger": {
-          "title": "1. Sisteminiz tetikler",
-          "desc": "CRM otomasyonu, ERP olayı veya kendi backend’iniz müşteriye haber vermek istediğinde çalışır."
-        },
-        "api": {
-          "title": "2. Tek REST çağrısı",
-          "desc": "Bearer veya API token ile kimlik doğrulayın; mesaj veya e-posta gövdesini POST edin."
-        },
-        "deliver": {
-          "title": "3. Omnider iletir",
-          "desc": "WhatsApp, SMS veya e-posta bağlı kanallarınızdan çıkar — paylaşılan gelen kutusuna da düşer."
-        }
+      "example": {
+        "order": "Sipariş sistemi",
+        "event": "Sipariş kargoya verildi",
+        "preview": "Müşteriye giden mesaj",
+        "message": "Merhaba, 4829 numaralı siparişinizi kargoya verdik.",
+        "footer": "Gönderim takibi"
       }
     },
     "aiHandoff": {
@@ -2747,6 +2718,312 @@
           "sender": "info@atolye.co",
           "text": "Teklif PDF’i Spam’e düşmüş, Gelen’e taşır mısınız?",
           "time": "2 dk önce"
+        }
+      }
+    },
+    "connect": {
+      "eyebrow": "Posta kaynağı",
+      "title": "Zaten kullandığınız kutuyu getirin",
+      "subtitle": "Gmail, Outlook, kendi alan adınız veya herhangi bir SMTP sunucusu. Dört yol da aynı ortak gelen kutusuna iner.",
+      "toggleLabel": "Posta kaynağı",
+      "stepsLabel": "Ekip ne yapar",
+      "modes": {
+        "gmail": {
+          "short": "Gmail",
+          "title": "Google ile giriş",
+          "cta": "Gmail sayfasını aç"
+        },
+        "outlook": {
+          "short": "Outlook",
+          "title": "Microsoft ile giriş",
+          "cta": "Outlook sayfasını aç"
+        },
+        "domain": {
+          "short": "Alan adı",
+          "title": "Marka adresiniz",
+          "cta": "Alan adı e-posta sayfasını aç"
+        },
+        "smtp": {
+          "short": "SMTP",
+          "title": "Mevcut sunucu",
+          "cta": "SMTP kurulumunu aç"
+        }
+      },
+      "steps": {
+        "gmail": [
+          {
+            "title": "Google ile giriş yapın",
+            "body": "Ekibin paylaşacağı Gmail veya Workspace kutusuna izin verin."
+          },
+          {
+            "title": "Ortak adresi seçin",
+            "body": "Kişisel Gmail de, şirket Workspace kutusu da olur."
+          },
+          {
+            "title": "Tek masadan yanıtlayın",
+            "body": "Temsilciler Omnider’da yazar. Yazışma Gmail’de de durur."
+          }
+        ],
+        "outlook": [
+          {
+            "title": "Microsoft ile giriş yapın",
+            "body": "Kutunun sahibi olan iş veya okul hesabını kullanın."
+          },
+          {
+            "title": "Tek Outlook kutusunu paylaşın",
+            "body": "Ekip aynı gelen kutusunu görür; dört ayrı kopya oluşmaz."
+          },
+          {
+            "title": "Outlook ile hizada kalın",
+            "body": "Outlook web’den verilen yanıt Omnider’da da görünür."
+          }
+        ],
+        "domain": [
+          {
+            "title": "Marka alan adını ekleyin",
+            "body": "Müşterilerin yazdığı adresi girin, örneğin destek@markaniz.com."
+          },
+          {
+            "title": "DNS’i bir kez yayınlayın",
+            "body": "SPF, DKIM ve MX, postanın size ait olduğunu alıcılara söyler."
+          },
+          {
+            "title": "Marka olarak gönderin",
+            "body": "Gelen ve giden posta ortak gelen kutusundan akar."
+          }
+        ],
+        "smtp": [
+          {
+            "title": "Sunucunuzu gösterin",
+            "body": "Host, port ve elinizdeki posta kutusu girişi."
+          },
+          {
+            "title": "Klasörleri içeri alın",
+            "body": "IMAP, mevcut kutuyu ortak gelen kutusuna taşır."
+          },
+          {
+            "title": "DNS’e dokunmayın",
+            "body": "Gönderim mevcut sunucuda kalır. Omnider ortak masadır."
+          }
+        ]
+      },
+      "compare": {
+        "label": "Dördü nerede ayrılır",
+        "caption": {
+          "gmail": "Ekip zaten Gmail veya Google Workspace kullanıyorsa. DNS değişmez.",
+          "outlook": "Posta Microsoft 365 veya Outlook’taysa. Kurulum girişten ibarettir.",
+          "domain": "Müşteriler kendi alan adınıza yazsın ve DNS’i düzenleyebiliyorsanız.",
+          "smtp": "Kutu başka bir sunucudaysa ve giriş bilgisi sizdeyse."
+        },
+        "rows": {
+          "access": {
+            "label": "Nasıl bağlanır",
+            "gmail": "Google girişi",
+            "outlook": "Microsoft girişi",
+            "domain": "Alan adı + DNS",
+            "smtp": "Sunucu girişi"
+          },
+          "change": {
+            "label": "Ne değişir",
+            "gmail": "DNS’e dokunulmaz",
+            "outlook": "DNS’e dokunulmaz",
+            "domain": "SPF, DKIM, MX",
+            "smtp": "DNS’e dokunulmaz"
+          },
+          "fit": {
+            "label": "Ne zaman",
+            "gmail": "Posta Gmail’de",
+            "outlook": "Posta Microsoft 365’te",
+            "domain": "Kendi alan adınızdan gönderim",
+            "smtp": "Sunucunuz hazır"
+          }
+        }
+      },
+      "visual": {
+        "inbox": "Ortak gelen kutusu",
+        "gmail": {
+          "source": "Gmail",
+          "bridge": "Google",
+          "message": "Ödeme tarihi bu cuma mı?"
+        },
+        "outlook": {
+          "source": "Outlook",
+          "bridge": "Microsoft",
+          "message": "Notlar ortak kutuda."
+        },
+        "domain": {
+          "source": "markaniz.com",
+          "bridge": "DNS",
+          "message": "Sipariş #7731 hâlâ kargoda."
+        },
+        "smtp": {
+          "source": "Posta sunucusu",
+          "bridge": "IMAP",
+          "message": "Teklif PDF’i Spam’e düşmüş."
+        }
+      },
+      "status": {
+        "gmail": "Gmail seçili",
+        "outlook": "Outlook seçili",
+        "domain": "Alan adı seçili",
+        "smtp": "SMTP seçili"
+      }
+    },
+    "folders": {
+      "eyebrow": "Klasörler",
+      "title": "Konu ve metin okunur,\neşleşen klasöre konur",
+      "subtitle": "Konu ve metin taranır. Eşleşen yazışma Siparişler, Finans, Kişiler veya sizin klasörünüze konur. Yoksa gelen kutusunda kalır.",
+      "listLabel": "Dosyalanan yazışmalar",
+      "filesInto": "Dosyalanır",
+      "sources": {
+        "gmail": "Gmail",
+        "outlook": "Outlook",
+        "domain": "Alan adı",
+        "smtp": "SMTP"
+      },
+      "threads": {
+        "orders": {
+          "from": "kargo@magaza.com",
+          "subject": "Sipariş #4829 yola çıktı",
+          "preview": "Takip bağlantısı yazışmada. Marka alan adından geldi.",
+          "folder": "Siparişler"
+        },
+        "finance": {
+          "from": "fatura@tedarikci.com",
+          "subject": "Fatura INV-2041 hazır",
+          "preview": "Nisan tutarı. Ortak Gmail kutusuna düştü.",
+          "folder": "Finans"
+        },
+        "people": {
+          "from": "İK · Northwind",
+          "subject": "Yeni temsilciye gelen kutusunu açın",
+          "preview": "Outlook’tan bir erişim isteği. Diğer kişi postasıyla aynı klasöre gider.",
+          "folder": "Kişiler"
+        },
+        "inbox": {
+          "from": "ayse@klinik.com",
+          "subject": "Ürün demosu için gün ayarlayalım mı?",
+          "preview": "Kliniğin kendi posta sunucusundan geldi. Net klasör yok, gelen kutusunda kalır.",
+          "folder": "Gelen kutusu"
+        }
+      },
+      "points": {
+        "catalog": {
+          "title": "Her kaynak için tek liste",
+          "body": "Yazışma Gmail, Outlook, alan adı veya SMTP’den gelse de Siparişler yine Siparişler’dir."
+        },
+        "arrival": {
+          "title": "Düşünce dosyalanır",
+          "body": "Yeni yazışma, gelir gelmez ortak klasör listesine göre bir kez skorlanır."
+        },
+        "custom": {
+          "title": "Klasörü tarif ederek ekleyin",
+          "body": "İçine neyin gireceğini yazın. Eşleşme tarife bakar, kutu başına kurala değil."
+        },
+        "hold": {
+          "title": "Belirsiz posta yerinde kalır",
+          "body": "Net eşleşme yoksa gelen kutusunda durur. Taslak, çöp ve arşiv kendiliğinden seçilmez."
+        }
+      },
+      "status": {
+        "orders": "Sipariş yazışması seçili",
+        "finance": "Finans yazışması seçili",
+        "people": "Kişiler yazışması seçili",
+        "inbox": "Gelen kutusu yazışması seçili"
+      }
+    },
+    "campaigns": {
+      "eyebrow": "Kampanya",
+      "title": "Liste ve saat yazılır,\nkutu kampanyayı gönderir",
+      "subtitle": "Tek gönderim bir kez gider. Tekrar her gün, hafta veya ay aynı saatte gider. Kutu Gmail, Outlook, alan adı veya SMTP olur.",
+      "modes": {
+        "once": "Tek gönderim",
+        "recurring": "Tekrarlı gönderim"
+      },
+      "fields": {
+        "list": "Liste",
+        "time": "Zaman",
+        "from": "Gönderen kutu",
+        "to": "Alıcı",
+        "subject": "Konu",
+        "draft": "Kampanya iletisi"
+      },
+      "sources": {
+        "gmail": "Gmail",
+        "outlook": "Outlook",
+        "domain": "Alan adı",
+        "smtp": "SMTP"
+      },
+      "once": {
+        "list": "Son 30 günde sipariş verenler",
+        "count": "1.240 adres",
+        "time": "14 Nisan 2026, 14:00",
+        "timeNote": "Bir kez",
+        "from": "destek@marka.com",
+        "to": "Sipariş listesi",
+        "subject": "Kargoya verilen siparişler",
+        "body": "Bu ileti listedeki adreslere bugün 14:00’te bir kez gider. Aynı saat tekrarlanmaz."
+      },
+      "recurring": {
+        "list": "Haftalık bülten",
+        "count": "8.400 adres",
+        "time": "Her pazartesi, 09:00",
+        "timeNote": "Her dönemde yeniden",
+        "from": "duyuru@sirket.com",
+        "to": "Bülten listesi",
+        "subject": "Bu haftanın duyurusu",
+        "body": "Aynı listeye her pazartesi 09:00’da yeniden gider. Gönderen kutu Gmail hesabıdır."
+      },
+      "status": {
+        "once": "Tek gönderim seçili",
+        "recurring": "Tekrarlı gönderim seçili"
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Sipariş olayı yazılır,\nposta bağlı kutudan çıkar",
+      "subtitle": "Sistem sipariş kargoya verilince POST atar. İleti Gmail, Outlook, alan adı veya SMTP kutusundan gider. Yazışma ortak gelen kutusunda kalır.",
+      "sample": {
+        "title": "Sipariş olayı postaya döner",
+        "label": "Örnek REST isteği",
+        "response": "message_id döner. Teslimatı aynı API’den, ileti kimliğiyle izlersiniz."
+      },
+      "highlights": {
+        "auth": {
+          "title": "Çağrı token ile gider",
+          "body": "Bearer token isteği sizin tenant’ınıza bağlar. Kanal kimliği, bağlı Gmail, Outlook, alan adı veya SMTP kutusunu seçer."
+        }
+      },
+      "example": {
+        "order": "Sipariş sistemi",
+        "event": "Sipariş kargoya verildi",
+        "preview": "Müşteriye giden posta",
+        "subject": "Siparişiniz yola çıktı",
+        "message": "Merhaba, 4829 numaralı siparişinizi kargoya verdik.",
+        "footer": "Gönderim takibi"
+      }
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Gelen posta hangi dildeyse,\nAI aynı dilde yanıtlar",
+      "subtitle": "Konu ve gövde okunur, dil algılanır. Yanıt aynı dilde, bağlı Gmail, Outlook, alan adı veya SMTP kutusundan gider.",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": {
+          "title": "Postadan algılanır",
+          "desc": "Konu ve gövde dili belirler. Müşteri dil seçmez."
+        },
+        "match": {
+          "title": "Aynı dilde yanıt",
+          "desc": "Yanıt, yazışmanın dilinde hazırlanır."
+        },
+        "noSwitch": {
+          "title": "Dil için aktarım yok",
+          "desc": "Sadece çeviri için temsilciye düşmez."
+        },
+        "channels": {
+          "title": "Her kutu",
+          "desc": "Gmail, Outlook, alan adı ve SMTP aynı dil motorunu kullanır."
         }
       }
     }

@@ -1,4 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { EmailCampaignSection } from "@/components/products/email/EmailCampaignSection";
+import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
+import { EmailConnectSection } from "@/components/products/email/EmailConnectSection";
+import { EmailFoldersSection } from "@/components/products/email/EmailFoldersSection";
+import { EmailLanguagesSection } from "@/components/products/email/EmailLanguagesSection";
 import {
   EmailHero,
   type EmailHeroCopy,
@@ -55,5 +60,14 @@ export async function EmailProductPage() {
     },
   };
 
-  return <EmailHero copy={copy} />;
+  return (
+    <>
+      <EmailHero copy={copy} />
+      <EmailConnectSection />
+      <EmailFoldersSection />
+      <EmailCampaignSection />
+      <EmailLanguagesSection />
+      <ProductRestApiSection kind="email" />
+    </>
+  );
 }
