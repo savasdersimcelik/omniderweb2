@@ -181,7 +181,7 @@
       "appointments": "Randevu",
       "appointmentsDesc": "Zamanlama, rezervasyon ve hatırlatmalar.",
       "aiCalls": "AI aramalar",
-      "aiCallsDesc": "Gelen ve giden telefon aramalarını yapay zeka ile yönetin.",
+      "aiCallsDesc": "Gelen ve giden aramaları AI ile yönetin.",
       "comments": "Yorumlar",
       "commentsDesc": "Sosyal medya yorumları ve Google değerlendirmeleri.",
       "linkShortener": "Link kısaltma",
@@ -3472,7 +3472,67 @@
   "CommentsProductPage": {
     "eyebrow": "Ürünler",
     "title": "Yorumlar",
-    "comingSoon": "İçerik yakında."
+    "ctaPrimary": "Sizi Arayalım",
+    "ctaSecondary": "Ücretsiz Başla",
+    "comingSoon": "İçerik yakında.",
+    "hero": {
+      "badge": "Omnider Yorum Yanıtları",
+      "titleLine1": "Her açık yorum için,",
+      "titleLine2": "*tek yanıt kuyruğu*",
+      "titleLinePhone1": "Her açık yorum için,",
+      "titleLinePhone2": "*tek yanıt*",
+      "titleLinePhone3": "*kuyruğu*",
+      "liveInbox": "Canlı yorumlar",
+      "liveInboxLabel": "Instagram, Google Business ve Facebook üzerinden gelen örnek yorum ve değerlendirmeler",
+      "sources": {
+        "title": "Instagram",
+        "label": "Google ve pazaryeri"
+      },
+      "stats": {
+        "replyValue": "7/24",
+        "replyLabel": "marka dilinde otomatik yanıt",
+        "speedValue": "<1 dk",
+        "speedLabel": "ilk açık yanıt"
+      },
+      "messages": {
+        "igPrice": {
+          "platform": "Instagram",
+          "sender": "@maya.r",
+          "text": "Lacivert takımın fiyatı nedir?",
+          "time": "az önce"
+        },
+        "googleReview": {
+          "platform": "Google",
+          "sender": "Ayşe Yılmaz",
+          "text": "Beş yıldız — mağazadan çıkmadan yanıt geldi.",
+          "time": "18 sn önce"
+        },
+        "msPost": {
+          "platform": "Facebook",
+          "sender": "Elif Kaya",
+          "text": "Dünkü gönderinin altındaki soruya bakabilir misiniz?",
+          "time": "34 sn önce"
+        },
+        "igStock": {
+          "platform": "Instagram",
+          "sender": "@studiojade",
+          "text": "Siyah hâlâ stokta mı?",
+          "time": "1 dk önce"
+        },
+        "googleBooking": {
+          "platform": "Google",
+          "sender": "Mehmet Demir",
+          "text": "Bu değerlendirmeden prova randevusu nasıl alırım?",
+          "time": "1 dk önce"
+        },
+        "msSpam": {
+          "platform": "Facebook",
+          "sender": "Can Öztürk",
+          "text": "Lansman gönderisinin altındaki spam yorumu gizler misiniz?",
+          "time": "2 dk önce"
+        }
+      }
+    }
   },
   "LinkShortenerProductPage": {
     "eyebrow": "Ürünler",

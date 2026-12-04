@@ -1479,8 +1479,12 @@ const TransferCard = ({
  * Live message card
  * ---------------------------------------------------------------------------------------------------------------- */
 
+const SVG_PLATFORM_ICONS = new Set(['webchat', 'facebook'])
+
 const platformIconSrc = (platform: string) =>
-  platform === 'webchat' ? '/icons/platforms/webchat.svg' : `/icons/platforms/${platform}.png`
+  SVG_PLATFORM_ICONS.has(platform)
+    ? `/icons/platforms/${platform}.svg`
+    : `/icons/platforms/${platform}.png`
 
 interface MessageBubblesProps {
   messages: FluxPayMessage[]

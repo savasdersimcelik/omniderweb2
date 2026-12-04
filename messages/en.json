@@ -3472,7 +3472,67 @@
   "CommentsProductPage": {
     "eyebrow": "Products",
     "title": "Comments",
-    "comingSoon": "Content coming soon."
+    "ctaPrimary": "We'll call you",
+    "ctaSecondary": "Start for free",
+    "comingSoon": "Content coming soon.",
+    "hero": {
+      "badge": "Omnider Comment Replies",
+      "titleLine1": "Every public comment,",
+      "titleLine2": "*one reply queue*",
+      "titleLinePhone1": "Every public comment,",
+      "titleLinePhone2": "*one reply*",
+      "titleLinePhone3": "*queue*",
+      "liveInbox": "Live comments",
+      "liveInboxLabel": "Sample comments and reviews arriving from Instagram, Google Business, and Facebook",
+      "sources": {
+        "title": "Instagram",
+        "label": "Google and marketplace"
+      },
+      "stats": {
+        "replyValue": "24/7",
+        "replyLabel": "on-brand auto replies",
+        "speedValue": "<1 min",
+        "speedLabel": "first public reply"
+      },
+      "messages": {
+        "igPrice": {
+          "platform": "Instagram",
+          "sender": "@maya.r",
+          "text": "What's the price of the navy set?",
+          "time": "just now"
+        },
+        "googleReview": {
+          "platform": "Google",
+          "sender": "Emma Collins",
+          "text": "Five stars — someone replied before I left the store.",
+          "time": "18s ago"
+        },
+        "msPost": {
+          "platform": "Facebook",
+          "sender": "Sophie Martin",
+          "text": "Can you answer the question under yesterday's post?",
+          "time": "34s ago"
+        },
+        "igStock": {
+          "platform": "Instagram",
+          "sender": "@studiojade",
+          "text": "Is black still in stock?",
+          "time": "1m ago"
+        },
+        "googleBooking": {
+          "platform": "Google",
+          "sender": "James Walker",
+          "text": "How do I book a fitting from this review?",
+          "time": "1m ago"
+        },
+        "msSpam": {
+          "platform": "Facebook",
+          "sender": "Kenji Sato",
+          "text": "Please hide the spam under the launch post.",
+          "time": "2m ago"
+        }
+      }
+    }
   },
   "LinkShortenerProductPage": {
     "eyebrow": "Products",
