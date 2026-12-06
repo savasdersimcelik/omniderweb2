@@ -104,8 +104,8 @@ export function AppointmentsHero() {
       ),
     },
     {
-      text: t("hero.conflictValue"),
-      label: t("hero.conflictLabel"),
+      text: t("hero.syncValue"),
+      label: t("hero.syncLabel"),
     },
     {
       text: t("hero.alwaysValue"),

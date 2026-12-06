@@ -1685,6 +1685,8 @@ const StatsShelf = ({ stats, count, reduce }: StatsShelfProps) => {
             <dd className='fxp-stat-value'>
               {stat.content ? (
                 stat.content
+              ) : stat.text !== undefined ? (
+                stat.text
               ) : (
                 <>
                   <CountUp
@@ -1694,8 +1696,7 @@ const StatsShelf = ({ stats, count, reduce }: StatsShelfProps) => {
                     reduce={reduce}
                   />
                   <span className='fxp-sr'>
-                    {stat.text ??
-                      formatStat(stat.value ?? 0, stat.decimals ?? 0, stat.prefix ?? '', stat.suffix ?? '')}
+                    {formatStat(stat.value ?? 0, stat.decimals ?? 0, stat.prefix ?? '', stat.suffix ?? '')}
                   </span>
                 </>
               )}
