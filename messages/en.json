@@ -3633,25 +3633,25 @@
     "flow": {
       "eyebrow": "Visual flow engine",
       "title": "Booking flows from business hours through to confirmation.",
-      "subtitle": "Check opening hours with the ready-made booking nodes, list only open times, and send confirmation with dynamic variables.",
+      "subtitle": "Use the ready-made booking steps to check opening hours, list only open times, and send the confirmation with the chosen time.",
       "step": "Step {index}",
       "inside": "Inside hours",
       "outside": "Outside hours",
-      "withSlots": "withSlots",
-      "noSlots": "noSlots",
-      "variable": "'{{appointment_starts_at}}'",
-      "confirmState": "Confirmation",
+      "withSlots": "Open times found",
+      "noSlots": "No open time",
+      "createState": "Time is saved",
+      "confirmState": "Sent to the customer",
       "nodes": {
-        "hours": "BusinessHoursNode",
-        "slots": "AppointmentSlotsMessageNode",
-        "create": "AppointmentCreateNode",
+        "hours": "Business hours",
+        "slots": "Open times",
+        "create": "Save booking",
         "confirm": "Confirmation"
       },
       "details": {
-        "hours": "Inside-hours and outside-hours branches follow the weekly schedule, holidays, and time zone. Press the node to switch the branch.",
-        "slots": "Only open times are listed. Outside hours, the noSlots branch runs.",
+        "hours": "Inside-hours and outside-hours follow the weekly schedule, holidays, and time zone. Press this step to switch the branch.",
+        "slots": "Only open times are listed. Outside hours, the customer is not offered a time.",
         "create": "The chosen time is checked on the server and the booking is stored.",
-        "confirm": "The confirmation sends the appointment time with a variable:"
+        "confirm": "The confirmation sends the chosen appointment time to the customer."
       }
     },
     "slots": {
@@ -3668,7 +3668,7 @@
       "holidayLabel": "Public holiday",
       "holidayOn": "This day is closed",
       "holidayOff": "Try a holiday",
-      "holidayWarning": "This calendar day is in holidays. No slots are generated."
+      "holidayWarning": "This day is a public holiday. No times are generated."
     },
     "conflict": {
       "eyebrow": "Zero double-booking",

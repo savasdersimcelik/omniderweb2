@@ -44,7 +44,7 @@ export function AppointmentsFlowSection() {
                         ? t("withSlots")
                         : t("noSlots")
                       : id === "create"
-                        ? t("variable")
+                        ? t("createState")
                         : t("confirmState");
                 return (
                   <button
@@ -64,15 +64,7 @@ export function AppointmentsFlowSection() {
                 );
               })}
             </div>
-            <p className="ap-flow__detail">
-              {t(`details.${active}`)}
-              {active === "confirm" ? (
-                <>
-                  {" "}
-                  <code>{"{{appointment_starts_at}}"}</code>
-                </>
-              ) : null}
-            </p>
+            <p className="ap-flow__detail">{t(`details.${active}`)}</p>
           </div>
         </div>
       </Container>

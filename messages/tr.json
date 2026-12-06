@@ -3633,25 +3633,25 @@
     "flow": {
       "eyebrow": "Görsel akış motoru",
       "title": "Mesai kontrolünden onaya kadar adım adım randevu akışları.",
-      "subtitle": "Flow Builder içindeki hazır randevu node'larıyla mesai saatini kontrol edin, yalnızca boş saatleri listeleyin ve onay mesajlarını dinamik değişkenlerle gönderin.",
+      "subtitle": "Hazır randevu adımlarıyla mesai saatini kontrol edin, yalnızca boş saatleri listeleyin ve onay mesajını seçilen saatle gönderin.",
       "step": "Adım {index}",
       "inside": "Mesai içi",
       "outside": "Mesai dışı",
-      "withSlots": "withSlots",
-      "noSlots": "noSlots",
-      "variable": "'{{appointment_starts_at}}'",
-      "confirmState": "Onay mesajı",
+      "withSlots": "Boş saatler var",
+      "noSlots": "Uygun saat yok",
+      "createState": "Saat kayda yazılır",
+      "confirmState": "Müşteriye gider",
       "nodes": {
-        "hours": "BusinessHoursNode",
-        "slots": "AppointmentSlotsMessageNode",
-        "create": "AppointmentCreateNode",
+        "hours": "Mesai kontrolü",
+        "slots": "Müsait saatler",
+        "create": "Randevu kaydı",
         "confirm": "Onay mesajı"
       },
       "details": {
-        "hours": "Mesai içi ve mesai dışı dalları çalışma saatine, tatil gününe ve saat dilimine bakar. Düğüme basınca dal değişir.",
-        "slots": "Yalnızca boş saatler listelenir. Mesai dışındayken noSlots dalı çalışır.",
+        "hours": "Mesai içi ve mesai dışı ayrımı çalışma saatine, tatil gününe ve saat dilimine bakar. Bu adıma basınca dal değişir.",
+        "slots": "Yalnızca boş saatler listelenir. Mesai dışındayken müşteriye uygun saat gösterilmez.",
         "create": "Seçilen saat sunucuda doğrulanır ve randevu kaydı açılır.",
-        "confirm": "Onay metni randevu saatini değişkenle gönderir:"
+        "confirm": "Onay metni, seçilen randevu saatini müşteriye gönderir."
       }
     },
     "slots": {
@@ -3668,7 +3668,7 @@
       "holidayLabel": "Resmi tatil",
       "holidayOn": "Bu gün kapalı",
       "holidayOff": "Tatil gününü dene",
-      "holidayWarning": "Bu takvim günü holidays listesinde. Slot üretilmez."
+      "holidayWarning": "Bu gün resmi tatil. Saat üretilmez."
     },
     "conflict": {
       "eyebrow": "Sıfır çakışma garantisi",

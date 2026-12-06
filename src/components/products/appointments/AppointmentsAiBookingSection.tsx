@@ -27,8 +27,6 @@ export function AppointmentsAiBookingSection() {
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const visible = STEPS.slice(0, step + 1);
-
   return (
     <section id="appointments-ai" className="ap-section border-t border-line" aria-labelledby="appointments-ai-title">
       <Container className="section">
@@ -71,15 +69,23 @@ export function AppointmentsAiBookingSection() {
             </div>
 
             <div className="ap-chat__log" aria-live="polite">
-              {visible.map((id) => (
-                <article
-                  key={id}
-                  className={cn("ap-bubble", id === "ask" ? "ap-bubble--user" : "ap-bubble--ai")}
-                >
-                  <span>{id === "ask" ? t("customer") : t("assistant")}</span>
-                  <p>{t(`lines.${id}`)}</p>
-                </article>
-              ))}
+              {STEPS.map((id, index) => {
+                const shown = index <= step;
+                return (
+                  <article
+                    key={id}
+                    className={cn(
+                      "ap-bubble",
+                      id === "ask" ? "ap-bubble--user" : "ap-bubble--ai",
+                      !shown && "is-pending",
+                    )}
+                    aria-hidden={!shown}
+                  >
+                    <span>{id === "ask" ? t("customer") : t("assistant")}</span>
+                    <p>{t(`lines.${id}`)}</p>
+                  </article>
+                );
+              })}
             </div>
 
             <button

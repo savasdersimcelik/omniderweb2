@@ -239,6 +239,10 @@
   line-height: 1.5;
 }
 
+.ap-bubble.is-pending {
+  visibility: hidden;
+}
+
 .ap-steps {
   display: flex;
   flex-wrap: wrap;
