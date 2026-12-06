@@ -2663,10 +2663,22 @@
       "toggleLabel": "Connection method",
       "inbox": "Shared inbox",
       "modes": {
-        "whatsapp": { "label": "WhatsApp", "hint": "Business and personal" },
-        "telegram": { "label": "Telegram", "hint": "Bot and personal" },
-        "social": { "label": "Social", "hint": "Instagram, Messenger, LINE" },
-        "site": { "label": "Webchat and SMS", "hint": "Site and SMS lines" }
+        "whatsapp": {
+          "label": "WhatsApp",
+          "hint": "Business and personal"
+        },
+        "telegram": {
+          "label": "Telegram",
+          "hint": "Bot and personal"
+        },
+        "social": {
+          "label": "Social",
+          "hint": "Instagram, Messenger, LINE"
+        },
+        "site": {
+          "label": "Webchat and SMS",
+          "hint": "Site and SMS lines"
+        }
       },
       "paths": {
         "whatsapp": {
@@ -3572,7 +3584,264 @@
   "AppointmentsProductPage": {
     "eyebrow": "Products",
     "title": "Appointments",
-    "comingSoon": "Content coming soon."
+    "comingSoon": "Content coming soon.",
+    "ctaPrimary": "Request a demo",
+    "ctaSecondary": "Start for free",
+    "hero": {
+      "badge": "24/7 AI & flow booking",
+      "titleLine1": "From chat to calendar.",
+      "titleLine2": "Automatic booking.",
+      "lead": "Understand booking requests from WhatsApp, Instagram, and webchat with AI, offer open times, and sync both ways with Google Calendar.",
+      "channelsTitle": "WhatsApp",
+      "channelsLabel": "Instagram and webchat",
+      "conflictValue": "0 conflicts",
+      "conflictLabel": "Redis & slot lock",
+      "alwaysValue": "24/7",
+      "alwaysLabel": "Automatic booking",
+      "previewTitle": "Live booking",
+      "previewLabel": "Preview from a plain-language message to a confirmed appointment",
+      "customer": "Ayse K.",
+      "customerMessage": "Is 14:30 open tomorrow?",
+      "slotsLabel": "Open times",
+      "confirmed": "Confirmed",
+      "confirmedDetail": "Tomorrow {time} · Europe/Istanbul"
+    },
+    "ai": {
+      "eyebrow": "Flowless AI assistant",
+      "title": "The customer writes in plain language. AI locks the appointment.",
+      "subtitle": "It reads phrases like \"Tuesday afternoon next week\" in more than one language. When a time is taken, it offers the other open slots that day.",
+      "stepsLabel": "Booking steps",
+      "customer": "Customer",
+      "assistant": "Flowless AI",
+      "steps": {
+        "ask": "Request",
+        "offer": "Alternative",
+        "guide": "Format",
+        "booked": "Summary"
+      },
+      "lines": {
+        "ask": "Are you free Tuesday afternoon next week?",
+        "offer": "Tuesday 14:30 is taken. 15:00, 16:00, and 17:00 are open that day.",
+        "guide": "Write the date and time as DD.MM.YYYY HH:mm. Example: 17.03.1996 15:00.",
+        "booked": "Tuesday 15:00 is saved. Time zone Europe/Istanbul."
+      },
+      "duplicateLabel": "Same-day duplicate booking",
+      "duplicateOn": "Guard on",
+      "duplicateOff": "Show the guard",
+      "duplicateWarning": "This person already has a booking that day. A second one was not created."
+    },
+    "flow": {
+      "eyebrow": "Visual flow engine",
+      "title": "Booking flows from business hours through to confirmation.",
+      "subtitle": "Check opening hours with the ready-made booking nodes, list only open times, and send confirmation with dynamic variables.",
+      "step": "Step {index}",
+      "inside": "Inside hours",
+      "outside": "Outside hours",
+      "withSlots": "withSlots",
+      "noSlots": "noSlots",
+      "variable": "'{{appointment_starts_at}}'",
+      "confirmState": "Confirmation",
+      "nodes": {
+        "hours": "BusinessHoursNode",
+        "slots": "AppointmentSlotsMessageNode",
+        "create": "AppointmentCreateNode",
+        "confirm": "Confirmation"
+      },
+      "details": {
+        "hours": "Inside-hours and outside-hours branches follow the weekly schedule, holidays, and time zone. Press the node to switch the branch.",
+        "slots": "Only open times are listed. Outside hours, the noSlots branch runs.",
+        "create": "The chosen time is checked on the server and the booking is stored.",
+        "confirm": "The confirmation sends the appointment time with a variable:"
+      }
+    },
+    "slots": {
+      "eyebrow": "Flexible slot engine",
+      "title": "Hour rules that match how you actually work.",
+      "subtitle": "Generate slots on a 15, 30, or 60 minute grid, or from a custom time list. Leave out lunch and public holidays from one screen.",
+      "modesLabel": "Slot mode",
+      "interval": "Interval mode (30 min)",
+      "custom": "Custom times",
+      "lunch": "12:00–13:00 lunch (excluded)",
+      "timezone": "Europe/Istanbul",
+      "timesLabel": "Generated times",
+      "breakSlot": "12:00–13:00",
+      "holidayLabel": "Public holiday",
+      "holidayOn": "This day is closed",
+      "holidayOff": "Try a holiday",
+      "holidayWarning": "This calendar day is in holidays. No slots are generated."
+    },
+    "conflict": {
+      "eyebrow": "Zero double-booking",
+      "title": "Two requests in the same second. One slot. No error.",
+      "subtitle": "A distributed Redis lock and a server-side check stop two bookings for the same time, and stop the same customer opening a second one that day.",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "request": "I need 14:00.",
+      "waiting": "14:00 waiting",
+      "locked": "Slot locked and confirmed",
+      "suggested": "14:00 taken → 14:30 offered",
+      "replay": "Run again"
+    },
+    "ops": {
+      "eyebrow": "Calendar and operations",
+      "title": "A drag-and-drop calendar with status from start to finish.",
+      "subtitle": "Move bookings in day, week, and month views. Set Pending, Confirmed, Completed, and No-show in one click.",
+      "today": "Today",
+      "week": "This week",
+      "pendingCount": "Pending",
+      "confirmedCount": "Confirmed",
+      "viewsLabel": "Calendar view",
+      "views": {
+        "day": "Day",
+        "week": "Week",
+        "month": "Month"
+      },
+      "statusLabel": "Statuses",
+      "all": "All",
+      "status": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "no_show": "No-show",
+        "cancelled": "Cancelled"
+      },
+      "empty": "No bookings match this filter.",
+      "emptyDay": "No bookings on the selected day.",
+      "showAll": "Show all",
+      "prevDay": "Previous day",
+      "nextDay": "Next day",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri"
+      },
+      "people": {
+        "ayse": "Ayse K.",
+        "mehmet": "Mehmet D.",
+        "elif": "Elif S."
+      },
+      "moveLabel": "{name}, {day}. Drag, or use the arrow keys to change the day. Click to change status.",
+      "dayCount": "{count} bookings"
+    },
+    "sync": {
+      "eyebrow": "Google Calendar integration",
+      "title": "Omnider and Google Calendar stay in step.",
+      "subtitle": "Send bookings taken in chat to Google Calendar immediately. Pull events you add by hand so they count in availability.",
+      "outbound": "Outbound sync",
+      "outboundBody": "A booking taken in chat is written to Google Calendar.",
+      "inbound": "Inbound sync",
+      "inboundBody": "Events added on the calendar are removed from availability.",
+      "lastSync": "Last sync",
+      "justNow": "Just now",
+      "minutesAgo": "2 min ago",
+      "active": "At least one direction is on. Availability uses this setting.",
+      "paused": "Both directions are off. The calendars stay separate."
+    },
+    "languages": {
+      "eyebrow": "Any language",
+      "title": "Whatever language the customer writes in,\nAI asks for a time in that language",
+      "subtitle": "The booking sentence is read on WhatsApp, Instagram, and webchat. The date format and alternative slots go out in the same language.",
+      "pointsLabel": "How it works",
+      "points": {
+        "detect": {
+          "title": "Read from the sentence",
+          "desc": "\"Tomorrow afternoon\" is resolved in the customer's language."
+        },
+        "match": {
+          "title": "Slots in the same language",
+          "desc": "Open times and the format hint are written in that language."
+        },
+        "noSwitch": {
+          "title": "No handoff for language",
+          "desc": "A translation alone does not send the thread to an agent."
+        },
+        "channels": {
+          "title": "Three channels",
+          "desc": "WhatsApp, Instagram, and webchat share the booking engine."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch booking speed and how full the calendar is",
+      "subtitle": "See the first slot offer, bookings saved without a clash, and today's volume by channel.",
+      "response": {
+        "label": "First slot offer",
+        "value": "< 1 min",
+        "hint": "From the message to the first open time."
+      },
+      "rate": {
+        "label": "Saved without a clash",
+        "value": "100%",
+        "hint": "One record after the lock."
+      },
+      "queue": {
+        "label": "Status mix",
+        "value": "18",
+        "hint": "This week's records",
+        "barLabel": "4 pending, 9 confirmed, 6 completed, 2 no-show",
+        "segments": {
+          "pending": {
+            "label": "Pending",
+            "count": "4"
+          },
+          "confirmed": {
+            "label": "Confirmed",
+            "count": "9"
+          },
+          "completed": {
+            "label": "Completed",
+            "count": "6"
+          },
+          "no_show": {
+            "label": "No-show",
+            "count": "2"
+          }
+        }
+      },
+      "total": {
+        "label": "Bookings today",
+        "value": "11",
+        "hint": "WhatsApp, Instagram, and webchat.",
+        "names": {
+          "whatsapp": "WhatsApp",
+          "instagram": "Instagram",
+          "webchat": "Webchat"
+        },
+        "channels": {
+          "whatsapp": "5",
+          "instagram": "4",
+          "webchat": "2"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "From the panel or another system,\nthe booking lands in the same record",
+      "subtitle": "POST /appointments creates the record. A booking from chat uses the same status, time zone, and contact.",
+      "sample": {
+        "title": "A confirmed booking",
+        "label": "Sample REST request",
+        "response": "The response returns the appointment id. Status changes go through that same record."
+      },
+      "highlights": {
+        "auth": {
+          "title": "The call carries a token",
+          "body": "A bearer token ties the request to your tenant. contact_id must belong to you."
+        }
+      },
+      "example": {
+        "order": "Operations panel",
+        "event": "Booking confirmed",
+        "preview": "Record written to the calendar",
+        "contact": "Ayse Kaya",
+        "title": "Check-up",
+        "message": "Confirmed for tomorrow at 15:00.",
+        "footer": "Record created"
+      }
+    }
   },
   "AiCallsProductPage": {
     "eyebrow": "Products",

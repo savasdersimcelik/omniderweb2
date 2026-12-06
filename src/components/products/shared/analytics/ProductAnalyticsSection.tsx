@@ -3,6 +3,8 @@
 import type { ComponentType, CSSProperties } from "react";
 import {
   BotIcon,
+  CalendarCheckIcon,
+  CalendarDaysIcon,
   ChartColumnIcon,
   ClockIcon,
   InboxIcon,
@@ -18,7 +20,7 @@ import type { PlatformIconId } from "@/config/platforms";
 
 import "./analytics-theme.css";
 
-type ProductAnalyticsKind = "message" | "email" | "comments";
+type ProductAnalyticsKind = "message" | "email" | "comments" | "appointments";
 type Tone = "awaiting" | "replied" | "auto" | "muted";
 type Icon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
 
@@ -104,6 +106,25 @@ const CONFIG = {
       { id: "email", icon: "email", width: "21%" },
     ],
   },
+  appointments: {
+    sectionId: "appointments-analytics",
+    titleId: "appointments-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: CalendarCheckIcon,
+    MixIcon: InboxIcon,
+    TotalIcon: CalendarDaysIcon,
+    segments: [
+      { id: "pending", tone: "awaiting", height: 0.42 },
+      { id: "confirmed", tone: "replied", height: 1 },
+      { id: "completed", tone: "auto", height: 0.7 },
+      { id: "no_show", tone: "muted", height: 0.22 },
+    ],
+    channels: [
+      { id: "whatsapp", icon: "whatsapp", width: "48%" },
+      { id: "instagram", icon: "instagram", width: "32%" },
+      { id: "webchat", icon: "webchat", width: "20%" },
+    ],
+  },
 } as const satisfies Record<ProductAnalyticsKind, KindConfig>;
 
 function barStyle(height: number): CSSProperties {
@@ -118,7 +139,14 @@ export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }
   const messaging = useTranslations("MessagingProductPage.analytics");
   const email = useTranslations("EmailProductPage.analytics");
   const comments = useTranslations("CommentsProductPage.analytics");
-  const t = kind === "email" ? email : kind === "comments" ? comments : messaging;
+  const appointments = useTranslations("AppointmentsProductPage.analytics");
+  const t = kind === "email"
+    ? email
+    : kind === "comments"
+      ? comments
+      : kind === "appointments"
+        ? appointments
+        : messaging;
   const config = CONFIG[kind];
   const { SpeedIcon, RateIcon, MixIcon, TotalIcon } = config;
 

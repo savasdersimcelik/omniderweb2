@@ -2663,10 +2663,22 @@
       "toggleLabel": "Bağlantı yöntemi",
       "inbox": "Ortak gelen kutusu",
       "modes": {
-        "whatsapp": { "label": "WhatsApp", "hint": "Business ve kişisel" },
-        "telegram": { "label": "Telegram", "hint": "Bot ve kişisel" },
-        "social": { "label": "Sosyal medya", "hint": "Instagram, Messenger, LINE" },
-        "site": { "label": "Webchat ve SMS", "hint": "Site ve SMS hatları" }
+        "whatsapp": {
+          "label": "WhatsApp",
+          "hint": "Business ve kişisel"
+        },
+        "telegram": {
+          "label": "Telegram",
+          "hint": "Bot ve kişisel"
+        },
+        "social": {
+          "label": "Sosyal medya",
+          "hint": "Instagram, Messenger, LINE"
+        },
+        "site": {
+          "label": "Webchat ve SMS",
+          "hint": "Site ve SMS hatları"
+        }
       },
       "paths": {
         "whatsapp": {
@@ -3572,7 +3584,264 @@
   "AppointmentsProductPage": {
     "eyebrow": "Ürünler",
     "title": "Randevu",
-    "comingSoon": "İçerik yakında."
+    "comingSoon": "İçerik yakında.",
+    "ctaPrimary": "Demo Talep Et",
+    "ctaSecondary": "Ücretsiz Başla",
+    "hero": {
+      "badge": "7/24 AI & Flow Randevu Sistemi",
+      "titleLine1": "Sohbetten Takvime.",
+      "titleLine2": "Otomatik Randevu.",
+      "lead": "WhatsApp, Instagram ve Webchat üzerinden gelen randevu taleplerini AI ile anlayın, müsait saatleri sunun ve Google Takvim ile çift yönlü senkronize edin.",
+      "channelsTitle": "WhatsApp",
+      "channelsLabel": "Instagram ve Webchat",
+      "conflictValue": "0 Çakışma",
+      "conflictLabel": "Redis & Slot Kilidi",
+      "alwaysValue": "7/24",
+      "alwaysLabel": "Otomatik Rezervasyon",
+      "previewTitle": "Canlı randevu",
+      "previewLabel": "Doğal dil mesajından onaylı randevuya giden önizleme",
+      "customer": "Ayşe K.",
+      "customerMessage": "Yarın 14:30 için yer var mı?",
+      "slotsLabel": "Müsait saatler",
+      "confirmed": "Onaylandı",
+      "confirmedDetail": "Yarın {time} · Europe/Istanbul"
+    },
+    "ai": {
+      "eyebrow": "Flowless AI asistanı",
+      "title": "Müşteriniz doğal dilde yazar, AI randevuyu kesinleştirir.",
+      "subtitle": "Sabit kalıplara bağlı kalmadan \"haftaya salı öğleden sonra\" gibi ifadeleri çok dilli olarak anlar; saat doluysa o günkü alternatif boş slotları otomatik önerir.",
+      "stepsLabel": "Randevu adımları",
+      "customer": "Müşteri",
+      "assistant": "Flowless AI",
+      "steps": {
+        "ask": "İstek",
+        "offer": "Alternatif",
+        "guide": "Format",
+        "booked": "Özet"
+      },
+      "lines": {
+        "ask": "Haftaya salı öğleden sonra uygun musunuz?",
+        "offer": "Salı 14:30 dolu. Aynı gün 15:00, 16:00 ve 17:00 açık.",
+        "guide": "Tarih ve saati GG.AA.YYYY SS:DD biçiminde yazın. Örnek: 17.03.1996 15:00.",
+        "booked": "Salı 15:00 kaydedildi. Saat dilimi Europe/Istanbul."
+      },
+      "duplicateLabel": "Aynı gün mükerrer randevu",
+      "duplicateOn": "Koruma açık",
+      "duplicateOff": "Korumayı göster",
+      "duplicateWarning": "Bu kişi için aynı gün kayıt var. İkinci randevu açılmadı."
+    },
+    "flow": {
+      "eyebrow": "Görsel akış motoru",
+      "title": "Mesai kontrolünden onaya kadar adım adım randevu akışları.",
+      "subtitle": "Flow Builder içindeki hazır randevu node'larıyla mesai saatini kontrol edin, yalnızca boş saatleri listeleyin ve onay mesajlarını dinamik değişkenlerle gönderin.",
+      "step": "Adım {index}",
+      "inside": "Mesai içi",
+      "outside": "Mesai dışı",
+      "withSlots": "withSlots",
+      "noSlots": "noSlots",
+      "variable": "'{{appointment_starts_at}}'",
+      "confirmState": "Onay mesajı",
+      "nodes": {
+        "hours": "BusinessHoursNode",
+        "slots": "AppointmentSlotsMessageNode",
+        "create": "AppointmentCreateNode",
+        "confirm": "Onay mesajı"
+      },
+      "details": {
+        "hours": "Mesai içi ve mesai dışı dalları çalışma saatine, tatil gününe ve saat dilimine bakar. Düğüme basınca dal değişir.",
+        "slots": "Yalnızca boş saatler listelenir. Mesai dışındayken noSlots dalı çalışır.",
+        "create": "Seçilen saat sunucuda doğrulanır ve randevu kaydı açılır.",
+        "confirm": "Onay metni randevu saatini değişkenle gönderir:"
+      }
+    },
+    "slots": {
+      "eyebrow": "Esnek slot motoru",
+      "title": "Çalışma düzeninize birebir uyan akıllı saat kuralları.",
+      "subtitle": "İster 15/30/60 dakikalık sabit aralıklarla ister özel saat listeleriyle slot üretin; öğle aralarını ve resmi tatilleri tek ekrandan hariç tutun.",
+      "modesLabel": "Slot üretim modu",
+      "interval": "Aralıklı mod (30 dk)",
+      "custom": "Özel saatler",
+      "lunch": "12:00–13:00 Öğle arası (Hariç)",
+      "timezone": "Europe/Istanbul",
+      "timesLabel": "Üretilen saatler",
+      "breakSlot": "12:00–13:00",
+      "holidayLabel": "Resmi tatil",
+      "holidayOn": "Bu gün kapalı",
+      "holidayOff": "Tatil gününü dene",
+      "holidayWarning": "Bu takvim günü holidays listesinde. Slot üretilmez."
+    },
+    "conflict": {
+      "eyebrow": "Sıfır çakışma garantisi",
+      "title": "Aynı saniyede iki talep gelse bile tek slot, sıfır hata.",
+      "subtitle": "Dağıtık Redis kilidi ve sunucu tarafı doğrulama ile aynı saate çifte rezervasyonu engeller, aynı müşterinin aynı gün mükerrer kayıt açmasını önler.",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "request": "14:00 için randevu istiyorum.",
+      "waiting": "14:00 bekleniyor",
+      "locked": "Slot kilitlendi ve onaylandı",
+      "suggested": "14:00 dolu → 14:30 önerildi",
+      "replay": "Yeniden dene"
+    },
+    "ops": {
+      "eyebrow": "Takvim ve operasyon paneli",
+      "title": "Sürükle-bırak takvim ve uçtan uca durum takibi.",
+      "subtitle": "Gün, hafta ve ay görünümlerinde randevuları sürükleyerek taşıyın; Beklemede, Onaylı, Tamamlandı ve Gelmedi durumlarını tek tıkla yönetin.",
+      "today": "Bugün",
+      "week": "Bu hafta",
+      "pendingCount": "Bekleyen",
+      "confirmedCount": "Onaylı",
+      "viewsLabel": "Takvim görünümü",
+      "views": {
+        "day": "Gün",
+        "week": "Hafta",
+        "month": "Ay"
+      },
+      "statusLabel": "Durumlar",
+      "all": "Tümü",
+      "status": {
+        "pending": "Beklemede",
+        "confirmed": "Onaylı",
+        "completed": "Tamamlandı",
+        "no_show": "Gelmedi",
+        "cancelled": "İptal"
+      },
+      "empty": "Bu filtrede randevu yok.",
+      "emptyDay": "Seçilen günde randevu yok.",
+      "showAll": "Tümünü göster",
+      "prevDay": "Önceki gün",
+      "nextDay": "Sonraki gün",
+      "days": {
+        "mon": "Pzt",
+        "tue": "Sal",
+        "wed": "Çar",
+        "thu": "Per",
+        "fri": "Cum"
+      },
+      "people": {
+        "ayse": "Ayşe K.",
+        "mehmet": "Mehmet D.",
+        "elif": "Elif S."
+      },
+      "moveLabel": "{name}, {day}. Sürükleyin veya ok tuşlarıyla gün değiştirin. Tıklayınca durum değişir.",
+      "dayCount": "{count} randevu"
+    },
+    "sync": {
+      "eyebrow": "Google Calendar entegrasyonu",
+      "title": "Omnider ve Google Takvim her an birebir senkron.",
+      "subtitle": "Sohbetten alınan randevuları anında Google Takvim'e aktarın; takviminize manuel eklediğiniz etkinlikleri içeri çekerek müsaitlik hesabına dahil edin.",
+      "outbound": "Giden senkronizasyon",
+      "outboundBody": "Sohbetten alınan randevu Google Takvim'e yazılır.",
+      "inbound": "Gelen senkronizasyon",
+      "inboundBody": "Takvime elle eklenen etkinlik müsaitlikten düşülür.",
+      "lastSync": "Son senkronizasyon",
+      "justNow": "Az önce",
+      "minutesAgo": "2 dk önce",
+      "active": "En az bir yön açık. Müsaitlik hesabı bu ayarı kullanır.",
+      "paused": "İki yön de kapalı. Takvimler ayrı kalır."
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Müşteri hangi dilde yazarsa,\nAI o dilde saat sorar",
+      "subtitle": "WhatsApp, Instagram ve Webchat'te randevu cümlesi okunur. Tarih formatı ve alternatif slotlar aynı dilde gider.",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": {
+          "title": "Cümleden algılanır",
+          "desc": "\"Yarın öğleden sonra\" müşterinin dilinde çözülür."
+        },
+        "match": {
+          "title": "Aynı dilde slot",
+          "desc": "Boş saatler ve format rehberi o dilde yazılır."
+        },
+        "noSwitch": {
+          "title": "Dil için aktarım yok",
+          "desc": "Yalnızca çeviri yüzünden temsilciye düşmez."
+        },
+        "channels": {
+          "title": "Üç kanal",
+          "desc": "WhatsApp, Instagram ve Webchat aynı randevu motorunu kullanır."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Randevu hızını ve doluluğu izleyin",
+      "subtitle": "İlk slot önerisini, çakışmasız kayıt oranını ve kanala göre bugünkü randevuları tek ekranda görün.",
+      "response": {
+        "label": "İlk slot önerisi",
+        "value": "< 1 dk",
+        "hint": "Doğal dil mesajından ilk boş saate."
+      },
+      "rate": {
+        "label": "Çakışmasız kayıt",
+        "value": "%100",
+        "hint": "Kilit sonrası açılan tek kayıt."
+      },
+      "queue": {
+        "label": "Durum dağılımı",
+        "value": "18",
+        "hint": "Bu haftanın kayıtları",
+        "barLabel": "4 bekleyen, 9 onaylı, 6 tamamlanan, 2 gelmedi",
+        "segments": {
+          "pending": {
+            "label": "Bekleyen",
+            "count": "4"
+          },
+          "confirmed": {
+            "label": "Onaylı",
+            "count": "9"
+          },
+          "completed": {
+            "label": "Tamamlanan",
+            "count": "6"
+          },
+          "no_show": {
+            "label": "Gelmedi",
+            "count": "2"
+          }
+        }
+      },
+      "total": {
+        "label": "Bugünkü randevu",
+        "value": "11",
+        "hint": "WhatsApp, Instagram ve Webchat.",
+        "names": {
+          "whatsapp": "WhatsApp",
+          "instagram": "Instagram",
+          "webchat": "Webchat"
+        },
+        "channels": {
+          "whatsapp": "5",
+          "instagram": "4",
+          "webchat": "2"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Panelden veya sistemden,\nrandevu aynı kayda düşer",
+      "subtitle": "POST /appointments kaydı açar. Sohbetten gelen randevu da aynı durumu, saat dilimini ve kişiyi kullanır.",
+      "sample": {
+        "title": "Onaylı bir randevu kaydı",
+        "label": "Örnek REST isteği",
+        "response": "Yanıt randevu kimliğini döner. Durum güncellemesi aynı kaydın üzerinden gider."
+      },
+      "highlights": {
+        "auth": {
+          "title": "İstek bir token taşır",
+          "body": "Bearer token çağrıyı kiracıya bağlar. contact_id kişinin size ait olduğunu doğrular."
+        }
+      },
+      "example": {
+        "order": "Operasyon paneli",
+        "event": "Randevu onaylandı",
+        "preview": "Kayıt takvime yazıldı",
+        "contact": "Ayşe Kaya",
+        "title": "Kontrol randevusu",
+        "message": "Yarın 15:00 için onaylı randevu.",
+        "footer": "Kayıt oluşur"
+      }
+    }
   },
   "AiCallsProductPage": {
     "eyebrow": "Ürünler",

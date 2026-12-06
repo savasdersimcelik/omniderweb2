@@ -267,6 +267,10 @@ export interface FluxPayProps extends Omit< HTMLAttributes< HTMLElement >, 'chil
    * the rest in the sans. Omit for no headline.
    */
   titleLines?: string[]
+  /** Supporting sentence under the headline. Omit to hide it. */
+  lead?: string
+  /** Custom card in place of the message or transfer card. */
+  aside?: ReactNode
   /** The same headline broken into shorter lines for phones (under 640px). Omit to use `titleLines` at every width. */
   titleLinesPhone?: string[]
   /** Heading element for the headline: `1` renders an `h1`, `2` an `h2`. Default `1`. */
@@ -2617,6 +2621,8 @@ export function FluxPay({
   badge,
   titleLines,
   titleLinesPhone,
+  lead,
+  aside,
   headingLevel = 1,
   primaryAction,
   secondaryAction,
@@ -2787,7 +2793,15 @@ export function FluxPay({
                   </Heading>
                 )}
 
-                {inbox.length > 0 ? (
+                {lead ? (
+                  <m.p {...rise(0.58)} className='fxp-lead'>
+                    {lead}
+                  </m.p>
+                ) : null}
+
+                {aside ? (
+                  <div className='fxp-aside'>{aside}</div>
+                ) : inbox.length > 0 ? (
                   <MessageBubbles
                     messages={inbox}
                     title={messageTitle}

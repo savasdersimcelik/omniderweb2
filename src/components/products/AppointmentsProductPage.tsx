@@ -1,16 +1,27 @@
-import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
+import { AppointmentsAiBookingSection } from "@/components/products/appointments/AppointmentsAiBookingSection";
+import { AppointmentsCalendarOpsSection } from "@/components/products/appointments/AppointmentsCalendarOpsSection";
+import { AppointmentsCalendarSyncSection } from "@/components/products/appointments/AppointmentsCalendarSyncSection";
+import { AppointmentsConflictGuardSection } from "@/components/products/appointments/AppointmentsConflictGuardSection";
+import { AppointmentsFlowSection } from "@/components/products/appointments/AppointmentsFlowSection";
+import { AppointmentsHero } from "@/components/products/appointments/AppointmentsHero";
+import { AppointmentsSlotEngineSection } from "@/components/products/appointments/AppointmentsSlotEngineSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
+import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
+import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
-export async function AppointmentsProductPage() {
-  const t = await getTranslations("AppointmentsProductPage");
-
+export function AppointmentsProductPage() {
   return (
-    <Container as="section" className="section">
-      <header className="mx-auto max-w-3xl space-y-4 text-center">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="heading-page">{t("title")}</h1>
-        <p className="text-body">{t("comingSoon")}</p>
-      </header>
-    </Container>
+    <>
+      <AppointmentsHero />
+      <AppointmentsAiBookingSection />
+      <AppointmentsFlowSection />
+      <AppointmentsSlotEngineSection />
+      <AppointmentsConflictGuardSection />
+      <AppointmentsCalendarOpsSection />
+      <AppointmentsCalendarSyncSection />
+      <ProductLanguagesSection kind="appointments" />
+      <ProductAnalyticsSection kind="appointments" />
+      <ProductRestApiSection kind="appointments" />
+    </>
   );
 }

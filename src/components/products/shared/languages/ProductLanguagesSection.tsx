@@ -18,7 +18,7 @@ import { MESSAGING_LANGUAGE_GLOBE_ITEMS } from "@/components/ui/testimonial-glob
 
 import "./languages-theme.css";
 
-type ProductLanguageKind = "message" | "email" | "comments";
+type ProductLanguageKind = "message" | "email" | "comments" | "appointments";
 
 /** East → west pin order for smoother autoplay turns. */
 const LANG_ORDER = [
@@ -57,12 +57,21 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
   const messaging = useTranslations("MessagingProductPage.languages");
   const email = useTranslations("EmailProductPage.languages");
   const comments = useTranslations("CommentsProductPage.languages");
-  const t = kind === "email" ? email : kind === "comments" ? comments : messaging;
+  const appointments = useTranslations("AppointmentsProductPage.languages");
+  const t = kind === "email"
+    ? email
+    : kind === "comments"
+      ? comments
+      : kind === "appointments"
+        ? appointments
+        : messaging;
   const titleId = kind === "email"
     ? "email-languages-title"
     : kind === "comments"
       ? "comments-languages-title"
-      : "messaging-languages-title";
+      : kind === "appointments"
+        ? "appointments-languages-title"
+        : "messaging-languages-title";
 
   const items = useMemo<GlobeTestimonial[]>(() => {
     const byId = new Map(

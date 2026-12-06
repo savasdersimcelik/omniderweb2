@@ -3,6 +3,7 @@ import {
   BoxIcon,
   Code2Icon,
   KeyRoundIcon,
+  CalendarIcon,
   MailIcon,
   MessageSquareIcon,
   TerminalIcon,
@@ -12,7 +13,7 @@ import { Container } from "@/components/layout/Container";
 
 import "./rest-api-theme.css";
 
-type ProductRestKind = "message" | "email";
+type ProductRestKind = "message" | "email" | "appointments";
 
 type RestApiView = {
   titleId: string;
@@ -33,11 +34,15 @@ type RestApiView = {
   footer: string;
   endpoint: string;
   fields: ReadonlyArray<readonly [string, string]>;
-  letter: "mail" | "message";
+  letter: "mail" | "message" | "calendar";
 };
 
 function RestApiFigure({ view }: { view: RestApiView }) {
-  const LetterIcon = view.letter === "mail" ? MailIcon : MessageSquareIcon;
+  const LetterIcon = view.letter === "mail"
+    ? MailIcon
+    : view.letter === "calendar"
+      ? CalendarIcon
+      : MessageSquareIcon;
 
   return (
     <section
@@ -139,6 +144,43 @@ function RestApiFigure({ view }: { view: RestApiView }) {
 }
 
 export async function ProductRestApiSection({ kind }: { kind: ProductRestKind }) {
+  if (kind === "appointments") {
+    const t = await getTranslations("AppointmentsProductPage.restApi");
+    const message = t("example.message");
+    const recipient = t("example.contact");
+
+    return (
+      <RestApiFigure
+        view={{
+          titleId: "appointments-rest-api-title",
+          eyebrow: t("eyebrow"),
+          title: t("title"),
+          subtitle: t("subtitle"),
+          sampleTitle: t("sample.title"),
+          sampleLabel: t("sample.label"),
+          sampleResponse: t("sample.response"),
+          order: t("example.order"),
+          event: t("example.event"),
+          preview: t("example.preview"),
+          recipient,
+          message,
+          authTitle: t("highlights.auth.title"),
+          authBody: t("highlights.auth.body"),
+          footer: t("example.footer"),
+          endpoint: "/appointments",
+          letter: "calendar",
+          fields: [
+            ["contact_id", "{contact_id}"],
+            ["starts_at", "2026-06-16T12:00:00.000Z"],
+            ["title", t("example.title")],
+            ["timezone", "Europe/Istanbul"],
+            ["status", "confirmed"],
+          ],
+        }}
+      />
+    );
+  }
+
   if (kind === "email") {
     const t = await getTranslations("EmailProductPage.restApi");
     const message = t("example.message");
