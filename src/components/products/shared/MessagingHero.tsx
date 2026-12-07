@@ -2,6 +2,7 @@
 
 import { useDemoModal } from "@/components/demo";
 import { MetaTechProvider } from "@/components/trust";
+import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, {
   type FluxPayMessage,
   type FluxPayStat,
@@ -71,50 +72,38 @@ export function MessagingHero({ copy }: MessagingHeroProps) {
   ];
 
   return (
-    <FluxPay
-      className="messaging-flux-hero"
-      badge={copy.badge}
-      titleLines={copy.titleLines}
-      titleLinesPhone={copy.titleLinesPhone}
-      primaryAction={{
-        label: copy.primaryAction.label,
-        href: "#demo",
-        onClick: (event) => {
-          event.preventDefault();
-          openDemo("messaging-hero");
-        },
-      }}
-      secondaryAction={copy.secondaryAction}
-      messages={messages}
-      messageTitle={copy.messageTitle}
-      messageLabel={copy.messageLabel}
-      messageInterval={2}
-      stats={stats}
-      height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
-      fonts={{
-        sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
-        serif: "var(--font-heading, ui-serif, Georgia, serif)",
-        mono: "var(--font-mono, ui-monospace, monospace)",
-      }}
-      palette={{
-        night: "#ffffff",
-        ink: "#0f172a",
-        restColor: "#c7d2fe",
-        litColor: "#6366f1",
-        paleColor: "#e0e7ff",
-        rippleColor: "#4f46e5",
-        rippleWhite: "#eef2ff",
-        glowCore: "#eef2ff",
-        glowMid: "#a5b4fc",
-        glowWash: "#818cf8",
-      }}
-      field={{
-        restOpacity: 0.75,
-        paleOpacity: 0.55,
-      }}
-      glow={{
-        strength: 0.55,
-      }}
-    />
+    <ProductHeroFrame>
+      <FluxPay
+        artwork={false}
+        className="messaging-flux-hero"
+        badge={copy.badge}
+        titleLines={copy.titleLines}
+        titleLinesPhone={copy.titleLinesPhone}
+        primaryAction={{
+          label: copy.primaryAction.label,
+          href: "#demo",
+          onClick: (event) => {
+            event.preventDefault();
+            openDemo("messaging-hero");
+          },
+        }}
+        secondaryAction={copy.secondaryAction}
+        messages={messages}
+        messageTitle={copy.messageTitle}
+        messageLabel={copy.messageLabel}
+        messageInterval={2}
+        stats={stats}
+        height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
+        fonts={{
+          sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
+          serif: "var(--font-heading, ui-serif, Georgia, serif)",
+          mono: "var(--font-mono, ui-monospace, monospace)",
+        }}
+        palette={{
+          night: "#ffffff",
+          ink: "#0f172a",
+        }}
+      />
+    </ProductHeroFrame>
   );
 }

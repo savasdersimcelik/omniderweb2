@@ -1,15 +1,20 @@
 /* Full-bleed under the site header. Specificity uses `.marketplace-flux-hero.fxp`
    so these overrides beat FluxPay's runtime `.fxp …` stylesheet.
-   Copy is centered below 900px and left-aligned beside the live card from 900px. */
+   One centered column: badge, title, lead, widget, actions. */
 
 .marketplace-flux-hero.fxp {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0;
+  background: transparent;
 }
 
 .marketplace-flux-hero.fxp .fxp-panel {
+  border-radius: 0;
+  background: transparent;
   color: var(--color-foreground);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  box-shadow: none;
 }
 
 .marketplace-flux-hero.fxp :is(a, button):focus-visible {
@@ -94,14 +99,13 @@
     0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
 }
 
-.marketplace-flux-hero.fxp .fxp-actions-row {
-  order: 3;
+.marketplace-flux-hero.fxp .fxp-aside {
+  width: min(100%, var(--fxp-tab-w));
+  margin: clamp(16px, 3.4dvh, 32px) auto 0;
 }
 
-.marketplace-flux-hero.fxp .fxp-aside {
-  order: 4;
-  width: min(100%, 24rem);
-  margin: 1.15rem auto 0;
+.marketplace-flux-hero.fxp .fxp-actions {
+  justify-content: center;
 }
 
 .mp-live {
@@ -235,47 +239,5 @@
 @media (prefers-reduced-motion: reduce) {
   .mp-live__pause {
     transition: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .marketplace-flux-hero.fxp .fxp-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(17.5rem, 0.95fr);
-    column-gap: clamp(1.25rem, 3vw, 3rem);
-    row-gap: 0.2rem;
-    align-items: center;
-    justify-items: start;
-    width: min(100%, 74rem);
-    text-align: left;
-  }
-
-  .marketplace-flux-hero.fxp .fxp-badge,
-  .marketplace-flux-hero.fxp .fxp-title,
-  .marketplace-flux-hero.fxp .fxp-lead,
-  .marketplace-flux-hero.fxp .fxp-actions-row {
-    grid-column: 1;
-    order: 0;
-    justify-self: start;
-    margin-inline: 0;
-    text-align: left;
-  }
-
-  .marketplace-flux-hero.fxp .fxp-lead {
-    width: min(100%, 34rem);
-    margin-top: 0.35rem;
-    text-align: left;
-  }
-
-  .marketplace-flux-hero.fxp .fxp-actions {
-    justify-content: flex-start;
-  }
-
-  .marketplace-flux-hero.fxp .fxp-aside {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    order: 0;
-    width: 100%;
-    margin: 0;
   }
 }

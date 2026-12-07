@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import {
   MessagingHero,
   type MessagingHeroCopy,
-} from "@/components/products/messaging/MessagingHero";
+} from "@/components/products/shared/MessagingHero";
 import { MessagingPlatformsMarqueeSection } from "@/components/products/messaging/MessagingPlatformsMarqueeSection";
 import { MessagingConnectSection } from "@/components/products/messaging/MessagingConnectSection";
 import { MessagingAiHandoffSection } from "@/components/products/messaging/MessagingAiHandoffSection";

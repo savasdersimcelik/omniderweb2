@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useDemoModal } from "@/components/demo";
+import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, { type FluxPayStat } from "@/components/ui/fluxpay";
 import { cn } from "@/lib/utils";
 
@@ -114,8 +115,10 @@ export function AppointmentsHero() {
   ];
 
   return (
-    <FluxPay
-      className="appointments-flux-hero"
+    <ProductHeroFrame>
+      <FluxPay
+        artwork={false}
+        className="appointments-flux-hero"
       badge={t("hero.badge")}
       titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
       lead={t("hero.lead")}
@@ -142,22 +145,8 @@ export function AppointmentsHero() {
       palette={{
         night: "#ffffff",
         ink: "var(--color-foreground)",
-        restColor: "#c7d2fe",
-        litColor: "#6366f1",
-        paleColor: "#e0e7ff",
-        rippleColor: "#4f46e5",
-        rippleWhite: "#eef2ff",
-        glowCore: "#eef2ff",
-        glowMid: "#a5b4fc",
-        glowWash: "#818cf8",
       }}
-      field={{
-        restOpacity: 0.75,
-        paleOpacity: 0.55,
-      }}
-      glow={{
-        strength: 0.55,
-      }}
-    />
+      />
+    </ProductHeroFrame>
   );
 }

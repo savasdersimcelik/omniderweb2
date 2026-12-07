@@ -1,15 +1,20 @@
 /* Full-bleed under the site header. Specificity uses `.campaigns-flux-hero.fxp`
    so these overrides beat FluxPay's runtime `.fxp …` stylesheet.
-   Copy is centered below 900px and left-aligned beside the live run from 900px. */
+   One centered column: badge, title, lead, widget, actions. */
 
 .campaigns-flux-hero.fxp {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0;
+  background: transparent;
 }
 
 .campaigns-flux-hero.fxp .fxp-panel {
+  border-radius: 0;
+  background: transparent;
   color: var(--color-foreground);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  box-shadow: none;
 }
 
 .campaigns-flux-hero.fxp :is(a, button):focus-visible {
@@ -94,14 +99,22 @@
     0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
 }
 
-.campaigns-flux-hero.fxp .fxp-actions-row {
-  order: 3;
+.campaigns-flux-hero.fxp .fxp-lead {
+  width: min(100%, 36rem);
+  margin: 0.85rem auto 0;
+  color: #475569;
+  font-size: clamp(0.95rem, 0.35rem + 0.9vw, 1.05rem);
+  line-height: 1.6;
+  text-align: center;
 }
 
 .campaigns-flux-hero.fxp .fxp-aside {
-  order: 4;
-  width: min(100%, 23rem);
-  margin: 1.15rem auto 0;
+  width: min(100%, var(--fxp-tab-w));
+  margin: clamp(16px, 3.4dvh, 32px) auto 0;
+}
+
+.campaigns-flux-hero.fxp .fxp-actions {
+  justify-content: center;
 }
 
 .campaigns-flux-hero.fxp .fxp-stat-custom {
@@ -271,47 +284,5 @@
   .cp-live__channel,
   .cp-live__stage {
     transition: none;
-  }
-}
-
-@media (min-width: 900px) {
-  .campaigns-flux-hero.fxp .fxp-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(16.5rem, 0.88fr);
-    column-gap: clamp(1.25rem, 3vw, 3rem);
-    row-gap: 0.2rem;
-    align-items: center;
-    justify-items: start;
-    width: min(100%, 74rem);
-    text-align: left;
-  }
-
-  .campaigns-flux-hero.fxp .fxp-badge,
-  .campaigns-flux-hero.fxp .fxp-title,
-  .campaigns-flux-hero.fxp .fxp-lead,
-  .campaigns-flux-hero.fxp .fxp-actions-row {
-    grid-column: 1;
-    order: 0;
-    justify-self: start;
-    margin-inline: 0;
-    text-align: left;
-  }
-
-  .campaigns-flux-hero.fxp .fxp-lead {
-    width: min(100%, 34rem);
-    margin-top: 0.35rem;
-    text-align: left;
-  }
-
-  .campaigns-flux-hero.fxp .fxp-actions {
-    justify-content: flex-start;
-  }
-
-  .campaigns-flux-hero.fxp .fxp-aside {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    order: 0;
-    width: 100%;
-    margin: 0;
   }
 }

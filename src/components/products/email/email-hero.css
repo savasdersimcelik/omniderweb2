@@ -3,14 +3,18 @@
    runtime-injected `.fxp …` stylesheet. */
 
 .email-flux-hero.fxp {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0;
+  background: transparent;
 }
 
-/* Light panel: soft edge against the page */
 .email-flux-hero.fxp .fxp-panel {
+  border-radius: 0;
+  background: transparent;
   color: var(--color-foreground);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  box-shadow: none;
 }
 
 .email-flux-hero.fxp :is(a, button):focus-visible {

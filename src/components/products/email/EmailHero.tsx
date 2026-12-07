@@ -1,6 +1,7 @@
 "use client";
 
 import { useDemoModal } from "@/components/demo";
+import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, {
   type FluxPayMessage,
   type FluxPayStat,
@@ -97,8 +98,10 @@ export function EmailHero({ copy }: EmailHeroProps) {
   ];
 
   return (
-    <FluxPay
-      className="email-flux-hero"
+    <ProductHeroFrame>
+      <FluxPay
+        artwork={false}
+        className="email-flux-hero"
       badge={copy.badge}
       titleLines={copy.titleLines}
       titleLinesPhone={copy.titleLinesPhone}
@@ -125,22 +128,8 @@ export function EmailHero({ copy }: EmailHeroProps) {
       palette={{
         night: "#ffffff",
         ink: "#0f172a",
-        restColor: "#c7d2fe",
-        litColor: "#6366f1",
-        paleColor: "#e0e7ff",
-        rippleColor: "#4f46e5",
-        rippleWhite: "#eef2ff",
-        glowCore: "#eef2ff",
-        glowMid: "#a5b4fc",
-        glowWash: "#818cf8",
       }}
-      field={{
-        restOpacity: 0.75,
-        paleOpacity: 0.55,
-      }}
-      glow={{
-        strength: 0.55,
-      }}
-    />
+      />
+    </ProductHeroFrame>
   );
 }

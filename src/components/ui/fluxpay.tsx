@@ -313,6 +313,11 @@ export interface FluxPayProps extends Omit< HTMLAttributes< HTMLElement >, 'chil
   receiveLabel?: string
   /** BCP 47 locale used to format amounts. Default `en-US`. */
   locale?: string
+  /**
+   * Pixel grid, ripples and the bottom glow. Turn off for a static panel while
+   * keeping the headline, card and actions. Default on.
+   */
+  artwork?: boolean
   /** Colours of the panel and its artwork. */
   palette?: FluxPayPalette
   /** Font stacks. */
@@ -2644,6 +2649,7 @@ export function FluxPay({
   sendLabel = 'Send',
   receiveLabel = 'Receive',
   locale = 'en-US',
+  artwork = true,
   palette,
   fonts,
   field,
@@ -2745,8 +2751,12 @@ export function FluxPay({
           <style dangerouslySetInnerHTML={{ __html: BLOCK_CSS }} />
 
           <div ref={panelRef} className='fxp-panel'>
-            <div aria-hidden='true' className='fxp-glow' />
-            <PixelField areaRef={panelRef} config={canvasConfig} reduce={reduce} />
+            {artwork ? (
+              <>
+                <div aria-hidden='true' className='fxp-glow' />
+                <PixelField areaRef={panelRef} config={canvasConfig} reduce={reduce} />
+              </>
+            ) : null}
 
             <Navbar
               brandName={brandName}

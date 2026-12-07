@@ -1,15 +1,20 @@
 /* Full-bleed under the site header. Specificity uses `.ai-calls-flux-hero.fxp`
    so these overrides beat FluxPay's runtime `.fxp …` stylesheet.
-   Mobile copy is centered; from 900px the split hero aligns copy to the start. */
+   Copy stays in one centered column: badge, title, lead, widget, actions. */
 
 .ai-calls-flux-hero.fxp {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0;
+  background: transparent;
 }
 
 .ai-calls-flux-hero.fxp .fxp-panel {
+  border-radius: 0;
+  background: transparent;
   color: var(--color-foreground);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  box-shadow: none;
 }
 
 .ai-calls-flux-hero.fxp :is(a, button):focus-visible {
@@ -95,14 +100,9 @@
     0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
 }
 
-.ai-calls-flux-hero.fxp .fxp-actions-row {
-  order: 3;
-}
-
 .ai-calls-flux-hero.fxp .fxp-aside {
-  order: 4;
-  width: min(100%, 24rem);
-  margin: 1.15rem auto 0;
+  width: min(100%, var(--fxp-tab-w));
+  margin: clamp(10px, 1.6dvh, 16px) auto 0;
 }
 
 .ai-calls-flux-hero.fxp .fxp-actions {
@@ -112,8 +112,8 @@
 /* Live call card sits on the white FluxPay panel in both themes. */
 .ac-live {
   display: grid;
-  gap: 0.75rem;
-  padding: 0.9rem;
+  gap: 0.4rem;
+  padding: 0.6rem 0.7rem;
   border-radius: 1.25rem;
   background: #fff;
   color: #0f172a;
@@ -154,13 +154,20 @@
 
 .ac-live__log {
   display: grid;
-  gap: 0.45rem;
-  min-height: 7.5rem;
+  gap: 0.28rem;
+}
+
+.ac-live__slot {
+  visibility: hidden;
+}
+
+.ac-live__slot.is-on {
+  visibility: visible;
 }
 
 .ac-live__turn {
   margin: 0;
-  padding: 0.65rem 0.75rem;
+  padding: 0.32rem 0.6rem;
   border-radius: 0.9rem;
   background: #f8fafc;
   box-shadow: inset 0 0 0 1px #e2e8f0;
@@ -181,8 +188,8 @@
 
 .ac-live__turn p {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: 0.8125rem;
+  line-height: 1.3;
 }
 
 .ac-live__foot {
@@ -208,36 +215,11 @@
   color: #065f46;
 }
 
-.ac-live__pause {
-  margin-left: auto;
-  min-height: 2.75rem;
-  padding-inline: 0.85rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  background: #fff;
-  color: #0f172a;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  transition-property: color, background-color, border-color;
-  transition-duration: 200ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ac-live__pause:hover {
-    border-color: #6366f1;
-    background: #f8fafc;
-  }
-}
-
 .ac-wave {
   display: flex;
   align-items: center;
   gap: 3px;
-  height: 1.75rem;
+  height: 1.1rem;
 }
 
 .ac-wave i {
@@ -275,47 +257,5 @@
   .ac-wave.is-on i {
     animation: none;
     transform: scaleY(0.55);
-  }
-}
-
-@media (min-width: 900px) {
-  .ai-calls-flux-hero.fxp .fxp-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(16.5rem, 0.92fr);
-    column-gap: clamp(1.25rem, 3vw, 3rem);
-    row-gap: 0.2rem;
-    align-items: center;
-    justify-items: start;
-    width: min(100%, 74rem);
-    text-align: left;
-  }
-
-  .ai-calls-flux-hero.fxp .fxp-badge,
-  .ai-calls-flux-hero.fxp .fxp-title,
-  .ai-calls-flux-hero.fxp .fxp-lead,
-  .ai-calls-flux-hero.fxp .fxp-actions-row {
-    grid-column: 1;
-    order: 0;
-    justify-self: start;
-    margin-inline: 0;
-    text-align: left;
-  }
-
-  .ai-calls-flux-hero.fxp .fxp-lead {
-    width: min(100%, 34rem);
-    margin-top: 0.35rem;
-    text-align: left;
-  }
-
-  .ai-calls-flux-hero.fxp .fxp-actions {
-    justify-content: flex-start;
-  }
-
-  .ai-calls-flux-hero.fxp .fxp-aside {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    order: 0;
-    width: 100%;
-    margin: 0;
   }
 }
