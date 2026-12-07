@@ -4355,14 +4355,16 @@
       "eyebrow": "SESLİ RANDEVU & BİLGİ TABANI",
       "title": "Telefonda randevu alma",
       "subtitle": "Çalışma saatleri, hizmet kataloğu ve SSS yanıtlarıyla tam senkron çalışır; minimum hazırlık süresi ve slot kapasitesine göre görüşme bitmeden randevuyu takvime işler.",
-      "leadLabel": "booking_lead_minutes",
-      "capacityLabel": "booking_slot_capacity",
+      "leadLabel": "En yakın · dk sonra",
+      "capacityLabel": "Aynı saatte randevu sayısı",
       "minutes": "{count} dk",
       "capacity": "{count} slot",
       "caller": "Arayan",
       "assistant": "AI",
       "question": "Yarın öğleden sonra yeriniz var mı?",
-      "offer": "Hazırlık {lead} dk, kapasite {capacity}. Açık saatler: {slots}.",
+      "slotJoin": "{a} ve {b}",
+      "offer": "Yarın {slots} müsait.",
+      "pick": "{time} olsun.",
       "slotsLabel": "Önerilen saatler",
       "waiting": "Saat seçilmedi",
       "waitingDetail": "Bir slota dokunun, görüşme Outcome: booked ile kapansın.",
@@ -4381,12 +4383,18 @@
         "other": "AI Asistan"
       },
       "ringTitle": "Aktarım çalıyor",
-      "ringBody": "{target} hattı {seconds} sn çalıyor. ring_seconds dolunca fallback_message ile asistana döner.",
+      "ringBody": "{target} hattı {seconds} saniye çalıyor. Ulaşılamazsa asistan devralır.",
       "noAnswer": "Yanıt gelmedi",
-      "fallbackTitle": "fallback_message",
+      "fallbackTitle": "Ulaşılamazsa",
       "fallbackBody": "Temsilci yanıtlamadı. Görüşme AI asistana döndü.",
       "assistantTitle": "AI asistan",
-      "assistantBody": "Bu tuş birime gitmez. Karşılama ve randevu asistanda kalır."
+      "assistantBody": "Bu tuş birime gitmez. Karşılama ve randevu asistanda kalır.",
+      "steps": {
+        "call": "Gelen çağrı",
+        "key": "Basılan tuş",
+        "desk": "Aktarılan birim",
+        "stay": "Asistanda kalır"
+      }
     },
     "tools": {
       "eyebrow": "ÖZEL ARAÇLAR & ENTEGRASYON",

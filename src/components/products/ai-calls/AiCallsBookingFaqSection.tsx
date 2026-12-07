@@ -4,12 +4,12 @@ import { useMemo, useState } from "react";
 import { CalendarCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
-import { cn } from "@/lib/utils";
 
 import "./ai-calls-sections.css";
 
 const LEADS = [30, 60, 120] as const;
 const CAPACITIES = [1, 2] as const;
+const TURN_WAVE = [42, 78, 54, 92, 48, 70, 36, 84, 58, 74, 46, 88] as const;
 
 const SLOTS: Record<(typeof LEADS)[number], Record<(typeof CAPACITIES)[number], readonly string[]>> = {
   30: { 1: ["15:00"], 2: ["14:30", "15:00"] },
@@ -17,31 +17,37 @@ const SLOTS: Record<(typeof LEADS)[number], Record<(typeof CAPACITIES)[number], 
   120: { 1: ["17:30"], 2: ["17:30", "18:00"] },
 };
 
+function CallTurn({ who, text, speaking }: { who: string; text: string; speaking?: boolean }) {
+  return (
+    <article className={speaking ? "ac-turn is-speaking" : "ac-turn"}>
+      <p className="ac-turn__who">{who}</p>
+      <div className="ac-turn__line">
+        <span className="ac-turn__meter" aria-hidden="true">
+          {TURN_WAVE.map((height, index) => (
+            <i key={index} style={{ height: `${height}%` }} />
+          ))}
+        </span>
+        <p>{text}</p>
+      </div>
+    </article>
+  );
+}
+
 export function AiCallsBookingFaqSection() {
   const t = useTranslations("AiCallsProductPage.booking");
   const [lead, setLead] = useState<(typeof LEADS)[number]>(60);
   const [capacity, setCapacity] = useState<(typeof CAPACITIES)[number]>(2);
-  const [slot, setSlot] = useState<string | null>(null);
   const slots = SLOTS[lead][capacity];
-  const offer = useMemo(
-    () => t("offer", { lead, capacity, slots: slots.join(", ") }),
-    [t, lead, capacity, slots],
-  );
-
-  function chooseLead(next: (typeof LEADS)[number]) {
-    setLead(next);
-    setSlot(null);
-  }
-
-  function chooseCapacity(next: (typeof CAPACITIES)[number]) {
-    setCapacity(next);
-    setSlot(null);
-  }
+  const chosen = slots[0];
+  const offer = useMemo(() => {
+    const spoken = slots.length > 1 ? t("slotJoin", { a: slots[0], b: slots[1] }) : slots[0];
+    return t("offer", { slots: spoken });
+  }, [t, slots]);
 
   return (
     <section id="ai-calls-booking" className="ac-section border-t border-line" aria-labelledby="ai-calls-booking-title">
       <Container className="section">
-        <div className="ac-split ac-split--widget-lead">
+        <div className="ac-stack">
           <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <CalendarCheckIcon aria-hidden="true" />
@@ -53,75 +59,51 @@ export function AiCallsBookingFaqSection() {
             <p className="text-body text-pretty">{t("subtitle")}</p>
           </header>
 
-          <div className="ac-widget ac-board">
-            <div className="ac-field">
-              <span id="ai-calls-lead-label">{t("leadLabel")}</span>
-              <div className="ac-row" role="radiogroup" aria-labelledby="ai-calls-lead-label">
-                {LEADS.map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    role="radio"
-                    className={cn("ac-chip", lead === value && "is-on")}
-                    aria-checked={lead === value}
-                    onClick={() => chooseLead(value)}
-                  >
-                    {t("minutes", { count: value })}
-                  </button>
-                ))}
+          <div className="ac-stage">
+            <div className="ac-stage__top">
+              <div className="ac-call" aria-live="polite">
+                <CallTurn who={t("caller")} text={t("question")} />
+                <CallTurn who={t("assistant")} text={offer} />
+                <CallTurn who={t("caller")} text={t("pick", { time: chosen })} speaking />
+              </div>
+
+              <div className="ac-stage__dock">
+                <div className="ac-stage__group">
+                  <span id="ai-calls-lead-label">{t("leadLabel")}</span>
+                  <div className="ac-seg" role="radiogroup" aria-labelledby="ai-calls-lead-label">
+                    {LEADS.map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        role="radio"
+                        aria-checked={lead === value}
+                        onClick={() => setLead(value)}
+                      >
+                        {t("minutes", { count: value })}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="ac-stage__group">
+                  <span id="ai-calls-capacity-label">{t("capacityLabel")}</span>
+                  <div className="ac-seg" role="radiogroup" aria-labelledby="ai-calls-capacity-label">
+                    {CAPACITIES.map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        role="radio"
+                        aria-checked={capacity === value}
+                        onClick={() => setCapacity(value)}
+                      >
+                        {t("capacity", { count: value })}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="ac-field">
-              <span id="ai-calls-capacity-label">{t("capacityLabel")}</span>
-              <div className="ac-row" role="radiogroup" aria-labelledby="ai-calls-capacity-label">
-                {CAPACITIES.map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    role="radio"
-                    className={cn("ac-chip", capacity === value && "is-on")}
-                    aria-checked={capacity === value}
-                    onClick={() => chooseCapacity(value)}
-                  >
-                    {t("capacity", { count: value })}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="ac-chat" aria-live="polite">
-              <article className="ac-bubble ac-bubble--user">
-                <span>{t("caller")}</span>
-                <p>{t("question")}</p>
-              </article>
-              <article className="ac-bubble ac-bubble--ai">
-                <span>{t("assistant")}</span>
-                <p>{offer}</p>
-              </article>
-            </div>
-
-            <div className="ac-field">
-              <span>{t("slotsLabel")}</span>
-              <div className="ac-row" role="group" aria-label={t("slotsLabel")}>
-                {slots.map((time) => (
-                  <button
-                    key={time}
-                    type="button"
-                    className={cn("ac-chip", slot === time && "is-on")}
-                    aria-pressed={slot === time}
-                    onClick={() => setSlot(time)}
-                  >
-                    {time}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <p className={cn("ac-note", slot && "is-booked")} aria-live="polite">
-              <strong>{slot ? t("outcome") : t("waiting")}</strong>
-              <span>{slot ? t("bookedDetail", { time: slot }) : t("waitingDetail")}</span>
-            </p>
           </div>
         </div>
       </Container>

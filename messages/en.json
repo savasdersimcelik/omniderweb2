@@ -4355,14 +4355,16 @@
       "eyebrow": "Voice booking and knowledge",
       "title": "Booking by phone",
       "subtitle": "Hours, the service catalog, and FAQ answers stay in sync. Lead time and slot capacity decide the appointment before the call ends.",
-      "leadLabel": "booking_lead_minutes",
-      "capacityLabel": "booking_slot_capacity",
+      "leadLabel": "Soonest · minutes",
+      "capacityLabel": "Appointments at the same time",
       "minutes": "{count} min",
       "capacity": "{count} slots",
       "caller": "Caller",
       "assistant": "AI",
       "question": "Do you have anything tomorrow afternoon?",
-      "offer": "Lead time {lead} min, capacity {capacity}. Open times: {slots}.",
+      "slotJoin": "{a} and {b}",
+      "offer": "{slots} is open tomorrow.",
+      "pick": "{time} works.",
       "slotsLabel": "Suggested times",
       "waiting": "No time selected",
       "waitingDetail": "Pick a slot and the call closes with Outcome: booked.",
@@ -4381,12 +4383,18 @@
         "other": "AI assistant"
       },
       "ringTitle": "Transfer ringing",
-      "ringBody": "{target} rings for {seconds}s. When ring_seconds ends, fallback_message returns the call to the assistant.",
+      "ringBody": "{target} rings for {seconds} seconds. If unreachable, the assistant takes the call back.",
       "noAnswer": "No answer",
-      "fallbackTitle": "fallback_message",
+      "fallbackTitle": "If unreachable",
       "fallbackBody": "Nobody picked up. The call is back with the AI assistant.",
       "assistantTitle": "AI assistant",
-      "assistantBody": "This key does not leave the assistant. Greeting and booking stay here."
+      "assistantBody": "This key does not leave the assistant. Greeting and booking stay here.",
+      "steps": {
+        "call": "Incoming call",
+        "key": "Key pressed",
+        "desk": "Transferred desk",
+        "stay": "Stays with the assistant"
+      }
     },
     "tools": {
       "eyebrow": "Custom tools and integration",
