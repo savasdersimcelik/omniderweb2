@@ -45,7 +45,10 @@ type AnalyticsConfig = {
   kpis: readonly KpiDef[];
   funnel: readonly FunnelDef[];
   sources: readonly SourceDef[];
+  sourceColumns?: readonly [string, string, string, string];
 };
+
+const LEAD_COLUMNS = ["source", "reply", "lead", "order"] as const;
 
 const CONFIG: Record<AnalyticsNamespace, AnalyticsConfig> = {
   PlatformWhatsAppBusiness: {
@@ -89,6 +92,7 @@ const CONFIG: Record<AnalyticsNamespace, AnalyticsConfig> = {
       { key: "catalog", orderTone: "mid" },
       { key: "contact", orderTone: "soft" },
     ],
+    sourceColumns: ["source", "reply", "intent", "convert"],
   },
   PlatformInstagram: {
     titleId: "ig-analytics-title",
@@ -312,6 +316,8 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
     getTranslations("PlatformAnalyticsReport"),
   ]);
   const config = CONFIG[namespace];
+  const sourceColumns = config.sourceColumns ?? LEAD_COLUMNS;
+  const [, replyKey, midKey, endKey] = sourceColumns;
 
   return (
     <section
@@ -370,7 +376,7 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
                 <table aria-labelledby={`${config.titleId}-sources`}>
                   <thead>
                     <tr>
-                      {(["source", "reply", "lead", "order"] as const).map((key) => (
+                      {sourceColumns.map((key) => (
                         <th key={key} scope="col">{t(`sources.columns.${key}`)}</th>
                       ))}
                     </tr>
@@ -382,9 +388,9 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
                           {t(`sources.rows.${key}.name`)}
                           <small>{t(`sources.rows.${key}.desc`)}</small>
                         </th>
-                        <td>{t(`sources.rows.${key}.reply`)}</td>
-                        <td>{t(`sources.rows.${key}.lead`)}</td>
-                        <td><strong data-tone={orderTone}>{t(`sources.rows.${key}.order`)}</strong></td>
+                        <td>{t(`sources.rows.${key}.${replyKey}`)}</td>
+                        <td>{t(`sources.rows.${key}.${midKey}`)}</td>
+                        <td><strong data-tone={orderTone}>{t(`sources.rows.${key}.${endKey}`)}</strong></td>
                       </tr>
                     ))}
                   </tbody>
