@@ -4401,16 +4401,43 @@
       "title": "Görüşme sırasında API kullanımı",
       "subtitle": "Sesli asistanınıza özel HTTP araçları tanımlayarak sipariş veya müşteri bilgisi sorgulayın; çağrı başladığında ve bittiğinde webhook'larla CRM'inizi besleyin.",
       "orderLabel": "Sipariş no",
-      "run": "check_order_status",
+      "run": "Çalıştır",
       "running": "Çağrılıyor",
-      "empty": "Sipariş no boş. Aracı yeniden çalıştırmadan önce bir değer girin.",
-      "toolName": "Tool Call: check_order_status",
+      "empty": "Alan boş. Çalıştırmadan önce bir değer girin.",
+      "toolName": "Araç çağrısı",
       "loading": "HTTP aracı çalışıyor.",
       "idleTitle": "Araç bekliyor",
-      "idleBody": "Görüşme sırasında sipariş durumunu sorgulayın. Çağrı bitince webhook düşer.",
-      "payload": "Tool Call: check_order_status\norder_id: {orderId}\n\n200 OK\nstatus: shipped",
+      "idleBody": "Soldaki alanı doldurup aracı çalıştırın. Çağrı bitince webhook düşer.",
       "ok": "200 OK",
-      "event": "call.completed"
+      "event": "Çağrı tamamlandı",
+      "listLabel": "Araçlar",
+      "webhookNote": "Çağrı bitince webhook düşer.",
+      "catalog": {
+        "orders": {
+          "title": "Sipariş sorgulama",
+          "id": "lookup_orders",
+          "hint": "Sipariş numarasıyla durum sorar.",
+          "field": "Sipariş no",
+          "sample": "4821",
+          "result": "Kargoda"
+        },
+        "products": {
+          "title": "Ürün arama",
+          "id": "search_products",
+          "hint": "Konuşmadaki ürün adını katalogda arar.",
+          "field": "Arama",
+          "sample": "koltuk",
+          "result": "3 ürün"
+        },
+        "details": {
+          "title": "Ürün detayı",
+          "id": "get_product_details",
+          "hint": "Seçilen ürünün fiyat ve stok bilgisini okur.",
+          "field": "Ürün kodu",
+          "sample": "KM-204",
+          "result": "2.490 TL · stokta"
+        }
+      }
     },
     "transcript": {
       "eyebrow": "KAYIT, TRANSKRİPT & DENETİM",
@@ -4428,10 +4455,10 @@
       "emptyBody": "Randevu örneğine dönünce döküm yeniden görünür.",
       "emptyAction": "Randevuyu göster",
       "outcomes": {
-        "booked": "booked",
-        "transfer": "transfer",
-        "callback": "callback_scheduled",
-        "info": "info_only"
+        "booked": "Randevu alındı",
+        "transfer": "Aktarıldı",
+        "callback": "Geri arama",
+        "info": "Bilgi verildi"
       },
       "directions": {
         "booked": "Gelen",

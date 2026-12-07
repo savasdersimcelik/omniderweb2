@@ -4401,16 +4401,43 @@
       "title": "API calls during conversations",
       "subtitle": "Give the voice assistant HTTP tools to look up an order or a customer, and feed your CRM with webhooks when a call starts and ends.",
       "orderLabel": "Order number",
-      "run": "check_order_status",
+      "run": "Run",
       "running": "Calling",
-      "empty": "The order number is empty. Enter one, then run the tool again.",
-      "toolName": "Tool Call: check_order_status",
+      "empty": "This field is empty. Enter a value, then run the tool.",
+      "toolName": "Tool call",
       "loading": "The HTTP tool is running.",
       "idleTitle": "Tool is idle",
-      "idleBody": "Look up an order during the call. A webhook fires when the call ends.",
-      "payload": "Tool Call: check_order_status\norder_id: {orderId}\n\n200 OK\nstatus: shipped",
+      "idleBody": "Fill the field and run the tool. A webhook fires when the call ends.",
       "ok": "200 OK",
-      "event": "call.completed"
+      "event": "Call completed",
+      "listLabel": "Tools",
+      "webhookNote": "A webhook fires when the call ends.",
+      "catalog": {
+        "orders": {
+          "title": "Order lookup",
+          "id": "lookup_orders",
+          "hint": "Asks for status with an order number.",
+          "field": "Order number",
+          "sample": "4821",
+          "result": "Shipped"
+        },
+        "products": {
+          "title": "Product search",
+          "id": "search_products",
+          "hint": "Searches the catalog for the product named on the call.",
+          "field": "Search",
+          "sample": "chair",
+          "result": "3 products"
+        },
+        "details": {
+          "title": "Product details",
+          "id": "get_product_details",
+          "hint": "Reads price and stock for the chosen product.",
+          "field": "Product code",
+          "sample": "KM-204",
+          "result": "2,490 TRY · in stock"
+        }
+      }
     },
     "transcript": {
       "eyebrow": "Recording, transcript and review",
@@ -4428,10 +4455,10 @@
       "emptyBody": "Show the booking example to bring the transcript back.",
       "emptyAction": "Show booking",
       "outcomes": {
-        "booked": "booked",
-        "transfer": "transfer",
-        "callback": "callback_scheduled",
-        "info": "info_only"
+        "booked": "Appointment booked",
+        "transfer": "Transferred",
+        "callback": "Callback",
+        "info": "Information provided"
       },
       "directions": {
         "booked": "Inbound",

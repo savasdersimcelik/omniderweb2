@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CaptionsIcon } from "lucide-react";
+import { CaptionsIcon, PauseIcon, PlayIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
-import { VoiceWave } from "@/components/products/ai-calls/VoiceWave";
 
 import "./ai-calls-sections.css";
 
@@ -13,6 +12,11 @@ const OUTCOMES = ["booked", "transfer", "callback", "info"] as const;
 type OutcomeId = (typeof OUTCOMES)[number];
 
 const DURATION = 46;
+
+const PEAKS = [
+  22, 34, 58, 86, 72, 40, 28, 64, 92, 70, 36, 24, 48, 80, 96, 62, 30, 18, 54, 88, 74, 42, 26, 60, 90, 66,
+  32, 20, 46, 78, 94, 58, 28, 38, 70, 84, 50, 22, 44, 76, 88, 56, 30, 18, 52, 82, 68, 36,
+] as const;
 
 const LINES: Record<OutcomeId, ReadonlyArray<{ at: number; key: string }>> = {
   booked: [
@@ -91,14 +95,13 @@ export function AiCallsTranscriptPlayerSection() {
             <p className="text-body text-pretty">{t("subtitle")}</p>
           </header>
 
-          <div className="ac-widget ac-board ac-player">
-            <div className="ac-row" role="radiogroup" aria-label={t("filterLabel")}>
+          <div className="ac-stage ac-player">
+            <div className="ac-seg ac-seg--wrap" role="radiogroup" aria-label={t("filterLabel")}>
               {OUTCOMES.map((id) => (
                 <button
                   key={id}
                   type="button"
                   role="radio"
-                  className={cn("ac-chip", outcome === id && "is-on")}
                   aria-checked={outcome === id}
                   onClick={() => choose(id)}
                 >
@@ -107,43 +110,59 @@ export function AiCallsTranscriptPlayerSection() {
               ))}
             </div>
 
-            <div className="ac-player__top">
-              <strong>{t("number")}</strong>
-              <span className="ac-kicker">{t(`directions.${outcome}`)}</span>
-              <span className={cn("ac-badge", `is-${outcome}`)}>{t(`outcomes.${outcome}`)}</span>
-              <span className="ac-badge is-kvkk">{t("kvkk")}</span>
-            </div>
-
-            <div className="ac-player__transport">
+            <div className="ac-player__now">
               <button
                 type="button"
-                className="ac-text-btn"
+                className="ac-stage__play"
                 aria-pressed={playing}
+                aria-label={playing ? t("pause") : t("play")}
                 onClick={() => {
                   if (time >= DURATION) setTime(0);
                   setPlaying((value) => !value);
                 }}
               >
-                {playing ? t("pause") : t("play")}
+                {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
               </button>
-              <VoiceWave active={playing} label={t("waveLabel")} />
-              <span className="ac-player__time">
-                {clock(time)} / {clock(DURATION)}
-              </span>
-              <input
-                className="ac-seek"
-                type="range"
-                min={0}
-                max={DURATION}
-                step={1}
-                value={time}
-                aria-label={t("seek")}
-                aria-valuemin={0}
-                aria-valuemax={DURATION}
-                aria-valuenow={time}
-                aria-valuetext={clock(time)}
-                onChange={(event) => setTime(Number(event.target.value))}
-              />
+              <div className="ac-player__who">
+                <p className="ac-kicker">{t(`directions.${outcome}`)}</p>
+                <p className="ac-player__number">{t("number")}</p>
+              </div>
+              <div className="ac-player__meta">
+                <span className={cn("ac-badge", `is-${outcome}`)}>{t(`outcomes.${outcome}`)}</span>
+                <span className="ac-badge is-kvkk">{t("kvkk")}</span>
+              </div>
+            </div>
+
+            <div className="ac-scrub" role="group" aria-label={t("waveLabel")}>
+              <div className="ac-scrub__face">
+                <div className="ac-scrub__wave" aria-hidden="true">
+                  {PEAKS.map((height, index) => (
+                    <i
+                      key={index}
+                      className={(index + 0.5) / PEAKS.length <= time / DURATION ? "is-heard" : undefined}
+                      style={{ height: `${height}%` }}
+                    />
+                  ))}
+                </div>
+                <input
+                  className="ac-seek"
+                  type="range"
+                  min={0}
+                  max={DURATION}
+                  step={1}
+                  value={time}
+                  aria-label={t("seek")}
+                  aria-valuemin={0}
+                  aria-valuemax={DURATION}
+                  aria-valuenow={time}
+                  aria-valuetext={`${clock(time)} / ${clock(DURATION)}`}
+                  onChange={(event) => setTime(Number(event.target.value))}
+                />
+              </div>
+              <div className="ac-scrub__times">
+                <span>{clock(time)}</span>
+                <span>{clock(DURATION)}</span>
+              </div>
             </div>
 
             {lines.length === 0 ? (
