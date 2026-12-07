@@ -981,63 +981,6 @@
           "state": "clicked"
         }
       ]
-    },
-    "crowdHero": {
-      "title": {
-        "phrase1": [
-          "Customers",
-          "write,"
-        ],
-        "phrase2": [
-          "Omnider",
-          "replies."
-        ]
-      },
-      "lead": "WhatsApp, Instagram, Messenger and the rest share one inbox. AI sends the first reply, and your team takes over when it matters.",
-      "ctaPrimary": "We'll call you",
-      "ctaSecondary": "Start free — 14 days",
-      "reaches": [
-        {
-          "tag": "WhatsApp",
-          "tc": "route",
-          "signal": "New lead from WhatsApp Business",
-          "lab": "AI · First reply",
-          "line": "Thanks for writing — how can we help today?",
-          "rtag": "Interested",
-          "rc": "route",
-          "reply": "Can we do a call tomorrow at 2?"
-        },
-        {
-          "tag": "Instagram",
-          "tc": "caution",
-          "signal": "Someone DMed about pricing 3×",
-          "lab": "AI · First reply",
-          "line": "Saw you comparing plans — happy to walk you through.",
-          "rtag": "Question",
-          "rc": "plain",
-          "reply": "What does pricing look like for 3 seats?"
-        },
-        {
-          "tag": "Marketplace",
-          "tc": "caution",
-          "signal": "Trendyol order #4821 needs a reply",
-          "lab": "AI · Why now",
-          "line": "Your order update is ready —",
-          "rtag": "Resolved",
-          "rc": "route",
-          "reply": "Thanks, that clears it up!"
-        },
-        {
-          "tag": "Web chat",
-          "tc": "plain",
-          "signal": "Visitor asked for an appointment slot",
-          "lab": "AI · First reply",
-          "line": "We have openings this week —",
-          "rtag": "Booked",
-          "rc": "route",
-          "reply": "Thursday at 2pm works for me."
-        }
-      ]
     }
   },
   "PrivacyPolicyPage": {

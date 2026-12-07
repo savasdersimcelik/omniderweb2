@@ -20,8 +20,8 @@ export async function WhatsAppBusinessPage() {
       <WhatsAppBusinessHero />
       <ConnectSection />
       <ChatflowSection namespace="PlatformWhatsAppBusiness" />
-      <CampaignsSection />
       <AdReferralSection namespace="PlatformWhatsAppBusiness" />
+      <CampaignsSection />
       <HealthSection />
       <InteractiveSection />
       <AiAutomationSection namespace="PlatformWhatsAppBusiness" />
