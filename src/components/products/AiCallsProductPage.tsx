@@ -1,16 +1,27 @@
-import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
+import { AiCallsBookingFaqSection } from "@/components/products/ai-calls/AiCallsBookingFaqSection";
+import { AiCallsHero } from "@/components/products/ai-calls/AiCallsHero";
+import { AiCallsKeypadTransferSection } from "@/components/products/ai-calls/AiCallsKeypadTransferSection";
+import { AiCallsQuotaHealthSection } from "@/components/products/ai-calls/AiCallsQuotaHealthSection";
+import { AiCallsToolsWebhookSection } from "@/components/products/ai-calls/AiCallsToolsWebhookSection";
+import { AiCallsTranscriptPlayerSection } from "@/components/products/ai-calls/AiCallsTranscriptPlayerSection";
+import { AiCallsVoicePersonaSection } from "@/components/products/ai-calls/AiCallsVoicePersonaSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
+import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
+import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
-export async function AiCallsProductPage() {
-  const t = await getTranslations("AiCallsProductPage");
-
+export function AiCallsProductPage() {
   return (
-    <Container as="section" className="section">
-      <header className="mx-auto max-w-3xl space-y-4 text-center">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="heading-page">{t("title")}</h1>
-        <p className="text-body">{t("comingSoon")}</p>
-      </header>
-    </Container>
+    <>
+      <AiCallsHero />
+      <AiCallsVoicePersonaSection />
+      <AiCallsBookingFaqSection />
+      <AiCallsKeypadTransferSection />
+      <AiCallsToolsWebhookSection />
+      <AiCallsTranscriptPlayerSection />
+      <AiCallsQuotaHealthSection />
+      <ProductLanguagesSection kind="ai-calls" />
+      <ProductAnalyticsSection kind="ai-calls" />
+      <ProductRestApiSection kind="ai-calls" />
+    </>
   );
 }

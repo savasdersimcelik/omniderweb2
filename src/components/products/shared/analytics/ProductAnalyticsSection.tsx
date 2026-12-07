@@ -9,7 +9,10 @@ import {
   ClockIcon,
   InboxIcon,
   MailIcon,
+  MegaphoneIcon,
   MessagesSquareIcon,
+  MousePointerClickIcon,
+  PhoneIcon,
   ShieldCheckIcon,
   SparklesIcon,
 } from "lucide-react";
@@ -20,7 +23,7 @@ import type { PlatformIconId } from "@/config/platforms";
 
 import "./analytics-theme.css";
 
-type ProductAnalyticsKind = "message" | "email" | "comments" | "appointments";
+type ProductAnalyticsKind = "message" | "email" | "comments" | "appointments" | "campaigns" | "ai-calls";
 type Tone = "awaiting" | "replied" | "auto" | "muted";
 type Icon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
 
@@ -125,6 +128,43 @@ const CONFIG = {
       { id: "webchat", icon: "webchat", width: "20%" },
     ],
   },
+  campaigns: {
+    sectionId: "campaigns-analytics",
+    titleId: "campaigns-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: MousePointerClickIcon,
+    MixIcon: InboxIcon,
+    TotalIcon: MegaphoneIcon,
+    segments: [
+      { id: "sent", tone: "awaiting", height: 1 },
+      { id: "delivered", tone: "auto", height: 0.94 },
+      { id: "read", tone: "replied", height: 0.66 },
+      { id: "replied", tone: "muted", height: 0.22 },
+    ],
+    channels: [
+      { id: "whatsapp", icon: "whatsapp-business", width: "52%" },
+      { id: "email", icon: "email", width: "31%" },
+      { id: "sms", icon: "sms", width: "17%" },
+    ],
+  },
+  "ai-calls": {
+    sectionId: "ai-calls-analytics",
+    titleId: "ai-calls-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: CalendarCheckIcon,
+    MixIcon: InboxIcon,
+    TotalIcon: PhoneIcon,
+    segments: [
+      { id: "booked", tone: "replied", height: 1 },
+      { id: "info", tone: "auto", height: 0.72 },
+      { id: "transfer", tone: "awaiting", height: 0.48 },
+      { id: "callback", tone: "muted", height: 0.28 },
+    ],
+    channels: [
+      { id: "phone", icon: "webchat", width: "62%" },
+      { id: "web", icon: "webchat", width: "38%" },
+    ],
+  },
 } as const satisfies Record<ProductAnalyticsKind, KindConfig>;
 
 function barStyle(height: number): CSSProperties {
@@ -140,13 +180,19 @@ export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }
   const email = useTranslations("EmailProductPage.analytics");
   const comments = useTranslations("CommentsProductPage.analytics");
   const appointments = useTranslations("AppointmentsProductPage.analytics");
+  const campaigns = useTranslations("CampaignsProductPage.analytics");
+  const aiCalls = useTranslations("AiCallsProductPage.analytics");
   const t = kind === "email"
     ? email
     : kind === "comments"
       ? comments
       : kind === "appointments"
         ? appointments
-        : messaging;
+        : kind === "campaigns"
+          ? campaigns
+          : kind === "ai-calls"
+            ? aiCalls
+            : messaging;
   const config = CONFIG[kind];
   const { SpeedIcon, RateIcon, MixIcon, TotalIcon } = config;
 
@@ -221,7 +267,11 @@ export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }
             <ul className="pd-stats__channels">
               {config.channels.map((channel) => (
                 <li key={channel.id} className="pd-stats__channel">
-                  <PlatformIcon name={channel.icon} alt="" size={16} frameClassName="h-5 w-5" />
+                  {channel.id === "phone" ? (
+                    <PhoneIcon className="size-4" aria-hidden="true" />
+                  ) : (
+                    <PlatformIcon name={channel.icon} alt="" size={16} frameClassName="h-5 w-5" />
+                  )}
                   <span className="min-w-0">
                     <span className="pd-stats__channel-name">{t(`total.names.${channel.id}`)}</span>
                     <span className="pd-stats__meter" aria-hidden="true">

@@ -1,0 +1,317 @@
+/* Full-bleed under the site header. Specificity uses `.campaigns-flux-hero.fxp`
+   so these overrides beat FluxPay's runtime `.fxp …` stylesheet.
+   Copy is centered below 900px and left-aligned beside the live run from 900px. */
+
+.campaigns-flux-hero.fxp {
+  margin: 0;
+  padding: 0;
+}
+
+.campaigns-flux-hero.fxp .fxp-panel {
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+.campaigns-flux-hero.fxp :is(a, button):focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.campaigns-flux-hero.fxp .fxp-badge {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, transparent);
+  color: var(--color-accent-foreground);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.campaigns-flux-hero.fxp .fxp-badge-dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 8px 1px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+.campaigns-flux-hero.fxp .fxp-title {
+  color: #0f172a;
+  filter: none;
+  font-size: clamp(1.7rem, 7.4vw, 3.15rem);
+}
+
+.campaigns-flux-hero.fxp .fxp-title-line {
+  background-image: linear-gradient(180deg, #0f172a 12%, #1e1b4b 48%, #4f46e5 100%);
+  color: transparent;
+  text-wrap: balance;
+}
+
+.campaigns-flux-hero.fxp .fxp-lead {
+  width: min(100%, 36rem);
+  margin: 0.85rem auto 0;
+  color: #475569;
+  font-size: clamp(0.95rem, 0.35rem + 0.9vw, 1.05rem);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.campaigns-flux-hero.fxp .fxp-btn-primary {
+  background-color: var(--color-primary);
+  background-image: none;
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 10px 28px -12px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+.campaigns-flux-hero.fxp .fxp-btn-primary:is(:hover, :focus-visible) {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent),
+    0 14px 34px -12px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+.campaigns-flux-hero.fxp .fxp-btn-primary::before {
+  background-image: linear-gradient(
+    105deg,
+    color-mix(in oklab, white 0%, transparent) 22%,
+    color-mix(in oklab, white 28%, transparent) 44%,
+    color-mix(in oklab, white 38%, transparent) 50%,
+    color-mix(in oklab, white 28%, transparent) 56%,
+    color-mix(in oklab, white 0%, transparent) 78%
+  );
+}
+
+.campaigns-flux-hero.fxp .fxp-btn-secondary {
+  background-color: #fff;
+  background-image: none;
+  color: #0f172a;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+
+.campaigns-flux-hero.fxp .fxp-btn-secondary:is(:hover, :focus-visible) {
+  background-color: #f8fafc;
+  color: #0f172a;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, #e2e8f0),
+    0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
+}
+
+.campaigns-flux-hero.fxp .fxp-actions-row {
+  order: 3;
+}
+
+.campaigns-flux-hero.fxp .fxp-aside {
+  order: 4;
+  width: min(100%, 23rem);
+  margin: 1.15rem auto 0;
+}
+
+.campaigns-flux-hero.fxp .fxp-stat-custom {
+  flex-direction: row;
+  justify-content: center;
+  padding-inline: clamp(6px, 0.9vw, 14px);
+}
+
+.campaigns-flux-hero.fxp .campaigns-flux-sources {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--color-foreground);
+}
+
+.campaigns-flux-hero.fxp .campaigns-flux-sources__marks {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.campaigns-flux-hero.fxp .campaigns-flux-sources__marks img {
+  width: clamp(1.35rem, 2.2vw, 1.75rem);
+  height: clamp(1.35rem, 2.2vw, 1.75rem);
+  border-radius: 999px;
+  background-color: #fff;
+  object-fit: contain;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-border) 80%, transparent);
+}
+
+.campaigns-flux-hero.fxp .campaigns-flux-sources__marks img + img {
+  margin-left: -0.42rem;
+}
+
+.campaigns-flux-hero.fxp .campaigns-flux-sources strong {
+  display: block;
+  font-size: clamp(0.95rem, 0.5rem + 0.7vw, 1.15rem);
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.campaigns-flux-hero.fxp .campaigns-flux-sources strong + span {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: clamp(0.75rem, 0.4rem + 0.35vw, 0.8rem);
+  color: var(--color-muted-foreground);
+}
+
+.cp-live {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #0f172a;
+  text-align: left;
+  box-shadow:
+    inset 0 0 0 1px #e2e8f0,
+    0 24px 48px -28px color-mix(in oklab, #4f46e5 35%, transparent);
+}
+
+.cp-live__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.cp-live__head strong {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cp-live__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: auto;
+  border-radius: 999px;
+  background: #4f46e5;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #4f46e5 18%, transparent);
+}
+
+.cp-live__channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cp-live__channel,
+.cp-live__stage {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-live__channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cp-live__channel img {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  object-fit: contain;
+}
+
+.cp-live__channel.is-on,
+.cp-live__stage.is-on {
+  border-color: #4f46e5;
+  background: color-mix(in srgb, #6366f1 14%, white);
+  color: #312e81;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-live__channel:hover,
+  .cp-live__stage:hover {
+    border-color: #6366f1;
+    background: #f8fafc;
+  }
+}
+
+.cp-live__card {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 1rem 1rem 1rem 0.35rem;
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+
+.cp-live__card span {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cp-live__card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.cp-live__stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-live__channel,
+  .cp-live__stage {
+    transition: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .campaigns-flux-hero.fxp .fxp-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(16.5rem, 0.88fr);
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    row-gap: 0.2rem;
+    align-items: center;
+    justify-items: start;
+    width: min(100%, 74rem);
+    text-align: left;
+  }
+
+  .campaigns-flux-hero.fxp .fxp-badge,
+  .campaigns-flux-hero.fxp .fxp-title,
+  .campaigns-flux-hero.fxp .fxp-lead,
+  .campaigns-flux-hero.fxp .fxp-actions-row {
+    grid-column: 1;
+    order: 0;
+    justify-self: start;
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .campaigns-flux-hero.fxp .fxp-lead {
+    width: min(100%, 34rem);
+    margin-top: 0.35rem;
+    text-align: left;
+  }
+
+  .campaigns-flux-hero.fxp .fxp-actions {
+    justify-content: flex-start;
+  }
+
+  .campaigns-flux-hero.fxp .fxp-aside {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    order: 0;
+    width: 100%;
+    margin: 0;
+  }
+}

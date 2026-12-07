@@ -3579,7 +3579,322 @@
   "CampaignsProductPage": {
     "eyebrow": "Products",
     "title": "Campaigns",
-    "comingSoon": "Content coming soon."
+    "ctaPrimary": "Request a demo",
+    "ctaSecondary": "Start for free",
+    "hero": {
+      "badge": "Multi-channel bulk campaign engine",
+      "titleLine1": "The right audience,",
+      "titleLine2": "Right on time.",
+      "lead": "Target WhatsApp Business, email, and SMS with live segments. Send once or on a repeating run, and watch delivery, reads, and replies as they happen.",
+      "channelsTitle": "WhatsApp Business",
+      "channelsLabel": "Email and SMS",
+      "stagesValue": "6 stages",
+      "stagesLabel": "Live conversion funnel",
+      "guardValue": "Automatic",
+      "guardLabel": "Repeats and quota protection",
+      "previewTitle": "Live send run",
+      "previewLabel": "Personalized message and delivery status for the selected run",
+      "channelTabs": "Channel",
+      "stageTabs": "Delivery status",
+      "recipient": "Ayse Kaya",
+      "channels": {
+        "whatsapp": "WhatsApp Business",
+        "email": "Email",
+        "sms": "SMS"
+      },
+      "messages": {
+        "whatsapp": "Hi Ayse, code YAZ20 is 20% off.",
+        "email": "Subject: Ayse, 20% off with YAZ20. Image and catalog attached.",
+        "sms": "Ayse, your YAZ20 code is ready. The offer ends today."
+      },
+      "stages": {
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied"
+      }
+    },
+    "audience": {
+      "eyebrow": "Audience and segmentation",
+      "title": "Skip static lists. Build live audience rules.",
+      "subtitle": "Include and exclude tags to form a dynamic recipient group, see the exact headcount before send, or import people from a CSV or Excel file.",
+      "includeLabel": "Include tags",
+      "excludeLabel": "Exclude tag",
+      "operatorLabel": "Match",
+      "tags": {
+        "vip": "VIP",
+        "active": "Active customer",
+        "cancel": "Cancelled"
+      },
+      "operators": {
+        "or": "OR",
+        "and": "AND"
+      },
+      "estimate": "Estimated recipients: {count}",
+      "ruleHint": "The live rule is counted again before send.",
+      "empty": "Choose at least one include tag or a file import.",
+      "import": "Import CSV / Excel"
+    },
+    "templates": {
+      "eyebrow": "Personalized content",
+      "title": "Approved WhatsApp templates and rich email campaigns.",
+      "subtitle": "Fill approved WhatsApp Business templates with per-person variables. Keep email campaigns on brand with a custom subject, images, and file attachments.",
+      "tabsLabel": "Channel preview",
+      "previewLabel": "Message preview",
+      "subjectLabel": "Subject",
+      "tabs": {
+        "whatsapp": "WhatsApp Business",
+        "email": "Email"
+      },
+      "sampleName": "Ayse",
+      "sampleCode": "YAZ20",
+      "varName": "name",
+      "varCode": "discount_code",
+      "waBody": "Hi <name>Ayse</name>, code <code>YAZ20</code> is 20% off.",
+      "emailSubject": "<name>Ayse</name>, 20% off with <code>YAZ20</code>",
+      "emailBody": "Campaign with an image and a catalog. Your code: <code>YAZ20</code>.",
+      "attachment": "catalog.pdf · campaign image",
+      "showTokens": "Show variables",
+      "fillValues": "Fill values"
+    },
+    "recurrence": {
+      "eyebrow": "Automatic scheduling",
+      "title": "One-off sends, or runs that follow the calendar.",
+      "subtitle": "Schedule a single send in the account time zone, or repeat weekly, monthly, and every X days. Each send is stored as its own run.",
+      "modesLabel": "Repeat rule",
+      "modes": {
+        "monthly_days": "Days of the month",
+        "weekly_days": "Days of the week",
+        "every_x_days": "Every X days",
+        "scheduled_templates": "Scheduled templates"
+      },
+      "details": {
+        "monthly_days": "The 1st and the 15th, at 10:00. Time zone Europe/Istanbul.",
+        "weekly_days": "Every Tuesday and Thursday at 10:00. No weekend run.",
+        "every_x_days": "A new run opens 14 days after the last one, at the same time.",
+        "scheduled_templates": "Each run carries its own template and time. Nothing is created after the end date."
+      },
+      "timezone": "Europe/Istanbul",
+      "endDate": "Ends 31 Mar 2027",
+      "upcoming": "Upcoming runs",
+      "runs": {
+        "first": {
+          "iso": "2026-12-15T07:00:00.000Z",
+          "when": "15 Dec · 10:00",
+          "name": "Summer offer",
+          "channel": "WhatsApp Business"
+        },
+        "second": {
+          "iso": "2027-01-01T07:00:00.000Z",
+          "when": "1 Jan · 10:00",
+          "name": "New year run",
+          "channel": "Email"
+        },
+        "third": {
+          "iso": "2027-01-15T07:00:00.000Z",
+          "when": "15 Jan · 10:00",
+          "name": "Reminder",
+          "channel": "SMS"
+        }
+      }
+    },
+    "routing": {
+      "eyebrow": "Smart reply routing",
+      "title": "Send campaign replies straight to the right team or bot.",
+      "subtitle": "When a customer replies, choose whether the conversation follows the channel default, an AI or flow bot, a department, or one agent.",
+      "optionsLabel": "Reply routing",
+      "options": {
+        "channel": "Channel default",
+        "bot": "AI / flow bot",
+        "department": "Department",
+        "agent": "Agent",
+        "public": "Shared pool"
+      },
+      "hints": {
+        "channel": "The channel assignment rule",
+        "bot": "A flow or AI answers",
+        "department": "That team queue",
+        "agent": "One person",
+        "public": "Anyone in the pool can take it"
+      },
+      "details": {
+        "channel": "The conversation uses the channel default. The campaign does not set another target.",
+        "bot": "The reply opens in the AI or flow bot attached to the campaign.",
+        "department": "The reply lands in the Sales queue. An agent picks it up there.",
+        "agent": "The reply is written straight into the selected agent inbox.",
+        "public": "The reply stays in the shared pool. The first available agent takes it."
+      }
+    },
+    "guard": {
+      "eyebrow": "Safe send protection",
+      "title": "Infrastructure that guards WABA limits and channel health.",
+      "subtitle": "Sends stay under the channel ceiling. When the quota is full or the channel goes inactive, the campaign pauses, then continues from the same person once the channel is open.",
+      "limitLabel": "Channel limit",
+      "limitValue": "1,840 / 2,000",
+      "limitPaused": "360 / 2,000",
+      "limitHint": "People past the ceiling wait in line. When the channel opens, the run continues from that person.",
+      "quality": "WhatsApp quality protection: On",
+      "stepsLabel": "Channel state",
+      "steps": {
+        "inactive": "Channel inactive",
+        "active": "Channel active",
+        "resume": "Automatic resume"
+      },
+      "stepHints": {
+        "inactive": "Pause reason: channel_inactive",
+        "active": "The channel is accepting messages again",
+        "resume": "Status is scheduled. The queue continues"
+      }
+    },
+    "runs": {
+      "eyebrow": "Live tracking",
+      "title": "Measure every step from send to click and reply.",
+      "subtitle": "For each run, watch pending, sent, delivered, read, replied, and link clicks. Inspect the error behind a failed message.",
+      "funnelLabel": "Run funnel",
+      "stages": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "clicks": "Link clicks"
+      },
+      "counts": {
+        "pending": "1,480",
+        "sent": "1,462",
+        "delivered": "1,390",
+        "read": "980",
+        "replied": "214",
+        "clicks": "86"
+      },
+      "details": {
+        "pending": "The run is open. Recipients are not queued yet.",
+        "sent": "People accepted by the provider. Failures sit outside this count.",
+        "delivered": "Messages confirmed on the device.",
+        "read": "WhatsApp messages with a read receipt.",
+        "replied": "People who answered the campaign message.",
+        "clicks": "People who opened a link in the message."
+      },
+      "peopleLabel": "Person status",
+      "people": {
+        "ayse": {
+          "name": "Ayse Kaya",
+          "status": "Replied"
+        },
+        "mehmet": {
+          "name": "Mehmet Demir",
+          "status": "Read"
+        },
+        "elif": {
+          "name": "Elif Yilmaz",
+          "status": "Failed",
+          "error": "131026"
+        }
+      }
+    },
+    "languages": {
+      "eyebrow": "Every language",
+      "title": "The campaign goes out\nin the template language",
+      "subtitle": "On WhatsApp Business, email, and SMS, variables fill the sentence in that person language. A reply continues in the same language.",
+      "pointsLabel": "How it works",
+      "points": {
+        "detect": {
+          "title": "The person language stays",
+          "desc": "Name and offer code sit inside the approved sentence."
+        },
+        "match": {
+          "title": "Subject stays in one language",
+          "desc": "Email subject and body do not mix languages."
+        },
+        "noSwitch": {
+          "title": "The reply language holds",
+          "desc": "When the customer answers, the bot continues in that language."
+        },
+        "channels": {
+          "title": "Three channels",
+          "desc": "WhatsApp Business, email, and SMS share the same audience rule."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch run speed and conversion",
+      "subtitle": "See time to first delivery, click rate, and today sends by channel on one screen.",
+      "response": {
+        "label": "First delivery",
+        "value": "< 1 min",
+        "hint": "From the run opening to the first successful send."
+      },
+      "rate": {
+        "label": "Click rate",
+        "value": "5.8%",
+        "hint": "Share of delivered people who opened a link."
+      },
+      "queue": {
+        "label": "Run mix",
+        "value": "1,462",
+        "hint": "People sent on this run",
+        "barLabel": "1,462 sent, 1,390 delivered, 980 read, 214 replies",
+        "segments": {
+          "sent": {
+            "label": "Sent",
+            "count": "1,462"
+          },
+          "delivered": {
+            "label": "Delivered",
+            "count": "1,390"
+          },
+          "read": {
+            "label": "Read",
+            "count": "980"
+          },
+          "replied": {
+            "label": "Replies",
+            "count": "214"
+          }
+        }
+      },
+      "total": {
+        "label": "Sent today",
+        "value": "3,240",
+        "hint": "WhatsApp Business, email, and SMS.",
+        "names": {
+          "whatsapp": "WhatsApp Business",
+          "email": "Email",
+          "sms": "SMS"
+        },
+        "channels": {
+          "whatsapp": "1,680",
+          "email": "1,020",
+          "sms": "540"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "From the panel or your system,\nthe campaign is the same record",
+      "subtitle": "POST /campaigns opens the record. Segment, time zone, and reply routing use the same fields as the panel.",
+      "sample": {
+        "title": "A repeating campaign record",
+        "label": "Sample REST request",
+        "response": "The response returns the campaign id. Runs open under that same record."
+      },
+      "highlights": {
+        "auth": {
+          "title": "The request carries a token",
+          "body": "A bearer token binds the call to the tenant. channel_id must belong to you."
+        }
+      },
+      "example": {
+        "order": "Marketing system",
+        "event": "Campaign scheduled",
+        "preview": "The first run is on the calendar",
+        "contact": "Ayse Kaya",
+        "campaign": "Summer offer",
+        "message": "Hi Ayse, code YAZ20 is 20% off.",
+        "footer": "Record created"
+      }
+    }
   },
   "AppointmentsProductPage": {
     "eyebrow": "Products",
@@ -3846,7 +4161,278 @@
   "AiCallsProductPage": {
     "eyebrow": "Products",
     "title": "AI Calls",
-    "comingSoon": "Content coming soon."
+    "comingSoon": "Content coming soon.",
+    "ctaPrimary": "Request a demo",
+    "ctaSecondary": "Start free",
+    "hero": {
+      "badge": "24/7 AI voice phone and web assistant",
+      "titleLine1": "Never miss a call.",
+      "titleLine2": "Let AI answer by voice.",
+      "lead": "Greet inbound phone calls and web voice chats in a natural voice, answer questions, book appointments live, and transfer to your team when it matters.",
+      "alwaysValue": "24/7",
+      "alwaysLabel": "Always-on greeting",
+      "liveValue": "Live",
+      "liveLabel": "Voice booking and transfer",
+      "previewLabel": "Live voice call and transcript",
+      "number": "+90 532 ••• 48 12",
+      "direction": "Inbound",
+      "waveLabel": "Speech waveform",
+      "outcomeGreeted": "AI answered",
+      "outcomeBooked": "Appointment booked",
+      "pause": "Pause",
+      "resume": "Resume",
+      "turns": {
+        "a": {
+          "role": "Caller",
+          "roleKind": "caller",
+          "text": "Do you have anything tomorrow afternoon?"
+        },
+        "b": {
+          "role": "AI",
+          "roleKind": "ai",
+          "text": "Tomorrow at 3:00 and 4:30 are open. Which should I hold?"
+        },
+        "c": {
+          "role": "Caller",
+          "roleKind": "caller",
+          "text": "3:00, please. My name is Ayşe."
+        }
+      }
+    },
+    "voice": {
+      "eyebrow": "Voice, language and web widget",
+      "title": "A voice, pace, and greeting that match your brand.",
+      "subtitle": "Set the voice profile and speaking rate, choose the languages you support, and let people call from your phone line or the voice widget on your site.",
+      "voiceLabel": "Voice profile",
+      "speedLabel": "Speaking rate",
+      "langLabel": "Active languages",
+      "langError": "Keep at least one language on.",
+      "channelLabel": "Call channel",
+      "waveLabel": "Preview of the selected voice",
+      "previewMeta": "{voice} · {speed}",
+      "voices": {
+        "lina": "Lina",
+        "atlas": "Atlas",
+        "nova": "Nova"
+      },
+      "speeds": {
+        "s10": "1.0x",
+        "s115": "1.15x"
+      },
+      "langs": {
+        "tr": "TR",
+        "en": "EN",
+        "de": "DE",
+        "ar": "AR"
+      },
+      "channels": {
+        "phone": "Phone line",
+        "web": "Web voice widget"
+      },
+      "greetings": {
+        "tr": "Merhaba, size nasıl yardımcı olabilirim?",
+        "en": "Hello, how can I help you?",
+        "de": "Guten Tag, wie kann ich helfen?",
+        "ar": "مرحبا، كيف أستطيع مساعدتك؟"
+      }
+    },
+    "booking": {
+      "eyebrow": "Voice booking and knowledge",
+      "title": "It offers open times during the call and confirms the booking.",
+      "subtitle": "Hours, the service catalog, and FAQ answers stay in sync. Lead time and slot capacity decide the appointment before the call ends.",
+      "leadLabel": "booking_lead_minutes",
+      "capacityLabel": "booking_slot_capacity",
+      "minutes": "{count} min",
+      "capacity": "{count} slots",
+      "caller": "Caller",
+      "assistant": "AI",
+      "question": "Do you have anything tomorrow afternoon?",
+      "offer": "Lead time {lead} min, capacity {capacity}. Open times: {slots}.",
+      "slotsLabel": "Suggested times",
+      "waiting": "No time selected",
+      "waitingDetail": "Pick a slot and the call closes with Outcome: booked.",
+      "outcome": "Outcome: booked",
+      "bookedDetail": "{time} is on the calendar."
+    },
+    "keypad": {
+      "eyebrow": "IVR keypad and smart transfer",
+      "title": "A keypad menu when you want it, a live transfer when you do not.",
+      "subtitle": "After the greeting, DTMF digits route to a team. Every other key stays with the AI. If a person does not pick up, the call returns to the assistant.",
+      "padLabel": "Keypad",
+      "otherDigit": "∗",
+      "keys": {
+        "1": "Sales",
+        "2": "Support",
+        "other": "AI assistant"
+      },
+      "ringTitle": "Transfer ringing",
+      "ringBody": "{target} rings for {seconds}s. When ring_seconds ends, fallback_message returns the call to the assistant.",
+      "noAnswer": "No answer",
+      "fallbackTitle": "fallback_message",
+      "fallbackBody": "Nobody picked up. The call is back with the AI assistant.",
+      "assistantTitle": "AI assistant",
+      "assistantBody": "This key does not leave the assistant. Greeting and booking stay here."
+    },
+    "tools": {
+      "eyebrow": "Custom tools and integration",
+      "title": "Call an API mid-conversation and update your systems immediately.",
+      "subtitle": "Give the voice assistant HTTP tools to look up an order or a customer, and feed your CRM with webhooks when a call starts and ends.",
+      "orderLabel": "Order number",
+      "run": "check_order_status",
+      "running": "Calling",
+      "empty": "The order number is empty. Enter one, then run the tool again.",
+      "toolName": "Tool Call: check_order_status",
+      "loading": "The HTTP tool is running.",
+      "idleTitle": "Tool is idle",
+      "idleBody": "Look up an order during the call. A webhook fires when the call ends.",
+      "payload": "Tool Call: check_order_status\norder_id: {orderId}\n\n200 OK\nstatus: shipped",
+      "ok": "200 OK",
+      "event": "call.completed"
+    },
+    "transcript": {
+      "eyebrow": "Recording, transcript and review",
+      "title": "Every call keeps its recording, timestamped transcript, and summary.",
+      "subtitle": "Filter inbound, outbound, and web calls by status and outcome. Tap a sentence to jump the recording to that second.",
+      "filterLabel": "Outcome",
+      "number": "+90 532 ••• 48 12",
+      "kvkk": "KVKK",
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek in the recording",
+      "waveLabel": "Recording waveform",
+      "linesLabel": "Timestamped transcript",
+      "emptyTitle": "No lines for this outcome",
+      "emptyBody": "Show the booking example to bring the transcript back.",
+      "emptyAction": "Show booking",
+      "outcomes": {
+        "booked": "booked",
+        "transfer": "transfer",
+        "callback": "callback_scheduled",
+        "info": "info_only"
+      },
+      "directions": {
+        "booked": "Inbound",
+        "transfer": "Inbound",
+        "callback": "Outbound",
+        "info": "Web"
+      },
+      "lines": {
+        "booked1": { "role": "AI", "text": "Hello, how can I help?" },
+        "booked2": { "role": "Caller", "text": "Do you have anything tomorrow afternoon?" },
+        "booked3": { "role": "AI", "text": "4:00 is open. I am putting it on the calendar." },
+        "booked4": { "role": "Caller", "text": "4:00 works, thank you." },
+        "transfer1": { "role": "Caller", "text": "I need to speak with billing." },
+        "transfer2": { "role": "AI", "text": "I am transferring you to sales." },
+        "transfer3": { "role": "AI", "text": "A person is on the line. I will stay with you." },
+        "callback1": { "role": "AI", "text": "Hello, I am calling about yesterday's request." },
+        "callback2": { "role": "Customer", "text": "Now is not a good time. Call this evening." },
+        "callback3": { "role": "AI", "text": "I am scheduling a callback for 6:00 tomorrow." },
+        "info1": { "role": "Visitor", "text": "Where is my shipment?" },
+        "info2": { "role": "AI", "text": "It has left the warehouse and arrives today." },
+        "info3": { "role": "Visitor", "text": "That is all I needed, thank you." }
+      }
+    },
+    "quota": {
+      "eyebrow": "Line health and quota",
+      "title": "Manage call minutes and line status from one screen.",
+      "subtitle": "Cap how long a single call can last, track minutes used and minutes left, and watch whether the phone line is connected.",
+      "capLabel": "max_call_minutes",
+      "minutes": "{count} min",
+      "capHint": "A single call stops at {count} minutes.",
+      "usageLabel": "Minute quota",
+      "usage": "{used} used · {plan} quota · {remaining} left",
+      "health": "Line status: Connected (Live)",
+      "checking": "Checking the line",
+      "recheck": "Check line"
+    },
+    "languages": {
+      "eyebrow": "Every language",
+      "title": "Whatever language the caller speaks,\nthe assistant stays in it",
+      "subtitle": "The phone line and the web voice widget share one language list. Greeting, booking, and transfer lines stay in that language.",
+      "pointsLabel": "How it works",
+      "points": {
+        "detect": {
+          "title": "It hears the language",
+          "desc": "The first sentence picks TR, EN, DE, or AR."
+        },
+        "match": {
+          "title": "The greeting matches",
+          "desc": "The voice profile stays. The sentence switches language."
+        },
+        "noSwitch": {
+          "title": "Booking stays put",
+          "desc": "The slot offer and the confirmation keep the caller's language."
+        },
+        "channels": {
+          "title": "Line and web widget",
+          "desc": "Phone and the on-site voice widget share the same language."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch pickup speed and outcomes",
+      "subtitle": "See the first spoken reply, the booking rate, and today's calls split between the phone line and the web widget.",
+      "response": {
+        "label": "First greeting",
+        "value": "< 3 sec",
+        "hint": "Time from answer to the first AI voice."
+      },
+      "rate": {
+        "label": "Booking rate",
+        "value": "18%",
+        "hint": "Calls whose outcome is booked."
+      },
+      "queue": {
+        "label": "Outcome mix",
+        "value": "128",
+        "hint": "Calls that ended today",
+        "barLabel": "46 booked, 40 info, 28 transfers, 14 callbacks",
+        "segments": {
+          "booked": { "label": "Booked", "count": "46" },
+          "info": { "label": "Info", "count": "40" },
+          "transfer": { "label": "Transfer", "count": "28" },
+          "callback": { "label": "Callback", "count": "14" }
+        }
+      },
+      "total": {
+        "label": "Calls today",
+        "value": "128",
+        "hint": "Phone line and web voice widget.",
+        "names": {
+          "phone": "Phone line",
+          "web": "Web voice widget"
+        },
+        "channels": {
+          "phone": "79",
+          "web": "49"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "From the panel or your system,\nthe call lands in the same record",
+      "subtitle": "POST /calls opens the record. Direction, outcome, and summary use the same fields as the call in the panel.",
+      "sample": {
+        "title": "A completed call record",
+        "label": "Sample REST request",
+        "response": "The response returns the call id. Transcript and recording attach to that record."
+      },
+      "highlights": {
+        "auth": {
+          "title": "The request carries a token",
+          "body": "A bearer token ties the call to the tenant. The record checks that the line belongs to you."
+        }
+      },
+      "example": {
+        "order": "Voice assistant",
+        "event": "Call completed",
+        "preview": "Summary written to the CRM",
+        "contact": "+90 532 ••• 48 12",
+        "message": "Booked for tomorrow at 3:00.",
+        "footer": "Record created"
+      }
+    }
   },
   "CommentsProductPage": {
     "eyebrow": "Products",

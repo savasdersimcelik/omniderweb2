@@ -3579,7 +3579,322 @@
   "CampaignsProductPage": {
     "eyebrow": "Ürünler",
     "title": "Kampanyalar",
-    "comingSoon": "İçerik yakında."
+    "ctaPrimary": "Demo Talep Et",
+    "ctaSecondary": "Ücretsiz Başla",
+    "hero": {
+      "badge": "Çok Kanallı Toplu Kampanya Motoru",
+      "titleLine1": "Doğru Kitleye,",
+      "titleLine2": "Tam Zamanında Ulaşın.",
+      "lead": "WhatsApp Business, Email ve SMS kampanyalarınızı dinamik segmentlerle hedefleyin; tek seferlik veya tekrarlayan turlarla gönderip teslimat, okunma ve yanıt dönüşümünü canlı izleyin.",
+      "channelsTitle": "WhatsApp Business",
+      "channelsLabel": "Email ve SMS",
+      "stagesValue": "6 Aşamalı",
+      "stagesLabel": "Canlı Dönüşüm Hunisi",
+      "guardValue": "Otomatik",
+      "guardLabel": "Tekrar ve Kota Koruması",
+      "previewTitle": "Canlı gönderim turu",
+      "previewLabel": "Seçili kampanya turunda kişiselleştirilmiş mesaj ve teslimat durumu",
+      "channelTabs": "Kanal",
+      "stageTabs": "Teslimat durumu",
+      "recipient": "Ayşe Kaya",
+      "channels": {
+        "whatsapp": "WhatsApp Business",
+        "email": "Email",
+        "sms": "SMS"
+      },
+      "messages": {
+        "whatsapp": "Merhaba Ayşe, YAZ20 koduyla %20 indirim seni bekliyor.",
+        "email": "Konu: Ayşe, YAZ20 ile %20 indirim. Görsel ve katalog ektedir.",
+        "sms": "Ayşe, YAZ20 kodun hazır. İndirim bugün bitiyor."
+      },
+      "stages": {
+        "sent": "Gönderildi",
+        "delivered": "İletildi",
+        "read": "Okundu",
+        "replied": "Yanıtlandı"
+      }
+    },
+    "audience": {
+      "eyebrow": "Hedef kitle ve segmentasyon",
+      "title": "Statik listelerle yetinmeyin, canlı kitle kuralları kurun.",
+      "subtitle": "Etiketleri dahil edip hariç tutarak dinamik alıcı grupları oluşturun, gönderim öncesi net kişi sayısını anında görün veya CSV/Excel dosyalarından toplu kişi aktarın.",
+      "includeLabel": "Dahil etiketler",
+      "excludeLabel": "Hariç etiket",
+      "operatorLabel": "Eşleşme",
+      "tags": {
+        "vip": "VIP",
+        "active": "Aktif Müşteri",
+        "cancel": "İptal"
+      },
+      "operators": {
+        "or": "VEYA",
+        "and": "VE"
+      },
+      "estimate": "Tahmini alıcı: {count} kişi",
+      "ruleHint": "Canlı kural, gönderimden önce yeniden sayılır.",
+      "empty": "En az bir dahil etiket veya dosya aktarımı seçin.",
+      "import": "CSV / Excel içe aktar"
+    },
+    "templates": {
+      "eyebrow": "Kişiselleştirilmiş içerik",
+      "title": "Onaylı WhatsApp şablonları ve zengin e-posta kampanyaları.",
+      "subtitle": "WhatsApp Business şablonlarını dinamik değişkenlerle kişiye özel doldurun; e-posta kampanyalarında özel konu satırı, görsel ve belge ekleriyle marka tutarlılığını koruyun.",
+      "tabsLabel": "Kanal önizlemesi",
+      "previewLabel": "Mesaj önizlemesi",
+      "subjectLabel": "Konu",
+      "tabs": {
+        "whatsapp": "WhatsApp Business",
+        "email": "Email"
+      },
+      "sampleName": "Ayşe",
+      "sampleCode": "YAZ20",
+      "varName": "ad",
+      "varCode": "indirim_kodu",
+      "waBody": "Merhaba <name>Ayşe</name>, <code>YAZ20</code> koduyla %20 indirim seni bekliyor.",
+      "emailSubject": "<name>Ayşe</name>, <code>YAZ20</code> ile %20 indirim",
+      "emailBody": "Görsel ve katalog ekli kampanya. Kodunuz: <code>YAZ20</code>.",
+      "attachment": "katalog.pdf · kampanya görseli",
+      "showTokens": "Değişkenleri göster",
+      "fillValues": "Değerleri doldur"
+    },
+    "recurrence": {
+      "eyebrow": "Otomatik zamanlama",
+      "title": "Tek seferlik gönderimler veya takvime bağlı tekrarlayan turlar.",
+      "subtitle": "Saat dilimine duyarlı tekil planlama yapın ya da haftalık, aylık ve X günde bir tekrar eden kampanyalar kurun; her gönderim turu ayrı bir run olarak kayıt altına alınsın.",
+      "modesLabel": "Tekrar kuralı",
+      "modes": {
+        "monthly_days": "Ayın günleri",
+        "weekly_days": "Haftanın günleri",
+        "every_x_days": "X günde bir",
+        "scheduled_templates": "Planlı şablonlar"
+      },
+      "details": {
+        "monthly_days": "Her ayın 1. ve 15. günü, 10:00. Saat dilimi Europe/Istanbul.",
+        "weekly_days": "Her salı ve perşembe, 10:00. Hafta sonu turu açılmaz.",
+        "every_x_days": "Son turdan 14 gün sonra aynı saatte yeni bir run açılır.",
+        "scheduled_templates": "Her tur kendi şablonunu ve saatini taşır. Bitiş tarihinden sonra tur üretilmez."
+      },
+      "timezone": "Europe/Istanbul",
+      "endDate": "Bitiş: 31 Mart 2027",
+      "upcoming": "Yaklaşan turlar",
+      "runs": {
+        "first": {
+          "iso": "2026-12-15T07:00:00.000Z",
+          "when": "15 Ara · 10:00",
+          "name": "Yaz indirimi",
+          "channel": "WhatsApp Business"
+        },
+        "second": {
+          "iso": "2027-01-01T07:00:00.000Z",
+          "when": "1 Oca · 10:00",
+          "name": "Yılbaşı turu",
+          "channel": "Email"
+        },
+        "third": {
+          "iso": "2027-01-15T07:00:00.000Z",
+          "when": "15 Oca · 10:00",
+          "name": "Hatırlatma",
+          "channel": "SMS"
+        }
+      }
+    },
+    "routing": {
+      "eyebrow": "Akıllı yanıt yönlendirme",
+      "title": "Kampanyaya gelen yanıtları doğrudan doğru ekibe veya bota bağlayın.",
+      "subtitle": "Müşteri kampanya mesajınıza yanıt verdiğinde konuşmanın kanal varsayılanına, AI/Flow botuna, belirli bir departmana veya doğrudan bir temsilciye düşmesini seçin.",
+      "optionsLabel": "Yanıt yönlendirme",
+      "options": {
+        "channel": "Kanal varsayılanı",
+        "bot": "AI / Flow bot",
+        "department": "Departman",
+        "agent": "Temsilci",
+        "public": "Ortak havuz"
+      },
+      "hints": {
+        "channel": "Kanalın kendi atama kuralı",
+        "bot": "Flow veya AI karşılık verir",
+        "department": "Seçilen ekibin kuyruğu",
+        "agent": "Tek bir temsilci",
+        "public": "Havuzdaki herkes görür"
+      },
+      "details": {
+        "channel": "Konuşma, kanalda kayıtlı varsayılan atamaya düşer. Kampanya ekstra bir hedef yazmaz.",
+        "bot": "Yanıt, kampanyaya bağlı AI veya Flow botunun akışında açılır.",
+        "department": "Yanıt Satış departmanının kuyruğuna düşer. Temsilci oradan alır.",
+        "agent": "Yanıt doğrudan seçilen temsilcinin gelen kutusuna yazılır.",
+        "public": "Yanıt ortak havuzda kalır. Müsait olan ilk temsilci üstlenir."
+      }
+    },
+    "guard": {
+      "eyebrow": "Güvenli gönderim koruması",
+      "title": "WABA limitlerini ve kanal sağlığını otomatik koruyan altyapı.",
+      "subtitle": "Kanal mesajlaşma tavanını aşmadan gönderim yapar; kota dolduğunda veya kanal geçici olarak pasife düştüğünde kampanyayı güvenle duraklatır ve kanal açılınca kaldığı yerden devam ettirir.",
+      "limitLabel": "Kanal limiti",
+      "limitValue": "1.840 / 2.000",
+      "limitPaused": "360 / 2.000",
+      "limitHint": "Tavan dolunca kalan alıcılar sırada bekler. Kanal açılınca tur kaldığı kişiden sürer.",
+      "quality": "WhatsApp kalite koruması: Aktif",
+      "stepsLabel": "Kanal durumu",
+      "steps": {
+        "inactive": "Kanal pasif",
+        "active": "Kanal aktif",
+        "resume": "Otomatik devam"
+      },
+      "stepHints": {
+        "inactive": "Duraklatma nedeni: channel_inactive",
+        "active": "Kanal yeniden mesaj kabul ediyor",
+        "resume": "Durum scheduled. Kuyruk kaldığı yerden akar"
+      }
+    },
+    "runs": {
+      "eyebrow": "Gerçek zamanlı takip",
+      "title": "Gönderimden tıklama ve yanıta kadar her adımı ölçün.",
+      "subtitle": "Her kampanya turu için bekleyen, gönderilen, iletilen, okunan, yanıtlanan ve linke tıklanan kişi sayılarını anlık takip edin; başarısız iletilerin hata nedenlerini inceleyin.",
+      "funnelLabel": "Tur hunisi",
+      "stages": {
+        "pending": "Bekleyen",
+        "sent": "Gönderilen",
+        "delivered": "İletilen",
+        "read": "Okunan",
+        "replied": "Yanıtlanan",
+        "clicks": "Link tıklama"
+      },
+      "counts": {
+        "pending": "1.480",
+        "sent": "1.462",
+        "delivered": "1.390",
+        "read": "980",
+        "replied": "214",
+        "clicks": "86"
+      },
+      "details": {
+        "pending": "Tur açıldı. Alıcılar henüz kuyruğa alınmadı.",
+        "sent": "Sağlayıcıya iletilen kişi sayısı. Başarısızlar bu sayının dışındadır.",
+        "delivered": "Cihaza ulaştığı doğrulanan iletiler.",
+        "read": "Okundu bilgisi gelen WhatsApp iletileri.",
+        "replied": "Kampanya mesajına cevap yazan kişiler.",
+        "clicks": "İleti içindeki bağlantıya tıklayan kişiler."
+      },
+      "peopleLabel": "Kişi durumu",
+      "people": {
+        "ayse": {
+          "name": "Ayşe Kaya",
+          "status": "Yanıtlandı"
+        },
+        "mehmet": {
+          "name": "Mehmet Demir",
+          "status": "Okundu"
+        },
+        "elif": {
+          "name": "Elif Yılmaz",
+          "status": "Başarısız",
+          "error": "131026"
+        }
+      }
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Şablon hangi dilde onaylıysa,\nkampanya o dilde gider",
+      "subtitle": "WhatsApp Business, Email ve SMS turlarında değişkenler kişinin diline göre dolar. Yanıt geldiğinde konuşma aynı dilde devam eder.",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": {
+          "title": "Kişi dili korunur",
+          "desc": "Ad ve indirim kodu, şablonun dilindeki cümleye oturur."
+        },
+        "match": {
+          "title": "Konu aynı dilde",
+          "desc": "E-posta konusu ve gövde tek bir dilde kalır."
+        },
+        "noSwitch": {
+          "title": "Yanıt dili bozulmaz",
+          "desc": "Müşteri cevap yazınca bot o dilde sürer."
+        },
+        "channels": {
+          "title": "Üç kanal",
+          "desc": "WhatsApp Business, Email ve SMS aynı kitle kuralını kullanır."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Tur hızını ve dönüşümü izleyin",
+      "subtitle": "İlk iletimi, tıklama oranını ve kanala göre bugünkü gönderimi tek ekranda görün.",
+      "response": {
+        "label": "İlk iletim",
+        "value": "< 1 dk",
+        "hint": "Tur açıldıktan sonra ilk başarılı gönderim."
+      },
+      "rate": {
+        "label": "Tıklama oranı",
+        "value": "%5,8",
+        "hint": "İletilen kişilerin bağlantıya tıklayan payı."
+      },
+      "queue": {
+        "label": "Tur dağılımı",
+        "value": "1.462",
+        "hint": "Bu turun gönderilen kişileri",
+        "barLabel": "1.462 gönderilen, 1.390 iletilen, 980 okunan, 214 yanıt",
+        "segments": {
+          "sent": {
+            "label": "Gönderilen",
+            "count": "1.462"
+          },
+          "delivered": {
+            "label": "İletilen",
+            "count": "1.390"
+          },
+          "read": {
+            "label": "Okunan",
+            "count": "980"
+          },
+          "replied": {
+            "label": "Yanıt",
+            "count": "214"
+          }
+        }
+      },
+      "total": {
+        "label": "Bugünkü gönderim",
+        "value": "3.240",
+        "hint": "WhatsApp Business, Email ve SMS.",
+        "names": {
+          "whatsapp": "WhatsApp Business",
+          "email": "Email",
+          "sms": "SMS"
+        },
+        "channels": {
+          "whatsapp": "1.680",
+          "email": "1.020",
+          "sms": "540"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Panelden veya sistemden,\nkampanya aynı kayda düşer",
+      "subtitle": "POST /campaigns kaydı açar. Segment, saat dilimi ve yanıt yönlendirme paneldeki kampanyayla aynı alanları kullanır.",
+      "sample": {
+        "title": "Tekrarlayan bir kampanya kaydı",
+        "label": "Örnek REST isteği",
+        "response": "Yanıt kampanya kimliğini döner. Turlar aynı kaydın altında açılır."
+      },
+      "highlights": {
+        "auth": {
+          "title": "İstek bir token taşır",
+          "body": "Bearer token çağrıyı kiracıya bağlar. channel_id kanalın size ait olduğunu doğrular."
+        }
+      },
+      "example": {
+        "order": "Pazarlama sistemi",
+        "event": "Kampanya zamanlandı",
+        "preview": "İlk tur takvime yazıldı",
+        "contact": "Ayşe Kaya",
+        "campaign": "Yaz indirimi",
+        "message": "Merhaba Ayşe, YAZ20 koduyla %20 indirim seni bekliyor.",
+        "footer": "Kayıt oluşur"
+      }
+    }
   },
   "AppointmentsProductPage": {
     "eyebrow": "Ürünler",
@@ -3846,7 +4161,278 @@
   "AiCallsProductPage": {
     "eyebrow": "Ürünler",
     "title": "AI Aramalar",
-    "comingSoon": "İçerik yakında."
+    "comingSoon": "İçerik yakında.",
+    "ctaPrimary": "Demo Talep Et",
+    "ctaSecondary": "Ücretsiz Başla",
+    "hero": {
+      "badge": "7/24 AI Sesli Telefon & Web Asistanı",
+      "titleLine1": "Hiçbir Çağrıyı Kaçırmayın.",
+      "titleLine2": "AI Sesle Yanıtlasın.",
+      "lead": "Gelen telefon aramalarını ve web sesli görüşmelerini doğal insan sesiyle karşılayın; soruları yanıtlayın, canlı randevu alın ve gerektiğinde ekibinize aktarın.",
+      "alwaysValue": "7/24",
+      "alwaysLabel": "Kesintisiz Karşılama",
+      "liveValue": "Canlı",
+      "liveLabel": "Sesli Randevu & Aktarım",
+      "previewLabel": "Canlı sesli çağrı ve transkript",
+      "number": "+90 532 ••• 48 12",
+      "direction": "Inbound",
+      "waveLabel": "Konuşma ses dalgası",
+      "outcomeGreeted": "AI Karşıladı",
+      "outcomeBooked": "Randevu Alındı",
+      "pause": "Duraklat",
+      "resume": "Sürdür",
+      "turns": {
+        "a": {
+          "role": "Arayan",
+          "roleKind": "caller",
+          "text": "Yarın öğleden sonra yeriniz var mı?"
+        },
+        "b": {
+          "role": "AI",
+          "roleKind": "ai",
+          "text": "Yarın 15:00 ve 16:30 açık. Hangisini ayırayım?"
+        },
+        "c": {
+          "role": "Arayan",
+          "roleKind": "caller",
+          "text": "15:00 olsun. Adım Ayşe."
+        }
+      }
+    },
+    "voice": {
+      "eyebrow": "SES, DİL & WEB WİDGET",
+      "title": "Markanıza uygun ses tonu, hız ve çok dilli karşılama.",
+      "subtitle": "Ses profilini ve konuşma hızını ayarlayın, desteklenen dilleri seçin; müşterileriniz ister telefon hattınızdan ister sitenize gömülü sesli widget'tan tek tıkla görüşsün.",
+      "voiceLabel": "Ses profili",
+      "speedLabel": "Konuşma hızı",
+      "langLabel": "Aktif diller",
+      "langError": "En az bir dil açık kalmalı.",
+      "channelLabel": "Görüşme kanalı",
+      "waveLabel": "Seçilen sesin önizlemesi",
+      "previewMeta": "{voice} · {speed}",
+      "voices": {
+        "lina": "Lina",
+        "atlas": "Atlas",
+        "nova": "Nova"
+      },
+      "speeds": {
+        "s10": "1.0x",
+        "s115": "1.15x"
+      },
+      "langs": {
+        "tr": "TR",
+        "en": "EN",
+        "de": "DE",
+        "ar": "AR"
+      },
+      "channels": {
+        "phone": "Telefon Hattı",
+        "web": "Web Sesli Widget"
+      },
+      "greetings": {
+        "tr": "Merhaba, size nasıl yardımcı olabilirim?",
+        "en": "Hello, how can I help you?",
+        "de": "Guten Tag, wie kann ich helfen?",
+        "ar": "مرحبا، كيف أستطيع مساعدتك؟"
+      }
+    },
+    "booking": {
+      "eyebrow": "SESLİ RANDEVU & BİLGİ TABANI",
+      "title": "Konuşma sırasında müsait saatleri sunar, randevuyu kesinleştirir.",
+      "subtitle": "Çalışma saatleri, hizmet kataloğu ve SSS yanıtlarıyla tam senkron çalışır; minimum hazırlık süresi ve slot kapasitesine göre görüşme bitmeden randevuyu takvime işler.",
+      "leadLabel": "booking_lead_minutes",
+      "capacityLabel": "booking_slot_capacity",
+      "minutes": "{count} dk",
+      "capacity": "{count} slot",
+      "caller": "Arayan",
+      "assistant": "AI",
+      "question": "Yarın öğleden sonra yeriniz var mı?",
+      "offer": "Hazırlık {lead} dk, kapasite {capacity}. Açık saatler: {slots}.",
+      "slotsLabel": "Önerilen saatler",
+      "waiting": "Saat seçilmedi",
+      "waitingDetail": "Bir slota dokunun, görüşme Outcome: booked ile kapansın.",
+      "outcome": "Outcome: booked",
+      "bookedDetail": "{time} takvime yazıldı."
+    },
+    "keypad": {
+      "eyebrow": "IVR TUŞLAMA & AKILLI AKTARIM",
+      "title": "Dilerseniz tuşlama menüsü, dilerseniz anında canlı aktarım.",
+      "subtitle": "Karşılama sonrası DTMF tuşlamalarıyla ilgili birime yönlendirin, diğer tüm tuşları AI asistana bırakın; canlı temsilciye aktarımda yanıt gelmezse görüşme güvenle asistana dönsün.",
+      "padLabel": "Tuş takımı",
+      "otherDigit": "∗",
+      "keys": {
+        "1": "Satış",
+        "2": "Destek",
+        "other": "AI Asistan"
+      },
+      "ringTitle": "Aktarım çalıyor",
+      "ringBody": "{target} hattı {seconds} sn çalıyor. ring_seconds dolunca fallback_message ile asistana döner.",
+      "noAnswer": "Yanıt gelmedi",
+      "fallbackTitle": "fallback_message",
+      "fallbackBody": "Temsilci yanıtlamadı. Görüşme AI asistana döndü.",
+      "assistantTitle": "AI asistan",
+      "assistantBody": "Bu tuş birime gitmez. Karşılama ve randevu asistanda kalır."
+    },
+    "tools": {
+      "eyebrow": "ÖZEL ARAÇLAR & ENTEGRASYON",
+      "title": "Görüşme ortasında API çağırın, sistemlerinizi anlık güncelleyin.",
+      "subtitle": "Sesli asistanınıza özel HTTP araçları tanımlayarak sipariş veya müşteri bilgisi sorgulayın; çağrı başladığında ve bittiğinde webhook'larla CRM'inizi besleyin.",
+      "orderLabel": "Sipariş no",
+      "run": "check_order_status",
+      "running": "Çağrılıyor",
+      "empty": "Sipariş no boş. Aracı yeniden çalıştırmadan önce bir değer girin.",
+      "toolName": "Tool Call: check_order_status",
+      "loading": "HTTP aracı çalışıyor.",
+      "idleTitle": "Araç bekliyor",
+      "idleBody": "Görüşme sırasında sipariş durumunu sorgulayın. Çağrı bitince webhook düşer.",
+      "payload": "Tool Call: check_order_status\norder_id: {orderId}\n\n200 OK\nstatus: shipped",
+      "ok": "200 OK",
+      "event": "call.completed"
+    },
+    "transcript": {
+      "eyebrow": "KAYIT, TRANSKRİPT & DENETİM",
+      "title": "Her görüşmenin ses kaydı, zaman damgalı dökümü ve özeti elinizin altında.",
+      "subtitle": "Gelen, giden ve web çağrılarını durum ve sonuç etiketlerine göre filtreleyin; transkriptte bir cümleye tıklayıp ses kaydının tam o saniyesine atlayın.",
+      "filterLabel": "Sonuç",
+      "number": "+90 532 ••• 48 12",
+      "kvkk": "KVKK",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "seek": "Kayıtta konuma git",
+      "waveLabel": "Kayıt ses dalgası",
+      "linesLabel": "Zaman damgalı transkript",
+      "emptyTitle": "Bu sonuçta satır yok",
+      "emptyBody": "Randevu örneğine dönünce döküm yeniden görünür.",
+      "emptyAction": "Randevuyu göster",
+      "outcomes": {
+        "booked": "booked",
+        "transfer": "transfer",
+        "callback": "callback_scheduled",
+        "info": "info_only"
+      },
+      "directions": {
+        "booked": "Gelen",
+        "transfer": "Gelen",
+        "callback": "Giden",
+        "info": "Web"
+      },
+      "lines": {
+        "booked1": { "role": "AI", "text": "Merhaba, size nasıl yardımcı olabilirim?" },
+        "booked2": { "role": "Arayan", "text": "Yarın öğleden sonra yeriniz var mı?" },
+        "booked3": { "role": "AI", "text": "16:00 açık. Randevuyu takvime işliyorum." },
+        "booked4": { "role": "Arayan", "text": "16:00 uygun, teşekkürler." },
+        "transfer1": { "role": "Arayan", "text": "Muhasebe ile görüşmem lazım." },
+        "transfer2": { "role": "AI", "text": "Sizi satış hattına aktarıyorum." },
+        "transfer3": { "role": "AI", "text": "Temsilci bağlandı, ben hatta kalıyorum." },
+        "callback1": { "role": "AI", "text": "Merhaba, dünkü talebiniz için arıyorum." },
+        "callback2": { "role": "Müşteri", "text": "Şimdi uygun değilim, akşam arayın." },
+        "callback3": { "role": "AI", "text": "Yarın 18:00 için geri aramayı kuruyorum." },
+        "info1": { "role": "Ziyaretçi", "text": "Kargom nerede?" },
+        "info2": { "role": "AI", "text": "Siparişiniz yola çıktı, bugün teslim." },
+        "info3": { "role": "Ziyaretçi", "text": "Bu kadar yeterli, sağ olun." }
+      }
+    },
+    "quota": {
+      "eyebrow": "HAT SAĞLIĞI & KOTA KONTROLÜ",
+      "title": "Çağrı dakikalarınızı ve hat durumunuzu tek ekrandan yönetin.",
+      "subtitle": "Maksimum çağrı süresi sınırı koyun, kullanılan ve kalan dakika kotanızı takip edin; telefon hattınızın bağlantı ve servis sağlığını anlık izleyin.",
+      "capLabel": "max_call_minutes",
+      "minutes": "{count} dk",
+      "capHint": "Tek görüşme en fazla {count} dakika sürer.",
+      "usageLabel": "Dakika kotası",
+      "usage": "{used} kullanıldı · {plan} kota · {remaining} kaldı",
+      "health": "Hat Durumu: Bağlı (Live)",
+      "checking": "Hat durumu denetleniyor",
+      "recheck": "Hattı denetle"
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Arayan hangi dili konuşursa,\nasistan o dilde sürdürür",
+      "subtitle": "Telefon hattı ve web sesli widget aynı dil listesini kullanır. Karşılama, randevu ve aktarım cümleleri seçilen dilde kalır.",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": {
+          "title": "Dili çağrıdan anlar",
+          "desc": "İlk cümleden TR, EN, DE veya AR seçilir."
+        },
+        "match": {
+          "title": "Karşılama aynı dilde",
+          "desc": "Ses profili değişmez, cümle o dilde kurulur."
+        },
+        "noSwitch": {
+          "title": "Randevu cümlesi bozulmaz",
+          "desc": "Slot teklifi ve onay arayanın dilinde kalır."
+        },
+        "channels": {
+          "title": "Hat ve web widget",
+          "desc": "Telefon ve sitedeki sesli widget aynı dili paylaşır."
+        }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Karşılama hızını ve sonucu izleyin",
+      "subtitle": "İlk sesi, randevu oranını ve bugünkü çağrıları hat ile web widget arasında görün.",
+      "response": {
+        "label": "İlk karşılama",
+        "value": "< 3 sn",
+        "hint": "Çağrı açıldıktan sonra ilk AI sesi."
+      },
+      "rate": {
+        "label": "Randevu oranı",
+        "value": "%18",
+        "hint": "Sonuç etiketi booked olan görüşmeler."
+      },
+      "queue": {
+        "label": "Sonuç dağılımı",
+        "value": "128",
+        "hint": "Bugün kapanan görüşmeler",
+        "barLabel": "46 randevu, 40 bilgi, 28 aktarım, 14 geri arama",
+        "segments": {
+          "booked": { "label": "Randevu", "count": "46" },
+          "info": { "label": "Bilgi", "count": "40" },
+          "transfer": { "label": "Aktarım", "count": "28" },
+          "callback": { "label": "Geri arama", "count": "14" }
+        }
+      },
+      "total": {
+        "label": "Bugünkü çağrı",
+        "value": "128",
+        "hint": "Telefon hattı ve web sesli widget.",
+        "names": {
+          "phone": "Telefon hattı",
+          "web": "Web sesli widget"
+        },
+        "channels": {
+          "phone": "79",
+          "web": "49"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Panelden veya sistemden,\nçağrı aynı kayda düşer",
+      "subtitle": "POST /calls kaydı açar. Yön, sonuç ve özet paneldeki görüşmeyle aynı alanları kullanır.",
+      "sample": {
+        "title": "Tamamlanan bir çağrı kaydı",
+        "label": "Örnek REST isteği",
+        "response": "Yanıt çağrı kimliğini döner. Transkript ve kayıt aynı kayda bağlanır."
+      },
+      "highlights": {
+        "auth": {
+          "title": "İstek bir token taşır",
+          "body": "Bearer token çağrıyı kiracıya bağlar. Kayıt, hattın size ait olduğunu doğrular."
+        }
+      },
+      "example": {
+        "order": "Sesli asistan",
+        "event": "Çağrı tamamlandı",
+        "preview": "Özet CRM'e yazıldı",
+        "contact": "+90 532 ••• 48 12",
+        "message": "Yarın 15:00 randevusu alındı.",
+        "footer": "Kayıt oluşur"
+      }
+    }
   },
   "CommentsProductPage": {
     "eyebrow": "Ürünler",

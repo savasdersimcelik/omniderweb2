@@ -6,6 +6,7 @@ import {
   CalendarIcon,
   MailIcon,
   MessageSquareIcon,
+  PhoneIcon,
   TerminalIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -13,7 +14,7 @@ import { Container } from "@/components/layout/Container";
 
 import "./rest-api-theme.css";
 
-type ProductRestKind = "message" | "email" | "appointments";
+type ProductRestKind = "message" | "email" | "appointments" | "campaigns" | "ai-calls";
 
 type RestApiView = {
   titleId: string;
@@ -34,7 +35,7 @@ type RestApiView = {
   footer: string;
   endpoint: string;
   fields: ReadonlyArray<readonly [string, string]>;
-  letter: "mail" | "message" | "calendar";
+  letter: "mail" | "message" | "calendar" | "phone";
 };
 
 function RestApiFigure({ view }: { view: RestApiView }) {
@@ -42,7 +43,9 @@ function RestApiFigure({ view }: { view: RestApiView }) {
     ? MailIcon
     : view.letter === "calendar"
       ? CalendarIcon
-      : MessageSquareIcon;
+      : view.letter === "phone"
+        ? PhoneIcon
+        : MessageSquareIcon;
 
   return (
     <section
@@ -144,6 +147,81 @@ function RestApiFigure({ view }: { view: RestApiView }) {
 }
 
 export async function ProductRestApiSection({ kind }: { kind: ProductRestKind }) {
+  if (kind === "campaigns") {
+    const t = await getTranslations("CampaignsProductPage.restApi");
+    const message = t("example.message");
+    const recipient = t("example.contact");
+
+    return (
+      <RestApiFigure
+        view={{
+          titleId: "campaigns-rest-api-title",
+          eyebrow: t("eyebrow"),
+          title: t("title"),
+          subtitle: t("subtitle"),
+          sampleTitle: t("sample.title"),
+          sampleLabel: t("sample.label"),
+          sampleResponse: t("sample.response"),
+          order: t("example.order"),
+          event: t("example.event"),
+          preview: t("example.preview"),
+          recipient,
+          message,
+          authTitle: t("highlights.auth.title"),
+          authBody: t("highlights.auth.body"),
+          footer: t("example.footer"),
+          endpoint: "/campaigns",
+          letter: "message",
+          fields: [
+            ["name", t("example.campaign")],
+            ["channel_id", "{channel_id}"],
+            ["campaign_type", "recurring"],
+            ["recipient_type", "dynamic"],
+            ["timezone", "Europe/Istanbul"],
+            ["chat_assignment", "department"],
+          ],
+        }}
+      />
+    );
+  }
+
+  if (kind === "ai-calls") {
+    const t = await getTranslations("AiCallsProductPage.restApi");
+    const message = t("example.message");
+    const recipient = t("example.contact");
+
+    return (
+      <RestApiFigure
+        view={{
+          titleId: "ai-calls-rest-api-title",
+          eyebrow: t("eyebrow"),
+          title: t("title"),
+          subtitle: t("subtitle"),
+          sampleTitle: t("sample.title"),
+          sampleLabel: t("sample.label"),
+          sampleResponse: t("sample.response"),
+          order: t("example.order"),
+          event: t("example.event"),
+          preview: t("example.preview"),
+          recipient,
+          message,
+          authTitle: t("highlights.auth.title"),
+          authBody: t("highlights.auth.body"),
+          footer: t("example.footer"),
+          endpoint: "/calls",
+          letter: "phone",
+          fields: [
+            ["direction", "inbound"],
+            ["from", recipient],
+            ["outcome", "booked"],
+            ["summary", message],
+            ["kvkk", "granted"],
+          ],
+        }}
+      />
+    );
+  }
+
   if (kind === "appointments") {
     const t = await getTranslations("AppointmentsProductPage.restApi");
     const message = t("example.message");

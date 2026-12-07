@@ -18,7 +18,9 @@ import { MESSAGING_LANGUAGE_GLOBE_ITEMS } from "@/components/ui/testimonial-glob
 
 import "./languages-theme.css";
 
-type ProductLanguageKind = "message" | "email" | "comments" | "appointments";
+type ProductLanguageKind = "message" | "email" | "comments" | "appointments" | "campaigns" | "ai-calls";
+
+
 
 /** East → west pin order for smoother autoplay turns. */
 const LANG_ORDER = [
@@ -58,20 +60,30 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
   const email = useTranslations("EmailProductPage.languages");
   const comments = useTranslations("CommentsProductPage.languages");
   const appointments = useTranslations("AppointmentsProductPage.languages");
+  const campaigns = useTranslations("CampaignsProductPage.languages");
+  const aiCalls = useTranslations("AiCallsProductPage.languages");
   const t = kind === "email"
     ? email
     : kind === "comments"
       ? comments
       : kind === "appointments"
         ? appointments
-        : messaging;
+        : kind === "campaigns"
+          ? campaigns
+          : kind === "ai-calls"
+            ? aiCalls
+            : messaging;
   const titleId = kind === "email"
     ? "email-languages-title"
     : kind === "comments"
       ? "comments-languages-title"
       : kind === "appointments"
         ? "appointments-languages-title"
-        : "messaging-languages-title";
+        : kind === "campaigns"
+          ? "campaigns-languages-title"
+          : kind === "ai-calls"
+            ? "ai-calls-languages-title"
+            : "messaging-languages-title";
 
   const items = useMemo<GlobeTestimonial[]>(() => {
     const byId = new Map(
@@ -149,3 +161,4 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
     </section>
   );
 }
+
