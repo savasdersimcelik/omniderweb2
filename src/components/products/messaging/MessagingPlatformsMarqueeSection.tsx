@@ -6,11 +6,15 @@ import {
   MarqueeLogoScroller,
   type MarqueeLogo,
 } from "@/components/ui/marquee-logo-scroller";
+import { platformHref, type PlatformPageSlug } from "@/config/platform-pages";
 import { getPlatformIconSrc } from "@/config/platforms";
 import "./messaging-platforms-marquee.css";
 
 /** Messaging channels only — no email/Gmail/Outlook. */
-const MESSAGING_LOGOS = [
+const MESSAGING_LOGOS: {
+  id: PlatformPageSlug;
+  gradient: { from: string; via: string; to: string };
+}[] = [
   {
     id: "whatsapp-business",
     gradient: { from: "#6EE7A8", via: "#25D366", to: "#128C7E" },
@@ -43,7 +47,7 @@ const MESSAGING_LOGOS = [
     id: "sms",
     gradient: { from: "#CBD5E1", via: "#64748B", to: "#334155" },
   },
-] as const;
+];
 
 export function MessagingPlatformsMarqueeSection() {
   const t = useTranslations("MessagingProductPage.platformsMarquee");
@@ -55,6 +59,7 @@ export function MessagingPlatformsMarqueeSection() {
       {
         src,
         alt: t(`logos.${item.id}`),
+        href: platformHref(item.id),
         gradient: item.gradient,
       },
     ];
@@ -68,7 +73,7 @@ export function MessagingPlatformsMarqueeSection() {
     >
       <Container className="section">
         <MarqueeLogoScroller
-          id="messaging-platforms-marquee-title"
+          headingId="messaging-platforms-marquee-title"
           title={t("title")}
           description={t("description")}
           logos={logos}

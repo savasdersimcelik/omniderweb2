@@ -1,11 +1,12 @@
-import { GalleryHorizontalEndIcon, HeadphonesIcon, Link2Icon, MessageCircleIcon, MessagesSquareIcon, SendIcon } from "lucide-react";
+import { GalleryHorizontalEndIcon, MessageCircleIcon, MessagesSquareIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
+import { InstagramDirectArt } from "./InstagramDirectArt";
 
-const formats = [
-  { key: "ice", icon: MessagesSquareIcon },
-  { key: "quick", icon: MessageCircleIcon },
-  { key: "card", icon: GalleryHorizontalEndIcon },
+const FORMATS = [
+  { id: "ice", Icon: MessagesSquareIcon },
+  { id: "quick", Icon: MessageCircleIcon },
+  { id: "card", Icon: GalleryHorizontalEndIcon },
 ] as const;
 
 export async function InteractiveSection() {
@@ -20,45 +21,43 @@ export async function InteractiveSection() {
           <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div className="ig-direct__layout">
-          <dl className="ig-direct__formats">
-            {formats.map(({ key, icon: Icon }) => (
-              <div key={key}>
-                <dt><Icon size={20} aria-hidden="true" />{t(`tabs.${key}`)}</dt>
-                <dd>{t(`cards.${key}`)}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="ig-direct__stage">
-            <figure className="ig-direct__chat">
-              <figcaption>
-                <SendIcon size={20} aria-hidden="true" />
-                <strong>Instagram Direct</strong>
-                <span>{t("preview")}</span>
-              </figcaption>
-              <div className="ig-direct__thread">
-                <p className="ig-direct__customer">{t("ice.question")}</p>
-                <p className="ig-direct__message">{t("quick.prompt")}</p>
-                <ul className="ig-direct__options">
-                  {([0, 1, 2] as const).map((index) => (
-                    <li key={index}>{t(`quick.options.${index}`)}</li>
-                  ))}
-                </ul>
-                <p className="ig-direct__customer">{t("quick.options.0")}</p>
-                <div className="ig-direct__product">
-                  <div className="ig-direct__product-media" aria-hidden="true">
-                    <HeadphonesIcon size={42} strokeWidth={1.4} />
-                  </div>
-                  <div>
-                    <strong>{t("card.title")}</strong>
-                    <p>{t("card.subtitle")}</p>
-                    <small><Link2Icon size={13} aria-hidden="true" />{t("card.previewTitle")}</small>
-                  </div>
+        <div className="ig-direct__grid">
+          {FORMATS.map(({ id, Icon }) => (
+            <article key={id} className="ig-direct__card" data-format={id}>
+              <div className="ig-direct__field">
+                <p className="ig-direct__caption">
+                  <Icon aria-hidden="true" />
+                  {t(`tabs.${id}`)}
+                </p>
+                <p className="ig-direct__quote">
+                  {id === "ice" ? t("ice.question") : null}
+                  {id === "quick" ? t("quick.prompt") : null}
+                  {id === "card" ? t("card.title") : null}
+                </p>
+                <div className="ig-direct__art">
+                  <InstagramDirectArt id={id} />
                 </div>
               </div>
-            </figure>
-          </div>
+              <div className="ig-direct__sheet">
+                <p>{t(`cards.${id}`)}</p>
+                {id === "quick" ? (
+                  <div className="ig-direct__chips">
+                    {([0, 1, 2] as const).map((index) => (
+                      <span key={index} className="ig-direct__chip">
+                        {t(`quick.options.${index}`)}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {id === "card" ? (
+                  <p className="ig-direct__meta">
+                    <strong>{t("card.subtitle")}</strong>
+                    <span>{t("card.previewTitle")}</span>
+                  </p>
+                ) : null}
+              </div>
+            </article>
+          ))}
         </div>
       </Container>
     </section>

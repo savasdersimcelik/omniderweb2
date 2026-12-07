@@ -2,12 +2,14 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import "./marquee-logo-scroller.css";
 
 export interface MarqueeLogo {
   src: string;
   alt: string;
+  href?: string;
   gradient: {
     from: string;
     via: string;
@@ -19,6 +21,7 @@ export interface MarqueeLogoScrollerProps
   extends React.HTMLAttributes<HTMLDivElement> {
   title: string;
   description: string;
+  headingId?: string;
   logos: MarqueeLogo[];
   speed?: "normal" | "slow" | "fast";
 }
@@ -33,6 +36,51 @@ function subscribeReducedMotion(onChange: () => void) {
   const query = window.matchMedia("(prefers-reduced-motion: reduce)");
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
+}
+
+function LogoChip({ logo, hidden }: { logo: MarqueeLogo; hidden: boolean }) {
+  const className =
+    "group relative flex h-14 shrink-0 items-center gap-2 rounded-full bg-secondary/70 px-3 text-sm font-medium text-ink transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  const content = (
+    <>
+      <span className="relative grid size-9 shrink-0 place-items-center">
+        <span
+          style={
+            {
+              "--from": logo.gradient.from,
+              "--via": logo.gradient.via,
+              "--to": logo.gradient.to,
+            } as React.CSSProperties
+          }
+          className="absolute inset-0 rounded-full bg-linear-to-br from-(--from) via-(--via) to-(--to) opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 motion-reduce:transition-none"
+        />
+        <Image
+          src={logo.src}
+          alt=""
+          width={28}
+          height={28}
+          className="relative size-7 object-contain"
+          unoptimized
+        />
+      </span>
+      <span className="whitespace-nowrap">{logo.alt}</span>
+    </>
+  );
+
+  if (!logo.href) {
+    return <div className={className}>{content}</div>;
+  }
+
+  return (
+    <Link
+      href={logo.href}
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
+      className={className}
+    >
+      {content}
+    </Link>
+  );
 }
 
 function usePrefersReducedMotion(): boolean {
@@ -52,7 +100,7 @@ const MarqueeLogoScroller = React.forwardRef<
   MarqueeLogoScrollerProps
 >(
   (
-    { title, description, logos, speed = "normal", className, ...props },
+    { title, description, headingId, logos, speed = "normal", className, ...props },
     ref,
   ) => {
     const reduced = usePrefersReducedMotion();
@@ -70,15 +118,11 @@ const MarqueeLogoScroller = React.forwardRef<
         )}
         {...props}
       >
-        <div className="flex flex-col gap-6 md:gap-8">
-          <div className="section-intro grid grid-cols-1 gap-6 pb-6 lg:grid-cols-[3fr_2fr] lg:gap-8 md:pb-8">
-            <h2 className="heading-section self-start text-balance tracking-tight">
-              {title}
-            </h2>
-            <p className="text-body self-start text-pretty text-ink-muted lg:justify-self-end">
-              {description}
-            </p>
-          </div>
+        <div className="section-intro marquee-logo-scroller__intro">
+          <h2 id={headingId} className="heading-section tracking-tight">
+            {title}
+          </h2>
+          <p className="text-body text-ink-muted">{description}</p>
         </div>
 
         <div
@@ -104,30 +148,11 @@ const MarqueeLogoScroller = React.forwardRef<
             }
           >
             {trackLogos.map((logo, index) => (
-              <div
+              <LogoChip
                 key={`${logo.alt}-${index}`}
-                className="group relative flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary/70"
-                aria-hidden={looping && index >= logos.length ? true : undefined}
-              >
-                <div
-                  style={
-                    {
-                      "--from": logo.gradient.from,
-                      "--via": logo.gradient.via,
-                      "--to": logo.gradient.to,
-                    } as React.CSSProperties
-                  }
-                  className="absolute inset-0 scale-150 bg-linear-to-br from-(--from) via-(--via) to-(--to) opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
-                />
-                <Image
-                  src={logo.src}
-                  alt={looping && index >= logos.length ? "" : logo.alt}
-                  width={120}
-                  height={72}
-                  className="relative h-3/4 w-auto object-contain"
-                  unoptimized
-                />
-              </div>
+                logo={logo}
+                hidden={looping && index >= logos.length}
+              />
             ))}
           </div>
         </div>

@@ -1,9 +1,10 @@
-import { CameraIcon, CheckIcon, HeadphonesIcon, ImagesIcon, MessageCircleIcon, WatchIcon } from "lucide-react";
+import { BarChart3Icon, ImagesIcon, MessageCircleIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
+import { TelegramFormatArt } from "./TelegramFormatArt";
 
-const albumTiles = [HeadphonesIcon, WatchIcon, CameraIcon] as const;
 const pollShares = [0.5, 0.3, 0.2] as const;
+const menuOptions = [0, 1, 2] as const;
 
 export async function InteractiveSection() {
   const t = await getTranslations("PlatformTelegram.interactive");
@@ -19,45 +20,63 @@ export async function InteractiveSection() {
         </header>
 
         <div className="tg-formats__grid">
-          <article className="tg-formats__album">
-            <h3>{t("tabs.albums")}</h3>
-            <p>{t("cards.albums")}</p>
-            <figure>
-              <div className="tg-formats__mosaic" aria-hidden="true">
-                {albumTiles.map((Icon, index) => (
-                  <span key={index}><Icon strokeWidth={1.3} /></span>
-                ))}
+          <article className="tg-formats__card" data-format="albums">
+            <div className="tg-formats__field">
+              <p className="tg-formats__caption">
+                <ImagesIcon aria-hidden="true" />
+                {t("tabs.albums")}
+              </p>
+              <p className="tg-formats__quote">{t("albums.title")}</p>
+              <div className="tg-formats__art">
+                <TelegramFormatArt id="albums" />
               </div>
-              <figcaption>
-                <ImagesIcon size={20} aria-hidden="true" />
-                <div><strong>{t("albums.title")}</strong><small>{t("albums.subtitle")}</small></div>
-              </figcaption>
-            </figure>
-          </article>
-
-          <article className="tg-formats__example">
-            <h3>{t("tabs.menus")}</h3>
-            <p>{t("cards.menus")}</p>
-            <div className="tg-formats__sample">
-              <strong>{t("menus.prompt")}</strong>
-              <ul className="tg-formats__keys">
-                {([0, 1, 2] as const).map((i) => (
-                  <li key={i}>{i === 0 && <CheckIcon size={14} aria-hidden="true" />}{t(`menus.options.${i}`)}</li>
-                ))}
-              </ul>
-              <p>{t("menus.follow")}</p>
+            </div>
+            <div className="tg-formats__sheet">
+              <p>{t("cards.albums")}</p>
+              <p className="tg-formats__meta">{t("albums.subtitle")}</p>
             </div>
           </article>
 
-          <article className="tg-formats__example">
-            <h3>{t("tabs.polls")}</h3>
-            <p>{t("cards.polls")}</p>
-            <div className="tg-formats__sample">
-              <strong>{t("polls.intro")}</strong>
+          <article className="tg-formats__card" data-format="menus">
+            <div className="tg-formats__field">
+              <p className="tg-formats__caption">
+                <MessageCircleIcon aria-hidden="true" />
+                {t("tabs.menus")}
+              </p>
+              <p className="tg-formats__quote">{t("menus.prompt")}</p>
+              <div className="tg-formats__art">
+                <TelegramFormatArt id="menus" />
+              </div>
+            </div>
+            <div className="tg-formats__sheet">
+              <p>{t("cards.menus")}</p>
+              <div className="tg-formats__chips">
+                {menuOptions.map((index) => (
+                  <span key={index} className="tg-formats__chip">{t(`menus.options.${index}`)}</span>
+                ))}
+              </div>
+              <p className="tg-formats__meta">{t("menus.follow")}</p>
+            </div>
+          </article>
+
+          <article className="tg-formats__card" data-format="polls">
+            <div className="tg-formats__field">
+              <p className="tg-formats__caption">
+                <BarChart3Icon aria-hidden="true" />
+                {t("tabs.polls")}
+              </p>
+              <p className="tg-formats__quote">{t("polls.intro")}</p>
+              <div className="tg-formats__art">
+                <TelegramFormatArt id="polls" />
+              </div>
+            </div>
+            <div className="tg-formats__sheet">
+              <p>{t("cards.polls")}</p>
               <ul className="tg-formats__results">
-                {pollShares.map((share, i) => (
-                  <li key={i}>
-                    <span>{t(`polls.days.${i}`)}</span><b>{percent.format(share)}</b>
+                {pollShares.map((share, index) => (
+                  <li key={t(`polls.days.${index}`)}>
+                    <span>{t(`polls.days.${index}`)}</span>
+                    <b>{percent.format(share)}</b>
                     <div aria-hidden="true"><i style={{ width: `${share * 100}%` }} /></div>
                   </li>
                 ))}

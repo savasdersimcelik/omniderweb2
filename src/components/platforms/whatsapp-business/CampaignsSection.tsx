@@ -1,10 +1,14 @@
-import { ChartColumnIcon, CheckCircle2Icon, RocketIcon } from "lucide-react";
+import { ChartColumnIcon, CheckCircle2Icon, LayersIcon, RepeatIcon, RocketIcon, SendIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { CampaignFlowArt } from "./CampaignFlowArt";
 import "./campaigns-theme.css";
 
-const MODES = ["onetime", "recurring", "series"] as const;
+const MODES = [
+  { id: "onetime", Icon: SendIcon },
+  { id: "recurring", Icon: RepeatIcon },
+  { id: "series", Icon: LayersIcon },
+] as const;
 
 const METRICS = [
   "audience",
@@ -55,17 +59,26 @@ export async function CampaignsSection() {
         </header>
 
         <div className="wa-campaigns__types">
-          {MODES.map((id) => (
+          {MODES.map(({ id, Icon }) => (
             <article key={id} className="wa-campaigns__card" data-mode={id}>
-              <div className="wa-campaigns__stage">
-                <p className="wa-campaigns__kicker">{t(`modes.${id}.scheduleTag`)}</p>
+              <div className="wa-campaigns__field">
+                <p className="wa-campaigns__caption">
+                  <Icon aria-hidden="true" />
+                  {t(`modes.${id}.scheduleTag`)}
+                </p>
+                <p className="wa-campaigns__quote">{t(`modes.${id}.cardTitle`)}</p>
                 <div className="wa-campaigns__art">
                   <CampaignFlowArt id={id} />
                 </div>
               </div>
-              <div className="wa-campaigns__card-copy">
-                <h3>{t(`modes.${id}.cardTitle`)}</h3>
+              <div className="wa-campaigns__sheet">
                 <p>{t(`modes.${id}.cardBody`)}</p>
+                {id === "onetime" ? (
+                  <p className="wa-campaigns__meta">{t(`modes.${id}.selected`)}</p>
+                ) : null}
+                {id === "recurring" ? (
+                  <p className="wa-campaigns__meta">{t(`modes.${id}.when`)}</p>
+                ) : null}
               </div>
             </article>
           ))}

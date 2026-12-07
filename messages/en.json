@@ -5764,6 +5764,8 @@
     "answer": "Omnider AI reply",
     "reply": "We’d love to welcome you to your first workshop! We’ll have the clay and tools ready for you. Just bring yourself. You don’t need any pottery experience.",
     "guide": "Which model fits your work?",
+    "previous": "Previous models",
+    "next": "Next models",
     "models": {
       "assist": "Answers everyday customer questions.",
       "standard": "Helps shoppers choose products and answers sales questions.",
@@ -6954,7 +6956,7 @@
     "richMessages": {
       "eyebrow": "Message formats",
       "title": "Supported message formats",
-      "subtitle": "Offer quick replies, share a PDF menu, or send your address with a location card. Your team can follow the replies in the same conversation.",
+      "subtitle": "Send text with reactions, offer quick replies, or share a PDF. Your team can follow every reply in the same conversation.",
       "preview": "Sample chat",
       "labels": {
         "text": "Text and reactions",

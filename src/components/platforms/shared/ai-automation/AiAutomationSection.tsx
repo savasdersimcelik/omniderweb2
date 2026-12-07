@@ -1,6 +1,7 @@
 import { BookOpenIcon, MessageCircleIcon, SparklesIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
+import { ModelCarousel, type ModelCard } from "./ModelCarousel";
 import "./ai-automation-theme.css";
 
 const MODELS = ["assist", "standard", "flow", "advanced", "expert", "ultra"] as const;
@@ -78,15 +79,18 @@ export async function AiAutomationSection({
           </div>
         </figure>
 
-        <h3 className="automation-guide">{t("guide")}</h3>
-        <dl className="automation-models">
-          {MODELS.map((model) => (
-            <div key={model}>
-              <dt>{platform(`models.${model}.short`)}</dt>
-              <dd>{t(`models.${model}`)}</dd>
-            </div>
-          ))}
-        </dl>
+        <ModelCarousel
+          guide={t("guide")}
+          previousLabel={t("previous")}
+          nextLabel={t("next")}
+          models={MODELS.map((model) => ({
+            id: model,
+            name: platform(`models.${model}.short`),
+            tag: platform(`models.${model}.tag`),
+            quote: t(`models.${model}`),
+            body: platform(`models.${model}.description`),
+          }) satisfies ModelCard)}
+        />
       </Container>
     </section>
   );

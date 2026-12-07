@@ -1,57 +1,16 @@
-import { CheckCheckIcon, CheckIcon, FileTextIcon, LayersIcon, MapPinIcon } from "lucide-react";
+import { FileTextIcon, LayersIcon, ListChecksIcon, MessageCircleIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
+import { PersonalMessageArt } from "./PersonalMessageArt";
+
+const FORMATS = [
+  { id: "text", Icon: MessageCircleIcon },
+  { id: "button", Icon: ListChecksIcon },
+  { id: "document", Icon: FileTextIcon },
+] as const;
 
 export async function RichMessagesSection() {
   const t = await getTranslations("PlatformWhatsAppPersonal.richMessages");
-
-  const examples = [
-    {
-      id: "text",
-      preview: (
-        <div className="wap-rich__bubble">
-          <p>{t("text.body")}</p>
-          <small>{t("text.edited")} <CheckCheckIcon size={15} aria-hidden="true" /></small>
-          <span className="wap-rich__reaction">{t("text.reaction")}</span>
-        </div>
-      ),
-    },
-    {
-      id: "button",
-      preview: (
-        <div className="wap-rich__reply">
-          <p>{t("button.body")}</p>
-          <ul>
-            {([0, 1, 2] as const).map((i) => (
-              <li key={i}>
-                {i === 0 && <CheckIcon size={14} aria-hidden="true" />}
-                {t(`button.options.${i}`)}
-              </li>
-            ))}
-          </ul>
-          <small>{t("button.follow")}</small>
-        </div>
-      ),
-    },
-    {
-      id: "document",
-      preview: (
-        <div className="wap-rich__attachment">
-          <FileTextIcon className="wap-rich__file" size={28} aria-hidden="true" />
-          <div><strong>{t("document.fileName")}</strong><small>{t("document.fileMeta")}</small></div>
-        </div>
-      ),
-    },
-    {
-      id: "location",
-      preview: (
-        <div className="wap-rich__attachment">
-          <span className="wap-rich__map" aria-hidden="true"><MapPinIcon size={26} /></span>
-          <div><strong>{t("location.title")}</strong><small>{t("location.address")}</small></div>
-        </div>
-      ),
-    },
-  ] as const;
 
   return (
     <section id="rich-messages" className="wap-rich border-t border-line" aria-labelledby="wap-rich-title">
@@ -62,11 +21,45 @@ export async function RichMessagesSection() {
           <p className="text-body mt-3 text-pretty">{t("subtitle")}</p>
         </header>
         <div className="wap-rich__grid">
-          {examples.map(({ id, preview }) => (
+          {FORMATS.map(({ id, Icon }) => (
             <article key={id} className="wap-rich__card" data-format={id}>
-              <h3>{t(`labels.${id}`)}</h3>
-              <p>{t(`cards.${id}`)}</p>
-              <div className="wap-rich__sample">{preview}</div>
+              <div className="wap-rich__field">
+                <p className="wap-rich__caption">
+                  <Icon aria-hidden="true" />
+                  {t(`labels.${id}`)}
+                </p>
+                <p className="wap-rich__quote">
+                  {id === "text" ? t("text.body") : null}
+                  {id === "button" ? t("button.body") : null}
+                  {id === "document" ? t("document.body") : null}
+                </p>
+                <div className="wap-rich__art">
+                  <PersonalMessageArt id={id} />
+                </div>
+              </div>
+              <div className="wap-rich__sheet">
+                <p>{t(`cards.${id}`)}</p>
+                {id === "text" ? (
+                  <p className="wap-rich__meta">
+                    {t("text.edited")} · {t("text.reaction")}
+                  </p>
+                ) : null}
+                {id === "button" ? (
+                  <div className="wap-rich__chips">
+                    {([0, 1, 2] as const).map((index) => (
+                      <span key={index} className="wap-rich__chip">
+                        {t(`button.options.${index}`)}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {id === "document" ? (
+                  <p className="wap-rich__meta">
+                    <strong>{t("document.fileName")}</strong>
+                    <span>{t("document.fileMeta")}</span>
+                  </p>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>

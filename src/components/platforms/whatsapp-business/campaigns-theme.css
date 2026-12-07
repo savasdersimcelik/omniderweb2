@@ -34,103 +34,130 @@
 }
 
 .wa-campaigns__card {
-  --campaign-accent: var(--wa-green, #25d366);
-  --campaign-dark: color-mix(in srgb, var(--campaign-accent) 21%, #172332);
+  --campaign-accent: #128c7e;
+  --campaign-wash: color-mix(in srgb, var(--wa-green, #25d366) 18%, #f3faf6);
+  position: relative;
   display: flex;
   min-width: 0;
+  min-height: 32rem;
   flex-direction: column;
   overflow: hidden;
+  isolation: isolate;
   border: none;
-  border-radius: 1.15rem;
-  background: var(--campaign-dark);
+  border-radius: 1.4rem;
+  background: var(--campaign-wash);
   box-shadow: 0 18px 45px -35px #101d34a8;
 }
 
 .wa-campaigns__card[data-mode="recurring"] {
-  --campaign-accent: var(--wa-teal, #087252);
+  --campaign-accent: #075e54;
+  --campaign-wash: color-mix(in srgb, var(--wa-teal, #087252) 16%, #f4f8f6);
 }
 
 .wa-campaigns__card[data-mode="series"] {
-  --campaign-accent: var(--cf-tertiary, #53bdeb);
+  --campaign-accent: #0284c7;
+  --campaign-wash: color-mix(in srgb, var(--cf-tertiary, #53bdeb) 24%, #f4fafc);
 }
 
-.wa-campaigns__stage {
+.wa-campaigns__field {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 12.5rem;
+  min-height: 18.5rem;
+  flex: 1;
   flex-direction: column;
   gap: 0.85rem;
-  padding: 1rem 1rem 1.1rem;
-  background: transparent;
+  padding: 4.4rem 1.25rem 0.85rem;
 }
 
-.wa-campaigns__stage::after {
+.wa-campaigns__field::before {
   content: "";
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: repeating-radial-gradient(
-    circle at 102% 120%,
-    transparent 0 14px,
-    #ffffff0d 15px 16px,
-    transparent 17px 24px
-  );
-  mask-image: linear-gradient(125deg, transparent 25%, black);
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--campaign-accent) 26%, transparent), transparent 58%),
+    repeating-radial-gradient(
+      circle at 102% 120%,
+      transparent 0 14px,
+      color-mix(in srgb, var(--campaign-accent) 22%, transparent) 15px 16px,
+      transparent 17px 24px
+    );
+  mask-image: linear-gradient(160deg, black, transparent 78%);
   pointer-events: none;
 }
 
-.wa-campaigns__kicker,
+.wa-campaigns__caption,
+.wa-campaigns__quote,
 .wa-campaigns__art {
   position: relative;
   z-index: 1;
 }
 
-.wa-campaigns__kicker {
+.wa-campaigns__caption {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
-  color: #e0e6eb;
+  color: var(--campaign-accent);
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 650;
+  letter-spacing: 0.055em;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
+.wa-campaigns__caption svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+.wa-campaigns__quote {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--color-ink, #172332);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
 .wa-campaigns__art {
   margin-top: auto;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 0.85rem;
-  background: var(--color-surface);
+  height: 8.75rem;
 }
 
 .wa-campaigns__art svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
-.wa-campaigns__card-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.05rem 1.15rem 1.2rem;
+.wa-campaigns__sheet {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  margin: 0.5rem;
+  border-radius: 1rem;
+  background: var(--color-surface, #fff);
+  padding: 1.15rem 1.15rem 1.2rem;
 }
 
-.wa-campaigns__card-copy h3 {
+.wa-campaigns__sheet p {
   margin: 0;
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-
-.wa-campaigns__card-copy p {
-  margin: 0;
-  color: #e0e6eb;
+  color: var(--color-ink-subtle, #64748b);
   font-size: 0.875rem;
   line-height: 1.55;
+}
+
+.wa-campaigns__sheet .wa-campaigns__meta {
+  color: var(--color-ink, #172332);
+  font-weight: 650;
 }
 
 .wa-campaigns__split {

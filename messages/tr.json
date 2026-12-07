@@ -5764,6 +5764,8 @@
     "answer": "Omnider AI yanıtı",
     "reply": "İlk atölyeniz için sizi bekleriz! Kil ve tüm araçları biz hazırlıyoruz. Yanınızda bir şey getirmenize gerek yok, daha önce seramik yapmış olmanız da gerekmiyor.",
     "guide": "Hangi model hangi işe uygun?",
+    "previous": "Önceki modeller",
+    "next": "Sonraki modeller",
     "models": {
       "assist": "Günlük soruları yanıtlar.",
       "standard": "Ürün seçimi ve satış sorularında yardımcı olur.",
@@ -6954,7 +6956,7 @@
     "richMessages": {
       "eyebrow": "Mesaj türleri",
       "title": "Desteklenen mesaj türleri",
-      "subtitle": "Bir soruyu hızlı yanıtlarla karşılayın, menünüzü PDF olarak paylaşın veya adresinizi konum kartıyla gönderin. Ekibiniz tüm yanıtları aynı sohbetten takip edebilir.",
+      "subtitle": "Metin ve tepki, hızlı yanıt veya PDF gönderin. Ekibiniz tüm yanıtları aynı sohbetten takip edebilir.",
       "preview": "Örnek sohbet",
       "labels": {
         "text": "Metin ve tepkiler",
