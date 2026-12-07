@@ -61,6 +61,8 @@ body:has(.ig-page) {
   --an-primary: var(--ig-primary);
   --an-secondary: var(--ig-pink);
   --an-deep: var(--ig-deep);
+  --hero-wash-a: #833ab4;
+  --hero-wash-paper: #f7f4fb;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);

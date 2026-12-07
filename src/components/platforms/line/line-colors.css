@@ -59,6 +59,8 @@ body:has(.ln-page) {
   --an-primary: var(--ln-primary);
   --an-secondary: var(--ln-hover);
   --an-deep: var(--ln-deep);
+  --hero-wash-a: #06c755;
+  --hero-wash-paper: #f3fbf5;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);

@@ -2895,6 +2895,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Ortak E-posta Gelen Kutusu",
+      "lead": "Gmail, Outlook ve kendi alan adınız tek gelen kutusunda birleşir.",
       "titleLine1": "Her müşteri e-postası için,",
       "titleLine2": "*tek gelen kutusu*",
       "titleLinePhone1": "Her müşteri e-postası,",
@@ -4442,6 +4443,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Yorum Yanıtları",
+      "lead": "Instagram, Google ve pazaryeri yorumları tek kuyrukta yanıtlanır.",
       "titleLine1": "Her açık yorum için,",
       "titleLine2": "*tek yanıt kuyruğu*",
       "titleLinePhone1": "Her açık yorum için,",

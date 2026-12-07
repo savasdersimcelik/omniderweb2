@@ -61,6 +61,8 @@ body:has(.ms-page) {
   --an-primary: var(--ms-primary);
   --an-secondary: var(--ms-purple);
   --an-deep: var(--ms-deep);
+  --hero-wash-a: #0084ff;
+  --hero-wash-paper: #f4f7ff;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);

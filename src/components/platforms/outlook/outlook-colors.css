@@ -17,6 +17,8 @@ body:has(.ol-page) {
   --an-primary: var(--ol-primary);
   --an-secondary: var(--ol-hover);
   --an-deep: var(--ol-deep);
+  --hero-wash-a: #0078d4;
+  --hero-wash-paper: #f4f8fc;
 
   --cf-primary: var(--ol-primary);
   --cf-secondary: var(--ol-hover);

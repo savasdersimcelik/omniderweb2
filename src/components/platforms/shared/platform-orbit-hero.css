@@ -1,5 +1,38 @@
+/* One brand hue, lighter toward the bottom. Each page sets --hero-wash-a. */
 .platform-orbit-hero {
-  background: var(--color-surface, #fff);
+  --hero-wash-paper: #f6f8f8;
+  background: var(--hero-wash-paper);
+}
+
+.platform-orbit-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 72% 54% at 50% -14%,
+      color-mix(in srgb, var(--hero-wash-a, var(--an-primary, #64748b)) 32%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 46% 34% at 100% 0%,
+      color-mix(in srgb, var(--hero-wash-a, var(--an-primary, #64748b)) 16%, transparent),
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--hero-wash-a, var(--an-primary, #64748b)) 16%, var(--hero-wash-paper)) 0%,
+      color-mix(in srgb, var(--hero-wash-a, var(--an-primary, #64748b)) 8%, var(--hero-wash-paper)) 46%,
+      color-mix(in srgb, var(--hero-wash-a, var(--an-primary, #64748b)) 4%, #f8fafc) 82%,
+      #f8fafc 100%
+    );
+}
+
+.platform-orbit-hero__copy {
+  position: relative;
+  z-index: 1;
 }
 
 .platform-orbit-hero--with-demo {

@@ -35,20 +35,15 @@
   box-shadow: 0 0 8px 1px color-mix(in oklab, var(--color-primary) 45%, transparent);
 }
 
-/* Title → dark indigo gradient (readable on white) */
 .comments-flux-hero.fxp .fxp-title {
   color: var(--color-foreground);
   filter: none;
 }
 
 .comments-flux-hero.fxp .fxp-title-line {
-  background-image: linear-gradient(
-    180deg,
-    #0f172a 12%,
-    #1e1b4b 48%,
-    #4f46e5 100%
-  );
-  color: transparent;
+  background-image: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }
 
 /* Primary CTA solid on light */

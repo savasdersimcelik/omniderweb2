@@ -60,6 +60,8 @@ body:has(.wa-personal-page) {
   --an-primary: var(--wa-green);
   --an-secondary: var(--wa-teal);
   --an-deep: var(--wa-deep);
+  --hero-wash-a: #25d366;
+  --hero-wash-paper: #f3faf6;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);

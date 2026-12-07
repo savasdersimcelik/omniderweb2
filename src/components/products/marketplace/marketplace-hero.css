@@ -37,12 +37,12 @@
 .marketplace-flux-hero.fxp .fxp-title {
   color: #0f172a;
   filter: none;
-  font-size: clamp(1.7rem, 7.4vw, 3.15rem);
 }
 
 .marketplace-flux-hero.fxp .fxp-title-line {
-  background-image: linear-gradient(180deg, #0f172a 12%, #1e1b4b 48%, #4f46e5 100%);
-  color: transparent;
+  background-image: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
   text-wrap: balance;
 }
 

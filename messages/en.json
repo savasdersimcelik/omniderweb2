@@ -2895,6 +2895,7 @@
     "comingSoon": "Content coming soon.",
     "hero": {
       "badge": "Omnider Shared Email Inbox",
+      "lead": "Gmail, Outlook, and your own domain come together in one inbox.",
       "titleLine1": "Every customer email,",
       "titleLine2": "*one shared inbox*",
       "titleLinePhone1": "Every customer email,",
@@ -4442,6 +4443,7 @@
     "comingSoon": "Content coming soon.",
     "hero": {
       "badge": "Omnider Comment Replies",
+      "lead": "Instagram, Google, and marketplace comments are answered from one queue.",
       "titleLine1": "Every public comment,",
       "titleLine2": "*one reply queue*",
       "titleLinePhone1": "Every public comment,",

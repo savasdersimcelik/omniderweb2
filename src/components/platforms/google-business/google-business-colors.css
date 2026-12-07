@@ -19,6 +19,8 @@ body:has(.gb-page) {
   --an-primary: var(--gb-primary);
   --an-secondary: var(--gb-hover);
   --an-deep: var(--gb-deep);
+  --hero-wash-a: #1a73e8;
+  --hero-wash-paper: #f4f8fc;
 
   --cf-primary: var(--gb-primary);
   --cf-secondary: var(--gb-hover);

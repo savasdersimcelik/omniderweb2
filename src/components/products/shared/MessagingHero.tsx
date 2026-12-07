@@ -12,6 +12,7 @@ import "./messaging-hero.css";
 
 export type MessagingHeroCopy = {
   badge: string;
+  lead: string;
   titleLines: string[];
   titleLinesPhone: string[];
   primaryAction: { label: string };
@@ -77,6 +78,7 @@ export function MessagingHero({ copy }: MessagingHeroProps) {
         artwork={false}
         className="messaging-flux-hero"
         badge={copy.badge}
+        lead={copy.lead}
         titleLines={copy.titleLines}
         titleLinesPhone={copy.titleLinesPhone}
         primaryAction={{

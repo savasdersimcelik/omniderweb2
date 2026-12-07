@@ -17,6 +17,7 @@ const COMMENT_MARKS = [
 
 export type CommentsHeroCopy = {
   badge: string;
+  lead: string;
   titleLines: string[];
   titleLinesPhone: string[];
   primaryAction: { label: string };
@@ -101,6 +102,7 @@ export function CommentsHero({ copy }: CommentsHeroProps) {
         artwork={false}
         className="comments-flux-hero"
       badge={copy.badge}
+      lead={copy.lead}
       titleLines={copy.titleLines}
       titleLinesPhone={copy.titleLinesPhone}
       primaryAction={{

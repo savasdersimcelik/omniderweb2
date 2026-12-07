@@ -22,6 +22,8 @@ body:has(.em-page) {
   --an-primary: var(--em-primary);
   --an-secondary: var(--em-hover);
   --an-deep: var(--em-deep);
+  --hero-wash-a: #e11d48;
+  --hero-wash-paper: #fff5f6;
 
   --cf-primary: var(--em-primary);
   --cf-secondary: var(--em-hover);

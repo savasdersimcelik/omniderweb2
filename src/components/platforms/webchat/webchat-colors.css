@@ -50,6 +50,8 @@ body:has(.wc-page) {
   --an-primary: var(--wc-primary);
   --an-secondary: var(--wc-hover);
   --an-deep: var(--wc-deep);
+  --hero-wash-a: #4f46e5;
+  --hero-wash-paper: #f5f5ff;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);

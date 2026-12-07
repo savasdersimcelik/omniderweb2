@@ -60,6 +60,8 @@ body:has(.tg-page) {
   --an-primary: var(--tg-primary);
   --an-secondary: var(--tg-hover);
   --an-deep: var(--tg-deep);
+  --hero-wash-a: #26a5e4;
+  --hero-wash-paper: #f3f9fc;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);

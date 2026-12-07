@@ -57,6 +57,8 @@ body:has(.wa-biz-page) {
   --an-primary: var(--wa-green);
   --an-secondary: var(--wa-teal);
   --an-deep: var(--wa-deep);
+  --hero-wash-a: #25d366;
+  --hero-wash-paper: #f3faf6;
 
   --nt-primary: var(--an-primary);
   --nt-secondary: var(--an-secondary);
@@ -82,7 +84,6 @@ body:has(.wa-biz-page) {
 .wa-biz-page .wa-biz-hero--photo,
 .wa-biz-page .wa-biz-hero--orbit {
   border-color: var(--color-line);
-  background: var(--color-surface);
 }
 
 .wa-biz-page #wa-biz-hero-title span:last-child {

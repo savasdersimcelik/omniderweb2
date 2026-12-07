@@ -17,6 +17,8 @@ body:has(.sms-page) {
   --an-primary: var(--sms-primary);
   --an-secondary: var(--sms-hover);
   --an-deep: var(--sms-deep);
+  --hero-wash-a: #0d9488;
+  --hero-wash-paper: #f3fbfa;
 
   --cf-primary: var(--sms-primary);
   --cf-secondary: var(--sms-hover);
