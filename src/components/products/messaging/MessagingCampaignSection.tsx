@@ -1,105 +1,149 @@
-"use client";
-
-import { useState } from "react";
-import { MegaphoneIcon } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ChartColumnIcon, CheckCircle2Icon, MegaphoneIcon, MessageSquareTextIcon, SmartphoneIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
-import { cn } from "@/lib/utils";
+import { MessagingCampaignArt } from "./MessagingCampaignArt";
 
 import "./messaging-panels.css";
 
-type ModeId = "template" | "sms";
+const MODES = [
+  { id: "template", Icon: MessageSquareTextIcon },
+  { id: "sms", Icon: SmartphoneIcon },
+] as const;
 
-const MODES = ["template", "sms"] as const satisfies ReadonlyArray<ModeId>;
+const METRICS = ["audience", "submitted", "delivered", "read", "failed", "skipped"] as const;
 
-export function MessagingCampaignSection() {
-  const t = useTranslations("MessagingProductPage.campaign");
-  const [mode, setMode] = useState<ModeId>("template");
+const STATUSES = ["read", "delivered", "failed"] as const;
+type PersonStatus = (typeof STATUSES)[number];
+
+type Person = {
+  name: string;
+  status: PersonStatus;
+  detail: string;
+};
+
+function isPersonStatus(value: string): value is PersonStatus {
+  return STATUSES.some((status) => status === value);
+}
+
+export async function MessagingCampaignSection() {
+  const t = await getTranslations("MessagingProductPage.campaign");
+  const points = t.raw("analytics.points") as string[];
+  const people = (t.raw("analytics.people") as Person[]).filter((person) =>
+    isPersonStatus(person.status),
+  );
 
   return (
     <section
       id="messaging-campaigns"
-      className="mp-panel border-t border-line"
+      className="mp-panel mp-campaigns border-t border-line"
       aria-labelledby="messaging-campaigns-title"
     >
       <Container className="section">
-        <header className="section-intro mp-panel__header">
-          <div>
+        <header className="section-intro mp-campaigns__intro">
+          <div className="mp-campaigns__intro-title">
             <p className="wa-section-label">
               <MegaphoneIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2 id="messaging-campaigns-title" className="heading-section mp-panel__title mt-3">
+            <h2 id="messaging-campaigns-title" className="heading-section text-balance">
               {t("title")}
             </h2>
           </div>
           <p className="text-body text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div className="mp-panel__board">
-          <div className="mp-panel__tabs is-2" role="tablist" aria-label={t("toggleLabel")}>
-            {MODES.map((id) => {
-              const selected = id === mode;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  id={`messaging-campaign-${id}`}
-                  aria-selected={selected}
-                  aria-controls="messaging-campaign-panel"
-                  className={cn("mp-panel__tab justify-center", selected && "is-on")}
-                  onClick={() => setMode(id)}
-                >
-                  <span className="text-sm font-semibold">{t(`modes.${id}`)}</span>
-                </button>
-              );
-            })}
+        <div className="mp-campaigns__types">
+          {MODES.map(({ id, Icon }) => (
+            <article key={id} className="mp-campaigns__card" data-mode={id}>
+              <div className="mp-campaigns__field">
+                <p className="mp-campaigns__caption">
+                  <Icon aria-hidden="true" />
+                  {t(`modes.${id}.tag`)}
+                </p>
+                <p className="mp-campaigns__quote">{t(`modes.${id}.title`)}</p>
+                <div className="mp-campaigns__art">
+                  <MessagingCampaignArt id={id} />
+                </div>
+              </div>
+              <div className="mp-campaigns__sheet">
+                <p>{t(`modes.${id}.body`)}</p>
+                <p className="mp-campaigns__meta">{t(`modes.${id}.meta`)}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mp-campaigns__split">
+          <div className="mp-campaigns__copy">
+            <p className="wa-section-label">
+              <ChartColumnIcon aria-hidden="true" />
+              {t("analytics.eyebrow")}
+            </p>
+            <h3 className="heading-section mt-3 text-balance">{t("analytics.title")}</h3>
+            <p className="text-body mt-4 text-pretty">{t("analytics.body")}</p>
+            <ul className="mp-campaigns__points">
+              {points.map((point) => (
+                <li key={point}>
+                  <CheckCircle2Icon aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div
-            id="messaging-campaign-panel"
-            role="tabpanel"
-            aria-labelledby={`messaging-campaign-${mode}`}
-            className="mp-panel__stage"
-          >
-            <dl className="mp-panel__facts">
-              <div className="mp-panel__fact">
-                <dt className="mp-panel__kicker text-xs">{t("fields.audience")}</dt>
-                <dd className="mt-1 text-sm font-medium">{t(`${mode}.audience`)}</dd>
-              </div>
-              <div className="mp-panel__fact">
-                <dt className="mp-panel__kicker text-xs">{t("fields.schedule")}</dt>
-                <dd className="mt-1 text-sm font-medium tabular-nums">{t(`${mode}.schedule`)}</dd>
-              </div>
-              <div className="mp-panel__fact">
-                <dt className="mp-panel__kicker text-xs">{t("fields.status")}</dt>
-                <dd className="mt-1 text-sm font-medium tabular-nums">{t(`${mode}.status`)}</dd>
-              </div>
+          <article className="mp-campaigns__panel" aria-label={t("analytics.campaign")}>
+            <header className="mp-campaigns__panel-head">
+              <h4>{t("analytics.campaign")}</h4>
+              <span>{t("analytics.example")}</span>
+            </header>
+
+            <dl className="mp-campaigns__metrics">
+              {METRICS.map((key) => {
+                const hint = t(`analytics.metrics.${key}.hint`);
+                return (
+                  <div key={key}>
+                    <dt>{t(`analytics.metrics.${key}.label`)}</dt>
+                    <dd>
+                      <span className="mp-campaigns__metric-value">
+                        {t(`analytics.metrics.${key}.value`)}
+                      </span>
+                      {hint ? <span className="mp-campaigns__metric-hint">{hint}</span> : null}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
 
-            <article className="mp-panel__preview" aria-label={t("fields.preview")}>
-              <p className="text-xs font-medium text-ink-subtle">
-                {mode === "template" ? t("template.name") : t("sms.kind")}
-              </p>
-              <p className="mp-panel__bubble text-sm leading-6">{t(`${mode}.body`)}</p>
-              {mode === "template" ? (
-                <>
-                  <p className="text-xs text-ink-subtle">{t("template.vars")}</p>
-                  <div className="mp-panel__actions">
-                    <span className="mp-panel__chip text-sm font-medium">{t("template.buttonPrimary")}</span>
-                    <span className="mp-panel__chip text-sm font-medium">{t("template.buttonSecondary")}</span>
-                  </div>
-                </>
-              ) : (
-                <p className="text-xs leading-5 text-ink-subtle">{t("sms.providers")}</p>
-              )}
-            </article>
-          </div>
+            <div className="mp-campaigns__breakdown">
+              <div className="mp-campaigns__breakdown-head">
+                <span>{t("analytics.breakdown")}</span>
+                <span>{t("analytics.deliveredShare")}</span>
+              </div>
+              <div className="mp-campaigns__bar" aria-hidden="true">
+                <span data-seg="read" />
+                <span data-seg="delivered" />
+                <span data-seg="failed" />
+                <span data-seg="skipped" />
+              </div>
+            </div>
 
-          <p className="sr-only" aria-live="polite">
-            {t(`status.${mode}`)}
-          </p>
+            <ul className="mp-campaigns__people">
+              {people.map((person) => (
+                <li key={person.name}>
+                  <div className="min-w-0">
+                    <p className="mp-campaigns__person-name">{person.name}</p>
+                    {person.detail ? (
+                      <p className="mp-campaigns__person-detail">{person.detail}</p>
+                    ) : null}
+                  </div>
+                  <span className="mp-campaigns__status" data-status={person.status}>
+                    <i aria-hidden="true" />
+                    {t(`analytics.statuses.${person.status}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </Container>
     </section>

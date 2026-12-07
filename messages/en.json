@@ -2605,6 +2605,88 @@
       "subtitle": "Connect with Meta-approved official APIs or the personal accounts you already use. Add Webchat to your site with one line of code, or pick one of 15+ local and global SMS providers.",
       "toggleLabel": "Connection method",
       "inbox": "Shared inbox",
+      "stepsLabel": "How the team connects",
+      "steps": {
+        "whatsapp": [
+          {
+            "title": "Choose the line",
+            "body": "An approved WhatsApp Business number through the Cloud API, or the personal line you already use."
+          },
+          {
+            "title": "Approve the connection",
+            "body": "Finish Meta’s Cloud API setup, or scan the QR code. Either path attaches that number."
+          },
+          {
+            "title": "Reply from one desk",
+            "body": "The team and AI answer in Omnider. The customer still sees a normal WhatsApp chat."
+          }
+        ],
+        "telegram": [
+          {
+            "title": "Pick bot or personal",
+            "body": "A BotFather token for the bot, or the personal account customers already message."
+          },
+          {
+            "title": "Connect the account",
+            "body": "Paste the token or sign in. The existing thread history stays on the conversation."
+          },
+          {
+            "title": "Answer beside WhatsApp",
+            "body": "Bot replies and personal chats land in the same inbox as the other channels."
+          }
+        ],
+        "social": [
+          {
+            "title": "Authorize the profile",
+            "body": "Approve Instagram, Messenger, or LINE with OAuth or the Messaging API."
+          },
+          {
+            "title": "Bring messages and comments in",
+            "body": "Direct messages and comments arrive next to WhatsApp, ready for a reply."
+          },
+          {
+            "title": "Hand off when it matters",
+            "body": "AI sends the first reply. An agent takes the thread without asking the customer to switch apps."
+          }
+        ],
+        "site": [
+          {
+            "title": "Add the site widget",
+            "body": "One script tag puts Webchat on the site and joins it to the shared inbox."
+          },
+          {
+            "title": "Choose an SMS provider",
+            "body": "Netgsm, İleti Merkezi, Verimor, Twilio, Infobip, and the rest of the 15+."
+          },
+          {
+            "title": "Keep site and SMS together",
+            "body": "A visitor on the site and a text message show up in the same queue as WhatsApp."
+          }
+        ]
+      },
+      "visual": {
+        "inbox": "Shared inbox",
+        "whatsapp": {
+          "source": "WhatsApp",
+          "bridge": "Cloud API or QR",
+          "message": "Hi — can I get the tracking link for order #4821?"
+        },
+        "telegram": {
+          "source": "Telegram",
+          "bridge": "Bot or personal",
+          "message": "VIP customer waiting — escalate to billing?"
+        },
+        "social": {
+          "source": "Instagram",
+          "bridge": "OAuth",
+          "message": "Loved the reel — do you ship the navy set to Austin?"
+        },
+        "site": {
+          "source": "Webchat",
+          "bridge": "Script or SMS",
+          "message": "Do you offer same-day replies on weekends?"
+        }
+      },
       "modes": {
         "whatsapp": {
           "label": "WhatsApp",
@@ -2676,38 +2758,52 @@
       "eyebrow": "Campaigns",
       "title": "Bulk messaging",
       "subtitle": "Send approved WhatsApp Business templates or high-volume SMS campaigns to customer segments, and track opens, delivery, and replies from one screen.",
-      "toggleLabel": "Campaign type",
-      "fields": {
-        "audience": "Audience",
-        "schedule": "Schedule",
-        "status": "Send status",
-        "preview": "Preview"
-      },
       "modes": {
-        "template": "WhatsApp template",
-        "sms": "SMS"
+        "template": {
+          "tag": "WhatsApp template",
+          "title": "An approved template",
+          "body": "A Meta-approved template goes to the segment once. The name and order number fill in, and the buttons stay on the message.",
+          "meta": "Customers who ordered this week · Tomorrow, 10:00"
+        },
+        "sms": {
+          "tag": "SMS",
+          "title": "High-volume SMS",
+          "body": "The same kind of send can leave as a text through Netgsm, İleti Merkezi, Verimor, Twilio, or Infobip.",
+          "meta": "1,240 delivered · 3 failed"
+        }
       },
-      "template": {
-        "name": "Shipping notice",
-        "body": "Hi '{'name'}', order '{'order'}' is on the way. Open tracking below.",
-        "vars": "Variables: name, order number",
-        "buttonPrimary": "Track shipment",
-        "buttonSecondary": "Message us",
-        "audience": "Customers who ordered this week",
-        "schedule": "Tomorrow, 10:00",
-        "status": "Approved · ready to send"
-      },
-      "sms": {
-        "kind": "OTP",
-        "body": "Your verification code is 849201. It expires in 5 minutes.",
-        "providers": "Netgsm · İleti Merkezi · Verimor · Twilio · Infobip",
-        "audience": "Numbers waiting on verification",
-        "schedule": "Send now",
-        "status": "1,240 delivered · 3 failed"
-      },
-      "status": {
-        "template": "Showing the WhatsApp template campaign",
-        "sms": "Showing the SMS campaign"
+      "analytics": {
+        "eyebrow": "Campaign results",
+        "title": "See who got the message and who read it",
+        "body": "Each WhatsApp template and SMS campaign keeps its own results. Watch delivery while the send is running, then see who did not get it.",
+        "points": [
+          "Delivered, read, and failed counts for WhatsApp templates and SMS.",
+          "The numbers update while the campaign is still sending.",
+          "A number that is not on WhatsApp, or an SMS the carrier rejected, stays on the record.",
+          "Open a customer from the list and continue in the shared inbox."
+        ],
+        "example": "Example data",
+        "campaign": "Shipping notice",
+        "breakdown": "Delivery breakdown",
+        "deliveredShare": "97% delivered",
+        "metrics": {
+          "audience": { "label": "Audience", "value": "1,280", "hint": "" },
+          "submitted": { "label": "Submitted", "value": "1,243", "hint": "97% of audience" },
+          "delivered": { "label": "Delivered", "value": "1,240", "hint": "97% of audience" },
+          "read": { "label": "Read", "value": "860", "hint": "67% of audience" },
+          "failed": { "label": "Failed", "value": "3", "hint": "Carrier or WhatsApp" },
+          "skipped": { "label": "Skipped", "value": "37", "hint": "3% of audience" }
+        },
+        "statuses": {
+          "read": "Read",
+          "delivered": "Delivered",
+          "failed": "Failed"
+        },
+        "people": [
+          { "name": "Ece Yılmaz", "status": "read", "detail": "" },
+          { "name": "Mert Koç", "status": "delivered", "detail": "" },
+          { "name": "Sara Lindqvist", "status": "failed", "detail": "Number is not on WhatsApp" }
+        ]
       }
     },
     "interactive": {

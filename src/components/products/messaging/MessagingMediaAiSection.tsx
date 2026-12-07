@@ -84,6 +84,7 @@ export function MessagingMediaAiSection() {
           <div
             ref={sendRef}
             className="messaging-media-ai__panel"
+            data-step="send"
             aria-label={t("panels.sendTitle")}
           >
             <p className="messaging-media-ai__step-index">01</p>
@@ -117,7 +118,8 @@ export function MessagingMediaAiSection() {
 
           <div
             ref={analyzeRef}
-            className="messaging-media-ai__panel messaging-media-ai__panel--center"
+            className="messaging-media-ai__panel"
+            data-step="analyze"
             aria-label={t("panels.analyzeTitle")}
           >
             <p className="messaging-media-ai__step-index">02</p>
@@ -149,6 +151,7 @@ export function MessagingMediaAiSection() {
           <div
             ref={replyRef}
             className="messaging-media-ai__panel"
+            data-step="reply"
             aria-label={t("panels.replyTitle")}
           >
             <p className="messaging-media-ai__step-index">03</p>

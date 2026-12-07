@@ -2605,6 +2605,88 @@
       "subtitle": "İster Meta onaylı resmi API’lerle ister mevcut kişisel hesaplarınızla bağlanın; web sitenize tek satır kodla Webchat ekleyin veya 15’ten fazla yerel ve global SMS sağlayıcısından birini seçin.",
       "toggleLabel": "Bağlantı yöntemi",
       "inbox": "Ortak gelen kutusu",
+      "stepsLabel": "Ekip nasıl bağlar",
+      "steps": {
+        "whatsapp": [
+          {
+            "title": "Hattı seçin",
+            "body": "Onaylı WhatsApp Business numarasını Cloud API ile, ya da kullandığınız kişisel hattı bağlayın."
+          },
+          {
+            "title": "Bağlantıyı onaylayın",
+            "body": "Meta Cloud API kurulumunu bitirin veya QR kodu okutun. İki yol da o numarayı ekler."
+          },
+          {
+            "title": "Tek masadan yanıtlayın",
+            "body": "Ekip ve yapay zeka Omnider’da yazar. Müşteri normal bir WhatsApp sohbeti görür."
+          }
+        ],
+        "telegram": [
+          {
+            "title": "Bot ya da kişisel hesap",
+            "body": "Bot için BotFather token’ı, ya da müşterilerin yazdığı kişisel hesap."
+          },
+          {
+            "title": "Hesabı bağlayın",
+            "body": "Token’ı yapıştırın veya giriş yapın. Mevcut sohbet geçmişi konuşmada kalır."
+          },
+          {
+            "title": "WhatsApp’ın yanında yanıtlayın",
+            "body": "Bot yanıtları ve kişisel sohbetler diğer kanallarla aynı gelen kutuya düşer."
+          }
+        ],
+        "social": [
+          {
+            "title": "Profili yetkilendirin",
+            "body": "Instagram, Messenger veya LINE’ı OAuth ya da Messaging API ile onaylayın."
+          },
+          {
+            "title": "Mesaj ve yorumları alın",
+            "body": "Direkt mesajlar ve yorumlar WhatsApp’ın yanında, yanıtlanmaya hazır gelir."
+          },
+          {
+            "title": "Gerektiğinde devredin",
+            "body": "Yapay zeka ilk yanıtı verir. Temsilci, müşteriden uygulama değiştirmesini istemeden devralır."
+          }
+        ],
+        "site": [
+          {
+            "title": "Site widget’ını ekleyin",
+            "body": "Tek script etiketi Webchat’i siteye koyar ve ortak gelen kutuya katar."
+          },
+          {
+            "title": "SMS sağlayıcısını seçin",
+            "body": "Netgsm, İleti Merkezi, Verimor, Twilio, Infobip ve 15’ten fazla seçenek."
+          },
+          {
+            "title": "Site ve SMS aynı sırada",
+            "body": "Sitedeki ziyaretçi ve gelen SMS, WhatsApp ile aynı kuyrukta görünür."
+          }
+        ]
+      },
+      "visual": {
+        "inbox": "Ortak gelen kutusu",
+        "whatsapp": {
+          "source": "WhatsApp",
+          "bridge": "Cloud API veya QR",
+          "message": "Merhaba, 4821 numaralı siparişin takip linkini alabilir miyim?"
+        },
+        "telegram": {
+          "source": "Telegram",
+          "bridge": "Bot veya kişisel",
+          "message": "VIP müşteri bekliyor — faturalandırmaya aktaralım mı?"
+        },
+        "social": {
+          "source": "Instagram",
+          "bridge": "OAuth",
+          "message": "Reels’i çok beğendim — lacivert set Austin’e gidiyor mu?"
+        },
+        "site": {
+          "source": "Webchat",
+          "bridge": "Script veya SMS",
+          "message": "Hafta sonu aynı gün yanıt veriyor musunuz?"
+        }
+      },
       "modes": {
         "whatsapp": {
           "label": "WhatsApp",
@@ -2676,38 +2758,52 @@
       "eyebrow": "Kampanyalar",
       "title": "Toplu mesaj gönderimi",
       "subtitle": "Müşteri segmentlerinize WhatsApp Business onaylı şablonları veya yüksek hızlı SMS kampanyaları gönderin; açılma, teslimat ve geri dönüşleri tek ekrandan takip edin.",
-      "toggleLabel": "Kampanya türü",
-      "fields": {
-        "audience": "Hedef kitle",
-        "schedule": "Zamanlama",
-        "status": "Gönderim durumu",
-        "preview": "Önizleme"
-      },
       "modes": {
-        "template": "WhatsApp şablonu",
-        "sms": "SMS"
+        "template": {
+          "tag": "WhatsApp şablonu",
+          "title": "Onaylı bir şablon",
+          "body": "Meta onaylı şablon segmente bir kez gider. Ad ve sipariş numarası dolar, butonlar mesajın üzerinde kalır.",
+          "meta": "Bu hafta sipariş veren müşteriler · Yarın, 10:00"
+        },
+        "sms": {
+          "tag": "SMS",
+          "title": "Yüksek hacimli SMS",
+          "body": "Aynı tür gönderim Netgsm, İleti Merkezi, Verimor, Twilio veya Infobip üzerinden metin olarak çıkabilir.",
+          "meta": "1.240 teslim · 3 hata"
+        }
       },
-      "template": {
-        "name": "Kargo bildirimi",
-        "body": "Merhaba '{'ad'}', '{'sipariş'}' numaralı siparişiniz yola çıktı. Takibi aşağıdan açabilirsiniz.",
-        "vars": "Değişkenler: ad, sipariş no",
-        "buttonPrimary": "Kargoyu takip et",
-        "buttonSecondary": "Bize yazın",
-        "audience": "Bu hafta sipariş veren müşteriler",
-        "schedule": "Yarın, 10:00",
-        "status": "Onaylı · gönderime hazır"
-      },
-      "sms": {
-        "kind": "OTP",
-        "body": "Doğrulama kodunuz 849201. Kod 5 dakika içinde geçersiz olur.",
-        "providers": "Netgsm · İleti Merkezi · Verimor · Twilio · Infobip",
-        "audience": "Doğrulama bekleyen numaralar",
-        "schedule": "Hemen gönder",
-        "status": "1.240 teslim · 3 hata"
-      },
-      "status": {
-        "template": "WhatsApp şablon kampanyası gösteriliyor",
-        "sms": "SMS kampanyası gösteriliyor"
+      "analytics": {
+        "eyebrow": "Kampanya sonuçları",
+        "title": "Mesajın kime ulaştığını ve kimlerin okuduğunu görün",
+        "body": "Her WhatsApp şablonu ve SMS kampanyası kendi sonucunu tutar. Gönderim sürerken teslimatı izleyin, ulaşmayanları sonra görün.",
+        "points": [
+          "WhatsApp şablonu ve SMS için teslim, okundu ve hata sayıları.",
+          "Kampanya hâlâ giderken sayılar güncellenir.",
+          "WhatsApp’ta olmayan bir numara veya operatörün reddettiği SMS kayıtta kalır.",
+          "Listeden bir müşteriyi açıp ortak gelen kutusunda devam edin."
+        ],
+        "example": "Örnek veri",
+        "campaign": "Kargo bildirimi",
+        "breakdown": "Teslimat dağılımı",
+        "deliveredShare": "%97 teslim",
+        "metrics": {
+          "audience": { "label": "Hedef kitle", "value": "1.280", "hint": "" },
+          "submitted": { "label": "İletilen", "value": "1.243", "hint": "Kitlenin %97’si" },
+          "delivered": { "label": "Teslim", "value": "1.240", "hint": "Kitlenin %97’si" },
+          "read": { "label": "Okundu", "value": "860", "hint": "Kitlenin %67’si" },
+          "failed": { "label": "Hata", "value": "3", "hint": "Operatör veya WhatsApp" },
+          "skipped": { "label": "Atlanan", "value": "37", "hint": "Kitlenin %3’ü" }
+        },
+        "statuses": {
+          "read": "Okundu",
+          "delivered": "Teslim",
+          "failed": "Hata"
+        },
+        "people": [
+          { "name": "Ece Yılmaz", "status": "read", "detail": "" },
+          { "name": "Mert Koç", "status": "delivered", "detail": "" },
+          { "name": "Sara Lindqvist", "status": "failed", "detail": "Numara WhatsApp’ta değil" }
+        ]
       }
     },
     "interactive": {

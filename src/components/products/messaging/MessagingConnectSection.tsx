@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LayersIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
@@ -10,25 +10,32 @@ import { cn } from "@/lib/utils";
 import "./messaging-panels.css";
 
 type ModeId = "whatsapp" | "telegram" | "social" | "site";
+type Step = { title: string; body: string };
 
 const MODES = [
-  { id: "whatsapp", icons: ["whatsapp-business"] },
-  { id: "telegram", icons: ["telegram"] },
-  { id: "social", icons: ["instagram"] },
-  { id: "site", icons: ["webchat", "sms"] },
-] as const satisfies ReadonlyArray<{ id: ModeId; icons: readonly string[] }>;
-
-const PATHS: Record<ModeId, readonly [string, string]> = {
-  whatsapp: ["cloud", "qr"],
-  telegram: ["bot", "personal"],
-  social: ["oauth", "inbox"],
-  site: ["webchat", "sms"],
-};
+  { id: "whatsapp", icon: "whatsapp-business" },
+  { id: "telegram", icon: "telegram" },
+  { id: "social", icon: "instagram" },
+  { id: "site", icon: "webchat" },
+] as const satisfies ReadonlyArray<{ id: ModeId; icon: string }>;
 
 export function MessagingConnectSection() {
   const t = useTranslations("MessagingProductPage.connect");
   const [mode, setMode] = useState<ModeId>("whatsapp");
-  const paths = PATHS[mode];
+  const [stepIndex, setStepIndex] = useState(0);
+  const steps = t.raw(`steps.${mode}`) as Step[];
+  const sourceIcon = MODES.find((item) => item.id === mode)?.icon ?? "whatsapp-business";
+
+  useEffect(() => {
+    setStepIndex(0);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
+
+    const id = window.setInterval(() => {
+      setStepIndex((prev) => (prev + 1) % Math.max(steps.length, 1));
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [mode, steps.length]);
 
   return (
     <section
@@ -69,15 +76,8 @@ export function MessagingConnectSection() {
                   className={cn("mp-panel__tab", selected && "is-on")}
                   onClick={() => setMode(item.id)}
                 >
-                  <span className="flex shrink-0 gap-1" aria-hidden="true">
-                    {item.icons.map((icon) => (
-                      <PlatformIcon
-                        key={icon}
-                        name={icon}
-                        size={16}
-                        frameClassName="h-5 w-5"
-                      />
-                    ))}
+                  <span className="flex shrink-0" aria-hidden="true">
+                    <PlatformIcon name={item.icon} size={16} frameClassName="h-5 w-5" />
                   </span>
                   <span className="mp-panel__tab-copy">
                     <strong className="mp-panel__tab-label text-sm font-semibold">
@@ -96,26 +96,43 @@ export function MessagingConnectSection() {
             id="messaging-connect-panel"
             role="tabpanel"
             aria-labelledby={`messaging-connect-${mode}`}
-            className="mp-panel__stage"
+            className="mp-connect__widget"
           >
-            <div className="mp-panel__cards">
-              {paths.map((path) => (
-                <article key={path} className="mp-panel__card">
-                  <h3 className="text-sm font-semibold">{t(`paths.${mode}.${path}.title`)}</h3>
-                  <p className="mt-1 text-sm leading-6 text-ink-subtle">
-                    {t(`paths.${mode}.${path}.body`)}
-                  </p>
-                </article>
-              ))}
+            <div className="wa-connect__steps">
+              <p className="wa-connect__label">{t("stepsLabel")}</p>
+              <ol className="wa-connect__list">
+                {steps.map((step, index) => (
+                  <li
+                    key={`${mode}-${step.title}`}
+                    className={cn(
+                      "wa-connect__step",
+                      index === stepIndex && "is-active",
+                      index < stepIndex && "is-done",
+                    )}
+                  >
+                    <span className="wa-connect__num">{index + 1}</span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">{step.title}</p>
+                      <p className="mt-1 text-sm leading-6 text-ink-subtle">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="mp-panel__preview" aria-hidden="true">
-              <p className="text-xs font-medium text-ink-subtle">{t("inbox")}</p>
-              <p className="mp-panel__bubble text-sm leading-6">
-                {t(`paths.${mode}.${paths[0]}.title`)}
-                <span className="mt-1 block text-ink-subtle">
-                  {t(`modes.${mode}.hint`)}
-                </span>
-              </p>
+
+            <div className="wa-connect__visual mp-connect__visual" aria-hidden="true">
+              <div className="wa-connect__flow">
+                <div className="wa-connect__node">
+                  <PlatformIcon name={sourceIcon} size={28} frameClassName="h-7 w-7" />
+                  <span>{t(`visual.${mode}.source`)}</span>
+                </div>
+                <span className="wa-connect__bridge">{t(`visual.${mode}.bridge`)}</span>
+                <div className="wa-connect__node">
+                  <span className="wa-connect__mark">O</span>
+                  <span>{t("visual.inbox")}</span>
+                </div>
+                <p className="wa-connect__bubble">{t(`visual.${mode}.message`)}</p>
+              </div>
             </div>
           </div>
 
