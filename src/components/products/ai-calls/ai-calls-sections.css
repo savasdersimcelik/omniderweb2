@@ -557,3 +557,309 @@
     transform: scaleY(0.55);
   }
 }
+
+.ac-stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--ac-line);
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--ac-indigo) 14%, transparent), transparent 58%),
+    var(--ac-surface);
+}
+
+.ac-stage__now {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.ac-stage__play {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ac-primary);
+  color: #fff;
+  cursor: pointer;
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 150ms;
+}
+
+.ac-stage__play svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ac-stage__play:active {
+  scale: 0.98;
+}
+
+.ac-stage__play[aria-pressed="true"] {
+  background: #0f172a;
+}
+
+.dark .ac-stage__play[aria-pressed="true"] {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.ac-stage__who {
+  min-width: 0;
+}
+
+.ac-stage__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.ac-stage__name {
+  margin: 0.1rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.ac-stage__trait {
+  margin: 0.2rem 0 0;
+  color: var(--ac-muted);
+  font-size: 0.875rem;
+}
+
+.ac-stage__clock {
+  color: var(--ac-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ac-stage__quote {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--ac-ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+}
+
+.ac-stage__meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 36rem);
+  height: 2.75rem;
+}
+
+.ac-stage__meter i {
+  display: block;
+  flex: 0 0 3px;
+  width: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ac-primary) 42%, var(--ac-line));
+  transform: scaleY(0.72);
+  transform-origin: center;
+}
+
+.ac-stage.is-live .ac-stage__meter i {
+  background: var(--ac-primary);
+  animation: ac-meter 2s linear infinite;
+}
+
+.ac-stage.is-live .ac-stage__meter i:nth-child(3n + 2) {
+  animation-delay: 150ms;
+}
+
+.ac-stage.is-live .ac-stage__meter i:nth-child(3n + 3) {
+  animation-delay: 300ms;
+}
+
+@keyframes ac-meter {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ac-stage__track {
+  display: block;
+  width: min(100%, 36rem);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ac-line);
+}
+
+.ac-stage__track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ac-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.ac-stage__voices {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ac-persona {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--ac-soft) 82%, var(--ac-surface));
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+}
+
+.ac-persona[aria-checked="true"] {
+  border-color: var(--ac-primary);
+  background: color-mix(in srgb, var(--ac-indigo) 12%, var(--ac-surface));
+}
+
+.ac-persona__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.ac-persona[data-voice="atlas"] .ac-persona__mark {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.ac-persona[data-voice="nova"] .ac-persona__mark {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.dark .ac-persona__mark {
+  background: #312e81;
+  color: #e0e7ff;
+}
+
+.dark .ac-persona[data-voice="atlas"] .ac-persona__mark {
+  background: #0c4a6e;
+  color: #e0f2fe;
+}
+
+.dark .ac-persona[data-voice="nova"] .ac-persona__mark {
+  background: #581c87;
+  color: #f3e8ff;
+}
+
+.ac-persona__copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.ac-persona__name {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.ac-persona__trait {
+  overflow: hidden;
+  color: var(--ac-muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-stage__dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.85rem 1.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--ac-line);
+}
+
+.ac-stage__group {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ac-stage__group > span {
+  color: var(--ac-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ac-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ac-soft);
+}
+
+.ac-seg button {
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ac-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+}
+
+.ac-seg button[aria-checked="true"],
+.ac-seg button[aria-pressed="true"] {
+  background: var(--ac-surface);
+  color: var(--ac-ink);
+}
+
+@media (min-width: 40rem) {
+  .ac-stage__voices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-stage__play:active {
+    scale: 1;
+  }
+
+  .ac-stage.is-live .ac-stage__meter i {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}

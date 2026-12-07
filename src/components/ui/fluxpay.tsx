@@ -2811,7 +2811,9 @@ export function FluxPay({
                 ) : null}
 
                 {aside ? (
-                  <div className='fxp-aside'>{aside}</div>
+                  <m.div {...rise(0.72)} className='fxp-aside'>
+                    {aside}
+                  </m.div>
                 ) : inbox.length > 0 ? (
                   <MessageBubbles
                     messages={inbox}

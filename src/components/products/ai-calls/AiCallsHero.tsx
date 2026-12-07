@@ -1,71 +1,132 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ChevronRightIcon, MicIcon, PhoneOffIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { useDemoModal } from "@/components/demo";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, { type FluxPayStat } from "@/components/ui/fluxpay";
-import { cn } from "@/lib/utils";
-import { VoiceWave } from "@/components/products/ai-calls/VoiceWave";
-import { usePrefersReducedMotion } from "@/components/products/ai-calls/usePrefersReducedMotion";
+import { CallFlag } from "./CallFlag";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 import "./ai-calls-hero.css";
 
-const TURNS = ["a", "b", "c"] as const;
+const WAVE = [8, 14, 10, 18, 12, 22, 16, 26, 14, 20, 11, 24, 18, 28, 15, 22, 12, 18, 9, 16, 8, 14] as const;
+
+function clockStart(value: string) {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+  if (!match) return 5;
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
+function clockLabel(total: number) {
+  const minutes = Math.floor(total / 60) % 60;
+  const seconds = total % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
 
 function LiveCall() {
   const t = useTranslations("AiCallsProductPage.hero");
-  const reduce = usePrefersReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const visible = TURNS.slice(0, (reduce ? TURNS.length - 1 : index) + 1);
-  const booked = visible.length === TURNS.length;
+  const reduced = usePrefersReducedMotion();
+  const cardRef = useRef<HTMLElement>(null);
+  const [seconds, setSeconds] = useState(() => clockStart(t("duration")));
+  const [held, setHeld] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+  const running = !reduced && !held && !quiet;
 
   useEffect(() => {
-    if (reduce || paused) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % TURNS.length);
-    }, 2600);
-    return () => window.clearInterval(timer);
-  }, [paused, reduce]);
+    const card = cardRef.current;
+    if (!card) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setQuiet(!entry.isIntersecting || document.hidden),
+      { threshold: 0.25 },
+    );
+    observer.observe(card);
+    const onHide = () => {
+      if (document.hidden) setQuiet(true);
+      else {
+        const box = card.getBoundingClientRect();
+        setQuiet(box.bottom < 0 || box.top > window.innerHeight);
+      }
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => {
+      setSeconds((value) => value + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [running]);
 
   return (
     <article
-      className="ac-live"
+      ref={cardRef}
+      className={reduced ? "ac-live" : running ? "ac-live is-live" : "ac-live is-live is-paused"}
       aria-label={t("previewLabel")}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setPaused(false);
-        }
-      }}
     >
-      <header className="ac-live__head">
-        <strong>{t("number")}</strong>
-        <span className="ac-live__dir">{t("direction")}</span>
-        <span className="ac-live__dot" aria-hidden="true" />
-      </header>
-      <VoiceWave active={!paused && !booked} label={t("waveLabel")} />
-      <div className="ac-live__log" aria-live="polite">
-        {TURNS.map((id, turnIndex) => {
-          const shown = turnIndex < visible.length;
-          return (
-            <div key={id} className={cn("ac-live__slot", shown && "is-on")}>
-              <div className={cn("ac-live__turn", t(`turns.${id}.roleKind`) === "ai" && "is-ai")}>
-                <span>{t(`turns.${id}.role`)}</span>
-                <p>{t(`turns.${id}.text`)}</p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="ac-live__foot">
-        <p className={cn("ac-live__badge", booked && "is-booked")}>
-          {booked ? t("outcomeBooked") : t("outcomeGreeted")}
-        </p>
-      </div>
+        <header className="ac-live__top">
+          <p className="ac-live__place">
+            <CallFlag code={t("flag")} className="ac-live__flag" />
+            <span>{t("place")}</span>
+          </p>
+          <p className="ac-live__time">
+            <button
+              type="button"
+              className="ac-live__pause"
+              aria-pressed={held}
+              aria-label={held ? t("resume") : t("pause")}
+              onClick={() => setHeld((value) => !value)}
+            />
+            <span className="tabular-nums">{reduced ? t("duration") : clockLabel(seconds)}</span>
+          </p>
+        </header>
+
+        <div className="ac-live__person">
+          <img
+            className="ac-live__avatar"
+            src="/images/hero/trust/1.jpg"
+            alt=""
+            width={56}
+            height={56}
+          />
+          <div className="ac-live__who">
+            <p className="ac-live__name">{t("caller")}</p>
+            <p className="ac-live__phone tabular-nums">{t("phone")}</p>
+          </div>
+          <div className="ac-live__actions" aria-hidden="true">
+            <span className="ac-live__mic">
+              <MicIcon />
+            </span>
+            <span className="ac-live__end">
+              <PhoneOffIcon />
+            </span>
+          </div>
+        </div>
+
+        <div className="ac-live__record">
+          <span className="ac-live__bars" role="img" aria-label={t("waveLabel")}>
+            {WAVE.map((height, index) => (
+              <i key={index} style={{ height: `${height}px` }} />
+            ))}
+          </span>
+          <span className="ac-live__recording">{t("recording")}</span>
+        </div>
+
+        <footer className="ac-live__foot">
+          <a className="ac-live__thread" href="#ai-calls-transcript">
+            {t("thread")}
+          </a>
+          <a className="ac-live__id" href="#ai-calls-transcript">
+            {t("threadId")}
+            <ChevronRightIcon aria-hidden="true" />
+          </a>
+        </footer>
     </article>
   );
 }

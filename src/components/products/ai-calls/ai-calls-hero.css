@@ -112,107 +112,234 @@
 /* Live call card sits on the white FluxPay panel in both themes. */
 .ac-live {
   display: grid;
-  gap: 0.4rem;
-  padding: 0.6rem 0.7rem;
-  border-radius: 1.25rem;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem 0.8rem;
+  border-radius: 1.15rem;
   background: #fff;
   color: #0f172a;
   text-align: left;
   box-shadow:
-    inset 0 0 0 1px #e2e8f0,
-    0 24px 48px -28px color-mix(in oklab, #4f46e5 35%, transparent);
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 18px 40px -24px rgb(15 23 42 / 0.28);
 }
 
-.ac-live__head {
+.ac-live__top,
+.ac-live__person,
+.ac-live__record,
+.ac-live__foot {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   min-width: 0;
 }
 
-.ac-live__head strong {
-  min-width: 0;
-  font-size: 0.875rem;
+.ac-live__top,
+.ac-live__foot {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ac-live__place,
+.ac-live__time,
+.ac-live__name,
+.ac-live__phone,
+.ac-live__recording {
+  margin: 0;
+}
+
+.ac-live__place,
+.ac-live__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #64748b;
+  font-size: 0.75rem;
   font-weight: 600;
+}
+
+.ac-live__flag {
+  width: 1.15rem;
+  height: 0.8rem;
+  flex-shrink: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.08);
+}
+
+.ac-live__pause {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.45rem -0.35rem -0.45rem -0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ac-live__pause::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #fb7185;
+}
+
+.ac-live__pause:focus-visible {
+  outline: 2px solid #fb7185;
+  outline-offset: 1px;
+}
+
+.ac-live.is-live .ac-live__pause::before {
+  animation: ac-live-dot 2s linear infinite;
+}
+
+.ac-live.is-paused .ac-live__pause::before {
+  animation-play-state: paused;
+}
+
+.ac-live__time {
+  color: #334155;
   font-variant-numeric: tabular-nums;
 }
 
-.ac-live__dir {
-  color: #64748b;
-  font-size: 0.75rem;
-  font-weight: 600;
+.ac-live__person {
+  gap: 0.75rem;
 }
 
-.ac-live__dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-left: auto;
+.ac-live__avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
   border-radius: 999px;
-  background: #4f46e5;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #4f46e5 18%, transparent);
+  object-fit: cover;
 }
 
-.ac-live__log {
-  display: grid;
-  gap: 0.28rem;
+.ac-live__who {
+  min-width: 0;
+  flex: 1;
 }
 
-.ac-live__slot {
-  visibility: hidden;
+.ac-live__name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-.ac-live__slot.is-on {
-  visibility: visible;
-}
-
-.ac-live__turn {
-  margin: 0;
-  padding: 0.32rem 0.6rem;
-  border-radius: 0.9rem;
-  background: #f8fafc;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-}
-
-.ac-live__turn.is-ai {
-  background: #eef2ff;
-  box-shadow: inset 0 0 0 1px #c7d2fe;
-}
-
-.ac-live__turn span {
-  display: block;
-  margin-bottom: 0.12rem;
+.ac-live__phone {
+  margin-top: 0.15rem;
   color: #64748b;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.ac-live__turn p {
-  margin: 0;
+.ac-live__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.45rem;
+}
+
+.ac-live__mic,
+.ac-live__end {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.ac-live__mic svg,
+.ac-live__end svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ac-live__mic {
+  background: #34d399;
+}
+
+.ac-live__end {
+  background: #f43f5e;
+}
+
+.ac-live__record {
+  gap: 0.75rem;
+  border-radius: 0.7rem;
+  background: #ecfdf5;
+  padding: 0.55rem 0.75rem;
+}
+
+.ac-live__bars {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  height: 1.75rem;
+}
+
+.ac-live__bars i {
+  display: block;
+  width: 3px;
+  flex: 1 1 3px;
+  max-width: 4px;
+  border-radius: 999px;
+  background: #059669;
+  transform-origin: center;
+}
+
+.ac-live.is-live .ac-live__bars i {
+  animation: ac-live-bar 2s linear infinite;
+}
+
+.ac-live.is-live .ac-live__bars i:nth-child(3n + 2) {
+  animation-delay: 150ms;
+}
+
+.ac-live.is-live .ac-live__bars i:nth-child(3n + 3) {
+  animation-delay: 300ms;
+}
+
+.ac-live.is-paused .ac-live__bars i {
+  animation-play-state: paused;
+}
+
+.ac-live__recording {
+  flex-shrink: 0;
+  color: #047857;
   font-size: 0.8125rem;
-  line-height: 1.3;
+  font-weight: 600;
 }
 
 .ac-live__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+  padding-top: 0.15rem;
 }
 
-.ac-live__badge {
+.ac-live__thread,
+.ac-live__id {
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ac-live__thread:hover,
+.ac-live__id:hover {
+  color: #0f172a;
+}
+
+.ac-live__id {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  padding: 0.2rem 0.55rem;
-  background: #e0e7ff;
-  color: #312e81;
-  font-size: 0.75rem;
-  font-weight: 600;
+  gap: 0.15rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.ac-live__badge.is-booked {
-  background: #d1fae5;
-  color: #065f46;
+.ac-live__id svg {
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 .ac-wave {
@@ -242,6 +369,28 @@
 .ac-wave.is-on i:nth-child(5) { animation-delay: 200ms; }
 .ac-wave.is-on i:nth-child(6) { animation-delay: 100ms; }
 
+@keyframes ac-live-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ac-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
 @keyframes ac-wave {
   0%,
   100% {
@@ -254,8 +403,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ac-live.is-live .ac-live__bars i,
+  .ac-live.is-live .ac-live__pause::before,
   .ac-wave.is-on i {
     animation: none;
+  }
+
+  .ac-wave.is-on i {
     transform: scaleY(0.55);
   }
 }

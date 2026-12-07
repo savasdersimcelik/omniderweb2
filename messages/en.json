@@ -4213,29 +4213,92 @@
       "alwaysLabel": "Always-on greeting",
       "liveValue": "Live",
       "liveLabel": "Voice booking and transfer",
-      "previewLabel": "Live voice call and transcript",
-      "number": "+90 532 ••• 48 12",
-      "direction": "Inbound",
-      "waveLabel": "Speech waveform",
-      "outcomeGreeted": "AI answered",
-      "outcomeBooked": "Appointment booked",
-      "pause": "Pause",
-      "resume": "Resume",
-      "turns": {
-        "a": {
-          "role": "Caller",
-          "roleKind": "caller",
-          "text": "Do you have anything tomorrow afternoon?"
+      "previewLabel": "Live call with Hannah Kim",
+      "flag": "us",
+      "place": "Austin, United States",
+      "caller": "Hannah Kim",
+      "phone": "+1 (512) 555-0148",
+      "duration": "00:05",
+      "pause": "Pause the call",
+      "resume": "Resume the call",
+      "recording": "Recording",
+      "thread": "Go to conversation thread",
+      "threadId": "# 13892",
+      "waveLabel": "Recording waveform"
+    },
+    "inbox": {
+      "eyebrow": "Shared inbox",
+      "title": "Incoming and outgoing calls",
+      "subtitle": "Both land in the same thread. The team sees the card, the recording, and the transcript without a second phone.",
+      "pair": {
+        "incoming": {
+          "title": "Incoming calls",
+          "body": "A customer calls the line or starts voice chat on the site. The AI answers in the shared inbox."
         },
-        "b": {
-          "role": "AI",
-          "roleKind": "ai",
-          "text": "Tomorrow at 3:00 and 4:30 are open. Which should I hold?"
+        "outgoing": {
+          "title": "Outgoing calls",
+          "body": "Reminders and sales calls leave from the same desk. The recording stays on the thread."
+        }
+      },
+      "labels": {
+        "incoming": "Incoming",
+        "ongoing": "Ongoing",
+        "transcript": "Transcript",
+        "outbound": "Outbound"
+      },
+      "cards": {
+        "incoming": "The card opens as the phone rings. The team answers, or the AI greets first.",
+        "ongoing": "The timer and the recording stay on the card. Mute and hang up stay with the caller.",
+        "transcript": "The transcript and the recording stay on the thread after the call ends.",
+        "outbound": "The sales line places the call. The number and the thread match an inbound call."
+      },
+      "status": {
+        "incoming": "Showing the incoming call",
+        "ongoing": "Showing the live call",
+        "transcript": "Showing the transcript",
+        "outbound": "Showing the outbound call"
+      },
+      "widget": {
+        "thread": "Go to conversation thread",
+        "incoming": {
+          "flag": "us",
+          "place": "Austin, United States",
+          "caller": "Hannah Kim",
+          "phone": "+1 (512) 555-0148",
+          "badge": "Incoming call",
+          "id": "# 13892"
         },
-        "c": {
-          "role": "Caller",
-          "roleKind": "caller",
-          "text": "3:00, please. My name is Ayşe."
+        "ongoing": {
+          "flag": "us",
+          "place": "Austin, United States",
+          "caller": "Hannah Kim",
+          "phone": "+1 (512) 555-0148",
+          "duration": "00:03",
+          "pause": "Pause the call",
+          "resume": "Resume the call",
+          "recording": "Recording",
+          "wave": "Recording waveform",
+          "id": "# 13892"
+        },
+        "transcript": {
+          "ended": "Call ended",
+          "length": "04:45",
+          "direction": "Inbound",
+          "answered": "Answered by Lina",
+          "id": "# 13892",
+          "lines": [
+            { "who": "Hannah", "text": "The afternoon slot is still open, right?" },
+            { "who": "Lina", "text": "Yes. 4:00 is free. I am putting it on the calendar." },
+            { "who": "Hannah", "text": "4:00 works. Thank you." }
+          ]
+        },
+        "outbound": {
+          "flag": "de",
+          "place": "Berlin, Germany",
+          "caller": "Liam Becker",
+          "phone": "+49 30 9018 2044",
+          "badge": "Sales line",
+          "id": "# 13807"
         }
       }
     },
@@ -4244,6 +4307,16 @@
       "title": "Assistant voice and language",
       "subtitle": "Set the voice profile and speaking rate, choose the languages you support, and let people call from your phone line or the voice widget on your site.",
       "voiceLabel": "Voice profile",
+      "traits": {
+        "lina": "Warm, clear support",
+        "atlas": "Steady and informative",
+        "nova": "Bright and upbeat"
+      },
+      "play": "Play {voice}",
+      "pause": "Pause sample",
+      "sampleLangLabel": "Sample language",
+      "audioError": "The sample did not play.",
+      "retry": "Try again",
       "speedLabel": "Speaking rate",
       "langLabel": "Active languages",
       "langError": "Keep at least one language on.",

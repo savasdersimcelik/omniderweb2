@@ -4213,29 +4213,92 @@
       "alwaysLabel": "Kesintisiz Karşılama",
       "liveValue": "Canlı",
       "liveLabel": "Sesli Randevu & Aktarım",
-      "previewLabel": "Canlı sesli çağrı ve transkript",
-      "number": "+90 532 ••• 48 12",
-      "direction": "Inbound",
-      "waveLabel": "Konuşma ses dalgası",
-      "outcomeGreeted": "AI Karşıladı",
-      "outcomeBooked": "Randevu Alındı",
-      "pause": "Duraklat",
-      "resume": "Sürdür",
-      "turns": {
-        "a": {
-          "role": "Arayan",
-          "roleKind": "caller",
-          "text": "Yarın öğleden sonra yeriniz var mı?"
+      "previewLabel": "Elif Yılmaz ile canlı çağrı",
+      "flag": "tr",
+      "place": "İstanbul, Türkiye",
+      "caller": "Elif Yılmaz",
+      "phone": "+90 212 555 01 48",
+      "duration": "00:05",
+      "pause": "Çağrıyı duraklat",
+      "resume": "Çağrıyı sürdür",
+      "recording": "Kayıtta",
+      "thread": "Konuşma kaydına git",
+      "threadId": "# 13892",
+      "waveLabel": "Kayıt ses dalgası"
+    },
+    "inbox": {
+      "eyebrow": "Ortak gelen kutu",
+      "title": "Gelen ve giden aramalar",
+      "subtitle": "İkisi de aynı konuşmaya düşer. Ekip kartı, kaydı ve dökümü ikinci bir telefona gerek kalmadan görür.",
+      "pair": {
+        "incoming": {
+          "title": "Gelen aramalar",
+          "body": "Müşteri hattı arar veya sitede sesli görüşme başlatır. Yapay zeka ortak gelen kutuda karşılar."
         },
-        "b": {
-          "role": "AI",
-          "roleKind": "ai",
-          "text": "Yarın 15:00 ve 16:30 açık. Hangisini ayırayım?"
+        "outgoing": {
+          "title": "Giden aramalar",
+          "body": "Hatırlatma ve satış araması aynı masadan çıkar. Kayıt aynı konuşmada kalır."
+        }
+      },
+      "labels": {
+        "incoming": "Gelen",
+        "ongoing": "Devam eden",
+        "transcript": "Transkript",
+        "outbound": "Giden"
+      },
+      "cards": {
+        "incoming": "Telefon çalınca kart açılır. Ekip yanıtlar ya da yapay zeka önce karşılar.",
+        "ongoing": "Süre ve kayıt aynı kartta durur. Ses ve kapatma aramadaki kişidedir.",
+        "transcript": "Çağrı bitince döküm ve kayıt konuşmada kalır.",
+        "outbound": "Arama satış hattından çıkar. Numara ve konuşma gelen çağrıyla aynıdır."
+      },
+      "status": {
+        "incoming": "Gelen çağrı gösteriliyor",
+        "ongoing": "Canlı çağrı gösteriliyor",
+        "transcript": "Transkript gösteriliyor",
+        "outbound": "Giden çağrı gösteriliyor"
+      },
+      "widget": {
+        "thread": "Konuşma kaydına git",
+        "incoming": {
+          "flag": "tr",
+          "place": "İstanbul, Türkiye",
+          "caller": "Elif Yılmaz",
+          "phone": "+90 212 555 01 48",
+          "badge": "Gelen çağrı",
+          "id": "# 13892"
         },
-        "c": {
-          "role": "Arayan",
-          "roleKind": "caller",
-          "text": "15:00 olsun. Adım Ayşe."
+        "ongoing": {
+          "flag": "tr",
+          "place": "İstanbul, Türkiye",
+          "caller": "Elif Yılmaz",
+          "phone": "+90 212 555 01 48",
+          "duration": "00:03",
+          "pause": "Çağrıyı duraklat",
+          "resume": "Çağrıyı sürdür",
+          "recording": "Kayıtta",
+          "wave": "Kayıt ses dalgası",
+          "id": "# 13892"
+        },
+        "transcript": {
+          "ended": "Çağrı bitti",
+          "length": "04:45",
+          "direction": "Gelen",
+          "answered": "Lina yanıtladı",
+          "id": "# 13892",
+          "lines": [
+            { "who": "Elif", "text": "Öğleden sonraki saat hâlâ açık, değil mi?" },
+            { "who": "Lina", "text": "Evet. 16:00 boş. Takvime işliyorum." },
+            { "who": "Elif", "text": "16:00 uyar. Teşekkürler." }
+          ]
+        },
+        "outbound": {
+          "flag": "tr",
+          "place": "Ankara, Türkiye",
+          "caller": "Kerem Aydın",
+          "phone": "+90 312 555 02 07",
+          "badge": "Satış hattı",
+          "id": "# 13807"
         }
       }
     },
@@ -4244,6 +4307,16 @@
       "title": "Asistan sesi ve dili",
       "subtitle": "Ses profilini ve konuşma hızını ayarlayın, desteklenen dilleri seçin; müşterileriniz ister telefon hattınızdan ister sitenize gömülü sesli widget'tan tek tıkla görüşsün.",
       "voiceLabel": "Ses profili",
+      "traits": {
+        "lina": "Sıcak, net destek",
+        "atlas": "Dengeli ve bilgilendirici",
+        "nova": "Parlak ve enerjik"
+      },
+      "play": "{voice} sesini çal",
+      "pause": "Örneği duraklat",
+      "sampleLangLabel": "Örnek dili",
+      "audioError": "Örnek çalınamadı.",
+      "retry": "Yeniden dene",
       "speedLabel": "Konuşma hızı",
       "langLabel": "Aktif diller",
       "langError": "En az bir dil açık kalmalı.",
