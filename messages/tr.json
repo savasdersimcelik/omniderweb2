@@ -5870,10 +5870,10 @@
       "title": "Etkileşimli mesajlar",
       "subtitle": "Müşterileriniz sohbette ürün seçebilir, randevu alabilir veya sipariş takip sayfasına geçebilir. Hazır yanıtlarla konuşmayı seçimlerine göre sürdürebilirsiniz.",
       "cards": {
-        "buttons": "Müşteri hazır bir yanıt seçer, bot konuşmayı o seçime göre sürdürür.",
-        "list": "Ürünleri ve fiyatları tek listede gösterin. Müşterinin seçtiği ürün sohbete gelir.",
-        "link": "Müşteriyi sipariş takibi, katalog veya başvuru sayfasına yönlendirin.",
-        "form": "Müşteri saatini seçip WhatsApp sohbetinden ayrılmadan randevusunu onaylar."
+        "buttons": "Müşteri kargo, mağazadan alma veya temsilci gibi hazır yanıtlardan birine dokunur. Seçim sohbete mesaj olarak düşer ve bot bir sonraki adımı bu yanıta göre sürdürür. Uzun metin yazdırmadan konuşmayı aynı kanalda ilerletirsiniz.",
+        "list": "Ürün adı, fiyat ve stok tek listede açılır. Müşteri kaydırıp seçer; seçtiği satır sohbete gelir ve konuşma o ürün üzerinden devam eder. Katalog sayfasına çıkmadan sipariş niyetini sohbetin içinde tutarsınız.",
+        "link": "Sipariş takibi, katalog veya başvuru sayfasına giden bir bağlantı butonu gönderirsiniz. Müşteri sohbeti kapatmadan sayfayı açar; döndüğünde konuşma kaldığı yerden sürer. Kargo ve kampanya linkleri bu düğmeyle gider.",
+        "form": "Randevu saati, adres veya kısa bir form WhatsApp’ın içinde açılır. Müşteri sohbetten ayrılmadan saati seçer ve onay aynı konuşmaya düşer. Takvim ve ekip paneli bu seçimle güncellenir."
       },
       "buttons": {
         "body": "Bu ürünü nasıl almak istersiniz?",
@@ -5883,6 +5883,27 @@
           "Temsilciye bağlan"
         ],
         "follow": "Adresinizi yazın, hazırlayıp gönderelim."
+      },
+      "list": {
+        "body": "Hangi ürünü incelemek istersiniz?",
+        "items": [
+          { "name": "Sarı kulaklık", "price": "₺1.249" },
+          { "name": "Taşıma kılıfı", "price": "₺189" },
+          { "name": "USB-C kablo", "price": "₺79" }
+        ],
+        "picked": "Sarı kulaklık",
+        "follow": "Sarı kulaklık stokta. Bir tane ayırayım."
+      },
+      "link": {
+        "body": "Siparişiniz kargoya verildi. Takip sayfası hazır.",
+        "cta": "Siparişi takip et",
+        "follow": "Takip sayfası açıldı."
+      },
+      "form": {
+        "body": "Bir saat seçin, randevuyu burada onaylayalım.",
+        "slots": ["Perşembe 14:00", "Perşembe 15:30", "Cuma 10:00"],
+        "picked": "Perşembe 14:00",
+        "follow": "Perşembe 14:00 için randevunuz alındı."
       },
       "preview": "Örnek sohbet",
       "labels": {

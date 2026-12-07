@@ -5870,10 +5870,10 @@
       "title": "Interactive messages",
       "subtitle": "Let customers choose a product, book an appointment, or open their order tracking page from a conversation. Use quick replies to follow up on their choice.",
       "cards": {
-        "buttons": "The customer picks a quick reply and the bot continues the conversation based on their choice.",
-        "list": "Show products and prices in one list. The customer's selection appears in the chat.",
-        "link": "Send the customer to order tracking, a catalog, or an application page.",
-        "form": "Customers can pick a time and confirm an appointment without leaving the WhatsApp chat."
+        "buttons": "The customer taps one ready reply, such as delivery, store pickup, or an agent. That choice lands in the thread, and the bot continues from it. The conversation moves on without asking anyone to type a long message.",
+        "list": "Product name, price, and stock open in one list. The customer scrolls, picks a row, and that row arrives in the chat so the thread continues on that product. The order intent stays in the conversation instead of jumping out to a catalog page.",
+        "link": "Send a button that opens order tracking, a catalog, or an application page. The customer leaves the thread only for that page and comes back to the same conversation. Shipping and campaign links go out on this button.",
+        "form": "An appointment time, an address, or a short form opens inside WhatsApp. The customer picks a slot without leaving the chat, and the confirmation lands in the same thread. The calendar and the team panel update from that choice."
       },
       "buttons": {
         "body": "How would you like to get this?",
@@ -5883,6 +5883,27 @@
           "Talk to an agent"
         ],
         "follow": "Send your address and we’ll ship it."
+      },
+      "list": {
+        "body": "Which product would you like?",
+        "items": [
+          { "name": "Yellow headphones", "price": "₺1,249" },
+          { "name": "Carrying case", "price": "₺189" },
+          { "name": "USB-C cable", "price": "₺79" }
+        ],
+        "picked": "Yellow headphones",
+        "follow": "The yellow headphones are in stock. I can reserve one."
+      },
+      "link": {
+        "body": "Your order has shipped. The tracking page is ready.",
+        "cta": "Track order",
+        "follow": "The tracking page is open."
+      },
+      "form": {
+        "body": "Pick a time and we’ll confirm it here.",
+        "slots": ["Thursday 14:00", "Thursday 15:30", "Friday 10:00"],
+        "picked": "Thursday 14:00",
+        "follow": "You’re booked for Thursday at 14:00."
       },
       "preview": "Sample conversation",
       "labels": {
