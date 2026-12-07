@@ -4828,7 +4828,225 @@
   "LinkShortenerProductPage": {
     "eyebrow": "Products",
     "title": "Link Shortener",
-    "comingSoon": "Content coming soon."
+    "ctaPrimary": "Request a demo",
+    "ctaSecondary": "Start free",
+    "hero": {
+      "badge": "For Omnider customers • omndr.link",
+      "titleLine1": "Shorten every link.",
+      "titleLine2": "Tie every click to a person.",
+      "lead": "Links you send from email and messaging become an omndr.link address on their own. See who opened, who clicked, who never touched it, and how many times, on one screen.",
+      "domainValue": "omndr.link",
+      "domainLabel": "Automatic short domain",
+      "personValue": "Per person",
+      "personLabel": "Opens and click tracking",
+      "previewTitle": "Live shorten",
+      "previewLabel": "A long campaign URL turning into omndr.link, with person events",
+      "longLabel": "Address you sent",
+      "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14",
+      "shortLabel": "Short link that went out",
+      "shortUrl": "https://omndr.link/x9k2m",
+      "waiting": "Shortening",
+      "pause": "Pause",
+      "resume": "Resume",
+      "events": {
+        "ahmet": { "name": "Ahmet Y.", "channel": "WhatsApp", "detail": "Clicked twice" },
+        "selin": { "name": "Selin K.", "channel": "Email", "detail": "Opened, did not click" },
+        "mert": { "name": "Mert D.", "channel": "Campaign", "detail": "Has not opened" }
+      }
+    },
+    "channels": {
+      "eyebrow": "Native Omnider integration",
+      "title": "You write the message. Omnider shortens the links at send time.",
+      "subtitle": "Links in email HTML and URLs in WhatsApp, Instagram, and SMS become omndr.link during send. mailto, tel, and '{{variable}}' fields stay as they are.",
+      "tabsLabel": "Channel",
+      "original": "Draft",
+      "sent": "Sent",
+      "keepsLabel": "Fields left untouched",
+      "tabs": {
+        "email": "Email (HTML)",
+        "text": "WhatsApp and SMS"
+      },
+      "drafts": {
+        "email": {
+          "original": "Hello '{{name}}', summer offer: https://magaza.ornek.com/kampanya/yaz — Unsubscribe: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com",
+          "sent": "Hello '{{name}}', summer offer: https://omndr.link/x9k2m — Unsubscribe: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com"
+        },
+        "text": {
+          "original": "Hello '{{name}}', the collection is ready: https://magaza.ornek.com/yaz — Info: tel:+900000000000",
+          "sent": "Hello '{{name}}', the collection is ready: https://omndr.link/x9k2m — Info: tel:+900000000000"
+        }
+      },
+      "keeps": {
+        "unsubscribe": "Unsubscribe kept",
+        "variable": "'{{variable}}' kept",
+        "mailto": "mailto kept",
+        "tel": "tel kept"
+      }
+    },
+    "contacts": {
+      "eyebrow": "Per-person engagement",
+      "title": "See who did what, not only the total clicks.",
+      "subtitle": "Each short link is tagged with the campaign, run, message, and contact. You can separate people who opened it several times from people who never clicked.",
+      "filtersLabel": "Engagement",
+      "listLabel": "Contact and campaign engagement",
+      "opens": "Opens",
+      "clicks": "Clicks",
+      "last": "Last activity",
+      "run": "Campaign run #14",
+      "empty": "No people in this filter.",
+      "reset": "Show everyone",
+      "filters": {
+        "all": "All",
+        "clicked": "Clicked",
+        "opened": "Opened, did not click",
+        "silent": "Never opened"
+      },
+      "rows": {
+        "ahmet": {
+          "name": "Ahmet Yılmaz",
+          "channel": "WhatsApp",
+          "opens": "2",
+          "clicks": "3 times",
+          "last": "4 min ago"
+        },
+        "selin": {
+          "name": "Selin Kaya",
+          "channel": "Email",
+          "opens": "1",
+          "clicks": "No click",
+          "last": "18 min ago"
+        },
+        "mert": {
+          "name": "Mert Demir",
+          "channel": "Email",
+          "opens": "0",
+          "clicks": "No click",
+          "last": "—"
+        }
+      }
+    },
+    "pixel": {
+      "eyebrow": "Open pixel and click funnel",
+      "title": "Who saw the email, and which link did they click?",
+      "subtitle": "Omnider email sends combine a hidden open pixel with short-link tracking, so you measure whether the message was seen and whether the call to action drew a click in the same funnel.",
+      "funnelLabel": "Send funnel",
+      "steps": {
+        "sent": { "label": "Sent", "count": "1,200", "detail": "Run #14 left the email queue. Each message carries one contact and one send record." },
+        "opened": { "label": "Seen / opened", "count": "780", "detail": "The hidden open pixel writes that the message was seen on the contact." },
+        "clicked": { "label": "Link clicked", "count": "312", "detail": "The call-to-action address became omndr.link. The click stays on that message and contact." },
+        "repeat": { "label": "Clicked again", "count": "94", "detail": "The same person opened the link more than once. That count stays apart from the total." }
+      }
+    },
+    "feedback": {
+      "eyebrow": "Campaign feedback loop",
+      "title": "Offer a deal to people who clicked. Send a quiet reminder to people who did not.",
+      "subtitle": "omndr.link click data flows into Omnider campaign reports and the contact timeline. Hand interested people to sales, and plan another run for people who never opened.",
+      "rulesLabel": "Follow-up rule",
+      "rules": {
+        "hot": {
+          "when": "Clicked the link 2+ times",
+          "then": "Hand off to an agent",
+          "result": "Ahmet Yılmaz lands in the sales queue. Run #14 points at the same contact."
+        },
+        "quiet": {
+          "when": "No click for 48 hours",
+          "then": "Start a reminder run",
+          "result": "Mert Demir is written into the next quiet reminder run."
+        }
+      }
+    },
+    "sso": {
+      "eyebrow": "One account • one-click SSO",
+      "title": "No extra password. Open the omndr.link portal with your Omnider account.",
+      "subtitle": "An account is created for every Omnider customer and the subscription plan stays in sync. One click from the panel opens the omndr.link analytics portal without a password.",
+      "pathLabel": "Portal handoff",
+      "steps": {
+        "panel": { "title": "Omnider panel", "body": "Shortening is tied to this customer account." },
+        "ticket": { "title": "Passwordless SSO ticket", "body": "No separate password is asked." },
+        "portal": { "title": "omndr.link portal", "body": "Click analytics opens on the same plan." }
+      },
+      "plan": "Plan sync: Active",
+      "fallback": "Safe send: if the service does not answer, the original link goes out"
+    },
+    "languages": {
+      "eyebrow": "Every language",
+      "title": "Whatever language the message uses,\nthe short link still tracks that person",
+      "subtitle": "WhatsApp, email, and SMS stay in the contact language. The omndr.link address, open pixel, and contact tag do not depend on that language.",
+      "pointsLabel": "How it works",
+      "points": {
+        "detect": { "title": "The sentence stays in their language", "desc": "Shortening does not rewrite the language." },
+        "match": { "title": "The short address keeps the person", "desc": "An omndr.link click is stored on the contact who received it." },
+        "noSwitch": { "title": "Tracking holds", "desc": "Open and click counts stay when the language changes." },
+        "channels": { "title": "Email, chat, and SMS", "desc": "The same short domain is used on every channel." }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Measurement",
+      "title": "Watch opens and clicks per person",
+      "subtitle": "Short-link clicks, email opens, and people who never touched the link sit on the same run.",
+      "response": {
+        "label": "First click",
+        "value": "4 min",
+        "hint": "From send to the first omndr.link click."
+      },
+      "rate": {
+        "label": "Click rate",
+        "value": "26%",
+        "hint": "People who reached the link out of 1,200 sends."
+      },
+      "queue": {
+        "label": "Run mix",
+        "value": "1,200",
+        "hint": "Campaign run #14",
+        "barLabel": "1,200 sent, 780 opened, 312 clicked, 94 clicked again",
+        "segments": {
+          "sent": { "label": "Sent", "count": "1,200" },
+          "opened": { "label": "Opened", "count": "780" },
+          "clicked": { "label": "Clicked", "count": "312" },
+          "repeat": { "label": "Again", "count": "94" }
+        }
+      },
+      "total": {
+        "label": "Short links today",
+        "value": "1,200",
+        "hint": "Email, WhatsApp, and SMS.",
+        "names": {
+          "email": "Email",
+          "whatsapp": "WhatsApp",
+          "sms": "SMS"
+        },
+        "channels": {
+          "email": "540",
+          "whatsapp": "480",
+          "sms": "180"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Write the short link from the panel\nor from your own system",
+      "subtitle": "POST /v1/links shortens an address. The response returns short_url and alias. Automatic shortening at send time uses the same omndr.link domain.",
+      "sample": {
+        "title": "A short link for the summer offer",
+        "label": "Sample REST request",
+        "response": "The response returns short_url and alias. Clicks are stored on the same record."
+      },
+      "highlights": {
+        "auth": {
+          "title": "The request carries a token",
+          "body": "A bearer token ties the call to that Omnider customer omndr.link account. The plan api feature must be on."
+        }
+      },
+      "example": {
+        "order": "Campaign engine",
+        "event": "Short link created",
+        "preview": "omndr.link/x9k2m",
+        "contact": "Ahmet Yılmaz",
+        "campaign": "Summer offer",
+        "message": "The call-to-action address was tagged with the contact, message, and run.",
+        "footer": "Record created"
+      }
+    }
   },
   "AnalyticsProductPage": {
     "eyebrow": "Products",
@@ -4836,10 +5054,239 @@
     "comingSoon": "Content coming soon."
   },
   "MarketplaceProductPage": {
-    "eyebrow": "Products",
-    "title": "Marketplace",
-    "comingSoon": "Content coming soon."
+  "ctaPrimary": "Request a demo",
+  "ctaSecondary": "Start free",
+  "hero": {
+    "badge": "Multi-marketplace and Omnider commerce bridge",
+    "titleLine1": "Every marketplace in one place.",
+    "titleLine2": "Orders in the chat.",
+    "lead": "Run Trendyol, Hepsiburada, Amazon, N11 and your storefronts from one panel. Sync stock, send WhatsApp or email when an order status changes, and let customers ask the chatbot where their order is.",
+    "statPlatformsValue": "13+",
+    "statPlatformsLabel": "Marketplaces and storefronts",
+    "statSyncValue": "Automatic",
+    "statSyncLabel": "Stock and order notices",
+    "previewTitle": "Live order flow",
+    "previewLabel": "Orders from several marketplaces and a chatbot reply",
+    "botLabel": "Chatbot",
+    "botReply": "Your order has shipped",
+    "pause": "Pause",
+    "resume": "Resume",
+    "orders": {
+      "trendyol": { "platform": "Trendyol", "number": "#TY-4920", "status": "Preparing" },
+      "hepsiburada": { "platform": "Hepsiburada", "number": "#HB-8102", "status": "Shipped" },
+      "shopify": { "platform": "Shopify", "number": "#SH-119", "status": "WhatsApp notice delivered" }
+    }
   },
+  "platforms": {
+    "eyebrow": "13+ connected platforms",
+    "title": "Bring every store into one center.",
+    "subtitle": "Manage Trendyol, Hepsiburada, N11, Amazon, Çiçeksepeti, Pazarama, PttAVM and İdefix next to your WooCommerce, Shopify, OpenCart and Ticimax sites.",
+    "boardLabel": "Connected marketplaces and storefronts",
+    "connected": "Connected",
+    "sync": "Live sync",
+    "groups": {
+      "marketplaces": "Marketplaces",
+      "stores": "Storefronts"
+    },
+    "names": {
+      "trendyol": "Trendyol",
+      "hepsiburada": "Hepsiburada",
+      "n11": "N11",
+      "amazon": "Amazon",
+      "ciceksepeti": "Çiçeksepeti",
+      "pazarama": "Pazarama",
+      "pttavm": "PttAVM",
+      "idefix": "İdefix",
+      "woocommerce": "WooCommerce",
+      "shopify": "Shopify",
+      "opencart": "OpenCart",
+      "ticimax": "Ticimax"
+    }
+  },
+  "stock": {
+    "eyebrow": "Stock and price sync",
+    "title": "A sale on one channel updates stock everywhere.",
+    "subtitle": "A central catalog, variants and per-channel price rules keep you from overselling. Product and stock changes publish to every store in seconds.",
+    "cardLabel": "Stock and price update for Klasik Deri Çanta",
+    "skuLabel": "SKU",
+    "sku": "Klasik Deri Çanta",
+    "masterLabel": "Master stock",
+    "master": "18 → 17",
+    "delta": "−1",
+    "channelsLabel": "Channel stock",
+    "channelStock": "18 → 17",
+    "rule": "+10% marketplace commission rule",
+    "priceLabel": "Selling price",
+    "price": "₺1,490 → ₺1,639",
+    "priceDelta": "+10%",
+    "channels": {
+      "trendyol": "Trendyol",
+      "hepsiburada": "Hepsiburada",
+      "shopify": "Shopify"
+    }
+  },
+  "notify": {
+    "eyebrow": "Automatic order notices",
+    "title": "When an order status changes, the customer hears it on WhatsApp or email.",
+    "subtitle": "In PazarConnect, pick a ready or custom template for each status (New, Preparing, Invoiced, Shipped) and send it on WhatsApp Business, email, SMS or an AI call.",
+    "statusLabel": "Order status",
+    "channelLabel": "Notice channel",
+    "previewLabel": "Message preview",
+    "tokensLabel": "Template variables",
+    "statuses": {
+      "new": "New",
+      "preparing": "Preparing",
+      "invoiced": "Invoiced",
+      "shipped": "Shipped"
+    },
+    "channels": {
+      "whatsapp": "WhatsApp Business",
+      "email": "Email",
+      "sms": "SMS",
+      "call": "AI call"
+    },
+    "sample": {
+      "customer": "Ayşe Demir",
+      "order": "#TY-4920",
+      "total": "₺1,490"
+    },
+    "templates": {
+      "new": {
+        "whatsapp": "Hello {customer_name}, we received order {order_number}. Total: {total_amount}.",
+        "email": "Hello {customer_name}, order {order_number} is created. Amount due {total_amount}.",
+        "sms": "{customer_name}, {order_number} received. Total {total_amount}.",
+        "call": "Hello {customer_name}. We received order {order_number}. Total {total_amount}."
+      },
+      "preparing": {
+        "whatsapp": "Hello {customer_name}, order {order_number} is being prepared.",
+        "email": "Hello {customer_name}, order {order_number} moved to preparation.",
+        "sms": "{order_number} is being prepared.",
+        "call": "Hello {customer_name}. Order {order_number} is being prepared."
+      },
+      "invoiced": {
+        "whatsapp": "Hello {customer_name}, the invoice for {order_number} is ready. Total: {total_amount}.",
+        "email": "Hello {customer_name}, the invoice for {order_number} is issued. Total {total_amount}.",
+        "sms": "{order_number} invoiced. {total_amount}.",
+        "call": "Hello {customer_name}. Order {order_number} is invoiced. Total {total_amount}."
+      },
+      "shipped": {
+        "whatsapp": "Hello {customer_name}, order {order_number} has shipped.",
+        "email": "Hello {customer_name}, order {order_number} is on its way.",
+        "sms": "{order_number} has shipped.",
+        "call": "Hello {customer_name}. Order {order_number} has shipped."
+      }
+    }
+  },
+  "chat": {
+    "eyebrow": "Omnider chatbot and flow",
+    "title": "When a customer asks where the order is, the bot answers at once.",
+    "subtitle": "The AI assistant and Flow Builder nodes read PazarConnect directly. The customer checks order status in chat, sees products still in stock, and gets an answer without waiting for an agent.",
+    "cardLabel": "Order and product lookup on WhatsApp and webchat",
+    "channels": "WhatsApp · Webchat",
+    "question": "What is the status of order #TY-4920?",
+    "node": "OrderDetailNode",
+    "orderTitle": "Trendyol · #TY-4920",
+    "orderBody": "Status read from the PazarConnect record.",
+    "orderStatus": "Shipped",
+    "reply": "Your order has shipped",
+    "productTitle": "Klasik Deri Çanta",
+    "productBody": "A product still in stock.",
+    "catalog": "OmniderCatalogMirror",
+    "stock": "17 in stock"
+  },
+  "orders": {
+    "eyebrow": "Central order operations",
+    "title": "Follow orders from every channel in one list.",
+    "subtitle": "Watch status, amount and notice history without switching seller panels. Open PazarConnect from Omnider with passwordless SSO.",
+    "listLabel": "Unified order list",
+    "ssoBadge": "SSO",
+    "sso": "Omnider ↔ PazarConnect SSO",
+    "rows": {
+      "ty": { "platformId": "trendyol", "mark": "TY", "platform": "Trendyol", "number": "#TY-4920", "amount": "₺1,490", "status": "Preparing", "notice": "Notice delivered" },
+      "amz": { "platformId": "amazon", "mark": "AZ", "platform": "Amazon", "number": "#AMZ-2201", "amount": "₺2,180", "status": "Invoiced", "notice": "Notice delivered" },
+      "woo": { "platformId": "woocommerce", "mark": "WC", "platform": "WooCommerce", "number": "#WOO-88", "amount": "₺890", "status": "New", "notice": "Notice delivered" },
+      "hb": { "platformId": "hepsiburada", "mark": "HB", "platform": "Hepsiburada", "number": "#HB-8102", "amount": "₺1,240", "status": "Shipped", "notice": "Notice delivered" }
+    }
+  },
+  "languages": {
+    "eyebrow": "Every language",
+    "title": "The order notice goes out in the customer language",
+    "subtitle": "WhatsApp, email, SMS and the AI call use the person language. The order number and stock card stay the same.",
+    "pointsLabel": "How it works",
+    "points": {
+      "detect": { "title": "Language comes from the person", "desc": "The notice is written in the chat language." },
+      "match": { "title": "The order stays put", "desc": "Number and status do not change in translation." },
+      "noSwitch": { "title": "The stock card stays", "desc": "The product suggestion survives a language change." },
+      "channels": { "title": "WhatsApp, email, SMS", "desc": "The same order finds the same person on every channel." }
+    }
+  },
+  "analytics": {
+    "eyebrow": "Measurement",
+    "title": "Watch order status and notices together",
+    "subtitle": "New, preparing, invoiced and shipped orders sit next to the channels that sent the notice.",
+    "response": {
+      "label": "First notice",
+      "value": "8 sec",
+      "hint": "From a status change to the WhatsApp delivery."
+    },
+    "rate": {
+      "label": "Notices delivered",
+      "value": "98%",
+      "hint": "Delivery rate on shipped orders."
+    },
+    "queue": {
+      "label": "Status mix",
+      "value": "186",
+      "hint": "Unified orders today",
+      "barLabel": "42 new, 51 preparing, 28 invoiced, 65 shipped",
+      "segments": {
+        "new": { "label": "New", "count": "42" },
+        "preparing": { "label": "Preparing", "count": "51" },
+        "invoiced": { "label": "Invoiced", "count": "28" },
+        "shipped": { "label": "Shipped", "count": "65" }
+      }
+    },
+    "total": {
+      "label": "Notices today",
+      "value": "186",
+      "hint": "WhatsApp, email and SMS.",
+      "names": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "sms": "SMS"
+      },
+      "channels": {
+        "whatsapp": "89",
+        "email": "63",
+        "sms": "34"
+      }
+    }
+  },
+  "restApi": {
+    "eyebrow": "REST API",
+    "title": "Write the order notice from the panel or from your system",
+    "subtitle": "POST /v1/commerce/order-notices takes the status and the channel. The response returns the delivery record. A PazarConnect rule uses the same notice.",
+    "sample": {
+      "title": "WhatsApp notice for a shipped order",
+      "label": "Sample REST request",
+      "response": "The response returns notice_id and delivered. Delivery is stored on the same order."
+    },
+    "highlights": {
+      "auth": {
+        "title": "The request carries a token",
+        "body": "A bearer token ties the call to the Omnider customer PazarConnect account."
+      }
+    },
+    "example": {
+      "order": "PazarConnect",
+      "event": "Notice created",
+      "preview": "Shipped",
+      "contact": "Ayşe Demir",
+      "message": "Order #TY-4920 was sent to the customer on WhatsApp.",
+      "footer": "Record created"
+    }
+  }
+},
   "PlatformDetailPage": {
     "eyebrow": "Platforms",
     "comingSoon": "Content coming soon."

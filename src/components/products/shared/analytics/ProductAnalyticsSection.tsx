@@ -6,15 +6,19 @@ import {
   CalendarCheckIcon,
   CalendarDaysIcon,
   ChartColumnIcon,
+  BellIcon,
   ClockIcon,
   InboxIcon,
+  Link2Icon,
   MailIcon,
   MegaphoneIcon,
   MessagesSquareIcon,
   MousePointerClickIcon,
   PhoneIcon,
   ShieldCheckIcon,
+  ShoppingBagIcon,
   SparklesIcon,
+  StoreIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
@@ -23,7 +27,7 @@ import type { PlatformIconId } from "@/config/platforms";
 
 import "./analytics-theme.css";
 
-type ProductAnalyticsKind = "message" | "email" | "comments" | "appointments" | "campaigns" | "ai-calls";
+type ProductAnalyticsKind = "message" | "email" | "comments" | "appointments" | "campaigns" | "ai-calls" | "link-shortener" | "marketplace";
 type Tone = "awaiting" | "replied" | "auto" | "muted";
 type Icon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
 
@@ -165,6 +169,44 @@ const CONFIG = {
       { id: "web", icon: "webchat", width: "38%" },
     ],
   },
+  "link-shortener": {
+    sectionId: "link-shortener-analytics",
+    titleId: "link-shortener-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: MousePointerClickIcon,
+    MixIcon: MailIcon,
+    TotalIcon: Link2Icon,
+    segments: [
+      { id: "sent", tone: "muted", height: 1 },
+      { id: "opened", tone: "awaiting", height: 0.65 },
+      { id: "clicked", tone: "auto", height: 0.26 },
+      { id: "repeat", tone: "replied", height: 0.28 },
+    ],
+    channels: [
+      { id: "email", icon: "email", width: "45%" },
+      { id: "whatsapp", icon: "whatsapp", width: "40%" },
+      { id: "sms", icon: "sms", width: "15%" },
+    ],
+  },
+  marketplace: {
+    sectionId: "marketplace-analytics",
+    titleId: "marketplace-analytics-title",
+    SpeedIcon: ClockIcon,
+    RateIcon: ShoppingBagIcon,
+    MixIcon: StoreIcon,
+    TotalIcon: BellIcon,
+    segments: [
+      { id: "new", tone: "awaiting", height: 0.72 },
+      { id: "preparing", tone: "auto", height: 0.9 },
+      { id: "invoiced", tone: "muted", height: 0.48 },
+      { id: "shipped", tone: "replied", height: 1 },
+    ],
+    channels: [
+      { id: "whatsapp", icon: "whatsapp-business", width: "48%" },
+      { id: "email", icon: "email", width: "34%" },
+      { id: "sms", icon: "sms", width: "18%" },
+    ],
+  },
 } as const satisfies Record<ProductAnalyticsKind, KindConfig>;
 
 function barStyle(height: number): CSSProperties {
@@ -182,6 +224,8 @@ export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }
   const appointments = useTranslations("AppointmentsProductPage.analytics");
   const campaigns = useTranslations("CampaignsProductPage.analytics");
   const aiCalls = useTranslations("AiCallsProductPage.analytics");
+  const linkShortener = useTranslations("LinkShortenerProductPage.analytics");
+  const marketplace = useTranslations("MarketplaceProductPage.analytics");
   const t = kind === "email"
     ? email
     : kind === "comments"
@@ -192,7 +236,11 @@ export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }
           ? campaigns
           : kind === "ai-calls"
             ? aiCalls
-            : messaging;
+            : kind === "link-shortener"
+              ? linkShortener
+              : kind === "marketplace"
+                ? marketplace
+                : messaging;
   const config = CONFIG[kind];
   const { SpeedIcon, RateIcon, MixIcon, TotalIcon } = config;
 

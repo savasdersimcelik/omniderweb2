@@ -18,7 +18,7 @@ import { MESSAGING_LANGUAGE_GLOBE_ITEMS } from "@/components/ui/testimonial-glob
 
 import "./languages-theme.css";
 
-type ProductLanguageKind = "message" | "email" | "comments" | "appointments" | "campaigns" | "ai-calls";
+type ProductLanguageKind = "message" | "email" | "comments" | "appointments" | "campaigns" | "ai-calls" | "link-shortener" | "marketplace";
 
 
 
@@ -62,6 +62,8 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
   const appointments = useTranslations("AppointmentsProductPage.languages");
   const campaigns = useTranslations("CampaignsProductPage.languages");
   const aiCalls = useTranslations("AiCallsProductPage.languages");
+  const linkShortener = useTranslations("LinkShortenerProductPage.languages");
+  const marketplace = useTranslations("MarketplaceProductPage.languages");
   const t = kind === "email"
     ? email
     : kind === "comments"
@@ -72,7 +74,11 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
           ? campaigns
           : kind === "ai-calls"
             ? aiCalls
-            : messaging;
+            : kind === "link-shortener"
+              ? linkShortener
+              : kind === "marketplace"
+                ? marketplace
+                : messaging;
   const titleId = kind === "email"
     ? "email-languages-title"
     : kind === "comments"
@@ -83,7 +89,11 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
           ? "campaigns-languages-title"
           : kind === "ai-calls"
             ? "ai-calls-languages-title"
-            : "messaging-languages-title";
+            : kind === "link-shortener"
+              ? "link-shortener-languages-title"
+              : kind === "marketplace"
+                ? "marketplace-languages-title"
+                : "messaging-languages-title";
 
   const items = useMemo<GlobeTestimonial[]>(() => {
     const byId = new Map(

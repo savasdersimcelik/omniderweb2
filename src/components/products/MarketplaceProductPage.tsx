@@ -1,16 +1,25 @@
-import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
+import { MarketplaceChatbotLookupSection } from "@/components/products/marketplace/MarketplaceChatbotLookupSection";
+import { MarketplaceHero } from "@/components/products/marketplace/MarketplaceHero";
+import { MarketplaceOrderNotifySection } from "@/components/products/marketplace/MarketplaceOrderNotifySection";
+import { MarketplacePlatformsSection } from "@/components/products/marketplace/MarketplacePlatformsSection";
+import { MarketplaceStockPricingSection } from "@/components/products/marketplace/MarketplaceStockPricingSection";
+import { MarketplaceUnifiedOrdersSection } from "@/components/products/marketplace/MarketplaceUnifiedOrdersSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
+import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
+import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
-export async function MarketplaceProductPage() {
-  const t = await getTranslations("MarketplaceProductPage");
-
+export function MarketplaceProductPage() {
   return (
-    <Container as="section" className="section">
-      <header className="mx-auto max-w-3xl space-y-4 text-center">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="heading-page">{t("title")}</h1>
-        <p className="text-body">{t("comingSoon")}</p>
-      </header>
-    </Container>
+    <>
+      <MarketplaceHero />
+      <MarketplacePlatformsSection />
+      <MarketplaceStockPricingSection />
+      <MarketplaceOrderNotifySection />
+      <MarketplaceChatbotLookupSection />
+      <MarketplaceUnifiedOrdersSection />
+      <ProductLanguagesSection kind="marketplace" />
+      <ProductAnalyticsSection kind="marketplace" />
+      <ProductRestApiSection kind="marketplace" />
+    </>
   );
 }

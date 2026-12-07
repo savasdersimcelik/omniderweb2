@@ -1,16 +1,25 @@
-import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
+import { LinkShortenerAutoChannelSection } from "@/components/products/link-shortener/LinkShortenerAutoChannelSection";
+import { LinkShortenerCampaignFeedbackSection } from "@/components/products/link-shortener/LinkShortenerCampaignFeedbackSection";
+import { LinkShortenerContactAttributionSection } from "@/components/products/link-shortener/LinkShortenerContactAttributionSection";
+import { LinkShortenerEmailOpenPixelSection } from "@/components/products/link-shortener/LinkShortenerEmailOpenPixelSection";
+import { LinkShortenerHero } from "@/components/products/link-shortener/LinkShortenerHero";
+import { LinkShortenerSsoPortalSection } from "@/components/products/link-shortener/LinkShortenerSsoPortalSection";
+import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
+import { ProductLanguagesSection } from "@/components/products/shared/languages/ProductLanguagesSection";
+import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 
-export async function LinkShortenerProductPage() {
-  const t = await getTranslations("LinkShortenerProductPage");
-
+export function LinkShortenerProductPage() {
   return (
-    <Container as="section" className="section">
-      <header className="mx-auto max-w-3xl space-y-4 text-center">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="heading-page">{t("title")}</h1>
-        <p className="text-body">{t("comingSoon")}</p>
-      </header>
-    </Container>
+    <>
+      <LinkShortenerHero />
+      <LinkShortenerAutoChannelSection />
+      <LinkShortenerContactAttributionSection />
+      <LinkShortenerEmailOpenPixelSection />
+      <LinkShortenerCampaignFeedbackSection />
+      <LinkShortenerSsoPortalSection />
+      <ProductLanguagesSection kind="link-shortener" />
+      <ProductAnalyticsSection kind="link-shortener" />
+      <ProductRestApiSection kind="link-shortener" />
+    </>
   );
 }

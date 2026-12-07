@@ -4828,7 +4828,225 @@
   "LinkShortenerProductPage": {
     "eyebrow": "Ürünler",
     "title": "Link Kısaltma",
-    "comingSoon": "İçerik yakında."
+    "ctaPrimary": "Demo Talep Et",
+    "ctaSecondary": "Ücretsiz Başla",
+    "hero": {
+      "badge": "Omnider müşterilerine özel • omndr.link",
+      "titleLine1": "Her Linki Kısaltın.",
+      "titleLine2": "Her Tıklamayı Kişiye Bağlayın.",
+      "lead": "E-posta ve mesajlaşma kanallarından gönderdiğiniz bağlantıları otomatik omndr.link adresine çevirin; kim açtı, kim tıkladı, kim hiç dokunmadı ve kaç kez görüntülendi tek ekranda görün.",
+      "domainValue": "omndr.link",
+      "domainLabel": "Otomatik Kısa Alan Adı",
+      "personValue": "Kişi Bazlı",
+      "personLabel": "Açılma ve Tıklama İzleme",
+      "previewTitle": "Canlı kısaltma",
+      "previewLabel": "Uzun kampanya adresinin omndr.link kısasına dönüşmesi ve kişi olayları",
+      "longLabel": "Gönderdiğiniz adres",
+      "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14",
+      "shortLabel": "Giden kısa link",
+      "shortUrl": "https://omndr.link/x9k2m",
+      "waiting": "Kısaltılıyor",
+      "pause": "Duraklat",
+      "resume": "Sürdür",
+      "events": {
+        "ahmet": { "name": "Ahmet Y.", "channel": "WhatsApp", "detail": "2 kez tıkladı" },
+        "selin": { "name": "Selin K.", "channel": "Email", "detail": "Açtı ama tıklamadı" },
+        "mert": { "name": "Mert D.", "channel": "Kampanya", "detail": "Henüz açmadı" }
+      }
+    },
+    "channels": {
+      "eyebrow": "Omnider ile doğal entegrasyon",
+      "title": "Siz mesajınızı yazın, Omnider gönderim anında linkleri kısaltsın.",
+      "subtitle": "E-posta HTML gövdelerindeki bağlantılar ve WhatsApp, Instagram, SMS gibi metin kanallarındaki URL adresleri gönderim sırasında otomatik olarak omndr.link adresine dönüşür; mailto, tel ve '{{değişken}}' alanları akıllıca korunur.",
+      "tabsLabel": "Kanal",
+      "original": "Taslak",
+      "sent": "Gönderilen",
+      "keepsLabel": "Korunan alanlar",
+      "tabs": {
+        "email": "Email (HTML)",
+        "text": "WhatsApp ve SMS"
+      },
+      "drafts": {
+        "email": {
+          "original": "Merhaba '{{ad}}', yaz indirimi: https://magaza.ornek.com/kampanya/yaz — Abonelikten çık: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com",
+          "sent": "Merhaba '{{ad}}', yaz indirimi: https://omndr.link/x9k2m — Abonelikten çık: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com"
+        },
+        "text": {
+          "original": "Merhaba '{{ad}}', koleksiyon hazır: https://magaza.ornek.com/yaz — Bilgi: tel:+900000000000",
+          "sent": "Merhaba '{{ad}}', koleksiyon hazır: https://omndr.link/x9k2m — Bilgi: tel:+900000000000"
+        }
+      },
+      "keeps": {
+        "unsubscribe": "Abonelikten çık korundu",
+        "variable": "'{{değişken}}' korundu",
+        "mailto": "mailto korundu",
+        "tel": "tel korundu"
+      }
+    },
+    "contacts": {
+      "eyebrow": "Kişi bazlı etkileşim zekası",
+      "title": "Yalnızca toplam tıklamayı değil, kimin ne yaptığını görün.",
+      "subtitle": "Her kısa link; gönderildiği kampanya, gönderim turu, mesaj ve kişi kimliğiyle etiketlenir. Böylece kimlerin linki kaç kez açtığını ve kimlerin hiç tıklamadığını net olarak ayırabilirsiniz.",
+      "filtersLabel": "Etkileşim",
+      "listLabel": "Kişi ve kampanya etkileşimleri",
+      "opens": "Açılma",
+      "clicks": "Tıklama",
+      "last": "Son etkileşim",
+      "run": "Kampanya Turu #14",
+      "empty": "Bu filtrede kişi yok.",
+      "reset": "Tümünü göster",
+      "filters": {
+        "all": "Tümü",
+        "clicked": "Tıklayanlar",
+        "opened": "Açıp tıklamayanlar",
+        "silent": "Hiç açmayanlar"
+      },
+      "rows": {
+        "ahmet": {
+          "name": "Ahmet Yılmaz",
+          "channel": "WhatsApp",
+          "opens": "2",
+          "clicks": "3 kez",
+          "last": "4 dk önce"
+        },
+        "selin": {
+          "name": "Selin Kaya",
+          "channel": "Email",
+          "opens": "1",
+          "clicks": "Tıklamadı",
+          "last": "18 dk önce"
+        },
+        "mert": {
+          "name": "Mert Demir",
+          "channel": "Email",
+          "opens": "0",
+          "clicks": "Tıklamadı",
+          "last": "—"
+        }
+      }
+    },
+    "pixel": {
+      "eyebrow": "Açılma pikseli ve tıklama hunisi",
+      "title": "E-postayı kim gördü, içindeki hangi linke kaç kez tıkladı?",
+      "subtitle": "Omnider e-posta gönderimlerinde görünmez açılma pikseli ile kısa link takibini birleştirir; mesajın görülüp görülmediğini ve CTA bağlantısına olan ilgiyi aynı hunide ölçer.",
+      "funnelLabel": "Gönderim hunisi",
+      "steps": {
+        "sent": { "label": "Gönderildi", "count": "1.200", "detail": "Tur #14 e-posta kuyruğundan çıktı. Her mesaj bir kişi ve bir gönderim kaydı taşır." },
+        "opened": { "label": "Görüldü / Açıldı", "count": "780", "detail": "Görünmez açılma pikseli, iletinin görüldüğünü kişi kartına yazar." },
+        "clicked": { "label": "Linke tıklandı", "count": "312", "detail": "CTA adresi omndr.link oldu. Tıklama aynı mesaj ve kişiye bağlanır." },
+        "repeat": { "label": "Tekrar tıklayanlar", "count": "94", "detail": "Aynı kişi linki birden çok kez açtı. Sayı toplam tıklamadan ayrı durur." }
+      }
+    },
+    "feedback": {
+      "eyebrow": "Kampanya geri bildirim döngüsü",
+      "title": "Tıklayanlara teklif, tıklamayanlara nazik bir hatırlatma gönderin.",
+      "subtitle": "omndr.link tıklama verileri doğrudan Omnider kampanya raporlarına ve kişi etkileşim geçmişine akar; ilgi gösterenleri satış ekibine yönlendirin, açmayanlara yeni tur planlayın.",
+      "rulesLabel": "Takip kuralı",
+      "rules": {
+        "hot": {
+          "when": "Linke 2+ kez tıkladı",
+          "then": "Temsilciye aktar",
+          "result": "Ahmet Yılmaz satış kuyruğuna düşer. Tur #14 raporu aynı kişiyi işaretler."
+        },
+        "quiet": {
+          "when": "48 saattir tıklamadı",
+          "then": "Hatırlatma turu başlat",
+          "result": "Mert Demir bir sonraki nazik hatırlatma turuna yazılır."
+        }
+      }
+    },
+    "sso": {
+      "eyebrow": "Tek hesap • tek tık SSO",
+      "title": "Ayrı şifre yok: Omnider hesabınızla omndr.link portalına anında geçin.",
+      "subtitle": "Her Omnider müşterisi için otomatik hesap oluşturulur ve abonelik planınız senkronize edilir. Panelden tek tıkla şifresiz SSO ile omndr.link analiz portalına bağlanın.",
+      "pathLabel": "Portala geçiş",
+      "steps": {
+        "panel": { "title": "Omnider Panel", "body": "Kısaltma bu müşteri hesabına bağlıdır." },
+        "ticket": { "title": "Şifresiz SSO bileti", "body": "Ayrı parola istenmez." },
+        "portal": { "title": "omndr.link Portal", "body": "Tıklama analitiği aynı planda açılır." }
+      },
+      "plan": "Plan senkronizasyonu: Aktif",
+      "fallback": "Hata koruması: Servis yanıt vermezse orijinal linkle güvenli gönderim"
+    },
+    "languages": {
+      "eyebrow": "Her dil",
+      "title": "Mesaj hangi dilde giderse,\nkısa link aynı kişiyi izler",
+      "subtitle": "WhatsApp, e-posta ve SMS gövdesi kişinin dilinde yazılır. omndr.link adresi, açılma pikseli ve kişi etiketi dilden bağımsız çalışır.",
+      "pointsLabel": "Nasıl çalışır",
+      "points": {
+        "detect": { "title": "Metin kişinin dilinde kalır", "desc": "Kısaltma, cümlenin dilini değiştirmez." },
+        "match": { "title": "Kısa adres aynı kişiyi taşır", "desc": "omndr.link tıklaması gönderilen kişiye yazılır." },
+        "noSwitch": { "title": "Takip bozulmaz", "desc": "Açılma ve tıklama sayıları dil değişince kaybolmaz." },
+        "channels": { "title": "E-posta, mesaj, SMS", "desc": "Aynı kısa alan adı her kanalda kullanılır." }
+      }
+    },
+    "analytics": {
+      "eyebrow": "Ölçümleme",
+      "title": "Açılma ve tıklamayı kişiye göre izleyin",
+      "subtitle": "Kısa link tıklaması, e-posta açılması ve hiç dokunmayanlar aynı turda görünür.",
+      "response": {
+        "label": "İlk tıklama",
+        "value": "4 dk",
+        "hint": "Gönderimden ilk omndr.link tıklamasına."
+      },
+      "rate": {
+        "label": "Tıklama oranı",
+        "value": "%26",
+        "hint": "Gönderilen 1.200 iletiden linke gelenler."
+      },
+      "queue": {
+        "label": "Tur dağılımı",
+        "value": "1.200",
+        "hint": "Kampanya turu #14",
+        "barLabel": "1.200 gönderildi, 780 açıldı, 312 tıkladı, 94 tekrar tıkladı",
+        "segments": {
+          "sent": { "label": "Gönderildi", "count": "1.200" },
+          "opened": { "label": "Açıldı", "count": "780" },
+          "clicked": { "label": "Tıkladı", "count": "312" },
+          "repeat": { "label": "Tekrar", "count": "94" }
+        }
+      },
+      "total": {
+        "label": "Bugünkü kısa link",
+        "value": "1.200",
+        "hint": "E-posta, WhatsApp ve SMS.",
+        "names": {
+          "email": "E-posta",
+          "whatsapp": "WhatsApp",
+          "sms": "SMS"
+        },
+        "channels": {
+          "email": "540",
+          "whatsapp": "480",
+          "sms": "180"
+        }
+      }
+    },
+    "restApi": {
+      "eyebrow": "REST API",
+      "title": "Kısa linki panelden veya\nsistemden aynı kayda yazın",
+      "subtitle": "POST /v1/links adresi kısaltır. Yanıt short_url ve alias döner. Gönderim anındaki otomatik kısaltma da aynı omndr.link alan adını kullanır.",
+      "sample": {
+        "title": "Yaz indirimi için bir kısa link",
+        "label": "Örnek REST isteği",
+        "response": "Yanıt short_url ve alias döner. Tıklama sayısı aynı kayda yazılır."
+      },
+      "highlights": {
+        "auth": {
+          "title": "İstek bir token taşır",
+          "body": "Bearer token çağrıyı Omnider müşterisinin omndr.link hesabına bağlar. Planın api özelliği açık olmalıdır."
+        }
+      },
+      "example": {
+        "order": "Kampanya motoru",
+        "event": "Kısa link oluştu",
+        "preview": "omndr.link/x9k2m",
+        "contact": "Ahmet Yılmaz",
+        "campaign": "Yaz indirimi",
+        "message": "CTA adresi kişi, mesaj ve tur ile etiketlendi.",
+        "footer": "Kayıt oluşur"
+      }
+    }
   },
   "AnalyticsProductPage": {
     "eyebrow": "Ürünler",
@@ -4836,10 +5054,239 @@
     "comingSoon": "İçerik yakında."
   },
   "MarketplaceProductPage": {
-    "eyebrow": "Ürünler",
-    "title": "Pazaryeri",
-    "comingSoon": "İçerik yakında."
+  "ctaPrimary": "Demo Talep Et",
+  "ctaSecondary": "Ücretsiz Başla",
+  "hero": {
+    "badge": "Çoklu Pazaryeri & Omnider Ticaret Köprüsü",
+    "titleLine1": "Tüm Pazaryerleri Tek Yerde.",
+    "titleLine2": "Siparişler Sohbette.",
+    "lead": "Trendyol, Hepsiburada, Amazon, N11 ve e-ticaret sitelerinizi tek panelden yönetin; stokları eşitleyin, sipariş durumu değiştikçe WhatsApp/Email bildirimi atın ve müşterilerinize chatbot ile anında sipariş sorgulatın.",
+    "statPlatformsValue": "13+",
+    "statPlatformsLabel": "Pazaryeri & Altyapı",
+    "statSyncValue": "Otomatik",
+    "statSyncLabel": "Stok & Sipariş Bildirimi",
+    "previewTitle": "Canlı sipariş akışı",
+    "previewLabel": "Çoklu pazaryeri siparişleri ve chatbot yanıtı",
+    "botLabel": "Chatbot",
+    "botReply": "Siparişiniz kargoya verildi",
+    "pause": "Duraklat",
+    "resume": "Sürdür",
+    "orders": {
+      "trendyol": { "platform": "Trendyol", "number": "#TY-4920", "status": "Hazırlanıyor" },
+      "hepsiburada": { "platform": "Hepsiburada", "number": "#HB-8102", "status": "Kargolandı" },
+      "shopify": { "platform": "Shopify", "number": "#SH-119", "status": "WhatsApp Bildirimi İletildi" }
+    }
   },
+  "platforms": {
+    "eyebrow": "13+ entegre platform",
+    "title": "Tüm mağazalarınızı tek merkezde toplayın.",
+    "subtitle": "Trendyol, Hepsiburada, N11, Amazon, Çiçeksepeti, Pazarama, PttAVM ve İdefix mağazalarınızı; WooCommerce, Shopify, OpenCart ve Ticimax sitelerinizle aynı ekrandan yönetin.",
+    "boardLabel": "Bağlı pazaryerleri ve e-ticaret altyapıları",
+    "connected": "Bağlı",
+    "sync": "Anlık Senkron",
+    "groups": {
+      "marketplaces": "Pazaryerleri",
+      "stores": "E-ticaret altyapıları"
+    },
+    "names": {
+      "trendyol": "Trendyol",
+      "hepsiburada": "Hepsiburada",
+      "n11": "N11",
+      "amazon": "Amazon",
+      "ciceksepeti": "Çiçeksepeti",
+      "pazarama": "Pazarama",
+      "pttavm": "PttAVM",
+      "idefix": "İdefix",
+      "woocommerce": "WooCommerce",
+      "shopify": "Shopify",
+      "opencart": "OpenCart",
+      "ticimax": "Ticimax"
+    }
+  },
+  "stock": {
+    "eyebrow": "Stok & fiyat senkronizasyonu",
+    "title": "Bir kanalda satış olduğunda tüm pazaryerlerinde stok güncellensin.",
+    "subtitle": "Merkezi ürün kataloğu, varyant yönetimi ve kanal bazlı fiyat kuralları ile fazla satış riskini sıfıra indirin; ürün ve stok güncellemelerini tüm mağazalara saniyeler içinde yayınlayın.",
+    "cardLabel": "Klasik Deri Çanta stok ve fiyat güncellemesi",
+    "skuLabel": "SKU",
+    "sku": "Klasik Deri Çanta",
+    "masterLabel": "Ana stok",
+    "master": "18 → 17",
+    "delta": "−1",
+    "channelsLabel": "Kanal stokları",
+    "channelStock": "18 → 17",
+    "rule": "+%10 Pazaryeri Komisyon Kuralı",
+    "priceLabel": "Satış fiyatı",
+    "price": "1.490 TL → 1.639 TL",
+    "priceDelta": "+%10",
+    "channels": {
+      "trendyol": "Trendyol",
+      "hepsiburada": "Hepsiburada",
+      "shopify": "Shopify"
+    }
+  },
+  "notify": {
+    "eyebrow": "Otomatik sipariş bildirimleri",
+    "title": "Sipariş durumu değiştiğinde müşteriniz WhatsApp veya Email ile anında bilgilensin.",
+    "subtitle": "PazarConnect ayarlarından her sipariş statüsü (Yeni, Hazırlanıyor, Faturalandı, Kargolandı) için hazır veya özel şablonlar seçin; WhatsApp Business, Email, SMS veya AI Arama kanalıyla otomatik gönderim yapın.",
+    "statusLabel": "Sipariş durumu",
+    "channelLabel": "Bildirim kanalı",
+    "previewLabel": "Mesaj önizlemesi",
+    "tokensLabel": "Şablon değişkenleri",
+    "statuses": {
+      "new": "Yeni",
+      "preparing": "Hazırlanıyor",
+      "invoiced": "Faturalandı",
+      "shipped": "Kargolandı"
+    },
+    "channels": {
+      "whatsapp": "WhatsApp Business",
+      "email": "Email",
+      "sms": "SMS",
+      "call": "AI Arama"
+    },
+    "sample": {
+      "customer": "Ayşe Demir",
+      "order": "#TY-4920",
+      "total": "1.490 TL"
+    },
+    "templates": {
+      "new": {
+        "whatsapp": "Merhaba {customer_name}, {order_number} numaralı siparişiniz alındı. Tutar: {total_amount}.",
+        "email": "Merhaba {customer_name}, {order_number} numaralı siparişiniz oluşturuldu. Ödenecek tutar {total_amount}.",
+        "sms": "{customer_name}, {order_number} alındı. Tutar {total_amount}.",
+        "call": "Merhaba {customer_name}. {order_number} numaralı siparişiniz alındı. Tutar {total_amount}."
+      },
+      "preparing": {
+        "whatsapp": "Merhaba {customer_name}, {order_number} siparişiniz hazırlanıyor.",
+        "email": "Merhaba {customer_name}, {order_number} numaralı siparişiniz hazırlık aşamasına geçti.",
+        "sms": "{order_number} hazırlanıyor.",
+        "call": "Merhaba {customer_name}. {order_number} siparişiniz hazırlanıyor."
+      },
+      "invoiced": {
+        "whatsapp": "Merhaba {customer_name}, {order_number} siparişinizin faturası kesildi. Tutar: {total_amount}.",
+        "email": "Merhaba {customer_name}, {order_number} için fatura oluşturuldu. Tutar {total_amount}.",
+        "sms": "{order_number} faturalandı. {total_amount}.",
+        "call": "Merhaba {customer_name}. {order_number} siparişiniz faturalandı. Tutar {total_amount}."
+      },
+      "shipped": {
+        "whatsapp": "Merhaba {customer_name}, {order_number} siparişiniz kargoya verildi.",
+        "email": "Merhaba {customer_name}, {order_number} numaralı siparişiniz kargolandı.",
+        "sms": "{order_number} kargoya verildi.",
+        "call": "Merhaba {customer_name}. {order_number} siparişiniz kargoya verildi."
+      }
+    }
+  },
+  "chat": {
+    "eyebrow": "Omnider chatbot & flow bağı",
+    "title": "Müşteriniz “Siparişim nerede?” diye sorduğunda bot anında yanıtlasın.",
+    "subtitle": "AI asistan ve Flow Builder node''ları doğrudan PazarConnect verisine bağlanır. Müşteri sohbetten sipariş durumunu sorgular, güncel stoktaki ürün kartlarını görür ve temsilciye gerek kalmadan yanıt alır.",
+    "cardLabel": "WhatsApp ve webchat üzerinde sipariş ve ürün sorgusu",
+    "channels": "WhatsApp · Webchat",
+    "question": "#TY-4920 siparişim ne durumda?",
+    "node": "OrderDetailNode",
+    "orderTitle": "Trendyol · #TY-4920",
+    "orderBody": "Sipariş durumu PazarConnect kaydından okundu.",
+    "orderStatus": "Kargolandı",
+    "reply": "Siparişiniz kargoya verildi",
+    "productTitle": "Klasik Deri Çanta",
+    "productBody": "Güncel stoktaki ürün önerisi.",
+    "catalog": "OmniderCatalogMirror",
+    "stock": "Stokta 17"
+  },
+  "orders": {
+    "eyebrow": "Merkezi sipariş operasyonu",
+    "title": "Tüm kanallardan gelen siparişleri tek listeden takip edin.",
+    "subtitle": "Farklı satıcı panelleri arasında sekme değiştirmeden sipariş durumlarını, tutarları ve müşteri bildirim geçmişini izleyin; Omnider panelinden şifresiz SSO ile PazarConnect''e anında geçiş yapın.",
+    "listLabel": "Birleşik sipariş listesi",
+    "ssoBadge": "SSO",
+    "sso": "Omnider ↔ PazarConnect SSO",
+    "rows": {
+      "ty": { "platformId": "trendyol", "mark": "TY", "platform": "Trendyol", "number": "#TY-4920", "amount": "1.490 TL", "status": "Hazırlanıyor", "notice": "Bildirim iletildi" },
+      "amz": { "platformId": "amazon", "mark": "AZ", "platform": "Amazon", "number": "#AMZ-2201", "amount": "2.180 TL", "status": "Faturalandı", "notice": "Bildirim iletildi" },
+      "woo": { "platformId": "woocommerce", "mark": "WC", "platform": "WooCommerce", "number": "#WOO-88", "amount": "890 TL", "status": "Yeni", "notice": "Bildirim iletildi" },
+      "hb": { "platformId": "hepsiburada", "mark": "HB", "platform": "Hepsiburada", "number": "#HB-8102", "amount": "1.240 TL", "status": "Kargolandı", "notice": "Bildirim iletildi" }
+    }
+  },
+  "languages": {
+    "eyebrow": "Her dil",
+    "title": "Sipariş bildirimi, müşterinin dilinde gider",
+    "subtitle": "WhatsApp, e-posta, SMS ve AI arama metni kişinin dilinde yazılır. Sipariş numarası ve stok kartı dilden bağımsız kalır.",
+    "pointsLabel": "Nasıl çalışır",
+    "points": {
+      "detect": { "title": "Dil kişiden okunur", "desc": "Bildirim, sohbetin dilinde hazırlanır." },
+      "match": { "title": "Sipariş aynı kalır", "desc": "Numara ve durum çeviriyle değişmez." },
+      "noSwitch": { "title": "Stok kartı bozulmaz", "desc": "Ürün önerisi dil değişince kaybolmaz." },
+      "channels": { "title": "WhatsApp, e-posta, SMS", "desc": "Aynı sipariş her kanalda aynı kişiyi bulur." }
+    }
+  },
+  "analytics": {
+    "eyebrow": "Ölçümleme",
+    "title": "Sipariş durumunu ve bildirimi birlikte izleyin",
+    "subtitle": "Yeni, hazırlanan, faturalanan ve kargolanan siparişler ile giden bildirim kanalları aynı ekranda durur.",
+    "response": {
+      "label": "İlk bildirim",
+      "value": "8 sn",
+      "hint": "Durum değişiminden WhatsApp iletimine."
+    },
+    "rate": {
+      "label": "İletilen bildirim",
+      "value": "%98",
+      "hint": "Kargolanan siparişlerde iletim oranı."
+    },
+    "queue": {
+      "label": "Durum dağılımı",
+      "value": "186",
+      "hint": "Bugünkü birleşik sipariş",
+      "barLabel": "42 yeni, 51 hazırlanıyor, 28 faturalandı, 65 kargolandı",
+      "segments": {
+        "new": { "label": "Yeni", "count": "42" },
+        "preparing": { "label": "Hazırlanıyor", "count": "51" },
+        "invoiced": { "label": "Faturalandı", "count": "28" },
+        "shipped": { "label": "Kargolandı", "count": "65" }
+      }
+    },
+    "total": {
+      "label": "Bugünkü bildirim",
+      "value": "186",
+      "hint": "WhatsApp, e-posta ve SMS.",
+      "names": {
+        "whatsapp": "WhatsApp",
+        "email": "E-posta",
+        "sms": "SMS"
+      },
+      "channels": {
+        "whatsapp": "89",
+        "email": "63",
+        "sms": "34"
+      }
+    }
+  },
+  "restApi": {
+    "eyebrow": "REST API",
+    "title": "Sipariş bildirimini panelden veya sistemden aynı kayda yazın",
+    "subtitle": "POST /v1/commerce/order-notices durumu ve kanalı alır. Yanıt iletim kaydını döner. PazarConnect kuralı da aynı bildirimi kullanır.",
+    "sample": {
+      "title": "Kargolanan sipariş için WhatsApp bildirimi",
+      "label": "Örnek REST isteği",
+      "response": "Yanıt notice_id ve delivered döner. İletim aynı sipariş kaydına yazılır."
+    },
+    "highlights": {
+      "auth": {
+        "title": "İstek bir token taşır",
+        "body": "Bearer token çağrıyı Omnider müşterisinin PazarConnect hesabına bağlar."
+      }
+    },
+    "example": {
+      "order": "PazarConnect",
+      "event": "Bildirim oluştu",
+      "preview": "Kargoya verildi",
+      "contact": "Ayşe Demir",
+      "message": "Sipariş #TY-4920 müşteriye WhatsApp ile iletildi.",
+      "footer": "Kayıt oluşur"
+    }
+  }
+},
   "PlatformDetailPage": {
     "eyebrow": "Platformlar",
     "comingSoon": "İçerik yakında."

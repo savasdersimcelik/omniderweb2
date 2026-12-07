@@ -3,6 +3,7 @@ import {
   BoxIcon,
   Code2Icon,
   KeyRoundIcon,
+  Link2Icon,
   CalendarIcon,
   MailIcon,
   MessageSquareIcon,
@@ -14,7 +15,7 @@ import { Container } from "@/components/layout/Container";
 
 import "./rest-api-theme.css";
 
-type ProductRestKind = "message" | "email" | "appointments" | "campaigns" | "ai-calls";
+type ProductRestKind = "message" | "email" | "appointments" | "campaigns" | "ai-calls" | "link-shortener" | "marketplace";
 
 type RestApiView = {
   titleId: string;
@@ -35,7 +36,7 @@ type RestApiView = {
   footer: string;
   endpoint: string;
   fields: ReadonlyArray<readonly [string, string]>;
-  letter: "mail" | "message" | "calendar" | "phone";
+  letter: "mail" | "message" | "calendar" | "phone" | "link";
 };
 
 function RestApiFigure({ view }: { view: RestApiView }) {
@@ -45,7 +46,9 @@ function RestApiFigure({ view }: { view: RestApiView }) {
       ? CalendarIcon
       : view.letter === "phone"
         ? PhoneIcon
-        : MessageSquareIcon;
+        : view.letter === "link"
+          ? Link2Icon
+          : MessageSquareIcon;
 
   return (
     <section
@@ -147,6 +150,41 @@ function RestApiFigure({ view }: { view: RestApiView }) {
 }
 
 export async function ProductRestApiSection({ kind }: { kind: ProductRestKind }) {
+  if (kind === "link-shortener") {
+    const t = await getTranslations("LinkShortenerProductPage.restApi");
+    const message = t("example.message");
+    const recipient = t("example.contact");
+
+    return (
+      <RestApiFigure
+        view={{
+          titleId: "link-shortener-rest-api-title",
+          eyebrow: t("eyebrow"),
+          title: t("title"),
+          subtitle: t("subtitle"),
+          sampleTitle: t("sample.title"),
+          sampleLabel: t("sample.label"),
+          sampleResponse: t("sample.response"),
+          order: t("example.order"),
+          event: t("example.event"),
+          preview: t("example.preview"),
+          recipient,
+          message,
+          authTitle: t("highlights.auth.title"),
+          authBody: t("highlights.auth.body"),
+          footer: t("example.footer"),
+          endpoint: "/v1/links",
+          letter: "link",
+          fields: [
+            ["long_url", "https://magaza.ornek.com/yaz"],
+            ["alias", "x9k2m"],
+            ["title", t("example.campaign")],
+          ],
+        }}
+      />
+    );
+  }
+
   if (kind === "campaigns") {
     const t = await getTranslations("CampaignsProductPage.restApi");
     const message = t("example.message");
@@ -291,6 +329,42 @@ export async function ProductRestApiSection({ kind }: { kind: ProductRestKind })
             ["to", recipient],
             ["subject", subject],
             ["message", `<p>${message}</p>`],
+          ],
+        }}
+      />
+    );
+  }
+
+  if (kind === "marketplace") {
+    const t = await getTranslations("MarketplaceProductPage.restApi");
+    const message = t("example.message");
+    const recipient = t("example.contact");
+
+    return (
+      <RestApiFigure
+        view={{
+          titleId: "marketplace-rest-api-title",
+          eyebrow: t("eyebrow"),
+          title: t("title"),
+          subtitle: t("subtitle"),
+          sampleTitle: t("sample.title"),
+          sampleLabel: t("sample.label"),
+          sampleResponse: t("sample.response"),
+          order: t("example.order"),
+          event: t("example.event"),
+          preview: t("example.preview"),
+          recipient,
+          message,
+          authTitle: t("highlights.auth.title"),
+          authBody: t("highlights.auth.body"),
+          footer: t("example.footer"),
+          endpoint: "/v1/commerce/order-notices",
+          letter: "message",
+          fields: [
+            ["order_number", "#TY-4920"],
+            ["status", "shipped"],
+            ["channel", "whatsapp_business"],
+            ["customer_name", recipient],
           ],
         }}
       />
