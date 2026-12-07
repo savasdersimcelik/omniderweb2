@@ -129,7 +129,7 @@ export function MessagingAiHandoffSection() {
       aria-labelledby="messaging-ai-handoff-title"
     >
       <Container className="section">
-        <header className="messaging-ai-handoff__header">
+        <header className="section-intro messaging-ai-handoff__header">
           <div>
             <p className="wa-section-label">
               <BotIcon aria-hidden="true" />

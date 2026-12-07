@@ -37,7 +37,7 @@ export function MessagingConnectSection() {
       aria-labelledby="messaging-connect-title"
     >
       <Container className="section">
-        <header className="mp-panel__header">
+        <header className="section-intro mp-panel__header">
           <div>
             <p className="wa-section-label">
               <LayersIcon aria-hidden="true" />

@@ -13,7 +13,7 @@ export async function InstallSection() {
   return (
     <section id="webchat-install" className="wc-feature border-t border-line" aria-labelledby="wc-install-title">
       <Container className="section wc-feature-grid">
-        <div className="wc-feature-copy">
+        <div className="section-intro wc-feature-copy">
           <h2 id="wc-install-title" className="heading-section text-balance">{t("title")}</h2>
           <ol className="wc-install-steps">
             {steps.map((step) => (

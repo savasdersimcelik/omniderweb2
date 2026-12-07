@@ -23,7 +23,7 @@ export async function InteractiveSection() {
   return (
     <section id="interactive" className="border-t border-line" aria-labelledby="wa-interactive-title">
       <Container className="section wa-section-stack">
-        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <header className="section-intro mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="wa-section-label">
             <MessageCircleIcon aria-hidden="true" />
             {t("eyebrow")}

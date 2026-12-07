@@ -251,7 +251,7 @@ export function ProductAnalyticsSection({ kind }: { kind: ProductAnalyticsKind }
       aria-labelledby={config.titleId}
     >
       <Container className="section">
-        <header className="pd-stats__header">
+        <header className="section-intro pd-stats__header">
           <div>
             <p className="wa-section-label">
               <ChartColumnIcon aria-hidden="true" />

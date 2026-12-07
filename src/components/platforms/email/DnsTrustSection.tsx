@@ -40,7 +40,7 @@ export function DnsTrustSection() {
       aria-labelledby="em-dns-title"
     >
       <Container className="section">
-        <header className="em-dns__intro">
+        <header className="section-intro em-dns__intro">
           <div>
             <p className="wa-section-label">
               <ShieldCheckIcon aria-hidden="true" />

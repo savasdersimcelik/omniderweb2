@@ -71,8 +71,8 @@ const MarqueeLogoScroller = React.forwardRef<
         {...props}
       >
         <div className="flex flex-col gap-6 md:gap-8">
-          <div className="grid grid-cols-1 gap-6 pb-6 lg:grid-cols-[3fr_2fr] lg:gap-8 md:pb-8">
-            <h2 className="heading-section text-balance whitespace-pre-line tracking-tight">
+          <div className="section-intro grid grid-cols-1 gap-6 pb-6 lg:grid-cols-[3fr_2fr] lg:gap-8 md:pb-8">
+            <h2 className="heading-section self-start text-balance tracking-tight">
               {title}
             </h2>
             <p className="text-body self-start text-pretty text-ink-muted lg:justify-self-end">

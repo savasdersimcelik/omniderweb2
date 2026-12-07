@@ -35,7 +35,7 @@ export function AppointmentsAiBookingSection() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <header className="ap-copy">
+          <header className="section-intro ap-copy">
             <p className="wa-section-label">
               <SparklesIcon aria-hidden="true" />
               {t("eyebrow")}

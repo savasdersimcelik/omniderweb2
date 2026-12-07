@@ -49,7 +49,7 @@ export async function RestApiSection({ namespace }: RestApiSectionProps) {
   return (
     <section id="rest-api" className="wa-rest border-t border-line" aria-labelledby={titleId}>
       <Container className="section">
-        <header className="rest-intro">
+        <header className="section-intro rest-intro">
           <div>
             <p className="wa-section-label"><Code2Icon aria-hidden="true" />{t("eyebrow")}</p>
             <h2 id={titleId} className="heading-section mt-3 text-balance">{t("title")}</h2>

@@ -120,7 +120,7 @@ export function EmailInboxSection({ namespace }: EmailInboxSectionProps) {
       aria-labelledby={config.titleId}
     >
       <div className="email-inbox-section__inner">
-        <div className="email-inbox-section__intro">
+        <div className="section-intro email-inbox-section__intro">
           <h2 id={config.titleId} className="email-inbox-section__title">
             <span className="email-inbox-section__title-line">
               {t("titleLine1")}

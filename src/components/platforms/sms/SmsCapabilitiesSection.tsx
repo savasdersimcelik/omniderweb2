@@ -48,7 +48,7 @@ export function SmsCapabilitiesSection() {
     >
       <Container className="section">
         <div className="sms-cap__layout">
-          <div className="sms-cap__copy">
+          <div className="section-intro sms-cap__copy">
             <p className="wa-section-label">
               <SmartphoneIcon aria-hidden="true" />
               {t("eyebrow")}

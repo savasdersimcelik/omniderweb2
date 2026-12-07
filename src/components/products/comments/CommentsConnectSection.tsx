@@ -18,7 +18,7 @@ export function CommentsConnectSection() {
       aria-labelledby="comments-connect-title"
     >
       <Container className="section">
-        <header className="cm-section__header">
+        <header className="section-intro cm-section__header">
           <div>
             <p className="wa-section-label">
               <CableIcon aria-hidden="true" />

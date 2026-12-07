@@ -20,7 +20,7 @@ export function CampaignsGuardrailsSection() {
     <section id="campaigns-guard" className="cp-section border-t border-line" aria-labelledby="campaigns-guard-title">
       <Container className="section">
         <div className="cp-split cp-split--widget-lead">
-          <header className="cp-copy">
+          <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <ShieldCheckIcon aria-hidden="true" />
               {t("eyebrow")}

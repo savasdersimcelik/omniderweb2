@@ -29,7 +29,7 @@ export function AiCallsQuotaHealthSection() {
     <section id="ai-calls-quota" className="ac-section border-t border-line" aria-labelledby="ai-calls-quota-title">
       <Container className="section">
         <div className="ac-split">
-          <header className="ac-copy">
+          <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <GaugeIcon aria-hidden="true" />
               {t("eyebrow")}

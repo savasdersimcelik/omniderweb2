@@ -213,7 +213,7 @@ export function MessagingCrmExportSection() {
       aria-labelledby="messaging-crm-export-title"
     >
       <Container className="section">
-        <header className="messaging-crm-export__header">
+        <header className="section-intro messaging-crm-export__header">
           <div>
             <p className="wa-section-label">
               <DatabaseBackupIcon aria-hidden="true" />

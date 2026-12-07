@@ -80,7 +80,7 @@ export function AiCallsTranscriptPlayerSection() {
     >
       <Container className="section">
         <div className="ac-stack">
-          <header className="ac-copy">
+          <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <CaptionsIcon aria-hidden="true" />
               {t("eyebrow")}

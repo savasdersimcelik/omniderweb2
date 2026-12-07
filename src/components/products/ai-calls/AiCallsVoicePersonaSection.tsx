@@ -51,7 +51,7 @@ export function AiCallsVoicePersonaSection() {
     <section id="ai-calls-voice" className="ac-section border-t border-line" aria-labelledby="ai-calls-voice-title">
       <Container className="section">
         <div className="ac-split">
-          <header className="ac-copy">
+          <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <AudioLinesIcon aria-hidden="true" />
               {t("eyebrow")}

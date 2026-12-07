@@ -63,7 +63,7 @@ export function EmailTwoWaySyncSection({
       aria-labelledby={config.titleId}
     >
       <Container className="section">
-        <header className="es-sync__intro">
+        <header className="section-intro es-sync__intro">
           <div>
             <p className="wa-section-label">
               <ArrowLeftRightIcon aria-hidden="true" />

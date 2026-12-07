@@ -27,7 +27,7 @@ export function AppointmentsConflictGuardSection() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <header className="ap-copy">
+          <header className="section-intro ap-copy">
             <p className="wa-section-label">
               <ShieldCheckIcon aria-hidden="true" />
               {t("eyebrow")}

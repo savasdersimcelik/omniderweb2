@@ -19,7 +19,7 @@ export function LinkShortenerSsoPortalSection() {
     >
       <Container className="section">
         <div className="ls-split ls-split--widget-lead">
-          <header className="ls-copy">
+          <header className="section-intro ls-copy">
             <p className="wa-section-label">
               <KeyRoundIcon aria-hidden="true" />
               {t("eyebrow")}

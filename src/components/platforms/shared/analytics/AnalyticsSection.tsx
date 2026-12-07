@@ -320,7 +320,7 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
       aria-labelledby={config.titleId}
     >
       <Container className="section">
-        <header className="analytics-intro">
+        <header className="section-intro analytics-intro">
           <div>
             <p className="wa-section-label"><ActivityIcon aria-hidden="true" />{t("eyebrow")}</p>
             <h2 id={config.titleId} className="heading-section mt-3 text-balance">{t("title")}</h2>

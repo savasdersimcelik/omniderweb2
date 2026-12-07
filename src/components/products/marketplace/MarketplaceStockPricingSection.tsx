@@ -19,7 +19,7 @@ export function MarketplaceStockPricingSection() {
     >
       <Container className="section">
         <div className="mp-split">
-          <header className="mp-copy">
+          <header className="section-intro mp-copy">
             <p className="wa-section-label">
               <PackageIcon aria-hidden="true" />
               {t("eyebrow")}

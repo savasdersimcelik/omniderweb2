@@ -14,7 +14,7 @@ export async function InteractiveSection() {
   return (
     <section id="interactive" className="ig-direct border-t border-line" aria-labelledby="ig-interactive-title">
       <Container className="section">
-        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <header className="section-intro mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="wa-section-label"><MessageCircleIcon aria-hidden="true" />{t("eyebrow")}</p>
           <h2 id="ig-interactive-title" className="heading-section mt-3 text-balance">{t("title")}</h2>
           <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>

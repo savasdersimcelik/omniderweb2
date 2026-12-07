@@ -19,7 +19,7 @@ export function CampaignsRoutingSection() {
     <section id="campaigns-routing" className="cp-section border-t border-line" aria-labelledby="campaigns-routing-title">
       <Container className="section">
         <div className="cp-split">
-          <header className="cp-copy">
+          <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <RouteIcon aria-hidden="true" />
               {t("eyebrow")}

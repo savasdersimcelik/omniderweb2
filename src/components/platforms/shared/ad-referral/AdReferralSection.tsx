@@ -86,7 +86,7 @@ export async function AdReferralSection({
     >
       <Container className="section">
         <div className="wa-ad-referral__grid">
-          <div className="wa-ad-referral__copy">
+          <div className="section-intro wa-ad-referral__copy">
             <p className="wa-section-label">
               <MousePointerClickIcon />
               {t("eyebrow")}

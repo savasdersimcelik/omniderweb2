@@ -29,7 +29,7 @@ export function LinkShortenerEmailOpenPixelSection() {
     >
       <Container className="section">
         <div className="ls-split ls-split--widget-lead">
-          <header className="ls-copy">
+          <header className="section-intro ls-copy">
             <p className="wa-section-label">
               <MailIcon aria-hidden="true" />
               {t("eyebrow")}

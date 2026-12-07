@@ -1723,7 +1723,7 @@
         }
       },
       "whatsapp-personal": {
-        "title": "Share your personal WhatsApp with the team",
+        "title": "Shared WhatsApp chats",
         "desc": "Keep the number customers already know, and let the team answer it.",
         "c1": {
           "title": "Connect with a QR code",
@@ -1763,7 +1763,7 @@
         }
       },
       "messenger": {
-        "title": "Facebook Messenger conversations",
+        "title": "Facebook Page messages",
         "desc": "Let the bot greet people, and let the team take over when they need a person.",
         "c1": {
           "title": "Page chats",
@@ -1803,7 +1803,7 @@
         }
       },
       "line": {
-        "title": "Reach customers in Asia on LINE",
+        "title": "LINE messages and product cards",
         "desc": "Write from your official account to people in Japan, Taiwan, and Southeast Asia.",
         "c1": {
           "title": "Official account",
@@ -1823,7 +1823,7 @@
         }
       },
       "webchat": {
-        "title": "A chat bubble on your website",
+        "title": "Live chat for websites",
         "desc": "Visitors write while they are on the site. The team answers in the same panel.",
         "c1": {
           "title": "Add it to the site",
@@ -1843,7 +1843,7 @@
         }
       },
       "email": {
-        "title": "Shared business mailboxes",
+        "title": "Business email inboxes",
         "desc": "Use addresses like info@ and support@ from one place, as a team.",
         "c1": {
           "title": "Your own address",
@@ -1863,7 +1863,7 @@
         }
       },
       "gmail": {
-        "title": "Connect Gmail in one step",
+        "title": "Gmail inbox connection",
         "desc": "Connect your Gmail in one click and stream every thread into your team inbox.",
         "c1": {
           "title": "Sign in with Google",
@@ -2024,7 +2024,7 @@
     },
     "platformsMarquee": {
       "eyebrow": "Channels",
-      "title": "Official APIs and personal accounts,\nevery channel under one roof",
+      "title": "Supported messaging channels",
       "description": "WhatsApp Business and Personal, Telegram Bot and Personal, Instagram, Messenger, LINE, Webchat, and 15+ SMS providers — wherever a customer writes, your team replies from one screen.",
       "logos": {
         "whatsapp-business": "WhatsApp Business",
@@ -2039,7 +2039,7 @@
     },
     "flowSystem": {
       "eyebrow": "Visual flow builder",
-      "title": "Design chat flows\nwith drag and drop",
+      "title": "Conversation flow builder",
       "subtitle": "Design every scenario from the welcome step through conditional branches. Answer with AI or your knowledge base, recommend a product, or hand the chat to the right team.",
       "canvasLabel": "Example chatflow pipeline",
       "liveLabel": "Flow graph",
@@ -2097,7 +2097,7 @@
     },
     "ads": {
       "eyebrow": "Click to message",
-      "title": "See which ad\nsent them",
+      "title": "Ad sources for chats",
       "subtitle": "“Send message” taps on Instagram, Facebook, or WhatsApp ads land in the inbox with the campaign and ad source — AI sends the first reply in seconds, and the sales source stays attached.",
       "tiles": {
         "feedTitle": "Live ad → inbox",
@@ -2156,7 +2156,7 @@
     },
     "mediaAi": {
       "eyebrow": "Multimodal AI",
-      "title": "Photo, voice, file, or video —\nAI reads it and replies",
+      "title": "AI media analysis",
       "subtitle": "When a customer sends an image, voice note, document, or video, Omnider AI analyzes the media, understands the request, and answers with the right next step — without waiting for an agent.",
       "customerRole": "Customer",
       "aiRole": "Omnider AI",
@@ -2213,7 +2213,7 @@
     },
     "crmExport": {
       "eyebrow": "Your CRM",
-      "title": "Push chats, contacts,\nand leads into your CRM",
+      "title": "CRM data export",
       "subtitle": "Push chats, contacts, and leads from every messaging channel into HubSpot, Google Sheets, Salesforce, or your own API — in one click or automatically.",
       "hubLabel": "Omnider",
       "syncIdle": "Ready to sync",
@@ -2249,7 +2249,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send from your CRM\nthrough Omnider",
+      "title": "Messaging API",
       "subtitle": "When a new order is created or a status changes, one API call sends the notice on WhatsApp, SMS, Telegram, or LINE. The whole conversation stays in the shared inbox.",
       "sample": {
         "title": "An order event becomes a message",
@@ -2272,7 +2272,7 @@
     },
     "aiHandoff": {
       "eyebrow": "AI routing",
-      "title": "Let AI answer incoming messages,\nhand off to your team when needed",
+      "title": "Chat handoff to agents",
       "subtitle": "AI answers messages from WhatsApp, Instagram, Messenger, Telegram, Webchat, LINE, and SMS right away, and routes the thread to the right department or a live agent when it needs a specialist.",
       "preview": {
         "live": "Live preview",
@@ -2409,7 +2409,7 @@
     },
     "languages": {
       "eyebrow": "Any language",
-      "title": "They write in their language.\nAI answers in theirs.",
+      "title": "Multilingual chat replies",
       "subtitle": "Customers message in Turkish, English, Arabic, German, or anything else — Omnider AI detects the language and replies in the same one, without a language menu or an agent switch.",
       "canvasLabel": "Multilingual AI reply preview",
       "aiRole": "Omnider AI",
@@ -2658,7 +2658,7 @@
     },
     "connect": {
       "eyebrow": "Connect",
-      "title": "From official APIs to a QR code,\ngo live in minutes",
+      "title": "Channel connections",
       "subtitle": "Connect with Meta-approved official APIs or the personal accounts you already use. Add Webchat to your site with one line of code, or pick one of 15+ local and global SMS providers.",
       "toggleLabel": "Connection method",
       "inbox": "Shared inbox",
@@ -2731,7 +2731,7 @@
     },
     "campaign": {
       "eyebrow": "Campaigns",
-      "title": "Reach your audience with\napproved templates and SMS",
+      "title": "Bulk messaging",
       "subtitle": "Send approved WhatsApp Business templates or high-volume SMS campaigns to customer segments, and track opens, delivery, and replies from one screen.",
       "toggleLabel": "Campaign type",
       "fields": {
@@ -2769,7 +2769,7 @@
     },
     "interactive": {
       "eyebrow": "Rich messages",
-      "title": "Not plain text — buttons,\nproduct cards, and quick replies",
+      "title": "Interactive message types",
       "subtitle": "Use list menus, one-tap quick replies, dynamic product cards, and location sharing on every supported channel, and turn the chat into a purchase.",
       "toggleLabel": "Message type",
       "customer": "Customer",
@@ -2809,7 +2809,7 @@
     },
     "health": {
       "eyebrow": "Channel health",
-      "title": "Protect account health\nso no message stops halfway",
+      "title": "Messaging channel health",
       "subtitle": "Manage WhatsApp quality and the 24-hour window automatically, and keep messaging uninterrupted with provider-level delivery tracking.",
       "window": {
         "label": "24-hour window",
@@ -2832,7 +2832,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch chat speed and bot yield",
+      "title": "Chat performance",
       "subtitle": "See open chats, the share the bot closes, and volume by channel in one view so a waiting customer does not sit in line.",
       "response": {
         "label": "Avg. first reply",
@@ -2954,7 +2954,7 @@
     },
     "connect": {
       "eyebrow": "Mailbox source",
-      "title": "Bring the inbox you already use",
+      "title": "Mailbox connections",
       "subtitle": "Gmail, Outlook, your own domain, or any SMTP host. All four land in the same shared inbox.",
       "toggleLabel": "Mailbox source",
       "stepsLabel": "What the team does",
@@ -3102,7 +3102,7 @@
     },
     "folders": {
       "eyebrow": "Folders",
-      "title": "Subject and body are read,\nthen matched to a folder",
+      "title": "Email sorting rules",
       "subtitle": "Subject and body are scanned. A match is placed in Orders, Finance, People, or your own folder. No match stays in the inbox.",
       "listLabel": "Threads being filed",
       "filesInto": "Files into",
@@ -3166,7 +3166,7 @@
     },
     "campaigns": {
       "eyebrow": "Campaign",
-      "title": "List and time are set,\nthe mailbox sends it",
+      "title": "Email campaigns",
       "subtitle": "One send goes once. A repeat goes each day, week, or month at the same time. The mailbox is Gmail, Outlook, domain, or SMTP.",
       "modes": {
         "once": "One-time send",
@@ -3213,7 +3213,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "The order event is written,\nmail leaves the connected box",
+      "title": "Email sending API",
       "subtitle": "When the order is handed to the carrier, the system sends a POST. The message leaves through Gmail, Outlook, a domain, or SMTP. The thread stays in the shared inbox.",
       "sample": {
         "title": "An order event becomes mail",
@@ -3237,7 +3237,7 @@
     },
     "deliverability": {
       "eyebrow": "Trust and deliverability",
-      "title": "Every mail reaches the inbox,\nand your domain reputation holds",
+      "title": "Email delivery and reputation",
       "subtitle": "Verify DKIM, SPF, and DMARC for your own domains automatically. Isolated tenant reputation and a smart send-rate limit keep delivery high.",
       "verified": "Verified",
       "copied": "Record copied",
@@ -3316,7 +3316,7 @@
     },
     "aiHandoff": {
       "eyebrow": "AI automation and human handoff",
-      "title": "Let AI run the inbox,\nand hand critical mail to the team",
+      "title": "Email handoff to agents",
       "subtitle": "Label each incoming email by intent, draft or send a reply from your knowledge base, and pass conversations that need approval or a specialist to the right person.",
       "stepsLabel": "Live scenario",
       "mail": {
@@ -3372,7 +3372,7 @@
     },
     "composer": {
       "eyebrow": "Editor and thread",
-      "title": "A rich editor, ready templates,\nand the full thread on one screen",
+      "title": "Email editor and templates",
       "subtitle": "The team uses the same clean editor whether mail leaves through Gmail, Outlook, or your own domain. Call a template, manage attachments, and follow replies and forwards on one timeline.",
       "sheetLabel": "Compose",
       "fields": {
@@ -3443,7 +3443,7 @@
     },
     "lifecycle": {
       "eyebrow": "Live tracking and analytics",
-      "title": "Follow every step,\nfrom send to open, as it happens",
+      "title": "Email status tracking",
       "subtitle": "Track delivery, opens, clicks, and failures for every queued email as they happen. Measure campaign performance and delivery health from one panel.",
       "stepsLabel": "Send steps",
       "modes": {
@@ -3500,7 +3500,7 @@
     },
     "languages": {
       "eyebrow": "Any language",
-      "title": "The mail arrives in a language,\nAI replies in that language",
+      "title": "Multilingual email replies",
       "subtitle": "Subject and body are read, and the language is detected. The reply goes out in that language from the connected Gmail, Outlook, domain, or SMTP mailbox.",
       "pointsLabel": "How it works",
       "points": {
@@ -3524,7 +3524,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch inbox speed and delivery",
+      "title": "Mailbox reports",
       "subtitle": "See mail waiting for a reply, the delivery rate, and volume by mailbox in one view.",
       "response": {
         "label": "Avg. first reply",
@@ -3617,7 +3617,7 @@
     },
     "audience": {
       "eyebrow": "Audience and segmentation",
-      "title": "Skip static lists. Build live audience rules.",
+      "title": "Audience selection rules",
       "subtitle": "Include and exclude tags to form a dynamic recipient group, see the exact headcount before send, or import people from a CSV or Excel file.",
       "includeLabel": "Include tags",
       "excludeLabel": "Exclude tag",
@@ -3638,7 +3638,7 @@
     },
     "templates": {
       "eyebrow": "Personalized content",
-      "title": "Approved WhatsApp templates and rich email campaigns.",
+      "title": "Campaign templates",
       "subtitle": "Fill approved WhatsApp Business templates with per-person variables. Keep email campaigns on brand with a custom subject, images, and file attachments.",
       "tabsLabel": "Channel preview",
       "previewLabel": "Message preview",
@@ -3660,7 +3660,7 @@
     },
     "recurrence": {
       "eyebrow": "Automatic scheduling",
-      "title": "One-off sends, or runs that follow the calendar.",
+      "title": "Campaign schedules",
       "subtitle": "Schedule a single send in the account time zone, or repeat weekly, monthly, and every X days. Each send is stored as its own run.",
       "modesLabel": "Repeat rule",
       "modes": {
@@ -3701,7 +3701,7 @@
     },
     "routing": {
       "eyebrow": "Smart reply routing",
-      "title": "Send campaign replies straight to the right team or bot.",
+      "title": "Reply routing rules",
       "subtitle": "When a customer replies, choose whether the conversation follows the channel default, an AI or flow bot, a department, or one agent.",
       "optionsLabel": "Reply routing",
       "options": {
@@ -3728,7 +3728,7 @@
     },
     "guard": {
       "eyebrow": "Safe send protection",
-      "title": "Infrastructure that guards WABA limits and channel health.",
+      "title": "Campaign sending limits",
       "subtitle": "Sends stay under the channel ceiling. When the quota is full or the channel goes inactive, the campaign pauses, then continues from the same person once the channel is open.",
       "limitLabel": "Channel limit",
       "limitValue": "1,840 / 2,000",
@@ -3749,7 +3749,7 @@
     },
     "runs": {
       "eyebrow": "Live tracking",
-      "title": "Measure every step from send to click and reply.",
+      "title": "Campaign run results",
       "subtitle": "For each run, watch pending, sent, delivered, read, replied, and link clicks. Inspect the error behind a failed message.",
       "funnelLabel": "Run funnel",
       "stages": {
@@ -3795,7 +3795,7 @@
     },
     "languages": {
       "eyebrow": "Every language",
-      "title": "The campaign goes out\nin the template language",
+      "title": "Template language selection",
       "subtitle": "On WhatsApp Business, email, and SMS, variables fill the sentence in that person language. A reply continues in the same language.",
       "pointsLabel": "How it works",
       "points": {
@@ -3819,7 +3819,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch run speed and conversion",
+      "title": "Campaign conversion reports",
       "subtitle": "See time to first delivery, click rate, and today sends by channel on one screen.",
       "response": {
         "label": "First delivery",
@@ -3873,7 +3873,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "From the panel or your system,\nthe campaign is the same record",
+      "title": "Campaign management API",
       "subtitle": "POST /campaigns opens the record. Segment, time zone, and reply routing use the same fields as the panel.",
       "sample": {
         "title": "A repeating campaign record",
@@ -3924,7 +3924,7 @@
     },
     "ai": {
       "eyebrow": "Flowless AI assistant",
-      "title": "The customer writes in plain language. AI locks the appointment.",
+      "title": "Booking by chat",
       "subtitle": "It reads phrases like \"Tuesday afternoon next week\" in more than one language. When a time is taken, it offers the other open slots that day.",
       "stepsLabel": "Booking steps",
       "customer": "Customer",
@@ -3948,7 +3948,7 @@
     },
     "flow": {
       "eyebrow": "Visual flow engine",
-      "title": "Booking flows from business hours through to confirmation.",
+      "title": "Booking confirmation flow",
       "subtitle": "Use the ready-made booking steps to check opening hours, list only open times, and send the confirmation with the chosen time.",
       "step": "Step {index}",
       "inside": "Inside hours",
@@ -3972,7 +3972,7 @@
     },
     "slots": {
       "eyebrow": "Flexible slot engine",
-      "title": "Hour rules that match how you actually work.",
+      "title": "Appointment availability",
       "subtitle": "Generate slots on a 15, 30, or 60 minute grid, or from a custom time list. Leave out lunch and public holidays from one screen.",
       "modesLabel": "Slot mode",
       "interval": "Interval mode (30 min)",
@@ -3988,7 +3988,7 @@
     },
     "conflict": {
       "eyebrow": "Zero double-booking",
-      "title": "Two requests in the same second. One slot. No error.",
+      "title": "Booking conflict checks",
       "subtitle": "A distributed Redis lock and a server-side check stop two bookings for the same time, and stop the same customer opening a second one that day.",
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
@@ -4000,7 +4000,7 @@
     },
     "ops": {
       "eyebrow": "Calendar and operations",
-      "title": "A drag-and-drop calendar with status from start to finish.",
+      "title": "Appointment calendar",
       "subtitle": "Move bookings in day, week, and month views. Set Pending, Confirmed, Completed, and No-show in one click.",
       "today": "Today",
       "week": "This week",
@@ -4043,7 +4043,7 @@
     },
     "sync": {
       "eyebrow": "Google Calendar integration",
-      "title": "Omnider and Google Calendar stay in step.",
+      "title": "Google Calendar sync",
       "subtitle": "Send bookings taken in chat to Google Calendar immediately. Pull events you add by hand so they count in availability.",
       "outbound": "Outbound sync",
       "outboundBody": "A booking taken in chat is written to Google Calendar.",
@@ -4057,7 +4057,7 @@
     },
     "languages": {
       "eyebrow": "Any language",
-      "title": "Whatever language the customer writes in,\nAI asks for a time in that language",
+      "title": "Multilingual booking requests",
       "subtitle": "The booking sentence is read on WhatsApp, Instagram, and webchat. The date format and alternative slots go out in the same language.",
       "pointsLabel": "How it works",
       "points": {
@@ -4081,7 +4081,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch booking speed and how full the calendar is",
+      "title": "Booking occupancy reports",
       "subtitle": "See the first slot offer, bookings saved without a clash, and today's volume by channel.",
       "response": {
         "label": "First slot offer",
@@ -4135,7 +4135,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "From the panel or another system,\nthe booking lands in the same record",
+      "title": "Appointment management API",
       "subtitle": "POST /appointments creates the record. A booking from chat uses the same status, time zone, and contact.",
       "sample": {
         "title": "A confirmed booking",
@@ -4202,7 +4202,7 @@
     },
     "voice": {
       "eyebrow": "Voice, language and web widget",
-      "title": "A voice, pace, and greeting that match your brand.",
+      "title": "Assistant voice and language",
       "subtitle": "Set the voice profile and speaking rate, choose the languages you support, and let people call from your phone line or the voice widget on your site.",
       "voiceLabel": "Voice profile",
       "speedLabel": "Speaking rate",
@@ -4239,7 +4239,7 @@
     },
     "booking": {
       "eyebrow": "Voice booking and knowledge",
-      "title": "It offers open times during the call and confirms the booking.",
+      "title": "Booking by phone",
       "subtitle": "Hours, the service catalog, and FAQ answers stay in sync. Lead time and slot capacity decide the appointment before the call ends.",
       "leadLabel": "booking_lead_minutes",
       "capacityLabel": "booking_slot_capacity",
@@ -4257,7 +4257,7 @@
     },
     "keypad": {
       "eyebrow": "IVR keypad and smart transfer",
-      "title": "A keypad menu when you want it, a live transfer when you do not.",
+      "title": "Keypad menus and call transfers",
       "subtitle": "After the greeting, DTMF digits route to a team. Every other key stays with the AI. If a person does not pick up, the call returns to the assistant.",
       "padLabel": "Keypad",
       "otherDigit": "∗",
@@ -4276,7 +4276,7 @@
     },
     "tools": {
       "eyebrow": "Custom tools and integration",
-      "title": "Call an API mid-conversation and update your systems immediately.",
+      "title": "API calls during conversations",
       "subtitle": "Give the voice assistant HTTP tools to look up an order or a customer, and feed your CRM with webhooks when a call starts and ends.",
       "orderLabel": "Order number",
       "run": "check_order_status",
@@ -4292,7 +4292,7 @@
     },
     "transcript": {
       "eyebrow": "Recording, transcript and review",
-      "title": "Every call keeps its recording, timestamped transcript, and summary.",
+      "title": "Call recordings and transcripts",
       "subtitle": "Filter inbound, outbound, and web calls by status and outcome. Tap a sentence to jump the recording to that second.",
       "filterLabel": "Outcome",
       "number": "+90 532 ••• 48 12",
@@ -4335,7 +4335,7 @@
     },
     "quota": {
       "eyebrow": "Line health and quota",
-      "title": "Manage call minutes and line status from one screen.",
+      "title": "Line status and minute quotas",
       "subtitle": "Cap how long a single call can last, track minutes used and minutes left, and watch whether the phone line is connected.",
       "capLabel": "max_call_minutes",
       "minutes": "{count} min",
@@ -4348,7 +4348,7 @@
     },
     "languages": {
       "eyebrow": "Every language",
-      "title": "Whatever language the caller speaks,\nthe assistant stays in it",
+      "title": "Multilingual voice assistant",
       "subtitle": "The phone line and the web voice widget share one language list. Greeting, booking, and transfer lines stay in that language.",
       "pointsLabel": "How it works",
       "points": {
@@ -4372,7 +4372,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch pickup speed and outcomes",
+      "title": "Call outcome reports",
       "subtitle": "See the first spoken reply, the booking rate, and today's calls split between the phone line and the web widget.",
       "response": {
         "label": "First greeting",
@@ -4412,7 +4412,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "From the panel or your system,\nthe call lands in the same record",
+      "title": "Call management API",
       "subtitle": "POST /calls opens the record. Direction, outcome, and summary use the same fields as the call in the panel.",
       "sample": {
         "title": "A completed call record",
@@ -4502,7 +4502,7 @@
     },
     "inbox": {
       "eyebrow": "Unified inbox",
-      "title": "Every comment and review in one stream",
+      "title": "Shared comment inbox",
       "subtitle": "Collect Instagram post comments, Facebook Page interactions, and Google Business Profile reviews in one queue. Separate awaiting, AI-replied, and hidden items immediately.",
       "tabsLabel": "Reply status",
       "platformsLabel": "Platform",
@@ -4581,7 +4581,7 @@
     },
     "connect": {
       "eyebrow": "Quick setup",
-      "title": "Connect in minutes and pull in past comments",
+      "title": "Comment source connections",
       "subtitle": "Authorize your pages and business locations with the official Meta and Google Business Profile connections. Existing posts and reviews sync in automatically.",
       "flowLabel": "Channel connection and sync",
       "oauth": "OAuth connected",
@@ -4618,7 +4618,7 @@
     },
     "ai": {
       "eyebrow": "Smart automation",
-      "title": "An AI engine that reads the image and replies in your brand voice",
+      "title": "Automated comment replies",
       "subtitle": "Reply instantly with a fixed template, or with the AI model and custom instructions you choose. Image analysis reads the product photo and produces the right answer.",
       "settingsLabel": "Auto-reply settings",
       "previewLabel": "Live preview",
@@ -4662,7 +4662,7 @@
     },
     "moderation": {
       "eyebrow": "Moderation and safety",
-      "title": "Hide spam, manage Google replies, protect your reputation",
+      "title": "Comment moderation",
       "subtitle": "Hide unwanted Instagram and Facebook comments without deleting them, or make them visible again. Update the reply on a Google Business review and report a review that breaks the rules.",
       "boardLabel": "Moderation examples",
       "actions": {
@@ -4713,7 +4713,7 @@
     },
     "context": {
       "eyebrow": "Content context",
-      "title": "Every comment stays with its post",
+      "title": "Source posts for comments",
       "subtitle": "See which Reel, ad post, or Google store location a comment belongs to. Give campaign and product posts their own auto-reply rules.",
       "tabsLabel": "Post or location",
       "ruleLabel": "Custom AI rule for this post",
@@ -4750,7 +4750,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch reply speed and AI efficiency",
+      "title": "Comment response reports",
       "subtitle": "Follow the waiting queue, the share of auto-replied interactions, and review volume by channel so no customer question is missed.",
       "response": {
         "label": "Avg. first reply",
@@ -4804,7 +4804,7 @@
     },
     "languages": {
       "eyebrow": "Every language",
-      "title": "Whatever language the comment uses,\nthe AI replies in that language",
+      "title": "Multilingual comment replies",
       "subtitle": "On Instagram, Facebook, and Google reviews the comment’s language is read. The auto-reply is written in that language and is not handed off just for translation.",
       "pointsLabel": "How it works",
       "points": {
@@ -4858,7 +4858,7 @@
     },
     "channels": {
       "eyebrow": "Native Omnider integration",
-      "title": "You write the message. Omnider shortens the links at send time.",
+      "title": "Automatic link shortening",
       "subtitle": "Links in email HTML and URLs in WhatsApp, Instagram, and SMS become omndr.link during send. mailto, tel, and '{{variable}}' fields stay as they are.",
       "tabsLabel": "Channel",
       "original": "Draft",
@@ -4887,7 +4887,7 @@
     },
     "contacts": {
       "eyebrow": "Per-person engagement",
-      "title": "See who did what, not only the total clicks.",
+      "title": "Clicks by contact",
       "subtitle": "Each short link is tagged with the campaign, run, message, and contact. You can separate people who opened it several times from people who never clicked.",
       "filtersLabel": "Engagement",
       "listLabel": "Contact and campaign engagement",
@@ -4929,7 +4929,7 @@
     },
     "pixel": {
       "eyebrow": "Open pixel and click funnel",
-      "title": "Who saw the email, and which link did they click?",
+      "title": "Email open tracking",
       "subtitle": "Omnider email sends combine a hidden open pixel with short-link tracking, so you measure whether the message was seen and whether the call to action drew a click in the same funnel.",
       "funnelLabel": "Send funnel",
       "steps": {
@@ -4941,7 +4941,7 @@
     },
     "feedback": {
       "eyebrow": "Campaign feedback loop",
-      "title": "Offer a deal to people who clicked. Send a quiet reminder to people who did not.",
+      "title": "Click-based follow-ups",
       "subtitle": "omndr.link click data flows into Omnider campaign reports and the contact timeline. Hand interested people to sales, and plan another run for people who never opened.",
       "rulesLabel": "Follow-up rule",
       "rules": {
@@ -4959,7 +4959,7 @@
     },
     "sso": {
       "eyebrow": "One account • one-click SSO",
-      "title": "No extra password. Open the omndr.link portal with your Omnider account.",
+      "title": "Link portal sign-in",
       "subtitle": "An account is created for every Omnider customer and the subscription plan stays in sync. One click from the panel opens the omndr.link analytics portal without a password.",
       "pathLabel": "Portal handoff",
       "steps": {
@@ -4972,7 +4972,7 @@
     },
     "languages": {
       "eyebrow": "Every language",
-      "title": "Whatever language the message uses,\nthe short link still tracks that person",
+      "title": "Link tracking across languages",
       "subtitle": "WhatsApp, email, and SMS stay in the contact language. The omndr.link address, open pixel, and contact tag do not depend on that language.",
       "pointsLabel": "How it works",
       "points": {
@@ -4984,7 +4984,7 @@
     },
     "analytics": {
       "eyebrow": "Measurement",
-      "title": "Watch opens and clicks per person",
+      "title": "Open and click reports",
       "subtitle": "Short-link clicks, email opens, and people who never touched the link sit on the same run.",
       "response": {
         "label": "First click",
@@ -5026,7 +5026,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Write the short link from the panel\nor from your own system",
+      "title": "Short link API",
       "subtitle": "POST /v1/links shortens an address. The response returns short_url and alias. Automatic shortening at send time uses the same omndr.link domain.",
       "sample": {
         "title": "A short link for the summer offer",
@@ -5081,7 +5081,7 @@
   },
   "platforms": {
     "eyebrow": "13+ connected platforms",
-    "title": "Bring every store into one center.",
+    "title": "Supported sales channels",
     "subtitle": "Manage Trendyol, Hepsiburada, N11, Amazon, Çiçeksepeti, Pazarama, PttAVM and İdefix next to your WooCommerce, Shopify, OpenCart and Ticimax sites.",
     "boardLabel": "Connected marketplaces and storefronts",
     "connected": "Connected",
@@ -5107,7 +5107,7 @@
   },
   "stock": {
     "eyebrow": "Stock and price sync",
-    "title": "A sale on one channel updates stock everywhere.",
+    "title": "Stock and price sync",
     "subtitle": "A central catalog, variants and per-channel price rules keep you from overselling. Product and stock changes publish to every store in seconds.",
     "cardLabel": "Stock and price update for Klasik Deri Çanta",
     "skuLabel": "SKU",
@@ -5129,7 +5129,7 @@
   },
   "notify": {
     "eyebrow": "Automatic order notices",
-    "title": "When an order status changes, the customer hears it on WhatsApp or email.",
+    "title": "Order status notifications",
     "subtitle": "In PazarConnect, pick a ready or custom template for each status (New, Preparing, Invoiced, Shipped) and send it on WhatsApp Business, email, SMS or an AI call.",
     "statusLabel": "Order status",
     "channelLabel": "Notice channel",
@@ -5181,7 +5181,7 @@
   },
   "chat": {
     "eyebrow": "Omnider chatbot and flow",
-    "title": "When a customer asks where the order is, the bot answers at once.",
+    "title": "Order lookup in chat",
     "subtitle": "The AI assistant and Flow Builder nodes read PazarConnect directly. The customer checks order status in chat, sees products still in stock, and gets an answer without waiting for an agent.",
     "cardLabel": "Order and product lookup on WhatsApp and webchat",
     "channels": "WhatsApp · Webchat",
@@ -5198,7 +5198,7 @@
   },
   "orders": {
     "eyebrow": "Central order operations",
-    "title": "Follow orders from every channel in one list.",
+    "title": "Orders by sales channel",
     "subtitle": "Watch status, amount and notice history without switching seller panels. Open PazarConnect from Omnider with passwordless SSO.",
     "listLabel": "Unified order list",
     "ssoBadge": "SSO",
@@ -5212,7 +5212,7 @@
   },
   "languages": {
     "eyebrow": "Every language",
-    "title": "The order notice goes out in the customer language",
+    "title": "Multilingual order updates",
     "subtitle": "WhatsApp, email, SMS and the AI call use the person language. The order number and stock card stay the same.",
     "pointsLabel": "How it works",
     "points": {
@@ -5224,7 +5224,7 @@
   },
   "analytics": {
     "eyebrow": "Measurement",
-    "title": "Watch order status and notices together",
+    "title": "Order and notification reports",
     "subtitle": "New, preparing, invoiced and shipped orders sit next to the channels that sent the notice.",
     "response": {
       "label": "First notice",
@@ -5266,7 +5266,7 @@
   },
   "restApi": {
     "eyebrow": "REST API",
-    "title": "Write the order notice from the panel or from your system",
+    "title": "Order notification API",
     "subtitle": "POST /v1/commerce/order-notices takes the status and the channel. The response returns the delivery record. A PazarConnect rule uses the same notice.",
     "sample": {
       "title": "WhatsApp notice for a shipped order",
@@ -5754,7 +5754,7 @@
     }
   },
   "PlatformAiShowcase": {
-    "title": "When customers ask, Omnider AI answers in your voice",
+    "title": "AI reply models",
     "intro": "Start with the help your customers need most. Choose a model for your channel to answer everyday questions, guide a purchase or walk someone through a support request.",
     "example": "Example conversation",
     "customer": "Customer",
@@ -5774,7 +5774,7 @@
     }
   },
   "PlatformNotificationPreview": {
-    "title": "What should your team hear about?",
+    "title": "Team notification rules",
     "intro": "Choose an event and the team it matters to. When your rule matches, Omnider sends a notification through the channel you select.",
     "example": "Example notification rule",
     "scope": "Support team inbox",
@@ -5882,15 +5882,15 @@
       }
     },
     "inbox": {
-      "titleLine1": "WhatsApp messages,",
-      "titleLine2": "one inbox",
+      "titleLine1": "WhatsApp Business",
+      "titleLine2": "shared inbox",
       "description": "Incoming WhatsApp messages land in the Omnider inbox. AI answers stock, order, and common questions. When a chat turns into a sale or a support case, your team takes over in the same thread.",
       "cta": "We'll call you"
     },
     "templates": {
       "eyebrow": "Meta templates",
-      "titleLine1": "Manage your WhatsApp templates",
-      "titleLine2": "in one place.",
+      "titleLine1": "WhatsApp message",
+      "titleLine2": "templates",
       "subtitle": "Import templates from your Meta account, draft new ones, and submit them for review. Track review results and quality ratings in one place.",
       "library": "Sample template library",
       "libraryDescription": "Each category describes the purpose of a message. The review status shows whether the template is ready to send.",
@@ -5922,7 +5922,7 @@
     },
     "interactive": {
       "eyebrow": "Cloud API",
-      "title": "Make the next step easy in WhatsApp.",
+      "title": "Interactive messages",
       "subtitle": "Let customers choose a product, book an appointment, or open their order tracking page from a conversation. Use quick replies to follow up on their choice.",
       "cards": {
         "buttons": "The customer picks a quick reply and the bot continues the conversation based on their choice.",
@@ -6011,7 +6011,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -6208,7 +6208,7 @@
     },
     "health": {
       "eyebrow": "Number health",
-      "title": "Protect your line before Meta restricts it",
+      "title": "WhatsApp number health",
       "subtitle": "Quality rating, daily messaging limit, and send status are monitored live over webhooks. When risk rises, Omnider pauses cold outbound before Meta penalties hit.",
       "tabsLabel": "Quality view",
       "tabs": {
@@ -6263,7 +6263,7 @@
     },
     "campaigns": {
       "eyebrow": "Bulk campaign engine",
-      "title": "Reach thousands at the right moment, with zero risk",
+      "title": "WhatsApp campaign types",
       "subtitle": "Match approved Meta templates with dynamic audiences. Send once, repeat the same template, or schedule a different template on each date — behind a preflight gate and quota protection.",
       "modesLabel": "Campaign send type",
       "stages": {
@@ -6426,7 +6426,7 @@
     },
     "adReferral": {
       "eyebrow": "Click-to-WhatsApp (CTWA)",
-      "title": "Know which ad brought each customer",
+      "title": "Ad sources for chats",
       "lead": "When someone taps Send message on your Instagram or Facebook ad, the first chat arrives in your inbox with the ad card, ad_id, and source link attached.",
       "checks": [
         "Automatic Ad context card at the start of the chat",
@@ -6451,7 +6451,7 @@
     },
     "analytics": {
       "eyebrow": "Revenue & Conversion Reports",
-      "title": "Measure how every WhatsApp chat turns into leads and orders",
+      "title": "WhatsApp Business conversion report",
       "subtitle": "Track first-response speed, qualified lead capture, order conversion, and delivery reliability in one revenue-focused report.",
       "kpis": {
         "speed": {
@@ -6608,7 +6608,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send WhatsApp from your own systems",
+      "title": "Message sending API",
       "subtitle": "Use the Omnider REST API to send WhatsApp Business messages from your CRM, ERP or custom app — and track delivery on the same API.",
       "highlights": {
         "send": {
@@ -6635,7 +6635,7 @@
     },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
-      "title": "Try WhatsApp Business from your phone now",
+      "title": "WhatsApp Business demo",
       "body": "Scan the Turkey, Europe, or USA line — or start a chat in one tap. AI answers pricing, booking, and order questions; the team takes over when needed.",
       "cta": "Start chat in WhatsApp",
       "promptsLabel": "What do you want to test?",
@@ -6686,7 +6686,7 @@
     },
     "connect": {
       "eyebrow": "Connection options",
-      "title": "Connect WhatsApp the way you want",
+      "title": "WhatsApp Business connection",
       "subtitle": "Keep using your WhatsApp Business app, or go straight to the WhatsApp Cloud API. Omnider supports both connection methods.",
       "toggleLabel": "Connection type",
       "stepsLabel": "Setup steps",
@@ -6851,14 +6851,14 @@
       }
     },
     "inbox": {
-      "titleLine1": "WhatsApp chats,",
-      "titleLine2": "one inbox",
+      "titleLine1": "WhatsApp Personal",
+      "titleLine2": "shared inbox",
       "description": "Chats from the WhatsApp on your phone land in Omnider without changing the number. AI sends the first reply. Your team can take over the same conversation, and the history stays in place.",
       "cta": "We'll call you"
     },
     "connect": {
       "eyebrow": "Connection options",
-      "title": "Move the WhatsApp on your phone into the panel",
+      "title": "WhatsApp Personal connection",
       "subtitle": "Scan a QR code, or get an 8-digit connection code with your phone number. The panel notices when you connect; your contacts and the latest messages arrive in the background.",
       "toggleLabel": "Connection type",
       "stepsLabel": "Setup steps",
@@ -6953,7 +6953,7 @@
     },
     "richMessages": {
       "eyebrow": "Message formats",
-      "title": "Send buttons, files, and locations",
+      "title": "Supported message formats",
       "subtitle": "Offer quick replies, share a PDF menu, or send your address with a location card. Your team can follow the replies in the same conversation.",
       "preview": "Sample chat",
       "labels": {
@@ -6997,7 +6997,7 @@
     },
     "catalog": {
       "eyebrow": "Product catalog",
-      "title": "Share your product catalog in chat",
+      "title": "Product catalog in chat",
       "subtitle": "Show a product in WhatsApp or share an itemized summary of the products your customer has selected.",
       "items": {
         "sync": {
@@ -7126,7 +7126,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -7323,7 +7323,7 @@
     },
     "analytics": {
       "eyebrow": "Session & conversion rates",
-      "title": "See reply and conversion rates on your Personal line",
+      "title": "WhatsApp Personal conversion report",
       "subtitle": "Track first-reply rate, AI resolve share, catalog taps, and booking/order conversion as percentages on WhatsApp Personal.",
       "kpis": {
         "reply": {
@@ -7480,7 +7480,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send personal WhatsApp from your own systems",
+      "title": "Message sending API",
       "subtitle": "Use the Omnider REST API to send personal WhatsApp messages from your CRM, ERP or custom app — and track delivery on the same API.",
       "highlights": {
         "send": {
@@ -7507,7 +7507,7 @@
     },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
-      "title": "Try WhatsApp Personal from your phone now",
+      "title": "WhatsApp Personal demo",
       "body": "Scan the Turkey, Europe, or USA line — or start a chat in one tap. AI answers pricing, booking, and order questions; the team takes over when needed.",
       "cta": "Start chat in WhatsApp",
       "promptsLabel": "What do you want to test?",
@@ -7613,8 +7613,8 @@
       ]
     },
     "inbox": {
-      "titleLine1": "Instagram DMs,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Instagram",
+      "titleLine2": "shared inbox",
       "description": "Incoming Instagram DMs land in the Omnider inbox. AI answers product, size, and shipping questions first. When a chat turns into a sale, your team continues in the same thread.",
       "cta": "We'll call you",
       "chat": {
@@ -7749,7 +7749,7 @@
     },
     "comments": {
       "eyebrow": "Comments & moderation",
-      "title": "Manage Instagram comments in one place",
+      "title": "Comment management",
       "subtitle": "Answer price and stock questions directly under the post. Your team can review replies, hide spam, or remove comments from the same queue.",
       "tiles": {
         "reply": {
@@ -7793,7 +7793,7 @@
     },
     "interactive": {
       "eyebrow": "Interactive DM",
-      "title": "From a question to a product in Instagram DMs",
+      "title": "Interactive messages",
       "subtitle": "Customers can start a chat with a suggested question. Use their replies to share a relevant product, its price, and a link in the same conversation.",
       "preview": "Sample chat",
       "tabs": {
@@ -7869,7 +7869,7 @@
     },
     "publish": {
       "eyebrow": "Publish",
-      "title": "Schedule posts from Omnider",
+      "title": "Post scheduling",
       "subtitle": "Pick a day, save creative and caption. With content_publish scope, Omnider sends to Meta.",
       "items": {
         "calendar": {
@@ -7903,7 +7903,7 @@
     },
     "adReferral": {
       "eyebrow": "Click-to-Instagram",
-      "title": "Which ad started this DM?",
+      "title": "Ad sources for chats",
       "lead": "When someone taps Send message on your Instagram ad, the first DM arrives in your inbox with the ad card, ad_id, and source link attached.",
       "checks": [
         "Automatic Ad context card at the start of the chat",
@@ -7989,7 +7989,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -8186,7 +8186,7 @@
     },
     "analytics": {
       "eyebrow": "DM & Conversion Reports",
-      "title": "Measure how every Instagram DM turns into leads and orders",
+      "title": "Instagram conversion report",
       "subtitle": "Track first-response speed, Story and comment-sourced leads, order conversion, and delivery in one Instagram-focused report.",
       "kpis": {
         "speed": {
@@ -8343,7 +8343,7 @@
     },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
-      "title": "Try Instagram DM from your phone now",
+      "title": "Instagram demo",
       "body": "Scan the QR code — or start a chat in one tap. AI answers pricing, booking, and order questions; the team takes over when needed.",
       "cta": "Start chat in Instagram",
       "promptsLabel": "What do you want to test?",
@@ -8434,8 +8434,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Messenger chats,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Messenger",
+      "titleLine2": "shared inbox",
       "description": "Messages from your Facebook Page land in the Omnider inbox, including chats that start from an ad. AI sends the first reply, and your team continues the same conversation when it matters.",
       "cta": "We'll call you",
       "chat": {
@@ -8570,7 +8570,7 @@
     },
     "interactive": {
       "eyebrow": "Interactive Messenger",
-      "title": "Show products and choices in Messenger",
+      "title": "Interactive messages",
       "subtitle": "Customers can compare products, choose a day to visit, and find ways to contact your store in the same conversation.",
       "tabs": {
         "cards": "Product cards",
@@ -8630,7 +8630,7 @@
     },
     "comments": {
       "eyebrow": "Page comments",
-      "title": "Manage Facebook comments in one place",
+      "title": "Comment management",
       "subtitle": "Answer price and stock questions directly under the post. Your team can review replies, hide spam, or remove comments from the same queue.",
       "tiles": {
         "reply": {
@@ -8692,7 +8692,7 @@
     },
     "publish": {
       "eyebrow": "Publish",
-      "title": "Schedule the Page post",
+      "title": "Post scheduling",
       "subtitle": "Pick a day, save the creative and caption. With pages_manage_posts, Omnider sends the post to the Facebook Page.",
       "items": {
         "calendar": {
@@ -8726,7 +8726,7 @@
     },
     "adReferral": {
       "eyebrow": "Click-to-Messenger",
-      "title": "Which ad opened this chat?",
+      "title": "Ad sources for chats",
       "lead": "When someone taps Send message on your Facebook ad, the first Messenger chat arrives in your inbox with the ad card, ad_id, and source link attached.",
       "checks": [
         "Automatic Ad context card at the start of the chat",
@@ -8812,7 +8812,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -9009,7 +9009,7 @@
     },
     "analytics": {
       "eyebrow": "Revenue & Conversion Reports",
-      "title": "Measure how every Messenger chat turns into leads and orders",
+      "title": "Messenger conversion report",
       "subtitle": "Track first-response speed, qualified lead capture, order conversion, and delivery reliability in one Messenger-focused report.",
       "kpis": {
         "speed": {
@@ -9166,7 +9166,7 @@
     },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
-      "title": "Try Messenger from your phone now",
+      "title": "Messenger demo",
       "body": "Scan the QR code — or start a chat in one tap. AI answers pricing, booking, and order questions; the team takes over when needed.",
       "cta": "Start chat in Messenger",
       "promptsLabel": "What do you want to test?",
@@ -9217,8 +9217,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Telegram messages,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Telegram",
+      "titleLine2": "shared inbox",
       "description": "Messages from your bot or personal Telegram account land in the Omnider inbox. AI answers stock, order, and common questions. Your team takes over the same chat when a person is needed.",
       "cta": "We'll call you",
       "chat": {
@@ -9353,7 +9353,7 @@
     },
     "interactive": {
       "eyebrow": "Telegram Bot interactions",
-      "title": "Catalogs, menus, and polls in Telegram chats",
+      "title": "Interactive messages",
       "subtitle": "Share a product collection as an album, answer questions through a menu, and use a poll to learn what your customers prefer.",
       "tabs": {
         "menus": "Button menus",
@@ -9389,7 +9389,7 @@
     },
     "connect": {
       "eyebrow": "Connection options",
-      "title": "Connect Telegram the way you want",
+      "title": "Telegram connection",
       "subtitle": "Link a personal account with QR, or paste a BotFather token. Omnider supports both connection methods in one inbox.",
       "toggleLabel": "Connection type",
       "stepsLabel": "Setup steps",
@@ -9554,7 +9554,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -9751,7 +9751,7 @@
     },
     "analytics": {
       "eyebrow": "Bot & Conversion Reports",
-      "title": "Measure how every Telegram chat turns into leads and orders",
+      "title": "Telegram conversion report",
       "subtitle": "Track bot and personal-account response speed, lead capture, order conversion, and delivery in one Telegram-focused report.",
       "kpis": {
         "speed": {
@@ -9908,7 +9908,7 @@
     },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
-      "title": "Try Telegram from your phone now",
+      "title": "Telegram demo",
       "body": "Scan the bot or personal account QR — or start a chat in one tap. AI answers pricing, booking, and order questions; the team takes over when needed.",
       "cta": "Start chat in Telegram",
       "promptsLabel": "What do you want to test?",
@@ -9969,8 +9969,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "LINE chats,",
-      "titleLine2": "one inbox",
+      "titleLine1": "LINE",
+      "titleLine2": "shared inbox",
       "description": "Messages from your Official Account land in the Omnider inbox. AI replies with product cards and quick answers. When a customer asks for a person, your team continues in the same chat.",
       "cta": "We'll call you",
       "chat": {
@@ -10108,7 +10108,7 @@
     },
     "connect": {
       "eyebrow": "Connection",
-      "title": "Connect your LINE Official Account",
+      "title": "LINE connection",
       "subtitle": "Paste the three fields from Developers Console into Omnider; bot profile and webhook configure automatically and messages land in your inbox.",
       "stepsLabel": "Connect in 3 steps",
       "steps": [
@@ -10146,7 +10146,7 @@
     },
     "interactive": {
       "eyebrow": "LINE Flex & buttons",
-      "title": "Quick replies, template buttons, and product cards",
+      "title": "Interactive messages",
       "subtitle": "Bot replies go out as LINE’s own quick replies, template buttons, and Flex product cards—customers tap, the choice lands in the panel, and the next message continues the flow.",
       "preview": "Sample chat",
       "tabs": {
@@ -10260,7 +10260,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -10457,7 +10457,7 @@
     },
     "location": {
       "eyebrow": "Location",
-      "title": "Skip typing addresses. Get location in one tap.",
+      "title": "Location sharing in chat",
       "subtitle": "Send a location request; customers pick on LINE’s map. Incoming pins show in your panel with a map preview.",
       "preview": "Sample chat",
       "tabs": {
@@ -10515,7 +10515,7 @@
     },
     "analytics": {
       "eyebrow": "LINE Conversion Reports",
-      "title": "Measure how every LINE chat turns into leads and orders",
+      "title": "LINE conversion report",
       "subtitle": "Track first-response speed, Flex and location-sourced leads, order conversion, and Official Account engagement in one LINE-focused report.",
       "kpis": {
         "speed": {
@@ -10672,7 +10672,7 @@
     },
     "try": {
       "eyebrow": "Live demo • 24/7 active",
-      "title": "Try LINE from your phone now",
+      "title": "LINE demo",
       "body": "Scan the QR code — or start a chat in one tap. AI answers pricing, booking, and order questions; the team takes over when needed.",
       "cta": "Start chat in LINE",
       "promptsLabel": "What do you want to test?",
@@ -10721,7 +10721,7 @@
       }
     },
     "widgetDemo": {
-      "title": "FAQs, products, and orders in one widget",
+      "title": "Live chat tabs",
       "description": "Visitors use FAQ, product, or order tabs first — and message your team in the same window if needed. Empty tabs stay hidden.",
       "support": "Live support",
       "sampleStore": "Sample store",
@@ -10817,7 +10817,7 @@
       "replyRole": "Omnider AI"
     },
     "install": {
-      "title": "Add webchat to your site with one line of code",
+      "title": "Webchat installation",
       "steps": {
         "create": {
           "title": "Create a Webchat channel",
@@ -10839,8 +10839,8 @@
       "copyFailed": "Could not copy the code. Select the code to copy it manually."
     },
     "inbox": {
-      "titleLine1": "Site chat,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Webchat",
+      "titleLine2": "shared inbox",
       "description": "Visitor messages from the site widget land in the Omnider inbox. Every message shows the page the visitor was on. AI sends the first reply, and your team takes over the same conversation when it matters.",
       "cta": "We'll call you",
       "chat": {
@@ -10975,7 +10975,7 @@
     },
     "interactive": {
       "eyebrow": "Widget interactivity",
-      "title": "Don’t make them type — let them tap",
+      "title": "Interactive messages",
       "subtitle": "Guide visitors with buttons, polls, and product cards. FAQ, catalog, and order tabs sit beside the chat.",
       "preview": "Sample chat",
       "tabs": {
@@ -11085,7 +11085,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -11282,7 +11282,7 @@
     },
     "analytics": {
       "eyebrow": "Widget & Conversion Reports",
-      "title": "Measure every webchat conversation’s lead and order conversion",
+      "title": "Webchat conversion report",
       "subtitle": "Track widget results in one report — from reply speed and lead capture to page source and order conversion.",
       "kpis": {
         "speed": {
@@ -11439,7 +11439,7 @@
     },
     "adReferral": {
       "eyebrow": "Page context",
-      "title": "See which page the customer is writing from",
+      "title": "Chat source page",
       "lead": "The page title and URL where the visitor sent the message appear in the Omnider inbox. Source page, UTM, and campaign context arrive with the chat.",
       "checks": [
         "Automatic source-page banner on every message",
@@ -11480,7 +11480,7 @@
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
-      "title": "Incoming mail lands in the right folder on its own",
+      "title": "Automatic email sorting",
       "subtitle": "Omnider AI reads the subject and thread, then files each conversation into a system or custom folder — so your inbox stays work, not noise.",
       "points": {
         "auto": {
@@ -11559,7 +11559,7 @@
     },
     "connect": {
       "eyebrow": "Connection options",
-      "title": "Connect email the way you want",
+      "title": "Email connection",
       "subtitle": "Verify your own domain directly, or connect an existing mailbox over SMTP. Omnider supports both paths.",
       "toggleLabel": "Connection type",
       "stepsLabel": "Setup steps",
@@ -11705,7 +11705,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send email from your stack via Email",
+      "title": "Email sending API",
       "subtitle": "Use the Omnider REST API to send email through your Email channel from CRM, ERP or a custom app — and track delivery on the same API.",
       "highlights": {
         "send": {
@@ -11732,7 +11732,7 @@
     },
     "try": {
       "eyebrow": "Live Demo • 24/7 Active",
-      "title": "Try email right away",
+      "title": "Email demo",
       "body": "Scan the QR code — on mobile it opens your mail app to info@omnider.com. Or pick a ready message and send in one tap. AI replies; your team can take over when needed.",
       "cta": "Send email",
       "promptsLabel": "What do you want to test?",
@@ -11769,7 +11769,7 @@
     },
     "analytics": {
       "eyebrow": "Email Analytics",
-      "title": "Measure inbox reply and conversion performance",
+      "title": "Email conversion report",
       "subtitle": "Track first reply speed, lead capture, delivery, and closed requests in one email report.",
       "kpis": {
         "speed": {
@@ -11926,7 +11926,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to inbound emails\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -12122,8 +12122,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Every mailbox,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Email",
+      "titleLine2": "shared inbox",
       "description": "IMAP and SMTP mail lands in the Omnider inbox. AI drafts the first reply, and your team takes over when it matters.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
@@ -12201,7 +12201,7 @@
     },
     "dnsTrust": {
       "eyebrow": "DNS & Routing Infrastructure",
-      "title": "Automated DNS verification and hybrid inbound forwarding",
+      "title": "DNS verification and routing",
       "subtitle": "Add your domain and Omnider generates the required DKIM, custom MAIL FROM and MX records automatically—while optionally forwarding incoming mail to your existing team with loop protection.",
       "tabsLabel": "Infrastructure view",
       "tabs": {
@@ -12289,7 +12289,7 @@
     },
     "deliverability": {
       "eyebrow": "Deliverability & Reputation",
-      "title": "Automatic guardrails that protect your domain reputation",
+      "title": "Email deliverability",
       "subtitle": "Every channel is tracked under its own isolated sender reputation. If bounce or complaint rates approach unsafe thresholds, Omnider alerts and pauses sending before your domain is harmed.",
       "tabsLabel": "Domain reputation simulation",
       "guardrailsLabel": "Active protection controls",
@@ -12416,7 +12416,7 @@
     },
     "lifecycle": {
       "eyebrow": "Operations & Governance",
-      "title": "Bulk actions, sending identity, and safe retention",
+      "title": "Bulk mailbox operations",
       "subtitle": "Enforce consistent corporate standards across high-volume inboxes instead of handling messages one by one—without ever losing important threads.",
       "tabsLabel": "Governance modes",
       "highlights": {
@@ -12534,7 +12534,7 @@
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
-      "title": "Gmail threads file themselves into the right folders",
+      "title": "Automatic email sorting",
       "subtitle": "Omnider AI reads each Gmail conversation and moves it into a system or custom folder — so your shared inbox stays organized without manual sorting.",
       "points": {
         "auto": {
@@ -12674,7 +12674,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send email from your stack via Gmail",
+      "title": "Email sending API",
       "subtitle": "Use the Omnider REST API to send email through your Gmail channel from CRM, ERP or a custom app — and track delivery on the same API.",
       "highlights": {
         "send": {
@@ -12701,7 +12701,7 @@
     },
     "try": {
       "eyebrow": "Live Demo • 24/7 Active",
-      "title": "Try Gmail right away",
+      "title": "Gmail demo",
       "body": "Scan the QR code — on mobile it opens your mail app to info@omnider.com. Or pick a ready message and send in one tap. AI replies; your team can take over when needed.",
       "cta": "Send with Gmail",
       "promptsLabel": "What do you want to test?",
@@ -12738,7 +12738,7 @@
     },
     "analytics": {
       "eyebrow": "Gmail Analytics",
-      "title": "See reply and lead conversion in your Gmail inbox",
+      "title": "Gmail conversion report",
       "subtitle": "Track labels, sales, and support performance from one Gmail analytics view.",
       "kpis": {
         "speed": {
@@ -12895,7 +12895,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to inbound emails\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -13091,8 +13091,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Gmail threads,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Gmail",
+      "titleLine2": "shared inbox",
       "description": "Gmail conversations land in the Omnider inbox. AI drafts the first reply, and your team takes over when it matters.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
@@ -13170,7 +13170,7 @@
     },
     "connect": {
       "eyebrow": "Zero-DNS Setup",
-      "title": "Connect your Google account in 60 seconds",
+      "title": "Gmail connection",
       "subtitle": "Skip MX, SPF or DKIM configuration—link Google Workspace or a standard Gmail address to Omnider with secure one-click OAuth.",
       "toggleLabel": "Gmail account type",
       "stepsLabel": "Setup steps",
@@ -13252,7 +13252,7 @@
     },
     "twoWaySync": {
       "eyebrow": "Two-Way Gmail Sync",
-      "title": "Even replies sent from Gmail stay synced in Omnider",
+      "title": "Two-way email sync",
       "subtitle": "Messages sent from Gmail mobile or web, open drafts, trash actions, and recipient opens/clicks synchronize seamlessly with your shared inbox.",
       "tabsLabel": "Synchronization scenarios",
       "providerLabel": "Gmail Mailbox",
@@ -13339,7 +13339,7 @@
     },
     "lifecycle": {
       "eyebrow": "Team Governance & Safety",
-      "title": "Bulk cleanup and corporate rules for Gmail",
+      "title": "Bulk mailbox operations",
       "subtitle": "Share Gmail access without sharing passwords, process up to 100 threads at once, and enforce brand-wide reply standards.",
       "tabsLabel": "Gmail governance modes",
       "highlights": {
@@ -13457,7 +13457,7 @@
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
-      "title": "Outlook mail files itself into the right folders",
+      "title": "Automatic email sorting",
       "subtitle": "Omnider AI reads each Outlook conversation and moves it into a system or custom folder — so your shared inbox stays organized without manual sorting.",
       "points": {
         "auto": {
@@ -13597,7 +13597,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send email from your stack via Outlook",
+      "title": "Email sending API",
       "subtitle": "Use the Omnider REST API to send email through your Outlook channel from CRM, ERP or a custom app — and track delivery on the same API.",
       "highlights": {
         "send": {
@@ -13624,7 +13624,7 @@
     },
     "try": {
       "eyebrow": "Live Demo • 24/7 Active",
-      "title": "Try Outlook right away",
+      "title": "Outlook demo",
       "body": "Scan the QR code — on mobile it opens your mail app to info@omnider.com. Or pick a ready message and send in one tap. AI replies; your team can take over when needed.",
       "cta": "Send with Outlook",
       "promptsLabel": "What do you want to test?",
@@ -13661,7 +13661,7 @@
     },
     "analytics": {
       "eyebrow": "Outlook Analytics",
-      "title": "Measure conversion across Outlook shared mailboxes",
+      "title": "Outlook conversion report",
       "subtitle": "Track reply speed, sales, and support closures from Outlook inboxes in one report.",
       "kpis": {
         "speed": {
@@ -13818,7 +13818,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Reply to inbound emails\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in 3 clear steps what the bot understands when a customer emails you, what it checks, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -14014,8 +14014,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Outlook mail,",
-      "titleLine2": "one inbox",
+      "titleLine1": "Outlook",
+      "titleLine2": "shared inbox",
       "description": "Outlook messages land in the Omnider inbox. AI drafts the first reply, and your team takes over when it matters.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
@@ -14093,7 +14093,7 @@
     },
     "connect": {
       "eyebrow": "IT-Friendly Microsoft Connection",
-      "title": "Connect Microsoft 365 and Outlook in minutes",
+      "title": "Outlook connection",
       "subtitle": "Link corporate Microsoft 365 mailboxes or Outlook.com addresses with secure OAuth—without complex Exchange rules or DNS changes.",
       "toggleLabel": "Outlook account type",
       "stepsLabel": "Setup steps",
@@ -14175,7 +14175,7 @@
     },
     "twoWaySync": {
       "eyebrow": "B2B Sync & Tracking",
-      "title": "Desktop Outlook and Omnider stay completely aligned",
+      "title": "Two-way email sync",
       "subtitle": "Even when reps reply from desktop Outlook, threads stay intact—and B2B proposal opens and link clicks surface in real time.",
       "tabsLabel": "Outlook sync scenarios",
       "providerLabel": "Microsoft Outlook",
@@ -14262,7 +14262,7 @@
     },
     "lifecycle": {
       "eyebrow": "Enterprise Control & Standards",
-      "title": "CC/BCC policies and bulk control for Outlook teams",
+      "title": "Bulk mailbox operations",
       "subtitle": "Ensure every Microsoft 365 reply follows company copy standards while clearing high-volume department queues in seconds.",
       "tabsLabel": "Outlook governance modes",
       "highlights": {
@@ -14380,7 +14380,7 @@
     },
     "try": {
       "eyebrow": "Live Demo • Google Review",
-      "title": "Try our Google Business profile now",
+      "title": "Google business reviews",
       "body": "Scan the QR code or open the Google review page in one tap. Pick a sample note and share your experience.",
       "cta": "Write a Google review",
       "promptsLabel": "What would you write?",
@@ -14414,7 +14414,7 @@
     },
     "analytics": {
       "eyebrow": "Google Business Analytics",
-      "title": "Measure booking conversion from Maps messages",
+      "title": "Google Business conversion report",
       "subtitle": "Track how Maps, Search, and post messages become leads and appointments in one report.",
       "kpis": {
         "speed": {
@@ -14571,7 +14571,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -14845,7 +14845,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Send SMS from your own systems",
+      "title": "Message sending API",
       "subtitle": "Use the Omnider REST API to send SMS from CRM, ERP or a custom app — and track delivery on the same API.",
       "highlights": {
         "send": {
@@ -14872,7 +14872,7 @@
     },
     "analytics": {
       "eyebrow": "SMS Analytics",
-      "title": "Track SMS delivery, reply, and conversion rates",
+      "title": "SMS conversion report",
       "subtitle": "See OTP, campaign, alert, and organic SMS outcomes in one report.",
       "kpis": {
         "speed": {
@@ -15029,7 +15029,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Automation",
-      "title": "Answer inbound messages\nwith automation and AI",
+      "title": "Automated reply workflows",
       "subtitle": "See in three clear steps what the bot understands when a customer writes, what it checks next, and when it hands off to your team.",
       "modesLabel": "Chatflow scenario",
       "steps": {
@@ -15225,8 +15225,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "SMS messages,",
-      "titleLine2": "one inbox",
+      "titleLine1": "SMS",
+      "titleLine2": "shared inbox",
       "description": "Incoming texts land in the Omnider inbox. Every message sent to your number or short code is collected there. AI sends the first reply, and your team continues the same thread when it matters.",
       "cta": "We'll call you",
       "chat": {
@@ -15361,7 +15361,7 @@
     },
     "providers": {
       "eyebrow": "15 SMS Providers Ready",
-      "title": "Connect your local or global SMS provider in minutes",
+      "title": "Supported SMS providers",
       "subtitle": "Paste your API credentials from your existing SMS carrier into Omnider—your approved sender IDs, live credit balance, and delivery flows work from one workspace.",
       "filterLabel": "Provider region",
       "selectHint": "Pick any provider to preview its connection setup",
@@ -15488,7 +15488,7 @@
     },
     "connect": {
       "eyebrow": "Simple Onboarding",
-      "title": "Enter your API key and start sending right away",
+      "title": "SMS connection",
       "subtitle": "Send branded alphanumeric SMS through local Turkish carriers, or run two-way SMS conversations with global numbers.",
       "toggleLabel": "SMS connection mode",
       "stepsLabel": "Setup steps",
@@ -15573,7 +15573,7 @@
     },
     "capabilities": {
       "eyebrow": "Omnider SMS Capabilities",
-      "title": "More than just an SMS gateway",
+      "title": "SMS settings and delivery",
       "subtitle": "Manage approved sender headers, live carrier balance, real-time delivery reports (DLR), character encoding, and compliance filters in one clean screen.",
       "consoleLabel": "Omnider SMS live capability preview",
       "tabsLabel": "Capability views",

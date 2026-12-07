@@ -1723,7 +1723,7 @@
         }
       },
       "whatsapp-personal": {
-        "title": "Kişisel WhatsApp hattınızı ekipçe yönetin",
+        "title": "Paylaşılan WhatsApp sohbetleri",
         "desc": "Kullandığınız numarayı ekibe açın. Müşteri yine sizin hattınızı görür.",
         "c1": {
           "title": "Karekod ile bağlama",
@@ -1763,7 +1763,7 @@
         }
       },
       "messenger": {
-        "title": "Facebook Messenger sohbetlerini yönetin",
+        "title": "Facebook sayfa mesajları",
         "desc": "Sayfanıza yazılanları ekip ve bot birlikte karşılasın.",
         "c1": {
           "title": "Sayfa sohbetleri",
@@ -1803,7 +1803,7 @@
         }
       },
       "line": {
-        "title": "LINE ile Asya pazarlarına ulaşın",
+        "title": "LINE mesajları ve ürün kartları",
         "desc": "Japonya, Tayvan ve Güneydoğu Asya’daki müşteriye resmi hesabınızdan yazın.",
         "c1": {
           "title": "Resmi hesap",
@@ -1823,7 +1823,7 @@
         }
       },
       "webchat": {
-        "title": "Sitenize canlı destek balonu ekleyin",
+        "title": "Web sitesi için canlı destek",
         "desc": "Ziyaretçi sitedeyken yazar, ekip aynı panelden cevaplar.",
         "c1": {
           "title": "Siteye ekleme",
@@ -1843,7 +1843,7 @@
         }
       },
       "email": {
-        "title": "Kurumsal e-posta kutularını yönetin",
+        "title": "Kurumsal posta kutuları",
         "desc": "info@ ve destek@ gibi adresleri ekipçe tek yerden kullanın.",
         "c1": {
           "title": "Kurumsal adres",
@@ -1863,7 +1863,7 @@
         }
       },
       "gmail": {
-        "title": "Gmail hesaplarını kolayca bağlayın",
+        "title": "Gmail posta kutusu bağlantısı",
         "desc": "Gmail hesabınızı tek tıkla bağlayın, tüm yazışmalar ekip paneline aksın.",
         "c1": {
           "title": "Google ile giriş",
@@ -2024,7 +2024,7 @@
     },
     "platformsMarquee": {
       "eyebrow": "Kanallar",
-      "title": "Resmi API’lerden kişisel hesaplara,\ntüm kanallar tek çatı altında",
+      "title": "Desteklenen mesaj kanalları",
       "description": "WhatsApp Business ve Kişisel, Telegram Bot ve Kişisel, Instagram, Messenger, LINE, Webchat ve 15+ SMS sağlayıcısı — müşteri nereden yazarsa yazsın, ekibiniz tek ekrandan yanıtlar.",
       "logos": {
         "whatsapp-business": "WhatsApp Business",
@@ -2039,7 +2039,7 @@
     },
     "flowSystem": {
       "eyebrow": "Görsel Akış Oluşturucu",
-      "title": "Sohbet akışlarını sürükle-bırak ile kurgulayın",
+      "title": "Sohbet akışı tasarımı",
       "subtitle": "Karşılama adımından koşul dallanmalarına kadar tüm sohbet senaryolarını görsel olarak tasarlayın; AI veya bilgi tabanıyla yanıtlayın, ürün önerin ya da doğru ekibe aktarın.",
       "canvasLabel": "Örnek chatflow hattı",
       "liveLabel": "Akış grafiği",
@@ -2097,7 +2097,7 @@
     },
     "ads": {
       "eyebrow": "Reklamdan sohbete",
-      "title": "Hangi reklamdan geldiğini\nanında görün",
+      "title": "Sohbetin reklam kaynağı",
       "subtitle": "Instagram, Facebook veya WhatsApp reklamlarındaki “Mesaj Gönder” tıklamaları kampanya ve reklam kaynağı bilgisiyle birlikte gelen kutusuna düşer — AI ilk yanıtı saniyeler içinde verir, satış kaynağı kaybolmaz.",
       "tiles": {
         "feedTitle": "Canlı reklam → gelen kutusu",
@@ -2156,7 +2156,7 @@
     },
     "mediaAi": {
       "eyebrow": "Çoklu ortam AI",
-      "title": "Fotoğraf, ses, dosya veya video —\nAI okur ve yanıtlar",
+      "title": "Ses ve görsel analizi",
       "subtitle": "Müşteri görsel, ses kaydı, doküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
       "customerRole": "Müşteri",
       "aiRole": "Omnider AI",
@@ -2213,7 +2213,7 @@
     },
     "crmExport": {
       "eyebrow": "Kendi CRM’iniz",
-      "title": "Sohbet, kişi ve lead’leri\nCRM’inize aktarın",
+      "title": "CRM’e veri aktarımı",
       "subtitle": "Tüm mesajlaşma kanallarından gelen sohbet, kişi ve lead’leri tek tıkla veya otomatik olarak HubSpot, Google Sheets, Salesforce ya da kendi API’nize aktarın.",
       "hubLabel": "Omnider",
       "syncIdle": "Senkron için hazır",
@@ -2249,7 +2249,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "CRM’inizden Omnider\nüzerinden gönderin",
+      "title": "API ile mesaj gönderimi",
       "subtitle": "Sisteminizde yeni bir sipariş oluştuğunda veya durum güncellendiğinde, tek bir API çağrısıyla WhatsApp, SMS, Telegram veya LINE üzerinden bildirim gönderin. Tüm konuşma ortak gelen kutusunda kayıtlı kalır.",
       "sample": {
         "title": "Sipariş olayı mesaja döner",
@@ -2272,7 +2272,7 @@
     },
     "aiHandoff": {
       "eyebrow": "AI yönlendirme",
-      "title": "Gelen mesajları AI yanıtlasın,\ngerekirse ekibe aktarsın",
+      "title": "Sohbetin ekibe devri",
       "subtitle": "WhatsApp, Instagram, Messenger, Telegram, Webchat, LINE ve SMS’ten gelen mesajlara yapay zeka anında yanıt verir; konu uzmanlık gerektiriyorsa doğru departmana veya canlı temsilciye aktarır.",
       "preview": {
         "live": "Canlı önizleme",
@@ -2409,7 +2409,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Müşteri hangi dilde yazarsa,\nAI o dilde cevaplar.",
+      "title": "Çok dilli sohbet yanıtları",
       "subtitle": "Müşteri Türkçe, İngilizce, Arapça, Almanca veya başka bir dilde yazsa da Omnider AI dili algılar ve aynı dilde yanıtlar — dil menüsü veya temsilciye geçiş gerekmez.",
       "canvasLabel": "Çok dilli AI yanıt önizlemesi",
       "aiRole": "Omnider AI",
@@ -2658,7 +2658,7 @@
     },
     "connect": {
       "eyebrow": "Bağlantı",
-      "title": "Resmi API’den QR bağlantıya,\ndakikalar içinde yayına alın",
+      "title": "Mesaj kanalı bağlantıları",
       "subtitle": "İster Meta onaylı resmi API’lerle ister mevcut kişisel hesaplarınızla bağlanın; web sitenize tek satır kodla Webchat ekleyin veya 15’ten fazla yerel ve global SMS sağlayıcısından birini seçin.",
       "toggleLabel": "Bağlantı yöntemi",
       "inbox": "Ortak gelen kutusu",
@@ -2731,7 +2731,7 @@
     },
     "campaign": {
       "eyebrow": "Kampanyalar",
-      "title": "Onaylı şablonlar ve SMS ile\nhedef kitlenize toplu ulaşın",
+      "title": "Toplu mesaj gönderimi",
       "subtitle": "Müşteri segmentlerinize WhatsApp Business onaylı şablonları veya yüksek hızlı SMS kampanyaları gönderin; açılma, teslimat ve geri dönüşleri tek ekrandan takip edin.",
       "toggleLabel": "Kampanya türü",
       "fields": {
@@ -2769,7 +2769,7 @@
     },
     "interactive": {
       "eyebrow": "Zengin mesajlar",
-      "title": "Düz metin değil; butonlar,\nürün kartları ve hızlı yanıtlar",
+      "title": "Etkileşimli mesaj türleri",
       "subtitle": "Sohbeti satın almaya dönüştüren liste menüleri, tek tıkla hızlı yanıt butonları, dinamik ürün kartları ve konum paylaşımını tüm desteklenen kanallarda kullanın.",
       "toggleLabel": "Mesaj türü",
       "customer": "Müşteri",
@@ -2809,7 +2809,7 @@
     },
     "health": {
       "eyebrow": "Kanal sağlığı",
-      "title": "Hesap sağlığınızı koruyun,\nhiçbir mesaj yarıda kalmasın",
+      "title": "Mesaj kanalı sağlığı",
       "subtitle": "WhatsApp kalite puanını ve 24 saatlik pencere kurallarını otomatik yönetin; SMS ve mesajlaşma trafiğinizde sağlayıcı bazlı teslimat takibiyle kesintisiz iletişim kurun.",
       "window": {
         "label": "24 saatlik pencere",
@@ -2832,7 +2832,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Sohbet hızını ve bot verimini izleyin",
+      "title": "Sohbet performansı",
       "subtitle": "Açık sohbetleri, botun kapattığı payı ve kanal hacmini aynı bakışta görün; bekleyen müşteri sırada kalmasın.",
       "response": {
         "label": "Ort. ilk yanıt",
@@ -2954,7 +2954,7 @@
     },
     "connect": {
       "eyebrow": "Posta kaynağı",
-      "title": "Zaten kullandığınız kutuyu getirin",
+      "title": "Posta kutusu bağlantıları",
       "subtitle": "Gmail, Outlook, kendi alan adınız veya herhangi bir SMTP sunucusu. Dört yol da aynı ortak gelen kutusuna iner.",
       "toggleLabel": "Posta kaynağı",
       "stepsLabel": "Ekip ne yapar",
@@ -3102,7 +3102,7 @@
     },
     "folders": {
       "eyebrow": "Klasörler",
-      "title": "Konu ve metin okunur,\neşleşen klasöre konur",
+      "title": "Otomatik klasör kuralları",
       "subtitle": "Konu ve metin taranır. Eşleşen yazışma Siparişler, Finans, Kişiler veya sizin klasörünüze konur. Yoksa gelen kutusunda kalır.",
       "listLabel": "Dosyalanan yazışmalar",
       "filesInto": "Dosyalanır",
@@ -3166,7 +3166,7 @@
     },
     "campaigns": {
       "eyebrow": "Kampanya",
-      "title": "Liste ve saat yazılır,\nkutu kampanyayı gönderir",
+      "title": "E-posta kampanyaları",
       "subtitle": "Tek gönderim bir kez gider. Tekrar her gün, hafta veya ay aynı saatte gider. Kutu Gmail, Outlook, alan adı veya SMTP olur.",
       "modes": {
         "once": "Tek gönderim",
@@ -3213,7 +3213,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Sipariş olayı yazılır,\nposta bağlı kutudan çıkar",
+      "title": "API ile e-posta gönderimi",
       "subtitle": "Sistem sipariş kargoya verilince POST atar. İleti Gmail, Outlook, alan adı veya SMTP kutusundan gider. Yazışma ortak gelen kutusunda kalır.",
       "sample": {
         "title": "Sipariş olayı postaya döner",
@@ -3237,7 +3237,7 @@
     },
     "deliverability": {
       "eyebrow": "Güven ve teslim edilebilirlik",
-      "title": "Her mail gelen kutusuna ulaşsın,\ndomain itibarınız korunsun",
+      "title": "E-posta teslimatı ve itibar",
       "subtitle": "Özel domainleriniz için DKIM, SPF ve DMARC kayıtlarını otomatik doğrulayın. Tenant bazlı izole itibar yönetimi ve akıllı gönderim hız sınırlarıyla yüksek teslimat oranını koruyun.",
       "verified": "Doğrulandı",
       "copied": "Kayıt kopyalandı",
@@ -3316,7 +3316,7 @@
     },
     "aiHandoff": {
       "eyebrow": "AI otomasyon ve insan devri",
-      "title": "Yapay zeka gelen kutunuzu yönetsin,\nkritik mailleri ekibinize devretsin",
+      "title": "E-postanın ekibe devri",
       "subtitle": "Gelen her e-postayı niyetine göre otomatik etiketleyin, bilgi tabanınızla taslak veya anlık yanıt üretin. Onay ya da uzmanlık gerektiren konuşmayı ilgili temsilciye aktarın.",
       "stepsLabel": "Canlı senaryo",
       "mail": {
@@ -3372,7 +3372,7 @@
     },
     "composer": {
       "eyebrow": "Akıllı editör ve konuşma zinciri",
-      "title": "Zengin editör, hazır şablonlar\nve tek ekranda tam thread",
+      "title": "E-posta yazımı ve şablonlar",
       "subtitle": "Ekibiniz Gmail, Outlook veya özel domain üzerinden çıkarken aynı temiz editörü kullanır. Hazır şablonları çağırın, ekleri yönetin ve yanıt ile yönlendirme geçmişini tek zaman çizelgesinde takip edin.",
       "sheetLabel": "Posta yazma",
       "fields": {
@@ -3443,7 +3443,7 @@
     },
     "lifecycle": {
       "eyebrow": "Canlı takip ve analitik",
-      "title": "Gönderimden okunmaya\nher adımı gerçek zamanlı izleyin",
+      "title": "E-posta durum takibi",
       "subtitle": "Kuyruğa alınan her e-postanın teslimat, açılma, tıklama ve hata durumlarını anlık takip edin. Kampanya performansını ve teslimat sağlığını tek panelden ölçün.",
       "stepsLabel": "Gönderim adımları",
       "modes": {
@@ -3500,7 +3500,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Gelen posta hangi dildeyse,\nAI aynı dilde yanıtlar",
+      "title": "Çok dilli e-posta yanıtları",
       "subtitle": "Konu ve gövde okunur, dil algılanır. Yanıt aynı dilde, bağlı Gmail, Outlook, alan adı veya SMTP kutusundan gider.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
@@ -3524,7 +3524,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Gelen kutusu hızını ve teslimatı izleyin",
+      "title": "Posta kutusu raporları",
       "subtitle": "Yanıt bekleyen postayı, teslim oranını ve kutulara göre hacmi aynı bakışta görün.",
       "response": {
         "label": "Ort. ilk yanıt",
@@ -3617,7 +3617,7 @@
     },
     "audience": {
       "eyebrow": "Hedef kitle ve segmentasyon",
-      "title": "Statik listelerle yetinmeyin, canlı kitle kuralları kurun.",
+      "title": "Hedef kitle kuralları",
       "subtitle": "Etiketleri dahil edip hariç tutarak dinamik alıcı grupları oluşturun, gönderim öncesi net kişi sayısını anında görün veya CSV/Excel dosyalarından toplu kişi aktarın.",
       "includeLabel": "Dahil etiketler",
       "excludeLabel": "Hariç etiket",
@@ -3638,7 +3638,7 @@
     },
     "templates": {
       "eyebrow": "Kişiselleştirilmiş içerik",
-      "title": "Onaylı WhatsApp şablonları ve zengin e-posta kampanyaları.",
+      "title": "Kampanya şablonları",
       "subtitle": "WhatsApp Business şablonlarını dinamik değişkenlerle kişiye özel doldurun; e-posta kampanyalarında özel konu satırı, görsel ve belge ekleriyle marka tutarlılığını koruyun.",
       "tabsLabel": "Kanal önizlemesi",
       "previewLabel": "Mesaj önizlemesi",
@@ -3660,7 +3660,7 @@
     },
     "recurrence": {
       "eyebrow": "Otomatik zamanlama",
-      "title": "Tek seferlik gönderimler veya takvime bağlı tekrarlayan turlar.",
+      "title": "Gönderim takvimi",
       "subtitle": "Saat dilimine duyarlı tekil planlama yapın ya da haftalık, aylık ve X günde bir tekrar eden kampanyalar kurun; her gönderim turu ayrı bir run olarak kayıt altına alınsın.",
       "modesLabel": "Tekrar kuralı",
       "modes": {
@@ -3701,7 +3701,7 @@
     },
     "routing": {
       "eyebrow": "Akıllı yanıt yönlendirme",
-      "title": "Kampanyaya gelen yanıtları doğrudan doğru ekibe veya bota bağlayın.",
+      "title": "Yanıt yönlendirme kuralları",
       "subtitle": "Müşteri kampanya mesajınıza yanıt verdiğinde konuşmanın kanal varsayılanına, AI/Flow botuna, belirli bir departmana veya doğrudan bir temsilciye düşmesini seçin.",
       "optionsLabel": "Yanıt yönlendirme",
       "options": {
@@ -3728,7 +3728,7 @@
     },
     "guard": {
       "eyebrow": "Güvenli gönderim koruması",
-      "title": "WABA limitlerini ve kanal sağlığını otomatik koruyan altyapı.",
+      "title": "Gönderim sınırları",
       "subtitle": "Kanal mesajlaşma tavanını aşmadan gönderim yapar; kota dolduğunda veya kanal geçici olarak pasife düştüğünde kampanyayı güvenle duraklatır ve kanal açılınca kaldığı yerden devam ettirir.",
       "limitLabel": "Kanal limiti",
       "limitValue": "1.840 / 2.000",
@@ -3749,7 +3749,7 @@
     },
     "runs": {
       "eyebrow": "Gerçek zamanlı takip",
-      "title": "Gönderimden tıklama ve yanıta kadar her adımı ölçün.",
+      "title": "Kampanya sonuçları",
       "subtitle": "Her kampanya turu için bekleyen, gönderilen, iletilen, okunan, yanıtlanan ve linke tıklanan kişi sayılarını anlık takip edin; başarısız iletilerin hata nedenlerini inceleyin.",
       "funnelLabel": "Tur hunisi",
       "stages": {
@@ -3795,7 +3795,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Şablon hangi dilde onaylıysa,\nkampanya o dilde gider",
+      "title": "Şablon dili seçimi",
       "subtitle": "WhatsApp Business, Email ve SMS turlarında değişkenler kişinin diline göre dolar. Yanıt geldiğinde konuşma aynı dilde devam eder.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
@@ -3819,7 +3819,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Tur hızını ve dönüşümü izleyin",
+      "title": "Kampanya dönüşüm raporları",
       "subtitle": "İlk iletimi, tıklama oranını ve kanala göre bugünkü gönderimi tek ekranda görün.",
       "response": {
         "label": "İlk iletim",
@@ -3873,7 +3873,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Panelden veya sistemden,\nkampanya aynı kayda düşer",
+      "title": "Kampanya yönetim API’si",
       "subtitle": "POST /campaigns kaydı açar. Segment, saat dilimi ve yanıt yönlendirme paneldeki kampanyayla aynı alanları kullanır.",
       "sample": {
         "title": "Tekrarlayan bir kampanya kaydı",
@@ -3924,7 +3924,7 @@
     },
     "ai": {
       "eyebrow": "Flowless AI asistanı",
-      "title": "Müşteriniz doğal dilde yazar, AI randevuyu kesinleştirir.",
+      "title": "Sohbette randevu alma",
       "subtitle": "Sabit kalıplara bağlı kalmadan \"haftaya salı öğleden sonra\" gibi ifadeleri çok dilli olarak anlar; saat doluysa o günkü alternatif boş slotları otomatik önerir.",
       "stepsLabel": "Randevu adımları",
       "customer": "Müşteri",
@@ -3948,7 +3948,7 @@
     },
     "flow": {
       "eyebrow": "Görsel akış motoru",
-      "title": "Mesai kontrolünden onaya kadar adım adım randevu akışları.",
+      "title": "Randevu onay akışı",
       "subtitle": "Hazır randevu adımlarıyla mesai saatini kontrol edin, yalnızca boş saatleri listeleyin ve onay mesajını seçilen saatle gönderin.",
       "step": "Adım {index}",
       "inside": "Mesai içi",
@@ -3972,7 +3972,7 @@
     },
     "slots": {
       "eyebrow": "Esnek slot motoru",
-      "title": "Çalışma düzeninize birebir uyan akıllı saat kuralları.",
+      "title": "Müsait saat kuralları",
       "subtitle": "İster 15/30/60 dakikalık sabit aralıklarla ister özel saat listeleriyle slot üretin; öğle aralarını ve resmi tatilleri tek ekrandan hariç tutun.",
       "modesLabel": "Slot üretim modu",
       "interval": "Aralıklı mod (30 dk)",
@@ -3988,7 +3988,7 @@
     },
     "conflict": {
       "eyebrow": "Sıfır çakışma garantisi",
-      "title": "Aynı saniyede iki talep gelse bile tek slot, sıfır hata.",
+      "title": "Çakışan randevu kontrolü",
       "subtitle": "Dağıtık Redis kilidi ve sunucu tarafı doğrulama ile aynı saate çifte rezervasyonu engeller, aynı müşterinin aynı gün mükerrer kayıt açmasını önler.",
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
@@ -4000,7 +4000,7 @@
     },
     "ops": {
       "eyebrow": "Takvim ve operasyon paneli",
-      "title": "Sürükle-bırak takvim ve uçtan uca durum takibi.",
+      "title": "Randevu takvimi",
       "subtitle": "Gün, hafta ve ay görünümlerinde randevuları sürükleyerek taşıyın; Beklemede, Onaylı, Tamamlandı ve Gelmedi durumlarını tek tıkla yönetin.",
       "today": "Bugün",
       "week": "Bu hafta",
@@ -4043,7 +4043,7 @@
     },
     "sync": {
       "eyebrow": "Google Calendar entegrasyonu",
-      "title": "Omnider ve Google Takvim her an birebir senkron.",
+      "title": "Google Takvim eşitlemesi",
       "subtitle": "Sohbetten alınan randevuları anında Google Takvim'e aktarın; takviminize manuel eklediğiniz etkinlikleri içeri çekerek müsaitlik hesabına dahil edin.",
       "outbound": "Giden senkronizasyon",
       "outboundBody": "Sohbetten alınan randevu Google Takvim'e yazılır.",
@@ -4057,7 +4057,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Müşteri hangi dilde yazarsa,\nAI o dilde saat sorar",
+      "title": "Çok dilli randevu talepleri",
       "subtitle": "WhatsApp, Instagram ve Webchat'te randevu cümlesi okunur. Tarih formatı ve alternatif slotlar aynı dilde gider.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
@@ -4081,7 +4081,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Randevu hızını ve doluluğu izleyin",
+      "title": "Randevu doluluk raporları",
       "subtitle": "İlk slot önerisini, çakışmasız kayıt oranını ve kanala göre bugünkü randevuları tek ekranda görün.",
       "response": {
         "label": "İlk slot önerisi",
@@ -4135,7 +4135,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Panelden veya sistemden,\nrandevu aynı kayda düşer",
+      "title": "Randevu yönetim API’si",
       "subtitle": "POST /appointments kaydı açar. Sohbetten gelen randevu da aynı durumu, saat dilimini ve kişiyi kullanır.",
       "sample": {
         "title": "Onaylı bir randevu kaydı",
@@ -4202,7 +4202,7 @@
     },
     "voice": {
       "eyebrow": "SES, DİL & WEB WİDGET",
-      "title": "Markanıza uygun ses tonu, hız ve çok dilli karşılama.",
+      "title": "Asistan sesi ve dili",
       "subtitle": "Ses profilini ve konuşma hızını ayarlayın, desteklenen dilleri seçin; müşterileriniz ister telefon hattınızdan ister sitenize gömülü sesli widget'tan tek tıkla görüşsün.",
       "voiceLabel": "Ses profili",
       "speedLabel": "Konuşma hızı",
@@ -4239,7 +4239,7 @@
     },
     "booking": {
       "eyebrow": "SESLİ RANDEVU & BİLGİ TABANI",
-      "title": "Konuşma sırasında müsait saatleri sunar, randevuyu kesinleştirir.",
+      "title": "Telefonda randevu alma",
       "subtitle": "Çalışma saatleri, hizmet kataloğu ve SSS yanıtlarıyla tam senkron çalışır; minimum hazırlık süresi ve slot kapasitesine göre görüşme bitmeden randevuyu takvime işler.",
       "leadLabel": "booking_lead_minutes",
       "capacityLabel": "booking_slot_capacity",
@@ -4257,7 +4257,7 @@
     },
     "keypad": {
       "eyebrow": "IVR TUŞLAMA & AKILLI AKTARIM",
-      "title": "Dilerseniz tuşlama menüsü, dilerseniz anında canlı aktarım.",
+      "title": "Tuşlama ve çağrı aktarımı",
       "subtitle": "Karşılama sonrası DTMF tuşlamalarıyla ilgili birime yönlendirin, diğer tüm tuşları AI asistana bırakın; canlı temsilciye aktarımda yanıt gelmezse görüşme güvenle asistana dönsün.",
       "padLabel": "Tuş takımı",
       "otherDigit": "∗",
@@ -4276,7 +4276,7 @@
     },
     "tools": {
       "eyebrow": "ÖZEL ARAÇLAR & ENTEGRASYON",
-      "title": "Görüşme ortasında API çağırın, sistemlerinizi anlık güncelleyin.",
+      "title": "Görüşme sırasında API kullanımı",
       "subtitle": "Sesli asistanınıza özel HTTP araçları tanımlayarak sipariş veya müşteri bilgisi sorgulayın; çağrı başladığında ve bittiğinde webhook'larla CRM'inizi besleyin.",
       "orderLabel": "Sipariş no",
       "run": "check_order_status",
@@ -4292,7 +4292,7 @@
     },
     "transcript": {
       "eyebrow": "KAYIT, TRANSKRİPT & DENETİM",
-      "title": "Her görüşmenin ses kaydı, zaman damgalı dökümü ve özeti elinizin altında.",
+      "title": "Çağrı kaydı ve dökümü",
       "subtitle": "Gelen, giden ve web çağrılarını durum ve sonuç etiketlerine göre filtreleyin; transkriptte bir cümleye tıklayıp ses kaydının tam o saniyesine atlayın.",
       "filterLabel": "Sonuç",
       "number": "+90 532 ••• 48 12",
@@ -4335,7 +4335,7 @@
     },
     "quota": {
       "eyebrow": "HAT SAĞLIĞI & KOTA KONTROLÜ",
-      "title": "Çağrı dakikalarınızı ve hat durumunuzu tek ekrandan yönetin.",
+      "title": "Hat durumu ve dakika kotası",
       "subtitle": "Maksimum çağrı süresi sınırı koyun, kullanılan ve kalan dakika kotanızı takip edin; telefon hattınızın bağlantı ve servis sağlığını anlık izleyin.",
       "capLabel": "max_call_minutes",
       "minutes": "{count} dk",
@@ -4348,7 +4348,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Arayan hangi dili konuşursa,\nasistan o dilde sürdürür",
+      "title": "Çok dilli sesli asistan",
       "subtitle": "Telefon hattı ve web sesli widget aynı dil listesini kullanır. Karşılama, randevu ve aktarım cümleleri seçilen dilde kalır.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
@@ -4372,7 +4372,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Karşılama hızını ve sonucu izleyin",
+      "title": "Çağrı sonuç raporları",
       "subtitle": "İlk sesi, randevu oranını ve bugünkü çağrıları hat ile web widget arasında görün.",
       "response": {
         "label": "İlk karşılama",
@@ -4412,7 +4412,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Panelden veya sistemden,\nçağrı aynı kayda düşer",
+      "title": "Çağrı yönetim API’si",
       "subtitle": "POST /calls kaydı açar. Yön, sonuç ve özet paneldeki görüşmeyle aynı alanları kullanır.",
       "sample": {
         "title": "Tamamlanan bir çağrı kaydı",
@@ -4502,7 +4502,7 @@
     },
     "inbox": {
       "eyebrow": "Birleşik Gelen Kutusu",
-      "title": "Tüm yorum ve değerlendirmeler tek akışta",
+      "title": "Ortak yorum kutusu",
       "subtitle": "Instagram gönderi yorumlarını, Facebook sayfa etkileşimlerini ve Google İşletme Profili değerlendirmelerini tek kuyrukta toplayın. Yanıt bekleyenleri, AI ile yanıtlananları ve gizlenenleri anında ayırın.",
       "tabsLabel": "Yanıt durumu",
       "platformsLabel": "Platform",
@@ -4581,7 +4581,7 @@
     },
     "connect": {
       "eyebrow": "Hızlı Kurulum",
-      "title": "Dakikalar içinde bağlayın, geçmiş yorumları içeri alın",
+      "title": "Yorum kaynağı bağlantıları",
       "subtitle": "Resmi Meta ve Google Business Profile bağlantılarıyla sayfalarınızı ve işletme konumlarınızı yetkilendirin. Mevcut gönderi ve değerlendirmeler otomatik olarak senkronize edilir.",
       "flowLabel": "Kanal bağlantısı ve senkron",
       "oauth": "OAuth bağlı",
@@ -4618,7 +4618,7 @@
     },
     "ai": {
       "eyebrow": "Akıllı Otomasyon",
-      "title": "Görseli anlayan, marka dilinizde yanıtlayan AI motoru",
+      "title": "Otomatik yorum yanıtları",
       "subtitle": "İster hazır şablonlarla, ister seçtiğiniz yapay zeka modeli ve özel yönergelerle yorumlara anında yanıt verin. Görsel analizi sayesinde ürün fotoğrafındaki detayı okuyarak doğru cevabı üretir.",
       "settingsLabel": "Otomatik yanıt ayarları",
       "previewLabel": "Canlı önizleme",
@@ -4662,7 +4662,7 @@
     },
     "moderation": {
       "eyebrow": "Moderasyon ve Güvenlik",
-      "title": "Spamı gizleyin, Google yanıtlarınızı yönetin, itibarınızı koruyun",
+      "title": "Yorum moderasyonu",
       "subtitle": "Instagram ve Facebook'ta istenmeyen yorumları silmeden gizleyin veya tekrar görünür yapın. Google İşletme değerlendirmelerine verdiğiniz yanıtları güncelleyin, uygunsuz yorumları doğrudan bildirin.",
       "boardLabel": "Moderasyon örnekleri",
       "actions": {
@@ -4713,7 +4713,7 @@
     },
     "context": {
       "eyebrow": "İçerik Bağlamı",
-      "title": "Her yorum, ait olduğu gönderiyle birlikte",
+      "title": "Yorumun kaynak gönderisi",
       "subtitle": "Yorumun hangi Reels, reklam gönderisi veya Google mağaza lokasyonu altına yazıldığını tek bakışta görün. Gönderi bazlı özel otomatik yanıt kurallarıyla kampanya ve ürün gönderilerinize farklı AI davranışları tanımlayın.",
       "tabsLabel": "Gönderi veya konum",
       "ruleLabel": "Bu gönderi için özel AI kuralı",
@@ -4750,7 +4750,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Yanıt hızınızı ve AI verimliliğini izleyin",
+      "title": "Yorum yanıt raporları",
       "subtitle": "Bekleyen yorum kuyruğunu, otomatik yanıtlanan etkileşim oranını ve kanal bazlı değerlendirme hacmini anlık takip edin; hiçbir müşteri sorusu gözden kaçmasın.",
       "response": {
         "label": "Ort. ilk yanıt süresi",
@@ -4804,7 +4804,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Yorum hangi dildeyse,\nAI aynı dilde yanıtlar",
+      "title": "Çok dilli yorum yanıtları",
       "subtitle": "Instagram, Facebook ve Google değerlendirmelerinde yorumun dili okunur. Otomatik yanıt aynı dilde yazılır; yalnızca çeviri için temsilciye düşmez.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
@@ -4858,7 +4858,7 @@
     },
     "channels": {
       "eyebrow": "Omnider ile doğal entegrasyon",
-      "title": "Siz mesajınızı yazın, Omnider gönderim anında linkleri kısaltsın.",
+      "title": "Otomatik bağlantı kısaltma",
       "subtitle": "E-posta HTML gövdelerindeki bağlantılar ve WhatsApp, Instagram, SMS gibi metin kanallarındaki URL adresleri gönderim sırasında otomatik olarak omndr.link adresine dönüşür; mailto, tel ve '{{değişken}}' alanları akıllıca korunur.",
       "tabsLabel": "Kanal",
       "original": "Taslak",
@@ -4887,7 +4887,7 @@
     },
     "contacts": {
       "eyebrow": "Kişi bazlı etkileşim zekası",
-      "title": "Yalnızca toplam tıklamayı değil, kimin ne yaptığını görün.",
+      "title": "Kişi bazında tıklamalar",
       "subtitle": "Her kısa link; gönderildiği kampanya, gönderim turu, mesaj ve kişi kimliğiyle etiketlenir. Böylece kimlerin linki kaç kez açtığını ve kimlerin hiç tıklamadığını net olarak ayırabilirsiniz.",
       "filtersLabel": "Etkileşim",
       "listLabel": "Kişi ve kampanya etkileşimleri",
@@ -4929,7 +4929,7 @@
     },
     "pixel": {
       "eyebrow": "Açılma pikseli ve tıklama hunisi",
-      "title": "E-postayı kim gördü, içindeki hangi linke kaç kez tıkladı?",
+      "title": "E-posta açılma takibi",
       "subtitle": "Omnider e-posta gönderimlerinde görünmez açılma pikseli ile kısa link takibini birleştirir; mesajın görülüp görülmediğini ve CTA bağlantısına olan ilgiyi aynı hunide ölçer.",
       "funnelLabel": "Gönderim hunisi",
       "steps": {
@@ -4941,7 +4941,7 @@
     },
     "feedback": {
       "eyebrow": "Kampanya geri bildirim döngüsü",
-      "title": "Tıklayanlara teklif, tıklamayanlara nazik bir hatırlatma gönderin.",
+      "title": "Tıklamaya göre takip mesajları",
       "subtitle": "omndr.link tıklama verileri doğrudan Omnider kampanya raporlarına ve kişi etkileşim geçmişine akar; ilgi gösterenleri satış ekibine yönlendirin, açmayanlara yeni tur planlayın.",
       "rulesLabel": "Takip kuralı",
       "rules": {
@@ -4959,7 +4959,7 @@
     },
     "sso": {
       "eyebrow": "Tek hesap • tek tık SSO",
-      "title": "Ayrı şifre yok: Omnider hesabınızla omndr.link portalına anında geçin.",
+      "title": "Bağlantı portalına giriş",
       "subtitle": "Her Omnider müşterisi için otomatik hesap oluşturulur ve abonelik planınız senkronize edilir. Panelden tek tıkla şifresiz SSO ile omndr.link analiz portalına bağlanın.",
       "pathLabel": "Portala geçiş",
       "steps": {
@@ -4972,7 +4972,7 @@
     },
     "languages": {
       "eyebrow": "Her dil",
-      "title": "Mesaj hangi dilde giderse,\nkısa link aynı kişiyi izler",
+      "title": "Çok dilli mesajlarda link takibi",
       "subtitle": "WhatsApp, e-posta ve SMS gövdesi kişinin dilinde yazılır. omndr.link adresi, açılma pikseli ve kişi etiketi dilden bağımsız çalışır.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
@@ -4984,7 +4984,7 @@
     },
     "analytics": {
       "eyebrow": "Ölçümleme",
-      "title": "Açılma ve tıklamayı kişiye göre izleyin",
+      "title": "Açılma ve tıklama raporları",
       "subtitle": "Kısa link tıklaması, e-posta açılması ve hiç dokunmayanlar aynı turda görünür.",
       "response": {
         "label": "İlk tıklama",
@@ -5026,7 +5026,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Kısa linki panelden veya\nsistemden aynı kayda yazın",
+      "title": "Kısa bağlantı API’si",
       "subtitle": "POST /v1/links adresi kısaltır. Yanıt short_url ve alias döner. Gönderim anındaki otomatik kısaltma da aynı omndr.link alan adını kullanır.",
       "sample": {
         "title": "Yaz indirimi için bir kısa link",
@@ -5081,7 +5081,7 @@
   },
   "platforms": {
     "eyebrow": "13+ entegre platform",
-    "title": "Tüm mağazalarınızı tek merkezde toplayın.",
+    "title": "Desteklenen satış kanalları",
     "subtitle": "Trendyol, Hepsiburada, N11, Amazon, Çiçeksepeti, Pazarama, PttAVM ve İdefix mağazalarınızı; WooCommerce, Shopify, OpenCart ve Ticimax sitelerinizle aynı ekrandan yönetin.",
     "boardLabel": "Bağlı pazaryerleri ve e-ticaret altyapıları",
     "connected": "Bağlı",
@@ -5107,7 +5107,7 @@
   },
   "stock": {
     "eyebrow": "Stok & fiyat senkronizasyonu",
-    "title": "Bir kanalda satış olduğunda tüm pazaryerlerinde stok güncellensin.",
+    "title": "Stok ve fiyat eşitlemesi",
     "subtitle": "Merkezi ürün kataloğu, varyant yönetimi ve kanal bazlı fiyat kuralları ile fazla satış riskini sıfıra indirin; ürün ve stok güncellemelerini tüm mağazalara saniyeler içinde yayınlayın.",
     "cardLabel": "Klasik Deri Çanta stok ve fiyat güncellemesi",
     "skuLabel": "SKU",
@@ -5129,7 +5129,7 @@
   },
   "notify": {
     "eyebrow": "Otomatik sipariş bildirimleri",
-    "title": "Sipariş durumu değiştiğinde müşteriniz WhatsApp veya Email ile anında bilgilensin.",
+    "title": "Sipariş durumu bildirimleri",
     "subtitle": "PazarConnect ayarlarından her sipariş statüsü (Yeni, Hazırlanıyor, Faturalandı, Kargolandı) için hazır veya özel şablonlar seçin; WhatsApp Business, Email, SMS veya AI Arama kanalıyla otomatik gönderim yapın.",
     "statusLabel": "Sipariş durumu",
     "channelLabel": "Bildirim kanalı",
@@ -5181,7 +5181,7 @@
   },
   "chat": {
     "eyebrow": "Omnider chatbot & flow bağı",
-    "title": "Müşteriniz “Siparişim nerede?” diye sorduğunda bot anında yanıtlasın.",
+    "title": "Sohbette sipariş sorgulama",
     "subtitle": "AI asistan ve Flow Builder node''ları doğrudan PazarConnect verisine bağlanır. Müşteri sohbetten sipariş durumunu sorgular, güncel stoktaki ürün kartlarını görür ve temsilciye gerek kalmadan yanıt alır.",
     "cardLabel": "WhatsApp ve webchat üzerinde sipariş ve ürün sorgusu",
     "channels": "WhatsApp · Webchat",
@@ -5198,7 +5198,7 @@
   },
   "orders": {
     "eyebrow": "Merkezi sipariş operasyonu",
-    "title": "Tüm kanallardan gelen siparişleri tek listeden takip edin.",
+    "title": "Kanallara göre siparişler",
     "subtitle": "Farklı satıcı panelleri arasında sekme değiştirmeden sipariş durumlarını, tutarları ve müşteri bildirim geçmişini izleyin; Omnider panelinden şifresiz SSO ile PazarConnect''e anında geçiş yapın.",
     "listLabel": "Birleşik sipariş listesi",
     "ssoBadge": "SSO",
@@ -5212,7 +5212,7 @@
   },
   "languages": {
     "eyebrow": "Her dil",
-    "title": "Sipariş bildirimi, müşterinin dilinde gider",
+    "title": "Çok dilli sipariş bildirimleri",
     "subtitle": "WhatsApp, e-posta, SMS ve AI arama metni kişinin dilinde yazılır. Sipariş numarası ve stok kartı dilden bağımsız kalır.",
     "pointsLabel": "Nasıl çalışır",
     "points": {
@@ -5224,7 +5224,7 @@
   },
   "analytics": {
     "eyebrow": "Ölçümleme",
-    "title": "Sipariş durumunu ve bildirimi birlikte izleyin",
+    "title": "Sipariş ve bildirim raporları",
     "subtitle": "Yeni, hazırlanan, faturalanan ve kargolanan siparişler ile giden bildirim kanalları aynı ekranda durur.",
     "response": {
       "label": "İlk bildirim",
@@ -5266,7 +5266,7 @@
   },
   "restApi": {
     "eyebrow": "REST API",
-    "title": "Sipariş bildirimini panelden veya sistemden aynı kayda yazın",
+    "title": "Sipariş bildirimi API’si",
     "subtitle": "POST /v1/commerce/order-notices durumu ve kanalı alır. Yanıt iletim kaydını döner. PazarConnect kuralı da aynı bildirimi kullanır.",
     "sample": {
       "title": "Kargolanan sipariş için WhatsApp bildirimi",
@@ -5754,7 +5754,7 @@
     }
   },
   "PlatformAiShowcase": {
-    "title": "Müşteriniz sorar, Omnider AI sizin dilinizle yanıtlar",
+    "title": "Yapay zekâ yanıt modelleri",
     "intro": "Müşterilerinizin en sık neye ihtiyaç duyduğunu düşünün. Günlük soruları yanıtlamak, ürün seçiminde yardımcı olmak veya desteği adım adım yürütmek için kanalınıza uygun modeli seçin.",
     "example": "Örnek konuşma",
     "customer": "Müşteri",
@@ -5774,7 +5774,7 @@
     }
   },
   "PlatformNotificationPreview": {
-    "title": "Ekibiniz hangi gelişmelerden haberdar olsun?",
+    "title": "Ekip bildirim kuralları",
     "intro": "Bir olay seçin, hangi ekibi ilgilendirdiğini belirleyin. Omnider, kuralınız çalıştığında bildirimi seçtiğiniz kanaldan iletir.",
     "example": "Örnek bildirim kuralı",
     "scope": "Destek ekibinin gelen kutusu",
@@ -5882,15 +5882,15 @@
       }
     },
     "inbox": {
-      "titleLine1": "WhatsApp mesajı,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "WhatsApp Business",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Gelen WhatsApp mesajları Omnider gelen kutusunda toplanır. Yapay zeka stok, sipariş ve sık sorulan soruları yanıtlar. Konuşma satışa veya desteğe döndüğünde ekibiniz aynı sohbetten devralır.",
       "cta": "Sizi arayalım"
     },
     "templates": {
       "eyebrow": "Meta şablonları",
-      "titleLine1": "WhatsApp şablonlarınızı",
-      "titleLine2": "tek yerden yönetin.",
+      "titleLine1": "WhatsApp mesaj",
+      "titleLine2": "şablonları",
       "subtitle": "Meta hesabınızdaki şablonları Omnider’a aktarın. Yeni şablonlar hazırlayıp onaya gönderin, inceleme sonuçlarını ve kalite durumunu aynı yerde takip edin.",
       "library": "Örnek şablon kütüphanesi",
       "libraryDescription": "Her şablonun kategorisi, mesajın amacını gösterir. İnceleme durumu ise şablonun gönderime hazır olup olmadığını belirtir.",
@@ -5922,7 +5922,7 @@
     },
     "interactive": {
       "eyebrow": "Cloud API",
-      "title": "WhatsApp’ta bir sonraki adımı kolaylaştırın.",
+      "title": "Etkileşimli mesajlar",
       "subtitle": "Müşterileriniz sohbette ürün seçebilir, randevu alabilir veya sipariş takip sayfasına geçebilir. Hazır yanıtlarla konuşmayı seçimlerine göre sürdürebilirsiniz.",
       "cards": {
         "buttons": "Müşteri hazır bir yanıt seçer, bot konuşmayı o seçime göre sürdürür.",
@@ -6011,7 +6011,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -6208,7 +6208,7 @@
     },
     "health": {
       "eyebrow": "Numara sağlığı",
-      "title": "Hattınızı Meta kısıtlamalarına karşı proaktif koruyun",
+      "title": "WhatsApp numara sağlığı",
       "subtitle": "Kalite puanı, günlük mesaj limiti ve gönderim durumu webhook ile canlı izlenir. Risk yükselince Omnider soğuk gönderimi Meta cezasından önce duraklatır.",
       "tabsLabel": "Kalite görünümü",
       "tabs": {
@@ -6263,7 +6263,7 @@
     },
     "campaigns": {
       "eyebrow": "Toplu Kampanya Motoru",
-      "title": "Binlerce müşteriye doğru anda, sıfır riskle ulaşın",
+      "title": "WhatsApp kampanya türleri",
       "subtitle": "Onaylı Meta şablonlarını dinamik hedef kitlelerle eşleştirin. Tek sefer gönderin, aynı şablonu tekrarlayın veya her tarihe farklı bir şablon bağlayın; hazırlık kapısı ve kota koruması durur.",
       "modesLabel": "Kampanya gönderim türü",
       "stages": {
@@ -6426,7 +6426,7 @@
     },
     "adReferral": {
       "eyebrow": "Tıkla-WhatsApp (CTWA)",
-      "title": "Reklamdan gelen müşteriyi hangi ilandan geldiğiyle tanıyın",
+      "title": "Sohbetin reklam kaynağı",
       "lead": "Instagram veya Facebook reklamınızdan “Mesaj Gönder” butonuna tıklayan müşteri, ilk mesajında reklam kartı, ad_id ve kaynak bağlantısıyla birlikte gelen kutunuza düşer.",
       "checks": [
         "Sohbet başında otomatik “Reklam” bağlam kartı",
@@ -6451,7 +6451,7 @@
     },
     "analytics": {
       "eyebrow": "Gelir & Dönüşüm Raporları",
-      "title": "Her WhatsApp sohbetinin lead ve siparişe dönüşümünü ölçün",
+      "title": "WhatsApp Business dönüşüm raporu",
       "subtitle": "İlk yanıt hızınızdan nitelikli lead kazanımına, sipariş dönüşüm oranından teslimat güvenilirliğine kadar iş sonuçlarınızı tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -6608,7 +6608,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "WhatsApp mesajını kendi sisteminizden gönderin",
+      "title": "API ile mesaj gönderimi",
       "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan WhatsApp Business mesajı gönderin; teslimat durumunu aynı API’den takip edin.",
       "highlights": {
         "send": {
@@ -6635,7 +6635,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "WhatsApp Business’ı telefondan hemen deneyin",
+      "title": "WhatsApp Business demosu",
       "body": "Türkiye, Avrupa veya Amerika hattını taratın ya da tek dokunuşla sohbeti başlatın. Yapay zeka fiyat, randevu ve sipariş sorularınızı yanıtlar; gerekirse ekip devralır.",
       "cta": "WhatsApp’ta Sohbeti Başlat",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -6686,7 +6686,7 @@
     },
     "connect": {
       "eyebrow": "Bağlantı seçenekleri",
-      "title": "WhatsApp’ınızı istediğiniz gibi bağlayın",
+      "title": "WhatsApp Business bağlantısı",
       "subtitle": "İster mevcut WhatsApp Business uygulamanızı kullanmaya devam edin, ister doğrudan WhatsApp Cloud API’ye geçin. Omnider her iki bağlantı yöntemini de destekler.",
       "toggleLabel": "Bağlantı tipi",
       "stepsLabel": "Kurulum adımları",
@@ -6851,14 +6851,14 @@
       }
     },
     "inbox": {
-      "titleLine1": "WhatsApp sohbeti,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "WhatsApp Personal",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Telefondaki WhatsApp sohbetleri, numarayı değiştirmeden Omnider gelen kutusuna düşer. Yapay zeka ilk yanıtı verir. Ekibiniz gerektiğinde aynı konuşmayı devralır; geçmiş mesajlar yerinde kalır.",
       "cta": "Sizi arayalım"
     },
     "connect": {
       "eyebrow": "Bağlantı seçenekleri",
-      "title": "Telefonunuzdaki WhatsApp’ı panele taşıyın",
+      "title": "WhatsApp Personal bağlantısı",
       "subtitle": "QR kodu okutun ya da telefon numaranızla 8 haneli bağlantı kodu alın. Panel bağlandığınızı kendisi fark eder; rehberiniz ve sohbetlerinizin son mesajları arka planda gelir.",
       "toggleLabel": "Bağlantı tipi",
       "stepsLabel": "Kurulum adımları",
@@ -6953,7 +6953,7 @@
     },
     "richMessages": {
       "eyebrow": "Mesaj türleri",
-      "title": "Buton, dosya ve konum gönderin",
+      "title": "Desteklenen mesaj türleri",
       "subtitle": "Bir soruyu hızlı yanıtlarla karşılayın, menünüzü PDF olarak paylaşın veya adresinizi konum kartıyla gönderin. Ekibiniz tüm yanıtları aynı sohbetten takip edebilir.",
       "preview": "Örnek sohbet",
       "labels": {
@@ -6997,7 +6997,7 @@
     },
     "catalog": {
       "eyebrow": "Ürün kataloğu",
-      "title": "Ürün kataloğunuzu sohbette paylaşın",
+      "title": "Sohbette ürün kataloğu",
       "subtitle": "WhatsApp’ta tek bir ürünü tanıtın veya müşterinizin seçtiği ürünleri fiyatlarıyla birlikte bir sipariş özetinde paylaşın.",
       "items": {
         "sync": {
@@ -7126,7 +7126,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -7323,7 +7323,7 @@
     },
     "analytics": {
       "eyebrow": "Oturum & Dönüşüm Oranları",
-      "title": "Personal hattınızın yanıt ve dönüşüm oranlarını görün",
+      "title": "WhatsApp Personal dönüşüm raporu",
       "subtitle": "İlk yanıt oranından AI çözüm payına, katalog tıklamasından randevu/sipariş dönüşümüne kadar kişisel WhatsApp performansını yüzdelerle izleyin.",
       "kpis": {
         "reply": {
@@ -7480,7 +7480,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Kişisel WhatsApp mesajını kendi sisteminizden gönderin",
+      "title": "API ile mesaj gönderimi",
       "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan kişisel WhatsApp mesajı gönderin; teslimat durumunu aynı API’den takip edin.",
       "highlights": {
         "send": {
@@ -7507,7 +7507,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "WhatsApp Personal’ı telefondan hemen deneyin",
+      "title": "WhatsApp Personal demosu",
       "body": "Türkiye, Avrupa veya Amerika hattını taratın ya da tek dokunuşla sohbeti başlatın. Yapay zeka fiyat, randevu ve sipariş sorularınızı yanıtlar; gerekirse ekip devralır.",
       "cta": "WhatsApp’ta Sohbeti Başlat",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -7613,8 +7613,8 @@
       ]
     },
     "inbox": {
-      "titleLine1": "Instagram DM,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "Instagram",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Gelen Instagram DM’leri Omnider gelen kutusunda toplanır. Yapay zeka ürün, beden ve kargo sorularına ilk yanıtı verir. Konuşma satışa döndüğünde ekibiniz aynı sohbetten devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
@@ -7749,7 +7749,7 @@
     },
     "comments": {
       "eyebrow": "Yorumlar & Moderasyon",
-      "title": "Instagram yorumlarını tek yerden yönetin",
+      "title": "Yorum yönetimi",
       "subtitle": "Fiyat ve stok sorularını gönderinin altında yanıtlayın. Ekibiniz aynı kuyrukta yanıtlanan yorumları görebilir, spam içerikleri gizleyebilir veya silebilir.",
       "tiles": {
         "reply": {
@@ -7793,7 +7793,7 @@
     },
     "interactive": {
       "eyebrow": "Etkileşimli DM",
-      "title": "Instagram DM’de sorudan ürüne",
+      "title": "Etkileşimli mesajlar",
       "subtitle": "Müşteriniz hazır bir soruyla sohbeti başlatır. Verdiği yanıta göre ilgili ürünü fiyatı ve bağlantısıyla aynı konuşmada paylaşabilirsiniz.",
       "preview": "Örnek sohbet",
       "tabs": {
@@ -7869,7 +7869,7 @@
     },
     "publish": {
       "eyebrow": "Yayın",
-      "title": "Gönderiyi planla, Omnider’dan yayınla",
+      "title": "Gönderi planlama",
       "subtitle": "Takvimden gün seçin, görsel ve metni kaydedin. Yayın izni (content_publish) açıkken Omnider Meta’ya gönderir.",
       "items": {
         "calendar": {
@@ -7903,7 +7903,7 @@
     },
     "adReferral": {
       "eyebrow": "Click-to-Instagram",
-      "title": "Bu DM hangi reklamdan geldi?",
+      "title": "Sohbetin reklam kaynağı",
       "lead": "Instagram reklamınızdaki “Mesaj Gönder” butonuna tıklayan müşteri, ilk DM’inde reklam kartı, ad_id ve kaynak bağlantısıyla birlikte gelen kutunuza düşer.",
       "checks": [
         "Sohbet başında otomatik “Reklam” bağlam kartı",
@@ -7989,7 +7989,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -8186,7 +8186,7 @@
     },
     "analytics": {
       "eyebrow": "DM & Dönüşüm Raporları",
-      "title": "Her Instagram DM’inin lead ve siparişe dönüşümünü ölçün",
+      "title": "Instagram dönüşüm raporu",
       "subtitle": "İlk yanıt hızından Story ve yorum kaynaklı lead’lere, sipariş dönüşümünden mesaj iletimine kadar Instagram sonuçlarını tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -8343,7 +8343,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "Instagram DM’i telefondan hemen deneyin",
+      "title": "Instagram demosu",
       "body": "QR kodu taratın veya tek dokunuşla sohbeti başlatın. Yapay zeka fiyat, randevu ve sipariş sorularınızı yanıtlar; gerekirse ekip devralır.",
       "cta": "Instagram’da Sohbeti Başlat",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -8434,8 +8434,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Messenger sohbeti,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "Messenger",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Facebook sayfasından gelen mesajlar Omnider gelen kutusunda toplanır. Reklam sohbeti de aynı kutuya düşer. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde aynı konuşmadan devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
@@ -8570,7 +8570,7 @@
     },
     "interactive": {
       "eyebrow": "Messenger’da etkileşimli mesaj",
-      "title": "Messenger’da ürünleri ve seçenekleri bir arada sunun",
+      "title": "Etkileşimli mesajlar",
       "subtitle": "Müşteriniz aynı sohbette ürünleri karşılaştırabilir, ziyaret için gün seçebilir veya mağazanıza nasıl ulaşacağını görebilir.",
       "tabs": {
         "cards": "Ürün kartları",
@@ -8630,7 +8630,7 @@
     },
     "comments": {
       "eyebrow": "Sayfa yorumları",
-      "title": "Facebook yorumlarını tek yerden yönetin",
+      "title": "Yorum yönetimi",
       "subtitle": "Fiyat ve stok sorularını gönderinin altında yanıtlayın. Ekibiniz aynı kuyrukta yanıtlanan yorumları görebilir, spam içerikleri gizleyebilir veya silebilir.",
       "tiles": {
         "reply": {
@@ -8692,7 +8692,7 @@
     },
     "publish": {
       "eyebrow": "Yayın",
-      "title": "Sayfa gönderisini planla",
+      "title": "Gönderi planlama",
       "subtitle": "Takvimden gün seçin, görsel ve metni kaydedin. pages_manage_posts izni açıkken Omnider gönderiyi Facebook sayfasına yollar.",
       "items": {
         "calendar": {
@@ -8726,7 +8726,7 @@
     },
     "adReferral": {
       "eyebrow": "Click-to-Messenger",
-      "title": "Bu yazışma hangi reklamdan geldi?",
+      "title": "Sohbetin reklam kaynağı",
       "lead": "Facebook reklamınızdaki “Mesaj Gönder” butonuna tıklayan müşteri, ilk Messenger sohbetinde reklam kartı, ad_id ve kaynak bağlantısıyla birlikte gelen kutunuza düşer.",
       "checks": [
         "Sohbet başında otomatik “Reklam” bağlam kartı",
@@ -8812,7 +8812,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -9009,7 +9009,7 @@
     },
     "analytics": {
       "eyebrow": "Gelir & Dönüşüm Raporları",
-      "title": "Her Messenger sohbetinin lead ve siparişe dönüşümünü ölçün",
+      "title": "Messenger dönüşüm raporu",
       "subtitle": "İlk yanıt hızından nitelikli lead’e, sipariş dönüşümünden teslimat güvenilirliğine kadar Facebook Messenger sonuçlarını tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -9166,7 +9166,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "Messenger’ı telefondan hemen deneyin",
+      "title": "Messenger demosu",
       "body": "QR kodu taratın veya tek dokunuşla sohbeti başlatın. Yapay zeka fiyat, randevu ve sipariş sorularınızı yanıtlar; gerekirse ekip devralır.",
       "cta": "Messenger’da Sohbeti Başlat",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -9217,8 +9217,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Telegram mesajı,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "Telegram",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Bot veya kişisel hesaptan gelen Telegram mesajları Omnider gelen kutusunda toplanır. Yapay zeka stok, sipariş ve sık sorulanları yanıtlar. Temsilci gerektiğinde ekibiniz aynı sohbetten devralır.",
       "cta": "Sizi arayalım",
       "chat": {
@@ -9353,7 +9353,7 @@
     },
     "interactive": {
       "eyebrow": "Telegram Bot etkileşimi",
-      "title": "Telegram sohbetinde katalog, menü ve anket",
+      "title": "Etkileşimli mesajlar",
       "subtitle": "Bir ürün koleksiyonunu albüm olarak paylaşın, menüden gelen soruları yanıtlayın ve müşterilerinizin tercihlerini anketle öğrenin.",
       "tabs": {
         "menus": "Butonlu menüler",
@@ -9389,7 +9389,7 @@
     },
     "connect": {
       "eyebrow": "Bağlantı seçenekleri",
-      "title": "Telegram’ınızı istediğiniz gibi bağlayın",
+      "title": "Telegram bağlantısı",
       "subtitle": "Kişisel hesabı QR ile bağlayın veya BotFather token’ını yapıştırın. Omnider her iki yöntemi de tek gelen kutuda destekler.",
       "toggleLabel": "Bağlantı tipi",
       "stepsLabel": "Kurulum adımları",
@@ -9554,7 +9554,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -9751,7 +9751,7 @@
     },
     "analytics": {
       "eyebrow": "Bot & Dönüşüm Raporları",
-      "title": "Her Telegram sohbetinin lead ve siparişe dönüşümünü ölçün",
+      "title": "Telegram dönüşüm raporu",
       "subtitle": "Bot ve kişisel hesap yanıt hızından lead kazanımına, sipariş dönüşümünden mesaj iletimine kadar Telegram sonuçlarını tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -9908,7 +9908,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "Telegram’ı telefondan hemen deneyin",
+      "title": "Telegram demosu",
       "body": "Bot veya kişisel hesap QR’ını taratın — ya da tek dokunuşla sohbeti başlatın. Yapay zeka fiyat, randevu ve sipariş sorularınızı yanıtlar; gerekirse ekip devralır.",
       "cta": "Telegram’da Sohbeti Başlat",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -9969,8 +9969,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "LINE sohbeti,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "LINE",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Official Account’tan gelen mesajlar Omnider gelen kutusunda toplanır. Yapay zeka ürün kartı ve hızlı yanıtlarla karşılık verir. Müşteri canlı destek istediğinde ekibiniz aynı sohbetten devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
@@ -10108,7 +10108,7 @@
     },
     "connect": {
       "eyebrow": "Bağlantı",
-      "title": "LINE Official Account’ı bağlayın",
+      "title": "LINE bağlantısı",
       "subtitle": "Developers Console’dan üç alanı Omnider’e yapıştırın; bot profili ve webhook otomatik kurulur, mesajlar anında gelen kutusuna düşer.",
       "stepsLabel": "3 adımda bağlantı",
       "steps": [
@@ -10146,7 +10146,7 @@
     },
     "interactive": {
       "eyebrow": "LINE Flex & Butonlar",
-      "title": "Hızlı yanıt, şablon buton ve ürün kartı",
+      "title": "Etkileşimli mesajlar",
       "subtitle": "Bot cevabı LINE’ın kendi hızlı yanıtları, şablon butonları ve Flex ürün kartıyla gider; müşteri dokunur, seçim panele düşer ve akış bir sonraki mesaja göre devam eder.",
       "preview": "Örnek sohbet",
       "tabs": {
@@ -10260,7 +10260,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -10457,7 +10457,7 @@
     },
     "location": {
       "eyebrow": "Konum",
-      "title": "Adresi yazdırmayın. Konumu tek dokunuşla alın.",
+      "title": "Sohbette konum paylaşımı",
       "subtitle": "Konum İste butonunu gönderin; müşteri LINE haritasından seçsin. Gelen konum panelde harita ile görünsün.",
       "preview": "Örnek sohbet",
       "tabs": {
@@ -10515,7 +10515,7 @@
     },
     "analytics": {
       "eyebrow": "LINE Dönüşüm Raporları",
-      "title": "Her LINE sohbetinin lead ve siparişe dönüşümünü ölçün",
+      "title": "LINE dönüşüm raporu",
       "subtitle": "İlk yanıt hızından Flex ve konum kaynaklı lead’lere, sipariş dönüşümünden Official Account etkileşimine kadar LINE sonuçlarını tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -10672,7 +10672,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "LINE’ı telefondan hemen deneyin",
+      "title": "LINE demosu",
       "body": "QR kodu taratın veya tek dokunuşla sohbeti başlatın. Yapay zeka fiyat, randevu ve sipariş sorularınızı yanıtlar; gerekirse ekip devralır.",
       "cta": "LINE’da Sohbeti Başlat",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -10721,7 +10721,7 @@
       }
     },
     "widgetDemo": {
-      "title": "SSS, ürün ve sipariş aynı widget’ta",
+      "title": "Canlı destek sekmeleri",
       "description": "Ziyaretçi önce SSS, ürün veya sipariş sekmesini kullanır; takılırsa aynı pencereden ekibe yazar. Boş sekmeler gizlenir.",
       "support": "Canlı destek",
       "sampleStore": "Örnek mağaza",
@@ -10817,7 +10817,7 @@
       "replyRole": "Omnider AI"
     },
     "install": {
-      "title": "Tek satır kodla sitenize ekleyin",
+      "title": "Webchat kurulumu",
       "steps": {
         "create": {
           "title": "Webchat kanalını oluşturun",
@@ -10839,8 +10839,8 @@
       "copyFailed": "Kod kopyalanamadı. Kodu seçip elle kopyalayabilirsiniz."
     },
     "inbox": {
-      "titleLine1": "Site sohbeti,",
-      "titleLine2": "tek gelen kutu",
+      "titleLine1": "Webchat",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Sitedeki sohbet kutusundan gelen mesajlar Omnider gelen kutusunda toplanır. Her mesajda ziyaretçinin bulunduğu sayfa görünür. Yapay zeka ilk yanıtı verir, ekibiniz gerektiğinde aynı konuşmadan devralır.",
       "cta": "Sizi arayalım",
       "chat": {
@@ -10975,7 +10975,7 @@
     },
     "interactive": {
       "eyebrow": "Widget etkileşimi",
-      "title": "Yazı yazdırmayın, dokunsun",
+      "title": "Etkileşimli mesajlar",
       "subtitle": "Butonlar, anketler ve ürün kartlarıyla ziyaretçiyi yönlendirin. SSS, katalog ve sipariş sekmeleri sohbetin yanında hazırdır.",
       "preview": "Örnek sohbet",
       "tabs": {
@@ -11085,7 +11085,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -11282,7 +11282,7 @@
     },
     "analytics": {
       "eyebrow": "Widget & Dönüşüm Raporları",
-      "title": "Her webchat sohbetinin lead ve siparişe dönüşümünü ölçün",
+      "title": "Webchat dönüşüm raporu",
       "subtitle": "Yanıt hızından lead kazanımına, sayfa kaynağından sipariş dönüşümüne kadar widget sonuçlarını tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -11439,7 +11439,7 @@
     },
     "adReferral": {
       "eyebrow": "Sayfa bağlamı",
-      "title": "Müşteri hangi sayfadan yazıyor?",
+      "title": "Sohbetin başladığı sayfa",
       "lead": "Ziyaretçinin mesajı gönderdiği sayfanın başlığı ve adresi Omnider gelen kutusunda görünür. Kaynak sayfa, UTM ve kampanya bağlamı sohbetle birlikte gelir.",
       "checks": [
         "Her mesajda otomatik kaynak sayfa bandı",
@@ -11480,7 +11480,7 @@
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
-      "title": "Gelen postalar doğru klasöre kendiliğinden düşer",
+      "title": "Otomatik e-posta sınıflandırma",
       "subtitle": "Omnider AI konu ve konuşmayı okuyup her konuşmayı sistem veya özel klasöre yerleştirir — gelen kutusu gürültü değil, iş kalır.",
       "points": {
         "auto": {
@@ -11559,7 +11559,7 @@
     },
     "connect": {
       "eyebrow": "Bağlantı seçenekleri",
-      "title": "E-postanızı istediğiniz gibi bağlayın",
+      "title": "E-posta bağlantısı",
       "subtitle": "İster kendi domaininizi doğrudan doğrulayın, ister mevcut posta kutunuzu SMTP ile bağlayın. Omnider her iki yolu da destekler.",
       "toggleLabel": "Bağlantı tipi",
       "stepsLabel": "Kurulum adımları",
@@ -11705,7 +11705,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "E-posta ile kendi sisteminizden e-posta gönderin",
+      "title": "API ile e-posta gönderimi",
       "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan E-posta kanalı üzerinden e-posta gönderin; teslimat durumunu aynı API’den takip edin.",
       "highlights": {
         "send": {
@@ -11732,7 +11732,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "E-posta ile hemen deneyin",
+      "title": "E-posta demosu",
       "body": "QR kodu taratın — mobilde e-posta uygulamanız info@omnider.com ile açılır. Ya da hazır mesajı seçip tek dokunuşla gönderin. Yapay zeka yanıtlar; gerekirse ekip devralır.",
       "cta": "E-posta Gönder",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -11769,7 +11769,7 @@
     },
     "analytics": {
       "eyebrow": "E-posta Analitiği",
-      "title": "Gelen kutusu yanıt ve dönüşümlerini ölçün",
+      "title": "E-posta dönüşüm raporu",
       "subtitle": "İlk yanıttan lead kazanımına, teslimattan kapanan taleplere kadar e-posta performansını tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -11926,7 +11926,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen e-postaları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri e-posta yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -12122,8 +12122,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Her posta kutusu,",
-      "titleLine2": "tek gelen kutusu",
+      "titleLine1": "E-posta",
+      "titleLine2": "ortak gelen kutusu",
       "description": "IMAP ve SMTP mailleri Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
@@ -12201,7 +12201,7 @@
     },
     "dnsTrust": {
       "eyebrow": "DNS & Yönlendirme Altyapısı",
-      "title": "Otomatik DNS doğrulama ve hibrit gelen akışı",
+      "title": "DNS doğrulama ve yönlendirme",
       "subtitle": "Alan adınızı eklediğinizde gerekli DKIM, özel MAIL FROM ve MX kayıtları otomatik üretilir; dilerseniz gelen postayı mevcut ekibinize döngü korumasıyla yönlendirirsiniz.",
       "tabsLabel": "Altyapı görünümü",
       "tabs": {
@@ -12289,7 +12289,7 @@
     },
     "deliverability": {
       "eyebrow": "Teslimat Sağlığı & İtibar",
-      "title": "Alan adınızın itibarını koruyan otomatik kalkan",
+      "title": "E-posta teslimat sağlığı",
       "subtitle": "Her kanal kendi izole gönderici itibarıyla izlenir. Bounce veya şikayet oranları eşiğe yaklaştığında sistem alan adınızı yakmadan uyarı verir veya gönderimi duraklatır.",
       "tabsLabel": "Alan adı itibar durumu simülasyonu",
       "guardrailsLabel": "Aktif koruma kontrolleri",
@@ -12416,7 +12416,7 @@
     },
     "lifecycle": {
       "eyebrow": "Operasyon & Kurumsal Standartlar",
-      "title": "Toplu yönetim, gönderim kimliği ve güvenli saklama",
+      "title": "Toplu posta kutusu işlemleri",
       "subtitle": "Yüksek hacimli müşteri kutularında tek tek işlem yapmak yerine kurumsal kurallarla standart oluşturun; hiçbir kayıt kazara kaybolmasın.",
       "tabsLabel": "Yönetim modları",
       "highlights": {
@@ -12534,7 +12534,7 @@
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
-      "title": "Gmail konuşmaları doğru klasöre kendiliğinden düşer",
+      "title": "Otomatik e-posta sınıflandırma",
       "subtitle": "Omnider AI her Gmail konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
       "points": {
         "auto": {
@@ -12674,7 +12674,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Gmail ile kendi sisteminizden e-posta gönderin",
+      "title": "API ile e-posta gönderimi",
       "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan Gmail kanalı üzerinden e-posta gönderin; teslimat durumunu aynı API’den takip edin.",
       "highlights": {
         "send": {
@@ -12701,7 +12701,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "Gmail ile hemen deneyin",
+      "title": "Gmail demosu",
       "body": "QR kodu taratın — mobilde e-posta uygulamanız info@omnider.com ile açılır. Ya da hazır mesajı seçip tek dokunuşla gönderin. Yapay zeka yanıtlar; gerekirse ekip devralır.",
       "cta": "Gmail ile Gönder",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -12738,7 +12738,7 @@
     },
     "analytics": {
       "eyebrow": "Gmail Analitiği",
-      "title": "Gmail kutunuzdaki yanıt ve lead dönüşümünü görün",
+      "title": "Gmail dönüşüm raporu",
       "subtitle": "Etiketlerden satış ve destek gelenlerine kadar Gmail performansını tek ekranda izleyin.",
       "kpis": {
         "speed": {
@@ -12895,7 +12895,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen e-postaları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri e-posta yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -13091,8 +13091,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Gmail yazışmaları,",
-      "titleLine2": "tek gelen kutusu",
+      "titleLine1": "Gmail",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Gmail konuşmaları Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
@@ -13170,7 +13170,7 @@
     },
     "connect": {
       "eyebrow": "DNS’siz Hızlı Kurulum",
-      "title": "Google hesabınızı 60 saniyede bağlayın",
+      "title": "Gmail bağlantısı",
       "subtitle": "MX, SPF veya DKIM kaydıyla uğraşmadan Google Workspace ya da bireysel Gmail hesabınızı güvenli OAuth yetkilendirmesiyle Omnider’a bağlayın.",
       "toggleLabel": "Gmail hesap tipi",
       "stepsLabel": "Kurulum adımları",
@@ -13252,7 +13252,7 @@
     },
     "twoWaySync": {
       "eyebrow": "Çift Yönlü Gmail Senkronu",
-      "title": "Gmail’den yanıtlasanız bile Omnider hep güncel",
+      "title": "Çift yönlü posta eşitlemesi",
       "subtitle": "Temsilcileriniz cepten ya da Gmail web arayüzünden gönderdiği yanıtlar, taslaklar ve silme işlemleri bile ortak gelen kutusuyla gerçek zamanlı eşleşir.",
       "tabsLabel": "Senkronizasyon senaryoları",
       "providerLabel": "Gmail Hesabı",
@@ -13339,7 +13339,7 @@
     },
     "lifecycle": {
       "eyebrow": "Ekip Yönetişimi & Koruma",
-      "title": "Gmail kutunuzda toplu işlem ve kurumsal kontrol",
+      "title": "Toplu posta kutusu işlemleri",
       "subtitle": "Şifre paylaşmadan Gmail hesaplarınızı ekibe açın; yüzlerce konuşmayı tek seferde düzenleyin ve silinen kayıtları güvende tutun.",
       "tabsLabel": "Gmail yönetim modları",
       "highlights": {
@@ -13457,7 +13457,7 @@
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
-      "title": "Outlook postaları doğru klasöre kendiliğinden düşer",
+      "title": "Otomatik e-posta sınıflandırma",
       "subtitle": "Omnider AI her Outlook konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
       "points": {
         "auto": {
@@ -13597,7 +13597,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "Outlook ile kendi sisteminizden e-posta gönderin",
+      "title": "API ile e-posta gönderimi",
       "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan Outlook kanalı üzerinden e-posta gönderin; teslimat durumunu aynı API’den takip edin.",
       "highlights": {
         "send": {
@@ -13624,7 +13624,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • 7/24 Aktif Demo",
-      "title": "Outlook ile hemen deneyin",
+      "title": "Outlook demosu",
       "body": "QR kodu taratın — mobilde e-posta uygulamanız info@omnider.com ile açılır. Ya da hazır mesajı seçip tek dokunuşla gönderin. Yapay zeka yanıtlar; gerekirse ekip devralır.",
       "cta": "Outlook ile Gönder",
       "promptsLabel": "Ne test etmek istersiniz?",
@@ -13661,7 +13661,7 @@
     },
     "analytics": {
       "eyebrow": "Outlook Analitiği",
-      "title": "Outlook paylaşılan kutularının dönüşümünü ölçün",
+      "title": "Outlook dönüşüm raporu",
       "subtitle": "Ortak gelen kutusu yanıt hızından satış ve destek kapanışlarına kadar Outlook sonuçlarını izleyin.",
       "kpis": {
         "speed": {
@@ -13818,7 +13818,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen e-postaları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri e-posta yazdığında botun neyi anladığını, neyi kontrol ettiğini ve ekibe ne zaman aktardığını 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -14014,8 +14014,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "Outlook mailleri,",
-      "titleLine2": "tek gelen kutusu",
+      "titleLine1": "Outlook",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Outlook mesajları Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
@@ -14093,7 +14093,7 @@
     },
     "connect": {
       "eyebrow": "IT Dostu Microsoft Bağlantısı",
-      "title": "Microsoft 365 ve Outlook’u dakikalar içinde bağlayın",
+      "title": "Outlook bağlantısı",
       "subtitle": "Karmaşık Exchange ayarları veya DNS değişikliği yapmadan kurumsal Microsoft 365 ya da Outlook.com hesaplarınızı tek tıkla Omnider’a bağlayın.",
       "toggleLabel": "Outlook hesap tipi",
       "stepsLabel": "Kurulum adımları",
@@ -14175,7 +14175,7 @@
     },
     "twoWaySync": {
       "eyebrow": "B2B Senkronizasyon & Takip",
-      "title": "Masaüstü Outlook ve Omnider tam uyum içinde",
+      "title": "Çift yönlü posta eşitlemesi",
       "subtitle": "Ekipleriniz masaüstü Outlook’tan yanıt verse bile yazışma geçmişi kopmaz; B2B tekliflerinizin açılma ve tıklanma anlarını canlı takip edersiniz.",
       "tabsLabel": "Outlook senkronizasyon senaryoları",
       "providerLabel": "Microsoft Outlook",
@@ -14262,7 +14262,7 @@
     },
     "lifecycle": {
       "eyebrow": "Kurumsal Denetim & Standartlar",
-      "title": "Departman kutuları için CC/BCC kuralları ve toplu yönetim",
+      "title": "Toplu posta kutusu işlemleri",
       "subtitle": "Microsoft 365 kullanan ekiplerde her yanıtın kurumsal kopya standartlarına uymasını sağlayın; yüksek hacimli kutuları tek tıkla yönetin.",
       "tabsLabel": "Outlook yönetişim modları",
       "highlights": {
@@ -14380,7 +14380,7 @@
     },
     "try": {
       "eyebrow": "Canlı Deneme • Google İnceleme",
-      "title": "Google Business profilimizi hemen deneyin",
+      "title": "Google işletme incelemeleri",
       "body": "QR kodu taratın veya tek dokunuşla Google inceleme sayfasını açın. Hazır metinlerden birini seçip deneyiminizi paylaşabilirsiniz.",
       "cta": "Google’da İnceleme Yaz",
       "promptsLabel": "Ne yazmak istersiniz?",
@@ -14414,7 +14414,7 @@
     },
     "analytics": {
       "eyebrow": "Google Business Analitiği",
-      "title": "Harita mesajlarından rezervasyon dönüşümünü ölçün",
+      "title": "Google Business dönüşüm raporu",
       "subtitle": "Maps, Arama ve gönderilerden gelen mesajların lead ve randevuya dönüşümünü tek raporda izleyin.",
       "kpis": {
         "speed": {
@@ -14571,7 +14571,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -14845,7 +14845,7 @@
     },
     "restApi": {
       "eyebrow": "REST API",
-      "title": "SMS’i kendi sisteminizden gönderin",
+      "title": "API ile mesaj gönderimi",
       "subtitle": "Omnider REST API ile CRM, ERP veya özel uygulamanızdan SMS gönderin; teslimat durumunu aynı API’den takip edin.",
       "highlights": {
         "send": {
@@ -14872,7 +14872,7 @@
     },
     "analytics": {
       "eyebrow": "SMS Analitiği",
-      "title": "SMS teslim, yanıt ve dönüşüm oranlarını izleyin",
+      "title": "SMS dönüşüm raporu",
       "subtitle": "OTP’den kampanyaya, uyarıdan organik yanıta kadar SMS sonuçlarını tek raporda görün.",
       "kpis": {
         "speed": {
@@ -15029,7 +15029,7 @@
     },
     "chatflow": {
       "eyebrow": "Chatflow Otomasyon Akışı",
-      "title": "Gelen mesajları\notomasyon ve yapay zeka ile yanıtlayın",
+      "title": "Otomatik yanıt akışları",
       "subtitle": "Müşteri yazdığında botun ne anlayacağını, hangi bilgiyi kontrol edeceğini ve ne zaman ekibinize devredeceğini 3 net adımda görün.",
       "modesLabel": "Chatflow senaryosu",
       "steps": {
@@ -15225,8 +15225,8 @@
       }
     },
     "inbox": {
-      "titleLine1": "SMS mesajları,",
-      "titleLine2": "tek gelen kutusu",
+      "titleLine1": "SMS",
+      "titleLine2": "ortak gelen kutusu",
       "description": "Gelen SMS’ler Omnider gelen kutusuna düşer. Kısa kodunuza veya numaranıza yazılan her mesaj burada toplanır. Yapay zeka ilk yanıtı gönderir, kritik konuda ekibiniz aynı konuşmadan devam eder.",
       "cta": "Sizi arayalım",
       "chat": {
@@ -15361,7 +15361,7 @@
     },
     "providers": {
       "eyebrow": "15 SMS Sağlayıcısı Hazır",
-      "title": "Türkiye ve dünya genelindeki SMS firmanızı bağlayın",
+      "title": "Desteklenen SMS sağlayıcıları",
       "subtitle": "Mevcut SMS operatörünüzden API anahtarınızı alıp Omnider’a girin; onaylı başlığınız, krediniz ve gönderim akışınız tek panelde çalışsın.",
       "filterLabel": "Sağlayıcı bölgesi",
       "selectHint": "Bağlantı detayını görmek için bir sağlayıcı seçin",
@@ -15488,7 +15488,7 @@
     },
     "connect": {
       "eyebrow": "Kolay Bağlantı",
-      "title": "API bilgilerinizi girin, hemen gönderime geçin",
+      "title": "SMS bağlantısı",
       "subtitle": "İster Türkiye operatörünüzden aldığınız onaylı başlıkla bildirim gönderin, ister global iki yönlü numarayla müşterilerden yanıt alın.",
       "toggleLabel": "SMS kullanım tipi",
       "stepsLabel": "Kurulum adımları",
@@ -15573,7 +15573,7 @@
     },
     "capabilities": {
       "eyebrow": "Omnider SMS Yetenekleri",
-      "title": "Tek bir SMS panelinden çok daha fazlası",
+      "title": "SMS ayarları ve teslimat",
       "subtitle": "Sadece mesaj göndermekle kalmayın; onaylı başlıklarınızı, kalan kredinizi, canlı iletim raporlarınızı, Türkçe karakter ve İYS ayarlarınızı aynı ekranda kontrol edin.",
       "consoleLabel": "Omnider SMS canlı yetenek önizlemesi",
       "tabsLabel": "Yetenek görünümleri",

@@ -99,7 +99,7 @@ export function NotificationsSection({ namespace }: NotificationsSectionProps) {
   return (
     <section id="notifications" className="wa-notify border-t border-line" aria-labelledby={config.titleId}>
       <Container className="section">
-        <header className="notify-intro">
+        <header className="section-intro notify-intro">
           <div>
             <p className="wa-section-label"><BellIcon aria-hidden="true" />{t("eyebrow")}</p>
             <h2 id={config.titleId} className="heading-section mt-3 text-balance">{copy("title")}</h2>

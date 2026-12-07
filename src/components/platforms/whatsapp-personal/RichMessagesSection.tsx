@@ -56,7 +56,7 @@ export async function RichMessagesSection() {
   return (
     <section id="rich-messages" className="wap-rich border-t border-line" aria-labelledby="wap-rich-title">
       <Container className="section">
-        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <header className="section-intro mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="wa-section-label"><LayersIcon aria-hidden="true" />{t("eyebrow")}</p>
           <h2 id="wap-rich-title" className="heading-section mt-3 text-balance">{t("title")}</h2>
           <p className="text-body mt-3 text-pretty">{t("subtitle")}</p>

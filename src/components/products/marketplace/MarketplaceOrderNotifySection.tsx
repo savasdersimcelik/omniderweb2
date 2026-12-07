@@ -41,7 +41,7 @@ export function MarketplaceOrderNotifySection() {
     >
       <Container className="section">
         <div className="mp-split mp-split--widget-lead">
-          <header className="mp-copy">
+          <header className="section-intro mp-copy">
             <p className="wa-section-label">
               <BellIcon aria-hidden="true" />
               {t("eyebrow")}

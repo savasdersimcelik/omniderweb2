@@ -71,7 +71,7 @@ export function EmailLifecycleSection({
     >
       <Container className="section">
         <div className="el-layout">
-          <div className="el-copy">
+          <div className="section-intro el-copy">
             <p className="wa-section-label">
               <LayersIcon aria-hidden="true" />
               {t("eyebrow")}

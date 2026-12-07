@@ -208,7 +208,7 @@ export function SmsProvidersSection() {
       aria-labelledby="sms-providers-title"
     >
       <Container className="section">
-        <header className="sms-prov__intro">
+        <header className="section-intro sms-prov__intro">
           <div>
             <p className="wa-section-label">
               <RadioIcon aria-hidden="true" />

@@ -26,7 +26,7 @@ export function AiCallsKeypadTransferSection() {
     <section id="ai-calls-keypad" className="ac-section border-t border-line" aria-labelledby="ai-calls-keypad-title">
       <Container className="section">
         <div className="ac-split">
-          <header className="ac-copy">
+          <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <PhoneForwardedIcon aria-hidden="true" />
               {t("eyebrow")}

@@ -28,7 +28,7 @@ export async function WidgetDemoSection() {
       aria-labelledby="wc-widget-title"
     >
       <Container className="section wc-widget-demo__grid">
-        <div className="wc-widget-demo__copy">
+        <div className="section-intro wc-widget-demo__copy">
           <p className="wa-section-label">
             <LayoutPanelTopIcon aria-hidden="true" />
             {t("eyebrow")}

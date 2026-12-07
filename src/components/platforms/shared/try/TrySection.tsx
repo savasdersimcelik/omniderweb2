@@ -300,7 +300,7 @@ export function TrySection({ namespace }: TrySectionProps) {
       <div className="closing-cta__orbit" aria-hidden />
       <Container className="section closing-cta__inner">
         <div className="wa-biz-try">
-          <div className="wa-biz-try__copy">
+          <div className="section-intro wa-biz-try__copy">
             <p className="closing-cta__eyebrow">
               <QrCodeIcon className="size-3.5" aria-hidden />
               {t("eyebrow")}

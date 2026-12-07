@@ -29,7 +29,7 @@ export function CommentsPostContextSection() {
       aria-labelledby="comments-context-title"
     >
       <Container className="section">
-        <header className="cm-section__header">
+        <header className="section-intro cm-section__header">
           <div>
             <p className="wa-section-label">
               <ImagesIcon aria-hidden="true" />

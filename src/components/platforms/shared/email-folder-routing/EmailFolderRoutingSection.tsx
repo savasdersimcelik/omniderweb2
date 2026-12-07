@@ -34,7 +34,7 @@ export function EmailFolderRoutingSection({ namespace }: { namespace: EmailFolde
   return (
     <section id="folder-routing" className="wa-fold border-t border-line" aria-labelledby={TITLE_IDS[namespace]}>
       <Container className="section">
-        <header className="routing-intro">
+        <header className="section-intro routing-intro">
           <div>
             <p className="wa-section-label"><FolderOpenIcon aria-hidden="true" />{t("eyebrow")}</p>
             <h2 id={TITLE_IDS[namespace]} className="heading-section mt-3 text-balance">{t("title")}</h2>

@@ -49,7 +49,7 @@ export async function AiAutomationSection({
   return (
     <section id="ai" className="wa-ai border-y border-line" aria-labelledby={TITLE_IDS[namespace]}>
       <Container className="section">
-        <header className="automation-intro">
+        <header className="section-intro automation-intro">
           <div>
             <p className="wa-section-label">
               <SparklesIcon aria-hidden="true" />

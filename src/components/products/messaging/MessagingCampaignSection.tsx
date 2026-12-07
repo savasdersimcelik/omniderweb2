@@ -23,7 +23,7 @@ export function MessagingCampaignSection() {
       aria-labelledby="messaging-campaigns-title"
     >
       <Container className="section">
-        <header className="mp-panel__header">
+        <header className="section-intro mp-panel__header">
           <div>
             <p className="wa-section-label">
               <MegaphoneIcon aria-hidden="true" />

@@ -40,7 +40,7 @@ export function DeliverabilityHealthSection() {
     >
       <Container className="section">
         <div className="wa-health__layout">
-          <div className="wa-health__copy">
+          <div className="section-intro wa-health__copy">
             <p className="wa-section-label">
               <ShieldAlertIcon aria-hidden="true" />
               {t("eyebrow")}

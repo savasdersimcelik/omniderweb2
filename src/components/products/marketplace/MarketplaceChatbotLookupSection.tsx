@@ -18,7 +18,7 @@ export function MarketplaceChatbotLookupSection() {
     >
       <Container className="section">
         <div className="mp-split">
-          <header className="mp-copy">
+          <header className="section-intro mp-copy">
             <p className="wa-section-label">
               <BotIcon aria-hidden="true" />
               {t("eyebrow")}

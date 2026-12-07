@@ -32,7 +32,7 @@ export function AiCallsToolsWebhookSection() {
     <section id="ai-calls-tools" className="ac-section border-t border-line" aria-labelledby="ai-calls-tools-title">
       <Container className="section">
         <div className="ac-split ac-split--widget-lead">
-          <header className="ac-copy">
+          <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <WebhookIcon aria-hidden="true" />
               {t("eyebrow")}

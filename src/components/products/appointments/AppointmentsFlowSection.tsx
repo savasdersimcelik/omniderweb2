@@ -19,7 +19,7 @@ export function AppointmentsFlowSection() {
     <section id="appointments-flow" className="ap-section border-t border-line" aria-labelledby="appointments-flow-title">
       <Container className="section">
         <div className="ap-stack">
-          <header className="ap-copy">
+          <header className="section-intro ap-copy">
             <p className="wa-section-label">
               <WaypointsIcon aria-hidden="true" />
               {t("eyebrow")}

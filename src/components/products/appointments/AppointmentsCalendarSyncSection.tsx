@@ -19,7 +19,7 @@ export function AppointmentsCalendarSyncSection() {
     <section id="appointments-sync" className="ap-section border-t border-line" aria-labelledby="appointments-sync-title">
       <Container className="section">
         <div className="ap-split">
-          <header className="ap-copy">
+          <header className="section-intro ap-copy">
             <p className="wa-section-label">
               <CalendarSyncIcon aria-hidden="true" />
               {t("eyebrow")}

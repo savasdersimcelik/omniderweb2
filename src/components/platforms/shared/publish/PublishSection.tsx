@@ -32,7 +32,7 @@ export async function PublishSection({ namespace }: { namespace: PublishNamespac
   return (
     <section id="publish" className="pf-publish border-t border-line" aria-labelledby={titleId}>
       <Container className="section">
-        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <header className="section-intro mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="wa-section-label"><CalendarDaysIcon aria-hidden="true" />{t("eyebrow")}</p>
           <h2 id={titleId} className="heading-section mt-3 text-balance">{t("title")}</h2>
           <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>

@@ -57,7 +57,7 @@ export function EmailCampaignSection() {
       aria-labelledby="email-campaigns-title"
     >
       <Container className="py-16 sm:py-20 lg:py-24">
-        <header className="ep-campaign__header">
+        <header className="section-intro ep-campaign__header">
           <div>
             <p className="wa-section-label">{t("eyebrow")}</p>
             <h2 id="email-campaigns-title" className="heading-section ep-campaign__title mt-3">

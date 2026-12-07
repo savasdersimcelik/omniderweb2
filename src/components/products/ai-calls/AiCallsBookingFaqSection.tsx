@@ -42,7 +42,7 @@ export function AiCallsBookingFaqSection() {
     <section id="ai-calls-booking" className="ac-section border-t border-line" aria-labelledby="ai-calls-booking-title">
       <Container className="section">
         <div className="ac-split ac-split--widget-lead">
-          <header className="ac-copy">
+          <header className="section-intro ac-copy">
             <p className="wa-section-label">
               <CalendarCheckIcon aria-hidden="true" />
               {t("eyebrow")}

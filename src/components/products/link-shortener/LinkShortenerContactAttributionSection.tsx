@@ -30,7 +30,7 @@ export function LinkShortenerContactAttributionSection() {
     >
       <Container className="section">
         <div className="ls-stack">
-          <header className="ls-copy">
+          <header className="section-intro ls-copy">
             <p className="wa-section-label">
               <UsersIcon aria-hidden="true" />
               {t("eyebrow")}

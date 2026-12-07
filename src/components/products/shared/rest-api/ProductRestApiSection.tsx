@@ -57,7 +57,7 @@ function RestApiFigure({ view }: { view: RestApiView }) {
       aria-labelledby={view.titleId}
     >
       <Container className="section">
-        <header className="pd-rest__intro">
+        <header className="section-intro pd-rest__intro">
           <div>
             <p className="wa-section-label">
               <Code2Icon aria-hidden="true" />

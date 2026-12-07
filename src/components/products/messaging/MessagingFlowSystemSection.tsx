@@ -136,7 +136,7 @@ export function MessagingFlowSystemSection() {
       aria-labelledby="messaging-flow-system-title"
     >
       <Container className="section">
-        <header className="messaging-flow-system__header">
+        <header className="section-intro messaging-flow-system__header">
           <div>
             <p className="wa-section-label">
               <GitBranchIcon aria-hidden="true" />

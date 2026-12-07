@@ -26,7 +26,7 @@ export function CampaignsTemplatesSection() {
     <section id="campaigns-templates" className="cp-section border-t border-line" aria-labelledby="campaigns-templates-title">
       <Container className="section">
         <div className="cp-split cp-split--widget-lead">
-          <header className="cp-copy">
+          <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <FileTextIcon aria-hidden="true" />
               {t("eyebrow")}

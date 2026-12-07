@@ -24,7 +24,7 @@ export async function LocationSection() {
       aria-labelledby="ln-location-title"
     >
       <Container className="section">
-        <header className="wa-interactive__header">
+        <header className="section-intro wa-interactive__header">
           <div>
             <p className="wa-section-label">
               <MapPinIcon aria-hidden="true" />

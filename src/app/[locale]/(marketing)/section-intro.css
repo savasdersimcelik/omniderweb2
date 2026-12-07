@@ -1,0 +1,50 @@
+/* Shared by platform and product section introductions. */
+.section-intro {
+  --intro-description-lines: 3;
+}
+
+.section-intro h2,
+.section-intro .platform-card__promise,
+.section-intro h2 + p,
+.section-intro > .text-body,
+.section-intro > div:has(> h2) + div > .text-body,
+.section-intro > .platform-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--intro-description-lines);
+  overflow: hidden;
+  white-space: normal;
+}
+
+.section-intro h2,
+.section-intro .platform-card__promise {
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 767px) {
+  .section-intro {
+    --intro-description-lines: 2;
+  }
+
+  header.section-intro:has(> div > h2) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-intro h2,
+  .section-intro h2 + p,
+  .section-intro > .text-body,
+  .section-intro > div:has(> h2) + div > .text-body,
+  .section-intro > .platform-card__desc {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .section-intro p:has(+ h2) {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    justify-content: center;
+  }
+}

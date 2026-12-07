@@ -83,7 +83,7 @@ export function AppointmentsSlotEngineSection() {
             {holiday ? <p className="ap-note">{t("holidayWarning")}</p> : null}
           </div>
 
-          <header className="ap-copy">
+          <header className="section-intro ap-copy">
             <p className="wa-section-label">
               <ClockIcon aria-hidden="true" />
               {t("eyebrow")}

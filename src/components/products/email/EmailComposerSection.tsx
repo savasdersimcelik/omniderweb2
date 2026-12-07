@@ -71,7 +71,7 @@ export function EmailComposerSection() {
       aria-labelledby="email-composer-title"
     >
       <Container className="section">
-        <header className="ep-compose__header">
+        <header className="section-intro ep-compose__header">
           <div>
             <p className="wa-section-label">
               <PenLineIcon aria-hidden="true" />

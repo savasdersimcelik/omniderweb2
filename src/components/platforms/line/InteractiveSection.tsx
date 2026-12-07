@@ -37,7 +37,7 @@ export async function InteractiveSection() {
       aria-labelledby="ln-interactive-title"
     >
       <Container className="section">
-        <header className="wa-interactive__header">
+        <header className="section-intro wa-interactive__header">
           <div>
             <p className="wa-section-label">
               <MessageCircleIcon aria-hidden="true" />

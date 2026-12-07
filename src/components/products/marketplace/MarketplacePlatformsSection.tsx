@@ -46,7 +46,7 @@ export function MarketplacePlatformsSection() {
     >
       <Container className="section">
         <div className="mp-stack">
-          <header className="mp-copy">
+          <header className="section-intro mp-copy">
             <p className="wa-section-label">
               <StoreIcon aria-hidden="true" />
               {t("eyebrow")}

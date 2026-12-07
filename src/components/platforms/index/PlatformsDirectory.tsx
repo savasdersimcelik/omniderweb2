@@ -148,7 +148,7 @@ export function PlatformsDirectory({
                 </div>
 
                 {/* Body */}
-                <div className="platform-card__body">
+                <div className="section-intro platform-card__body">
                   <div className="platform-card__heading">
                     <h2 className="platform-card__name">{item.name}</h2>
                     <p className="platform-card__promise">{item.promise}</p>

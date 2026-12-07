@@ -64,7 +64,7 @@ export function MessagingAdsSection() {
       aria-labelledby="messaging-ads-title"
     >
       <Container className="section">
-        <header className="messaging-ads__header">
+        <header className="section-intro messaging-ads__header">
           <div>
             <p className="wa-section-label">
               <MousePointerClickIcon aria-hidden="true" />

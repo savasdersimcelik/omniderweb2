@@ -18,7 +18,7 @@ export async function ConnectSection() {
       aria-labelledby="ln-connect-title"
     >
       <Container className="section">
-        <header className="mx-auto max-w-3xl text-center">
+        <header className="section-intro mx-auto max-w-3xl text-center">
           <p className="eyebrow inline-flex items-center justify-center gap-2 text-[var(--ln-hero-deep)]">
             <Link2Icon className="h-3.5 w-3.5" />
             {t("eyebrow")}

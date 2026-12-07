@@ -74,7 +74,6 @@ section.inbox-section.inbox-section--copy .inbox-section__inner {
   letter-spacing: -0.034em;
   line-height: 1.15;
   text-align: center;
-  white-space: nowrap;
   color: var(--inbox-ink);
 }
 
@@ -134,7 +133,6 @@ body:has(.inbox-section) section.inbox-section .inbox-section__actions > .btn-pr
   section.inbox-section.inbox-section .inbox-section__title {
     font-size: clamp(1.05rem, 4.5vw, 1.35rem);
     line-height: 1.15;
-    white-space: nowrap;
   }
 
   .inbox-section__desc {

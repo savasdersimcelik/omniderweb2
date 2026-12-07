@@ -24,7 +24,7 @@ export async function TemplatesSection() {
   return (
     <section id="templates" className="wa-library border-y border-line" aria-labelledby="wa-templates-title">
       <Container className="section">
-        <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <header className="section-intro mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="wa-section-label">
             <FileTextIcon aria-hidden="true" />
             {t("eyebrow")}

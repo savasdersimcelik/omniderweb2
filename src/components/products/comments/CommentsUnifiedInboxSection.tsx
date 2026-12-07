@@ -86,7 +86,7 @@ export function CommentsUnifiedInboxSection() {
       aria-labelledby="comments-inbox-title"
     >
       <Container className="section">
-        <header className="cm-section__header">
+        <header className="section-intro cm-section__header">
           <div>
             <p className="wa-section-label">
               <InboxIcon aria-hidden="true" />

@@ -19,7 +19,7 @@ export function MarketplaceUnifiedOrdersSection() {
     >
       <Container className="section">
         <div className="mp-stack">
-          <header className="mp-copy">
+          <header className="section-intro mp-copy">
             <p className="wa-section-label">
               <ClipboardListIcon aria-hidden="true" />
               {t("eyebrow")}

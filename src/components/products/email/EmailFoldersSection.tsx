@@ -137,7 +137,7 @@ export function EmailFoldersSection() {
       aria-labelledby="email-folders-title"
     >
       <Container className="section">
-        <header className="ep-folders__header">
+        <header className="section-intro ep-folders__header">
           <div>
             <p className="wa-section-label">
               <FolderOpenIcon aria-hidden="true" />

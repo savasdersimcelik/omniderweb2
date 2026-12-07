@@ -123,7 +123,7 @@ export function ProductLanguagesSection({ kind }: { kind: ProductLanguageKind })
       aria-labelledby={titleId}
     >
       <Container className="section pd-lang__shell">
-        <header className="pd-lang__header">
+        <header className="section-intro pd-lang__header">
           <div>
             <p className="wa-section-label">
               <LanguagesIcon aria-hidden="true" />

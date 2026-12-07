@@ -660,7 +660,7 @@ function InboxSectionBody({
       aria-labelledby={config.titleId}
     >
       <div className="inbox-section__inner">
-        <div className="inbox-section__intro">
+        <div className="section-intro inbox-section__intro">
           <h2 id={config.titleId} className="inbox-section__title">
             <span
               className="inbox-section__title-line inbox-enter"

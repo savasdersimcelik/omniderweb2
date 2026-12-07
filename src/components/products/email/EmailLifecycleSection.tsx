@@ -97,7 +97,7 @@ export function EmailLifecycleSection() {
       aria-labelledby="email-lifecycle-title"
     >
       <Container className="section">
-        <header className="ep-life__header">
+        <header className="section-intro ep-life__header">
           <div>
             <p className="wa-section-label">
               <ActivityIcon aria-hidden="true" />

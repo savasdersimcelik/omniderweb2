@@ -29,7 +29,7 @@ export function CampaignsRunAnalyticsSection() {
     <section id="campaigns-runs" className="cp-section border-t border-line" aria-labelledby="campaigns-runs-title">
       <Container className="section">
         <div className="cp-stack">
-          <header className="cp-copy">
+          <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <ChartColumnIcon aria-hidden="true" />
               {t("eyebrow")}

@@ -14,7 +14,7 @@ export async function MessagingHealthSection() {
       aria-labelledby="messaging-health-title"
     >
       <Container className="section">
-        <header className="mp-panel__header">
+        <header className="section-intro mp-panel__header">
           <div>
             <p className="wa-section-label">
               <ShieldCheckIcon aria-hidden="true" />

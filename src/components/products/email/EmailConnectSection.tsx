@@ -80,7 +80,7 @@ export function EmailConnectSection() {
     >
       <Container className="section">
         <div className="wa-section-stack">
-          <header className="mx-auto max-w-3xl text-center">
+          <header className="section-intro mx-auto max-w-3xl text-center">
             <p className="wa-section-label">
               <LayersIcon aria-hidden="true" />
               {t("eyebrow")}

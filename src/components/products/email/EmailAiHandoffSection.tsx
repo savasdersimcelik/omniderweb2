@@ -86,7 +86,7 @@ export function EmailAiHandoffSection() {
       aria-labelledby="email-ai-handoff-title"
     >
       <Container className="section">
-        <header className="ep-handoff__header">
+        <header className="section-intro ep-handoff__header">
           <div>
             <p className="wa-section-label">
               <SparklesIcon aria-hidden="true" />

@@ -55,7 +55,7 @@ export function CampaignsAudienceSection() {
     <section id="campaigns-audience" className="cp-section border-t border-line" aria-labelledby="campaigns-audience-title">
       <Container className="section">
         <div className="cp-split">
-          <header className="cp-copy">
+          <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <UsersIcon aria-hidden="true" />
               {t("eyebrow")}

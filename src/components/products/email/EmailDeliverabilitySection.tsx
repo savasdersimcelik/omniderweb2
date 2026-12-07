@@ -55,7 +55,7 @@ export function EmailDeliverabilitySection() {
       aria-labelledby="email-deliverability-title"
     >
       <Container className="section">
-        <header className="ep-deliver__header">
+        <header className="section-intro ep-deliver__header">
           <div>
             <p className="wa-section-label">
               <ShieldCheckIcon aria-hidden="true" />

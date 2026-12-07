@@ -28,7 +28,7 @@ export function LinkShortenerAutoChannelSection() {
     >
       <Container className="section">
         <div className="ls-split">
-          <header className="ls-copy">
+          <header className="section-intro ls-copy">
             <p className="wa-section-label">
               <Link2Icon aria-hidden="true" />
               {t("eyebrow")}

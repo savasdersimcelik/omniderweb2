@@ -21,7 +21,7 @@ export function CampaignsRecurrenceSection() {
     <section id="campaigns-recurrence" className="cp-section border-t border-line" aria-labelledby="campaigns-recurrence-title">
       <Container className="section">
         <div className="cp-stack">
-          <header className="cp-copy">
+          <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <CalendarClockIcon aria-hidden="true" />
               {t("eyebrow")}

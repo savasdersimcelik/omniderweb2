@@ -146,7 +146,7 @@ export function ChatflowSection({ namespace }: ChatflowSectionProps) {
       aria-labelledby="wa-chatflow-title"
     >
       <Container className="section">
-        <header className="wa-chatflow__header">
+        <header className="section-intro wa-chatflow__header">
           <div>
             <p className="wa-section-label">
               <GitBranchIcon aria-hidden="true" />

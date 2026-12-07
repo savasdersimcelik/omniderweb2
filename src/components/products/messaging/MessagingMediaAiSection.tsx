@@ -62,7 +62,7 @@ export function MessagingMediaAiSection() {
       aria-labelledby="messaging-media-ai-title"
     >
       <Container className="section">
-        <header className="messaging-media-ai__header">
+        <header className="section-intro messaging-media-ai__header">
           <div>
             <p className="wa-section-label">
               <ScanSearchIcon aria-hidden="true" />

@@ -41,7 +41,7 @@ export async function CampaignsSection() {
       aria-labelledby="wa-campaigns-title"
     >
       <Container className="section">
-        <header className="wa-campaigns__intro">
+        <header className="section-intro wa-campaigns__intro">
           <div className="wa-campaigns__intro-title">
             <p className="wa-section-label">
               <RocketIcon aria-hidden="true" />
