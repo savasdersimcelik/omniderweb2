@@ -50,12 +50,8 @@
   max-width: 48ch;
 }
 
-.ac-voice-lead {
-  display: -webkit-box;
-  overflow: hidden;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+#ai-calls-voice .section-intro {
+  --intro-description-lines: 2;
 }
 
 .ac-split,
