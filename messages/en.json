@@ -4304,7 +4304,7 @@
     },
     "voice": {
       "eyebrow": "Voice, language and web widget",
-      "title": "Assistant voice and language",
+      "title": "Choose the assistant voice and language",
       "subtitle": "Set the voice profile and speaking rate, choose the languages you support, and let people call from your phone line or the voice widget on your site.",
       "voiceLabel": "Voice profile",
       "traits": {
@@ -4314,6 +4314,8 @@
       },
       "play": "Play {voice}",
       "pause": "Pause sample",
+      "previous": "Previous voice",
+      "next": "Next voice",
       "sampleLangLabel": "Sample language",
       "audioError": "The sample did not play.",
       "retry": "Try again",

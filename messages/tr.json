@@ -4304,7 +4304,7 @@
     },
     "voice": {
       "eyebrow": "SES, DİL & WEB WİDGET",
-      "title": "Asistan sesi ve dili",
+      "title": "Asistan sesi ve dili seçebilirsiniz",
       "subtitle": "Ses profilini ve konuşma hızını ayarlayın, desteklenen dilleri seçin; müşterileriniz ister telefon hattınızdan ister sitenize gömülü sesli widget'tan tek tıkla görüşsün.",
       "voiceLabel": "Ses profili",
       "traits": {
@@ -4314,6 +4314,8 @@
       },
       "play": "{voice} sesini çal",
       "pause": "Örneği duraklat",
+      "previous": "Önceki ses",
+      "next": "Sonraki ses",
       "sampleLangLabel": "Örnek dili",
       "audioError": "Örnek çalınamadı.",
       "retry": "Yeniden dene",

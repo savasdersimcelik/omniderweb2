@@ -1,31 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AudioLinesIcon, PauseIcon, PlayIcon } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { AudioLinesIcon, ChevronLeftIcon, ChevronRightIcon, GlobeIcon, PauseIcon, PhoneIcon, PlayIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
+import { SESERA_VOICES } from "@/components/products/ai-calls/seseraVoices";
+import { usePrefersReducedMotion } from "@/components/products/ai-calls/usePrefersReducedMotion";
 
 import "./ai-calls-sections.css";
 
-const VOICES = ["lina", "atlas", "nova"] as const;
 const SPEEDS = ["s10", "s115"] as const;
-const SAMPLE_LANGS = ["tr", "en"] as const;
 const LANGS = ["tr", "en", "de", "ar"] as const;
 const CHANNELS = ["phone", "web"] as const;
 const METER = [28, 46, 62, 38, 72, 54, 84, 44, 68, 36, 78, 52, 90, 42, 64, 34, 76, 48, 58, 32, 70, 40, 86, 50, 66, 36, 80, 46, 60, 34, 74, 44, 68, 38, 82, 48] as const;
 
-type VoiceId = (typeof VOICES)[number];
 type SpeedId = (typeof SPEEDS)[number];
-type SampleLang = (typeof SAMPLE_LANGS)[number];
 type LangId = (typeof LANGS)[number];
 type ChannelId = (typeof CHANNELS)[number];
 
-const SAMPLES: Record<VoiceId, Record<SampleLang, string>> = {
-  lina: { tr: "/audio/ai-calls/lina-tr.mp3", en: "/audio/ai-calls/lina-en.mp3" },
-  atlas: { tr: "/audio/ai-calls/atlas-tr.mp3", en: "/audio/ai-calls/atlas-en.mp3" },
-  nova: { tr: "/audio/ai-calls/nova-tr.mp3", en: "/audio/ai-calls/nova-en.mp3" },
-};
+function voiceById(id: string) {
+  return SESERA_VOICES.find((item) => item.id === id) ?? SESERA_VOICES[0];
+}
 
 function rateOf(speed: SpeedId) {
   return speed === "s115" ? 1.15 : 1;
@@ -45,14 +41,35 @@ export function AiCallsVoicePersonaSection() {
   const fillRef = useRef<HTMLSpanElement>(null);
   const clockRef = useRef<HTMLSpanElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
-  const [voice, setVoice] = useState<VoiceId>("lina");
+  const railRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  const [voice, setVoice] = useState(SESERA_VOICES[0].id);
   const [speed, setSpeed] = useState<SpeedId>("s10");
-  const [sampleLang, setSampleLang] = useState<SampleLang>(locale === "tr" ? "tr" : "en");
   const [langs, setLangs] = useState<LangId[]>(["tr", "en"]);
   const [channel, setChannel] = useState<ChannelId>("phone");
-  const [playing, setPlaying] = useState<VoiceId | null>(null);
+  const [playing, setPlaying] = useState<string | null>(null);
   const [langError, setLangError] = useState(false);
   const [audioError, setAudioError] = useState(false);
+
+  const syncEnds = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    setAtStart(rail.scrollLeft <= 2);
+    setAtEnd(rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    syncEnds();
+    rail?.addEventListener("scroll", syncEnds, { passive: true });
+    window.addEventListener("resize", syncEnds);
+    return () => {
+      rail?.removeEventListener("scroll", syncEnds);
+      window.removeEventListener("resize", syncEnds);
+    };
+  }, [syncEnds]);
 
   useEffect(() => {
     const board = boardRef.current;
@@ -91,19 +108,20 @@ export function AiCallsVoicePersonaSection() {
     clockRef.current.textContent = `${clockLabel(node.currentTime)} / ${clockLabel(node.duration)}`;
   }
 
-  function start(id: VoiceId, lang: SampleLang) {
+  function start(id: string) {
     const audio = audioRef.current;
+    const sample = voiceById(id);
     if (!audio) return;
-    const url = new URL(SAMPLES[id][lang], window.location.origin).href;
+    const url = new URL(sample.src, window.location.origin).href;
     setAudioError(false);
-    setVoice(id);
+    setVoice(sample.id);
     if (audio.src !== url) {
       audio.src = url;
       paint(null);
     }
     audio.playbackRate = rateOf(speed);
     audio.play().then(
-      () => setPlaying(id),
+      () => setPlaying(sample.id),
       () => {
         setPlaying(null);
         setAudioError(true);
@@ -119,21 +137,46 @@ export function AiCallsVoicePersonaSection() {
       setPlaying(null);
       return;
     }
-    start(voice, sampleLang);
+    start(voice);
   }
 
-  function chooseVoice(id: VoiceId) {
+  function chooseVoice(id: string) {
     if (playing) {
-      start(id, sampleLang);
+      start(id);
       return;
     }
     setVoice(id);
     paint(null);
   }
 
-  function chooseSampleLang(lang: SampleLang) {
-    setSampleLang(lang);
-    if (playing) start(playing, lang);
+  function scrollRail(direction: -1 | 1) {
+    const rail = railRef.current;
+    const card = rail?.querySelector<HTMLElement>(".ac-persona");
+    if (!rail || !card) return;
+    const gap = Number.parseFloat(getComputedStyle(rail).columnGap || getComputedStyle(rail).gap || "0") || 0;
+    rail.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }
+
+  function onRailKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+    event.preventDefault();
+    const index = SESERA_VOICES.findIndex((item) => item.id === voice);
+    const nextIndex = event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? SESERA_VOICES.length - 1
+        : event.key === "ArrowRight"
+          ? Math.min(index + 1, SESERA_VOICES.length - 1)
+          : Math.max(index - 1, 0);
+    const next = SESERA_VOICES[nextIndex];
+    if (!next || next.id === voice) return;
+    chooseVoice(next.id);
+    const card = railRef.current?.querySelector<HTMLButtonElement>(`[data-voice-id="${next.id}"]`);
+    card?.focus();
+    card?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduced ? "auto" : "smooth" });
   }
 
   function chooseSpeed(id: SpeedId) {
@@ -158,6 +201,8 @@ export function AiCallsVoicePersonaSection() {
   }
 
   const live = playing === voice;
+  const selected = voiceById(voice);
+  const greetingLang = locale === "tr" ? "tr" : "en";
 
   return (
     <section id="ai-calls-voice" className="ac-section border-t border-line" aria-labelledby="ai-calls-voice-title">
@@ -171,16 +216,18 @@ export function AiCallsVoicePersonaSection() {
             <h2 id="ai-calls-voice-title" className="heading-section">
               {t("title")}
             </h2>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
+            <p className="text-body text-pretty ac-voice-lead">{t("subtitle")}</p>
           </header>
 
           <div ref={boardRef} className={cn("ac-stage", live && "is-live")}>
+            <div className="ac-stage__top">
+            <div className="ac-stage__player">
             <div className="ac-stage__now">
               <button
                 type="button"
                 className="ac-stage__play"
                 aria-pressed={live}
-                aria-label={live ? t("pause") : t("play", { voice: t(`voices.${voice}`) })}
+                aria-label={live ? t("pause") : t("play", { voice: selected.name })}
                 onClick={togglePlay}
               >
                 {live ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
@@ -192,12 +239,12 @@ export function AiCallsVoicePersonaSection() {
                     00:00
                   </span>
                 </p>
-                <p className="ac-stage__name">{t(`voices.${voice}`)}</p>
-                <p className="ac-stage__trait">{t(`traits.${voice}`)}</p>
+                <p className="ac-stage__name">{selected.name}</p>
+                <p className="ac-stage__trait">{selected.description}</p>
               </div>
             </div>
 
-            <p className="ac-stage__quote">{t(`greetings.${sampleLang}`)}</p>
+            <p className="ac-stage__quote">{t(`greetings.${greetingLang}`)}</p>
 
             <div className="ac-stage__meter" role="img" aria-label={t("waveLabel")}>
               {METER.map((height, index) => (
@@ -211,55 +258,14 @@ export function AiCallsVoicePersonaSection() {
             {audioError ? (
               <p className="ac-alert" role="alert">
                 {t("audioError")}{" "}
-                <button type="button" className="ac-text-btn" onClick={() => start(voice, sampleLang)}>
+                <button type="button" className="ac-text-btn" onClick={() => start(voice)}>
                   {t("retry")}
                 </button>
               </p>
             ) : null}
-
-            <div className="ac-stage__voices" role="radiogroup" aria-labelledby="ai-calls-voice-label">
-              <span id="ai-calls-voice-label" className="sr-only">
-                {t("voiceLabel")}
-              </span>
-              {VOICES.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  data-voice={id}
-                  className="ac-persona"
-                  aria-checked={voice === id}
-                  onClick={() => chooseVoice(id)}
-                >
-                  <span className="ac-persona__mark" aria-hidden="true">
-                    {t(`voices.${id}`).slice(0, 1)}
-                  </span>
-                  <span className="ac-persona__copy">
-                    <span className="ac-persona__name">{t(`voices.${id}`)}</span>
-                    <span className="ac-persona__trait">{t(`traits.${id}`)}</span>
-                  </span>
-                </button>
-              ))}
             </div>
 
             <div className="ac-stage__dock">
-              <div className="ac-stage__group">
-                <span id="ai-calls-sample-label">{t("sampleLangLabel")}</span>
-                <div className="ac-seg" role="radiogroup" aria-labelledby="ai-calls-sample-label">
-                  {SAMPLE_LANGS.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={sampleLang === id}
-                      onClick={() => chooseSampleLang(id)}
-                    >
-                      {t(`langs.${id}`)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div className="ac-stage__group">
                 <span id="ai-calls-speed-label">{t("speedLabel")}</span>
                 <div className="ac-seg" role="radiogroup" aria-labelledby="ai-calls-speed-label">
@@ -280,21 +286,25 @@ export function AiCallsVoicePersonaSection() {
               <div className="ac-stage__group">
                 <span id="ai-calls-channel-label">{t("channelLabel")}</span>
                 <div className="ac-seg" role="radiogroup" aria-labelledby="ai-calls-channel-label">
-                  {CHANNELS.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={channel === id}
-                      onClick={() => setChannel(id)}
-                    >
-                      {t(`channels.${id}`)}
-                    </button>
-                  ))}
+                  {CHANNELS.map((id) => {
+                    const Icon = id === "phone" ? PhoneIcon : GlobeIcon;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="radio"
+                        aria-checked={channel === id}
+                        onClick={() => setChannel(id)}
+                      >
+                        <Icon aria-hidden="true" />
+                        {t(`channels.${id}`)}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="ac-stage__group ac-stage__group--langs">
+              <div className="ac-stage__group">
                 <span>{t("langLabel")}</span>
                 <div className="ac-seg">
                   {LANGS.map((id) => (
@@ -314,6 +324,52 @@ export function AiCallsVoicePersonaSection() {
                   </p>
                 ) : null}
               </div>
+            </div>
+            </div>
+
+            <div className="ac-stage__profiles">
+            <div className="ac-rail-head">
+              <span id="ai-calls-voice-label" className="ac-kicker">
+                {t("voiceLabel")}
+              </span>
+              <div className="ac-rail-nav">
+                <button type="button" aria-label={t("previous")} disabled={atStart} onClick={() => scrollRail(-1)}>
+                  <ChevronLeftIcon aria-hidden="true" />
+                </button>
+                <button type="button" aria-label={t("next")} disabled={atEnd} onClick={() => scrollRail(1)}>
+                  <ChevronRightIcon aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <div
+              ref={railRef}
+              className="ac-rail"
+              role="radiogroup"
+              aria-labelledby="ai-calls-voice-label"
+              onKeyDown={onRailKey}
+            >
+              {SESERA_VOICES.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="radio"
+                  data-voice-id={item.id}
+                  data-gender={item.gender}
+                  className="ac-persona"
+                  aria-checked={voice === item.id}
+                  tabIndex={voice === item.id ? 0 : -1}
+                  onClick={() => chooseVoice(item.id)}
+                >
+                  <span className="ac-persona__mark" aria-hidden="true">
+                    {item.name.slice(0, 1)}
+                  </span>
+                  <span className="ac-persona__copy">
+                    <span className="ac-persona__name">{item.name}</span>
+                    <span className="ac-persona__trait">{item.description}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
             </div>
 
             <audio
