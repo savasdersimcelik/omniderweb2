@@ -140,7 +140,7 @@ body:has(.wa-biz-page) {
 .wa-biz-page :is(
   .wa-connect__panel,
   .wa-connect__compare,
-  .wa-campaigns__cockpit,
+  .wa-campaigns__panel,
   .wa-ad-referral__ad,
   .wa-analytics__kpi,
   .wa-analytics__panel,
@@ -202,8 +202,7 @@ body:has(.wa-biz-page) {
 
 .wa-biz-page :is(
   .wa-interactive__card,
-  .wa-chatflow__preview,
-  .wa-campaigns__preview
+  .wa-chatflow__preview
 ) {
   border-color: var(--wa-dark-line);
   background-color: var(--wa-dark-surface);
@@ -546,7 +545,6 @@ body:has(.wa-biz-page) :is(
   border: 1px solid var(--color-line);
   border-radius: 1.6rem;
   background: var(--color-surface);
-  box-shadow: 0 14px 42px -32px #123d32;
 }
 
 .wa-biz-interactive__formats {
@@ -593,7 +591,6 @@ body:has(.wa-biz-page) :is(
   border-radius: 1.15rem;
   background: #edf3ed;
   color: #18382f;
-  box-shadow: 0 18px 48px #05261f55;
 }
 
 .wa-biz-interactive__chat-header {

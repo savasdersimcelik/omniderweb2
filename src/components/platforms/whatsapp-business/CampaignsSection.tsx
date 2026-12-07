@@ -1,42 +1,39 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import {
-  BadgeCheckIcon,
-  CheckCircle2Icon,
-  GroupIcon,
-  RocketIcon,
-  SendIcon,
-} from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ChartColumnIcon, CheckCircle2Icon, RocketIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
-import { cn } from "@/lib/utils";
+import { CampaignFlowArt } from "./CampaignFlowArt";
+import "./campaigns-theme.css";
 
-const MODES = ["onetime", "recurring", "api"] as const;
-type ModeId = (typeof MODES)[number];
-
-const CHECKS = ["template", "quality", "number", "risk"] as const;
+const MODES = ["onetime", "recurring", "series"] as const;
 
 const METRICS = [
-  { key: "target" as const, bar: "targetBar" as const },
-  { key: "delivered" as const, bar: "deliveredBar" as const },
-  { key: "read" as const, bar: "readBar" as const },
-  { key: "replied" as const, bar: "repliedBar" as const },
-];
+  "audience",
+  "submitted",
+  "delivered",
+  "read",
+  "failed",
+  "skipped",
+] as const;
 
-export function CampaignsSection() {
-  const t = useTranslations("PlatformWhatsAppBusiness.campaigns");
-  const [mode, setMode] = useState<ModeId>("onetime");
-  const [paused, setPaused] = useState(false);
+const STATUSES = ["read", "delivered", "failed"] as const;
+type PersonStatus = (typeof STATUSES)[number];
 
-  useEffect(() => {
-    if (paused) return;
-    const id = window.setInterval(() => {
-      setMode((prev) => MODES[(MODES.indexOf(prev) + 1) % MODES.length]);
-    }, 5200);
-    return () => window.clearInterval(id);
-  }, [paused]);
+type Person = {
+  name: string;
+  status: PersonStatus;
+  detail: string;
+};
 
+function isPersonStatus(value: string): value is PersonStatus {
+  return STATUSES.some((status) => status === value);
+}
+
+export async function CampaignsSection() {
+  const t = await getTranslations("PlatformWhatsAppBusiness.campaigns");
+  const points = t.raw("analytics.points") as string[];
+  const people = (t.raw("analytics.people") as Person[]).filter((person) =>
+    isPersonStatus(person.status),
+  );
   return (
     <section
       id="campaigns"
@@ -44,184 +41,111 @@ export function CampaignsSection() {
       aria-labelledby="wa-campaigns-title"
     >
       <Container className="section">
-        <div className="wa-section-stack">
-          <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <header className="wa-campaigns__intro">
+          <div className="wa-campaigns__intro-title">
             <p className="wa-section-label">
-              <RocketIcon />
+              <RocketIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2 id="wa-campaigns-title" className="heading-section mt-3 text-balance">
+            <h2 id="wa-campaigns-title" className="heading-section text-balance">
               {t("title")}
             </h2>
-            <p className="text-body mt-4 text-pretty">{t("subtitle")}</p>
+          </div>
+          <p className="text-body text-pretty">{t("subtitle")}</p>
+        </header>
 
-            <div
-              className="wa-campaigns__modes mt-8"
-              role="tablist"
-              aria-label={t("modesLabel")}
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-            >
-              {MODES.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === id}
-                  className={cn("wa-campaigns__mode", mode === id && "is-on")}
-                  onClick={() => setMode(id)}
-                >
-                  {t(`modes.${id}.tab`)}
-                </button>
+        <div className="wa-campaigns__types">
+          {MODES.map((id) => (
+            <article key={id} className="wa-campaigns__card" data-mode={id}>
+              <div className="wa-campaigns__stage">
+                <p className="wa-campaigns__kicker">{t(`modes.${id}.scheduleTag`)}</p>
+                <div className="wa-campaigns__art">
+                  <CampaignFlowArt id={id} />
+                </div>
+              </div>
+              <div className="wa-campaigns__card-copy">
+                <h3>{t(`modes.${id}.cardTitle`)}</h3>
+                <p>{t(`modes.${id}.cardBody`)}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="wa-campaigns__split">
+          <div className="wa-campaigns__copy">
+            <p className="wa-section-label">
+              <ChartColumnIcon aria-hidden="true" />
+              {t("analytics.eyebrow")}
+            </p>
+            <h3 className="heading-section mt-3 text-balance">{t("analytics.title")}</h3>
+            <p className="text-body mt-4 text-pretty">{t("analytics.body")}</p>
+            <ul className="wa-campaigns__points">
+              {points.map((point) => (
+                <li key={point}>
+                  <CheckCircle2Icon aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
               ))}
-            </div>
-          </header>
+            </ul>
+          </div>
 
-          <article
-            className="wa-campaigns__cockpit"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <div className="wa-campaigns__pipeline">
-              <div className="wa-campaigns__campaign-head">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="wa-campaigns__campaign-title">
-                      {t(`modes.${mode}.title`)}
-                    </h3>
-                    <span className="wa-campaigns__status">
-                      {t(`modes.${mode}.status`)}
-                    </span>
-                  </div>
-                  <p className="wa-campaigns__campaign-sub">
-                    {t(`modes.${mode}.subtitle`)}
-                  </p>
-                </div>
-                <span className="wa-campaigns__schedule">
-                  {t(`modes.${mode}.scheduleTag`)}
-                </span>
-              </div>
+          <article className="wa-campaigns__panel" aria-label={t("analytics.campaign")}>
+            <header className="wa-campaigns__panel-head">
+              <h4>{t("analytics.campaign")}</h4>
+              <span>{t("analytics.example")}</span>
+            </header>
 
-              <div className="wa-campaigns__stage-grid">
-                <div className="wa-campaigns__stage">
-                  <div className="wa-campaigns__stage-top">
-                    <span>{t("stages.audience")}</span>
-                    <GroupIcon className="h-4 w-4" />
-                  </div>
-                  <p className="wa-campaigns__stage-title">
-                    {t(`modes.${mode}.audienceTitle`)}
-                  </p>
-                  <p className="wa-campaigns__stage-body">
-                    {t(`modes.${mode}.audienceDesc`)}
-                  </p>
-                </div>
-                <div className="wa-campaigns__stage">
-                  <div className="wa-campaigns__stage-top">
-                    <span>{t("stages.timing")}</span>
-                    <SendIcon className="h-4 w-4" />
-                  </div>
-                  <p className="wa-campaigns__stage-title">
-                    {t(`modes.${mode}.timingTitle`)}
-                  </p>
-                  <p className="wa-campaigns__stage-body">
-                    {t(`modes.${mode}.timingDesc`)}
-                  </p>
-                </div>
-              </div>
-
-              <div className="wa-campaigns__gate">
-                <div className="wa-campaigns__gate-head">
-                  <span>{t("gate.title")}</span>
-                  <span className="wa-campaigns__gate-pass">{t("gate.pass")}</span>
-                </div>
-                <div className="wa-campaigns__checks">
-                  {CHECKS.map((key) => (
-                    <span key={key} className="wa-campaigns__check">
-                      <CheckCircle2Icon className="h-3.5 w-3.5" />
-                      {t(`gate.checks.${key}`)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="wa-campaigns__funnel">
-                <div className="wa-campaigns__funnel-head">
-                  <span>{t("funnel.title")}</span>
-                  <span className="wa-campaigns__routing">
-                    {t(`modes.${mode}.routingLabel`)}
-                  </span>
-                </div>
-                <div className="wa-campaigns__metrics">
-                  {METRICS.map(({ key, bar }) => (
-                    <div key={key} className="wa-campaigns__metric">
-                      <span className="wa-campaigns__metric-label">
-                        {t(`funnel.${key}`)}
-                      </span>
+            <dl className="wa-campaigns__metrics">
+              {METRICS.map((key) => {
+                const hint = t(`analytics.metrics.${key}.hint`);
+                return (
+                  <div key={key}>
+                    <dt>{t(`analytics.metrics.${key}.label`)}</dt>
+                    <dd>
                       <span className="wa-campaigns__metric-value">
-                        {t(`modes.${mode}.${key}`)}
+                        {t(`analytics.metrics.${key}.value`)}
                       </span>
-                      <span className="wa-campaigns__metric-track">
-                        <i
-                          style={{
-                            width: t(`modes.${mode}.${bar}`),
-                          }}
-                        />
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                      {hint ? <span className="wa-campaigns__metric-hint">{hint}</span> : null}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+
+            <div className="wa-campaigns__breakdown">
+              <div className="wa-campaigns__breakdown-head">
+                <span>{t("analytics.breakdown")}</span>
+                <span>{t("analytics.deliveredShare")}</span>
+              </div>
+              <div className="wa-campaigns__bar" aria-hidden="true">
+                <span data-seg="read" />
+                <span data-seg="delivered" />
+                <span data-seg="failed" />
+                <span data-seg="skipped" />
+                <span data-seg="rest" />
               </div>
             </div>
 
-            <div className="wa-campaigns__preview">
-              <div className="wa-campaigns__preview-head">
-                <span className="wa-campaigns__live">
-                  <i aria-hidden />
-                  {t(`modes.${mode}.tplName`)}
-                </span>
-                <span className="wa-campaigns__cat">
-                  {t(`modes.${mode}.tplCat`)}
-                </span>
-              </div>
-
-              <div className="wa-campaigns__phone">
-                <header className="wa-campaigns__phone-head">
-                  <span className="wa-campaigns__avatar">O</span>
+            <ul className="wa-campaigns__people">
+              {people.map((person) => (
+                <li key={person.name}>
                   <div className="min-w-0">
-                    <p className="wa-campaigns__biz">{t("preview.business")}</p>
-                    <p className="wa-campaigns__biz-sub">{t("preview.account")}</p>
+                    <p className="wa-campaigns__person-name">{person.name}</p>
+                    {person.detail ? (
+                      <p className="wa-campaigns__person-detail">{person.detail}</p>
+                    ) : null}
                   </div>
-                  <BadgeCheckIcon className="h-4 w-4 shrink-0 text-[var(--wa-teal)]" />
-                </header>
-
-                <article className="wa-campaigns__bubble">
-                  <p className="wa-campaigns__msg-header">
-                    {t(`modes.${mode}.msgHeader`)}
-                  </p>
-                  <p className="wa-campaigns__msg-body">
-                    {t(`modes.${mode}.msgBody`)}
-                  </p>
-                  <div className="wa-campaigns__msg-meta">
-                    <span>{t("preview.footer")}</span>
-                    <span>{t(`modes.${mode}.time`)}</span>
-                  </div>
-                  <div className="wa-campaigns__msg-actions">
-                    <span>{t(`modes.${mode}.cta1`)}</span>
-                    <span>{t(`modes.${mode}.cta2`)}</span>
-                  </div>
-                </article>
-              </div>
-
-              <div className="wa-campaigns__risk">
-                <span>{t("preview.riskLabel")}</span>
-                <span className="wa-campaigns__risk-pill">
-                  {t("preview.riskStatus")}
-                </span>
-              </div>
-            </div>
+                  <span className="wa-campaigns__status" data-status={person.status}>
+                    <i aria-hidden="true" />
+                    {t(`analytics.statuses.${person.status}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </article>
         </div>
       </Container>
     </section>
   );
 }
+

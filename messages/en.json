@@ -6264,7 +6264,7 @@
     "campaigns": {
       "eyebrow": "Bulk campaign engine",
       "title": "Reach thousands at the right moment, with zero risk",
-      "subtitle": "Match approved Meta templates with dynamic audiences. Run one-time, recurring, or API-triggered campaigns behind a preflight gate and quota protection.",
+      "subtitle": "Match approved Meta templates with dynamic audiences. Send once, repeat the same template, or schedule a different template on each date — behind a preflight gate and quota protection.",
       "modesLabel": "Campaign send type",
       "stages": {
         "audience": "1. Audience",
@@ -6297,6 +6297,10 @@
       "modes": {
         "onetime": {
           "tab": "One-time campaign",
+          "cardTitle": "Send it once",
+          "cardBody": "Pick labels such as VIP customers. You see how many people are selected, and nobody on that list gets the message twice.",
+          "chips": ["vip-customers", "newsletter"],
+          "selected": "4,820 contacts selected",
           "title": "November VIP Early Access",
           "status": "Completed",
           "subtitle": "Segment: VIP Tag • Europe/Istanbul",
@@ -6324,6 +6328,10 @@
         },
         "recurring": {
           "tab": "Recurring flow",
+          "cardTitle": "Repeat on a schedule",
+          "cardBody": "The same audience gets it again each week or month, at the time you set. You can change the list or the message until sending starts.",
+          "when": "Every Monday, 10:00",
+          "slot": "Weekly send",
           "title": "Weekly Cart Reminder",
           "status": "Scheduled • Every Monday",
           "subtitle": "Segment: Active Lead • 10:00 Europe/Istanbul",
@@ -6349,12 +6357,16 @@
           "cta2": "Get help",
           "time": "10:00"
         },
-        "api": {
-          "tab": "API / Webhook trigger",
+        "series": {
+          "tab": "Template series",
+          "cardTitle": "A different template each date",
+          "cardBody": "Send on a regular schedule. Each date uses its own approved template, so the message can change without starting a new campaign.",
+          "variable": "Customer name",
+          "varValue": "Maya",
           "title": "Order & Shipping Trigger",
           "status": "Live webhook • 24/7",
           "subtitle": "POST /v1/campaigns/trigger • REST API",
-          "scheduleTag": "API triggered",
+          "scheduleTag": "Series",
           "audienceTitle": "Real-time event stream",
           "audienceDesc": "Recipients fired instantly from your ecommerce or CRM webhooks.",
           "timingTitle": "Instant send (< 400ms)",
@@ -6376,6 +6388,40 @@
           "cta2": "Change delivery address",
           "time": "14:22"
         }
+      },
+      "analytics": {
+        "eyebrow": "Campaign analytics",
+        "title": "See who got your message and who read it",
+        "body": "Each campaign has its own results. Watch the numbers fill in while messages go out, then see who did not get it and why.",
+        "points": [
+          "See how many messages were delivered, how many were read, and how many failed.",
+          "Follow the numbers live while the campaign is sending.",
+          "Find out why a message did not arrive, for example a number that is not on WhatsApp.",
+          "Open any customer from the list to follow up with them."
+        ],
+        "example": "Example data",
+        "campaign": "November VIP early access",
+        "breakdown": "Delivery breakdown",
+        "deliveredShare": "88% delivered",
+        "approved": "Approved",
+        "metrics": {
+          "audience": { "label": "Audience", "value": "4,820", "hint": "" },
+          "submitted": { "label": "Submitted to WhatsApp", "value": "4,680", "hint": "97% of audience" },
+          "delivered": { "label": "Delivered", "value": "4,240", "hint": "88% of audience" },
+          "read": { "label": "Read", "value": "3,180", "hint": "66% of audience" },
+          "failed": { "label": "Failed", "value": "240", "hint": "5% of audience" },
+          "skipped": { "label": "Skipped", "value": "144", "hint": "3% of audience" }
+        },
+        "statuses": {
+          "read": "Read",
+          "delivered": "Delivered",
+          "failed": "Failed"
+        },
+        "people": [
+          { "name": "Maya Chen", "status": "read", "detail": "" },
+          { "name": "Daniel Okafor", "status": "delivered", "detail": "" },
+          { "name": "Sara Lindqvist", "status": "failed", "detail": "Number is not on WhatsApp" }
+        ]
       }
     },
     "adReferral": {

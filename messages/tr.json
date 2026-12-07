@@ -6264,7 +6264,7 @@
     "campaigns": {
       "eyebrow": "Toplu Kampanya Motoru",
       "title": "Binlerce müşteriye doğru anda, sıfır riskle ulaşın",
-      "subtitle": "Onaylı Meta şablonlarını dinamik hedef kitlelerle eşleştirin; gönderim öncesi hazırlık kapısı ve kota korumasıyla tek seferlik, tekrarlı veya API tetiklemeli kampanyalar yönetin.",
+      "subtitle": "Onaylı Meta şablonlarını dinamik hedef kitlelerle eşleştirin. Tek sefer gönderin, aynı şablonu tekrarlayın veya her tarihe farklı bir şablon bağlayın; hazırlık kapısı ve kota koruması durur.",
       "modesLabel": "Kampanya gönderim türü",
       "stages": {
         "audience": "1. Hedef kitle",
@@ -6297,6 +6297,10 @@
       "modes": {
         "onetime": {
           "tab": "Tek seferlik kampanya",
+          "cardTitle": "Bir kez gönderin",
+          "cardBody": "VIP müşteriler gibi etiketler seçin. Kaç kişiye gideceğini görürsünüz ve listedeki kimse mesajı iki kez almaz.",
+          "chips": ["vip-musteriler", "bulten"],
+          "selected": "4.820 kişi seçildi",
           "title": "Kasım VIP Erken Erişim",
           "status": "Tamamlandı",
           "subtitle": "Segment: VIP Etiketi • Europe/Istanbul",
@@ -6324,6 +6328,10 @@
         },
         "recurring": {
           "tab": "Tekrarlı akış",
+          "cardTitle": "Takvime göre tekrarlayın",
+          "cardBody": "Aynı kitle her hafta veya her ay, seçtiğiniz saatte yeniden alır. Gönderim başlayana kadar listeyi veya mesajı değiştirebilirsiniz.",
+          "when": "Her Pazartesi, 10:00",
+          "slot": "Haftalık gönderim",
           "title": "Haftalık Sepet Hatırlatma",
           "status": "Planlı • Her Pazartesi",
           "subtitle": "Segment: Aktif Lead • 10:00 Europe/Istanbul",
@@ -6349,12 +6357,16 @@
           "cta2": "Destek al",
           "time": "10:00"
         },
-        "api": {
-          "tab": "API / Webhook tetikleme",
+        "series": {
+          "tab": "Şablon serisi",
+          "cardTitle": "Her tarihte farklı şablon",
+          "cardBody": "Düzenli gönderin. Her tarih kendi onaylı şablonunu kullanır; mesaj değişsin diye yeni kampanya açmanız gerekmez.",
+          "variable": "Müşteri adı",
+          "varValue": "Ayşe",
           "title": "Sipariş & Kargo Tetiklemesi",
           "status": "Canlı webhook • 7/24",
           "subtitle": "POST /v1/campaigns/trigger • REST API",
-          "scheduleTag": "API tetiklemeli",
+          "scheduleTag": "Seri",
           "audienceTitle": "Gerçek zamanlı olay akışı",
           "audienceDesc": "E-ticaret veya CRM sisteminizden anlık webhook ile tetiklenen alıcılar.",
           "timingTitle": "Anlık gönderim (< 400ms)",
@@ -6376,6 +6388,40 @@
           "cta2": "Teslimat adresi değiştir",
           "time": "14:22"
         }
+      },
+      "analytics": {
+        "eyebrow": "Kampanya analizleri",
+        "title": "Mesajın kime gittiğini ve kimin okuduğunu görün",
+        "body": "Her kampanyanın kendi sonuç sayfası vardır. Mesajlar çıkarken sayılar dolar; ulaşmayanı ve nedenini buradan görürsünüz.",
+        "points": [
+          "Kaç mesajın ulaştığını, kaçının okunduğunu ve kaçının başarısız olduğunu görün.",
+          "Kampanya giderken sayıları canlı izleyin.",
+          "Ulaşmayan mesajın nedenini görün; örneğin numara WhatsApp'ta olmayabilir.",
+          "Listeden bir müşteriyi açıp takip edin."
+        ],
+        "example": "Örnek veri",
+        "campaign": "Kasım VIP erken erişim",
+        "breakdown": "Teslimat dağılımı",
+        "deliveredShare": "%88 ulaştı",
+        "approved": "Onaylı",
+        "metrics": {
+          "audience": { "label": "Hedef kitle", "value": "4.820", "hint": "" },
+          "submitted": { "label": "WhatsApp'a iletilen", "value": "4.680", "hint": "kitlenin %97'si" },
+          "delivered": { "label": "Ulaşan", "value": "4.240", "hint": "kitlenin %88'i" },
+          "read": { "label": "Okunan", "value": "3.180", "hint": "kitlenin %66'sı" },
+          "failed": { "label": "Başarısız", "value": "240", "hint": "kitlenin %5'i" },
+          "skipped": { "label": "Atlanan", "value": "144", "hint": "kitlenin %3'ü" }
+        },
+        "statuses": {
+          "read": "Okundu",
+          "delivered": "Ulaştı",
+          "failed": "Başarısız"
+        },
+        "people": [
+          { "name": "Ayşe Yılmaz", "status": "read", "detail": "" },
+          { "name": "Mehmet Demir", "status": "delivered", "detail": "" },
+          { "name": "Zeynep Kaya", "status": "failed", "detail": "Numara WhatsApp'ta değil" }
+        ]
       }
     },
     "adReferral": {
