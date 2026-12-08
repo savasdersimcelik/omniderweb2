@@ -1,0 +1,444 @@
+/* Product email reputation / rate guardrails. Scoped under .ep-rep. */
+
+.ep-rep {
+  --ep-active: #881337;
+  --ep-accent: #e11d48;
+  --ep-panel: #fff;
+  --ep-muted: #f8fafc;
+  --ep-wash: color-mix(in srgb, var(--ep-accent) 12%, #fff7f8);
+}
+
+.dark .ep-rep {
+  --ep-active: #ffe4e6;
+  --ep-accent: #fda4af;
+  --ep-panel: #1c1917;
+  --ep-muted: #292524;
+  --ep-wash: color-mix(in srgb, var(--ep-accent) 18%, var(--ep-panel));
+}
+
+.ep-rep__header {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.ep-rep__title {
+  max-width: 16em;
+  white-space: pre-line;
+}
+
+.ep-rep__header .text-body {
+  max-width: 46ch;
+}
+
+.ep-rep__stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.ep-rep__card {
+  --card-accent: var(--ep-accent);
+  --card-wash: color-mix(in srgb, var(--card-accent) 12%, #fff7f8);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.4rem;
+  background: var(--card-wash);
+}
+
+.dark .ep-rep__card {
+  --card-wash: color-mix(in srgb, var(--card-accent) 20%, var(--ep-panel));
+}
+
+.ep-rep__card.is-ok,
+.ep-rep__card[data-card="pool"],
+.ep-rep__card[data-card="bounce"],
+.ep-rep__card[data-card="complaint"] {
+  --card-accent: var(--color-success);
+}
+
+.ep-rep__card[data-card="rate"],
+.ep-rep__card.is-accent {
+  --card-accent: var(--ep-accent);
+}
+
+.ep-rep__card[data-card="health"] {
+  --card-accent: var(--ep-accent);
+}
+
+.ep-rep__field {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 11rem;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 3.75rem 1.2rem 1rem;
+}
+
+.ep-rep__field--compact {
+  min-height: 8.5rem;
+  padding-top: 3.25rem;
+}
+
+.ep-rep__field::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      color-mix(in srgb, var(--card-accent) 28%, transparent),
+      transparent 58%
+    ),
+    repeating-radial-gradient(
+      circle at 102% 120%,
+      transparent 0 14px,
+      color-mix(in srgb, var(--card-accent) 20%, transparent) 15px 16px,
+      transparent 17px 24px
+    );
+  mask-image: linear-gradient(160deg, black, transparent 78%);
+  pointer-events: none;
+}
+
+.ep-rep__caption,
+.ep-rep__live,
+.ep-rep__chip,
+.ep-rep__hero-label,
+.ep-rep__hero-value,
+.ep-rep__metric-row {
+  position: relative;
+  z-index: 1;
+}
+
+.ep-rep__caption {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--card-accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ep-rep__caption svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+.ep-rep__live,
+.ep-rep__chip {
+  position: absolute;
+  top: 1.05rem;
+  right: 1.05rem;
+  gap: 0.4rem;
+}
+
+.ep-rep__live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
+  animation: ep-rep-pulse 2.4s linear infinite;
+}
+
+.ep-rep__hero-label {
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ep-rep__hero-value {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ep-rep__metric-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ep-rep__metric-value {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ep-rep__spark {
+  display: flex;
+  height: 2rem;
+  align-items: flex-end;
+  gap: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.ep-rep__spark-bar {
+  width: 0.2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-accent) 28%, transparent);
+  transform-origin: bottom;
+}
+
+.ep-rep__spark-bar.is-current {
+  background: var(--card-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ep-rep__spark-bar {
+    animation: ep-rep-spark 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.ep-rep__sheet {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  margin: 0.5rem;
+  border-radius: 1rem;
+  background: var(--ep-panel);
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.ep-rep__sheet-top {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ep-rep__sheet-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.ep-rep__sheet-body,
+.ep-rep__sheet-meta {
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.ep-rep__sheet-note {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.ep-rep__sheet-meta {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.ep-rep__meter {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-accent) 16%, var(--ep-muted));
+}
+
+.ep-rep__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--card-accent);
+}
+
+.ep-rep__guards {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+
+.ep-rep__guards > li {
+  min-width: 0;
+  height: 100%;
+}
+
+.ep-rep__points {
+  display: grid;
+  gap: 0.75rem;
+  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-rep__points li {
+  min-width: 0;
+  height: 100%;
+}
+
+.ep-rep__point {
+  position: relative;
+  height: 100%;
+  gap: 0;
+  background:
+    radial-gradient(
+      120% 80% at 12% 0%,
+      color-mix(in srgb, var(--ep-accent) 10%, transparent),
+      transparent 58%
+    ),
+    var(--ep-panel);
+}
+
+.ep-rep__point::before,
+.ep-rep__point::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.7rem;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  color: color-mix(in srgb, var(--color-ink-subtle) 55%, transparent);
+}
+
+.ep-rep__point::before {
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+}
+
+.ep-rep__point::after {
+  right: 0;
+  bottom: 0;
+  translate: 50% 50%;
+}
+
+.ep-rep__point-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0;
+}
+
+.ep-rep__point-tile {
+  color: var(--ep-accent);
+}
+
+.ep-rep__point-body {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.ep-rep__point-title {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.ep-rep__point-copy {
+  color: var(--color-ink-subtle);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.ep-rep__point-foot {
+  margin-top: auto;
+  color: var(--color-ink-subtle);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.dark .ep-rep :is(.ep-rep__hero-value, .ep-rep__metric-value, .ep-rep__sheet-title, .ep-rep__point-title) {
+  color: #fafaf9;
+}
+
+@keyframes ep-rep-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ep-rep-spark {
+  from {
+    opacity: 0.35;
+    transform: scaleY(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .ep-rep__guards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .ep-rep__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .ep-rep__header {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 1rem 3rem;
+  }
+
+  .ep-rep__stage {
+    grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+  }
+
+  .ep-rep__card--summary {
+    min-height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-rep__live-dot,
+  .ep-rep__spark-bar {
+    animation: none;
+  }
+}

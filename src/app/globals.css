@@ -106,6 +106,15 @@
   --animate-flip: flip 6s infinite steps(2, end);
   --animate-rotate: rotate 3s linear infinite;
   --animate-image-glow: image-glow 4s ease-out 0.6s forwards;
+  --color-invert-foreground: var(--invert-foreground);
+  --color-invert: var(--invert);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 @keyframes orbit {
@@ -204,6 +213,15 @@
   --ig-orange: #fcb045;
   --ig-blue: #3797f0;
   --ig-gradient: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+  --destructive-foreground: var(--color-red-800);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-900);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-900);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-900);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 @media (min-width: 1024px) {
@@ -239,6 +257,15 @@
   --sidebar-accent-foreground: #e0e7ff;
   --sidebar-border: rgb(255 255 255 / 10%);
   --sidebar-ring: #818cf8;
+  --destructive-foreground: var(--color-red-600);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-600);
+  --info: var(--color-violet-500);
+  --info-foreground: var(--color-violet-600);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-yellow-600);
+  --invert: var(--color-zinc-700);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -5193,7 +5220,6 @@
     min-height: calc(7.5rem + 2px);
   }
 }
-
 
 .wa-health__layout {
   display: grid;

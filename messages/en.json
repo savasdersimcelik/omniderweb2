@@ -3275,16 +3275,17 @@
       }
     },
     "deliverability": {
-      "eyebrow": "Trust and deliverability",
-      "title": "Email delivery and reputation",
-      "subtitle": "Verify DKIM, SPF, and DMARC for your own domains automatically. Isolated tenant reputation and a smart send-rate limit keep delivery high.",
+      "eyebrow": "DNS and domain trust",
+      "title": "Authenticate every domain",
+      "subtitle": "Publish DKIM, SPF, MAIL FROM, and DMARC once. Omnider verifies the records and keeps the domain ready to send.",
       "verified": "Verified",
       "copied": "Record copied",
       "copy": "Copy the {name} record",
       "domain": "marka.com",
-      "modes": {
-        "dns": "DNS and domain",
-        "reputation": "Reputation and rate"
+      "widget": {
+        "kicker": "Domain authentication",
+        "live": "Live",
+        "ready": "All required records published and verified"
       },
       "dns": {
         "dkim": {
@@ -3308,49 +3309,75 @@
           "value": "TXT · p=quarantine"
         }
       },
-      "reputation": {
-        "pool": {
-          "label": "Sending pool",
-          "value": "Tenant · marka",
-          "meta": "Separate from other senders"
-        },
-        "rate": {
-          "label": "Domain rate limit",
-          "value": "420 / 1,000 per hour",
-          "meta": "Gradual ramp is on"
-        },
-        "bounce": {
-          "label": "Bounce threshold",
-          "value": "1.2%",
-          "meta": "Stop threshold 5%"
-        },
-        "complaint": {
-          "label": "Complaint threshold",
-          "value": "0.04%",
-          "meta": "Stop threshold 0.1%"
-        }
-      },
       "points": {
         "dns": {
           "title": "Automatic DNS setup",
           "body": "Records are copied from one screen and verified immediately."
-        },
-        "tenant": {
-          "title": "Isolated tenant reputation",
-          "body": "Each customer carries their own domain and tenant reputation."
+        }
+      }
+    },
+    "reputation": {
+      "eyebrow": "Reputation and rate",
+      "title": "Protect delivery as volume grows",
+      "subtitle": "Each tenant keeps an isolated sending reputation. Smart rate limits and bounce or complaint thresholds stop a spike before inbox placement suffers.",
+      "widget": {
+        "kicker": "Health monitor",
+        "title": "Domain reputation",
+        "body": "Tenant pool, ramp, and thresholds for marka.com",
+        "live": "Healthy",
+        "healthLabel": "Delivery health",
+        "healthValue": "98.7%",
+        "healthMeta": "Last 7 days · isolated tenant pool"
+      },
+      "guards": {
+        "pool": {
+          "badge": "Isolated",
+          "label": "Sending pool",
+          "value": "Tenant · marka",
+          "meta": "Separate from other senders",
+          "footer": "Shared IP risk blocked"
         },
         "rate": {
-          "title": "Smart rate limit",
-          "body": "A sudden send spike is cut back, domain by domain, in steps."
+          "badge": "Ramping",
+          "label": "Domain rate limit",
+          "value": "420 / 1,000 per hour",
+          "meta": "Gradual ramp is on",
+          "footer": "42% of hourly capacity"
         },
-        "loop": {
-          "title": "Loop and spam protection",
-          "body": "Forwarded mail is checked for loops, bounces, and complaints as it arrives."
+        "bounce": {
+          "badge": "Within limit",
+          "label": "Bounce threshold",
+          "value": "1.2%",
+          "meta": "Stop threshold 5%",
+          "footer": "Auto-pause when exceeded"
+        },
+        "complaint": {
+          "badge": "Within limit",
+          "label": "Complaint threshold",
+          "value": "0.04%",
+          "meta": "Stop threshold 0.1%",
+          "footer": "Spam feedback loop active"
         }
       },
-      "status": {
-        "dns": "DNS verification selected",
-        "reputation": "Reputation and rate protection selected"
+      "points": {
+        "tenant": {
+          "badge": "Isolation",
+          "title": "Isolated tenant reputation",
+          "body": "Each customer carries their own domain and tenant reputation. Other senders never share the score.",
+          "footer": "Per-tenant sending pool"
+        },
+        "rate": {
+          "badge": "Ramp",
+          "title": "Smart rate limit",
+          "body": "A sudden send spike is cut back, domain by domain, in steps before inbox placement dips.",
+          "footer": "Hourly domain capacity"
+        },
+        "loop": {
+          "badge": "Inbound",
+          "title": "Loop and spam protection",
+          "body": "Forwarded mail is checked for loops, bounces, and complaints as it arrives.",
+          "footer": "Live feedback loop"
+        }
       }
     },
     "aiHandoff": {
@@ -3358,10 +3385,23 @@
       "title": "Email handoff to agents",
       "subtitle": "Label each incoming email by intent, draft or send a reply from your knowledge base, and pass conversations that need approval or a specialist to the right person.",
       "stepsLabel": "Live scenario",
+      "widget": {
+        "kicker": "Live pipeline",
+        "title": "Intent → draft → handoff",
+        "live": "Running",
+        "allow": "Assign",
+        "deny": "Keep with AI",
+        "state": {
+          "done": "Done",
+          "active": "Now",
+          "waiting": "Next"
+        }
+      },
       "mail": {
         "from": "muhasebe@atolye.co",
         "subject": "Invoice correction request",
-        "preview": "The VAT line on INV-2041 is wrong. Please send a corrected invoice."
+        "preview": "The VAT line on INV-2041 is wrong. Please send a corrected invoice.",
+        "time": "09:14"
       },
       "steps": {
         "intent": "Intent",
@@ -3391,16 +3431,22 @@
       },
       "points": {
         "folders": {
+          "badge": "Filing",
           "title": "Rules and AI filing",
-          "body": "The thread lands in the shared folder that matches its intent."
+          "body": "The thread lands in the shared folder that matches its intent.",
+          "footer": "Shared folder catalog"
         },
         "assign": {
+          "badge": "Routing",
           "title": "Agent assignment rules",
-          "body": "When the department and channel match, the conversation goes to that person."
+          "body": "When the department and channel match, the conversation goes to that person.",
+          "footer": "Department + channel match"
         },
         "stop": {
+          "badge": "Control",
           "title": "AI stops on handoff",
-          "body": "When a person takes over, the automatic reply stops at the same moment."
+          "body": "When a person takes over, the automatic reply stops at the same moment.",
+          "footer": "Human-in-the-loop"
         }
       },
       "status": {

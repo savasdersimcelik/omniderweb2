@@ -7,6 +7,7 @@ import { EmailDeliverabilitySection } from "@/components/products/email/EmailDel
 import { EmailFoldersSection } from "@/components/products/email/EmailFoldersSection";
 import { EmailLanguagesSection } from "@/components/products/email/EmailLanguagesSection";
 import { EmailLifecycleSection } from "@/components/products/email/EmailLifecycleSection";
+import { EmailReputationSection } from "@/components/products/email/EmailReputationSection";
 import { ProductAnalyticsSection } from "@/components/products/shared/analytics/ProductAnalyticsSection";
 import { ProductRestApiSection } from "@/components/products/shared/rest-api/ProductRestApiSection";
 import {
@@ -71,6 +72,7 @@ export async function EmailProductPage() {
       <EmailHero copy={copy} />
       <EmailConnectSection />
       <EmailDeliverabilitySection />
+      <EmailReputationSection />
       <EmailAiHandoffSection />
       <EmailFoldersSection />
       <EmailComposerSection />

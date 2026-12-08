@@ -3275,16 +3275,17 @@
       }
     },
     "deliverability": {
-      "eyebrow": "Güven ve teslim edilebilirlik",
-      "title": "E-posta teslimatı ve itibar",
-      "subtitle": "Özel domainleriniz için DKIM, SPF ve DMARC kayıtlarını otomatik doğrulayın. Tenant bazlı izole itibar yönetimi ve akıllı gönderim hız sınırlarıyla yüksek teslimat oranını koruyun.",
+      "eyebrow": "DNS ve domain güveni",
+      "title": "Her domaini doğrulayın",
+      "subtitle": "DKIM, SPF, MAIL FROM ve DMARC kayıtlarını bir kez yayınlayın. Omnider kayıtları doğrular ve domaini gönderime hazır tutar.",
       "verified": "Doğrulandı",
       "copied": "Kayıt kopyalandı",
       "copy": "{name} kaydını kopyala",
       "domain": "marka.com",
-      "modes": {
-        "dns": "DNS ve domain",
-        "reputation": "İtibar ve hız"
+      "widget": {
+        "kicker": "Domain kimlik doğrulama",
+        "live": "Canlı",
+        "ready": "Gerekli tüm kayıtlar yayınlandı ve doğrulandı"
       },
       "dns": {
         "dkim": {
@@ -3308,49 +3309,75 @@
           "value": "TXT · p=quarantine"
         }
       },
-      "reputation": {
-        "pool": {
-          "label": "Gönderim havuzu",
-          "value": "Tenant · marka",
-          "meta": "Başka göndericilerden ayrı"
-        },
-        "rate": {
-          "label": "Domain hız sınırı",
-          "value": "Saatte 420 / 1.000",
-          "meta": "Kademeli artış açık"
-        },
-        "bounce": {
-          "label": "Geri dönüş eşiği",
-          "value": "%1,2",
-          "meta": "Durma eşiği %5"
-        },
-        "complaint": {
-          "label": "Şikayet eşiği",
-          "value": "%0,04",
-          "meta": "Durma eşiği %0,1"
-        }
-      },
       "points": {
         "dns": {
           "title": "Otomatik DNS kurulumu",
           "body": "Kayıtlar tek ekranda kopyalanır ve anında doğrulanır."
-        },
-        "tenant": {
-          "title": "İzole tenant itibarı",
-          "body": "Her müşteri kendi domain ve tenant itibarını taşır. Başka göndericilerden etkilenmez."
+        }
+      }
+    },
+    "reputation": {
+      "eyebrow": "İtibar ve hız",
+      "title": "Hacim artarken teslimatı koruyun",
+      "subtitle": "Her tenant izole bir gönderim itibarı taşır. Akıllı hız sınırları ile geri dönüş ve şikayet eşikleri, gelen kutusu yerleşimini bozmadan ani sıçramayı keser.",
+      "widget": {
+        "kicker": "Sağlık monitörü",
+        "title": "Domain itibarı",
+        "body": "marka.com için tenant havuzu, ramp ve eşikler",
+        "live": "Sağlıklı",
+        "healthLabel": "Teslimat sağlığı",
+        "healthValue": "%98,7",
+        "healthMeta": "Son 7 gün · izole tenant havuzu"
+      },
+      "guards": {
+        "pool": {
+          "badge": "İzole",
+          "label": "Gönderim havuzu",
+          "value": "Tenant · marka",
+          "meta": "Başka göndericilerden ayrı",
+          "footer": "Paylaşımlı IP riski engelli"
         },
         "rate": {
-          "title": "Akıllı hız limiti",
-          "body": "Ani gönderim sıçramasını domain bazında kademeli koruma keser."
+          "badge": "Ramp açık",
+          "label": "Domain hız sınırı",
+          "value": "Saatte 420 / 1.000",
+          "meta": "Kademeli artış açık",
+          "footer": "Saatlik kapasitenin %42'si"
         },
-        "loop": {
-          "title": "Döngü ve spam koruması",
-          "body": "Gelen yönlendirmede döngü kontrolü, anlık geri dönüş ve şikayet filtresi."
+        "bounce": {
+          "badge": "Limit içinde",
+          "label": "Geri dönüş eşiği",
+          "value": "%1,2",
+          "meta": "Durma eşiği %5",
+          "footer": "Aşımda otomatik duraklatma"
+        },
+        "complaint": {
+          "badge": "Limit içinde",
+          "label": "Şikayet eşiği",
+          "value": "%0,04",
+          "meta": "Durma eşiği %0,1",
+          "footer": "Spam geri bildirim döngüsü aktif"
         }
       },
-      "status": {
-        "dns": "DNS doğrulama seçili",
-        "reputation": "İtibar ve hız koruması seçili"
+      "points": {
+        "tenant": {
+          "badge": "İzolasyon",
+          "title": "İzole tenant itibarı",
+          "body": "Her müşteri kendi domain ve tenant itibarını taşır. Başka göndericilerden etkilenmez.",
+          "footer": "Tenant bazlı gönderim havuzu"
+        },
+        "rate": {
+          "badge": "Ramp",
+          "title": "Akıllı hız limiti",
+          "body": "Ani gönderim sıçramasını domain bazında kademeli koruma keser; gelen kutusu yerleşimi düşmeden önce durur.",
+          "footer": "Saatlik domain kapasitesi"
+        },
+        "loop": {
+          "badge": "Gelen",
+          "title": "Döngü ve spam koruması",
+          "body": "Gelen yönlendirmede döngü kontrolü, anlık geri dönüş ve şikayet filtresi.",
+          "footer": "Canlı geri bildirim döngüsü"
+        }
       }
     },
     "aiHandoff": {
@@ -3358,10 +3385,23 @@
       "title": "E-postanın ekibe devri",
       "subtitle": "Gelen her e-postayı niyetine göre otomatik etiketleyin, bilgi tabanınızla taslak veya anlık yanıt üretin. Onay ya da uzmanlık gerektiren konuşmayı ilgili temsilciye aktarın.",
       "stepsLabel": "Canlı senaryo",
+      "widget": {
+        "kicker": "Canlı pipeline",
+        "title": "Niyet → taslak → devir",
+        "live": "Çalışıyor",
+        "allow": "Ata",
+        "deny": "AI’da kalsın",
+        "state": {
+          "done": "Bitti",
+          "active": "Şimdi",
+          "waiting": "Sırada"
+        }
+      },
       "mail": {
         "from": "muhasebe@atolye.co",
         "subject": "Fatura düzeltme talebi",
-        "preview": "INV-2041’de KDV satırı yanlış. Düzeltilmiş faturayı rica ederiz."
+        "preview": "INV-2041’de KDV satırı yanlış. Düzeltilmiş faturayı rica ederiz.",
+        "time": "09:14"
       },
       "steps": {
         "intent": "Niyet",
@@ -3391,16 +3431,22 @@
       },
       "points": {
         "folders": {
+          "badge": "Klasörleme",
           "title": "Kural ve AI klasörleme",
-          "body": "Yazışma niyete göre ortak klasöre kendiliğinden düşer."
+          "body": "Yazışma niyete göre ortak klasöre kendiliğinden düşer.",
+          "footer": "Ortak klasör kataloğu"
         },
         "assign": {
+          "badge": "Yönlendirme",
           "title": "Temsilci atama kuralları",
-          "body": "Departman ve kanal eşleşince konuşma ilgili kişiye gider."
+          "body": "Departman ve kanal eşleşince konuşma ilgili kişiye gider.",
+          "footer": "Departman + kanal eşleşmesi"
         },
         "stop": {
+          "badge": "Kontrol",
           "title": "Devirde AI durur",
-          "body": "İnsan devralınca otomatik yanıt aynı anda kesilir."
+          "body": "İnsan devralınca otomatik yanıt aynı anda kesilir.",
+          "footer": "İnsan döngüde"
         }
       },
       "status": {

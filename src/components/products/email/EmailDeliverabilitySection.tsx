@@ -1,36 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  CheckIcon,
-  CopyIcon,
-  GaugeIcon,
-  ShieldCheckIcon,
-  ShieldEllipsisIcon,
-  TimerResetIcon,
-  UnplugIcon,
-} from "lucide-react";
+import { CheckIcon, CopyIcon, ShieldCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
+import { Badge } from "@/components/reui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 import "./email-deliverability.css";
 
-type ModeId = "dns" | "reputation";
-
-const MODES = ["dns", "reputation"] as const satisfies ReadonlyArray<ModeId>;
 const RECORDS = ["dkim", "spf", "mailfrom", "dmarc"] as const;
-const GUARDS = ["pool", "rate", "bounce", "complaint"] as const;
-const POINTS = [
-  { id: "dns", Icon: CopyIcon },
-  { id: "tenant", Icon: ShieldEllipsisIcon },
-  { id: "rate", Icon: TimerResetIcon },
-  { id: "loop", Icon: UnplugIcon },
-] as const;
 
 export function EmailDeliverabilitySection() {
   const t = useTranslations("EmailProductPage.deliverability");
-  const [mode, setMode] = useState<ModeId>("dns");
   const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => {
@@ -71,115 +54,77 @@ export function EmailDeliverabilitySection() {
           <p className="text-body text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div className="ep-deliver__board">
-          <div className="ep-deliver__modes" role="tablist" aria-label={t("eyebrow")}>
-            {MODES.map((id) => {
-              const selected = id === mode;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  id={`email-deliver-${id}`}
-                  aria-selected={selected}
-                  aria-controls="email-deliver-panel"
-                  className={cn("ep-deliver__mode", selected && "is-on")}
-                  onClick={() => setMode(id)}
-                >
-                  {id === "reputation" ? (
-                    <GaugeIcon aria-hidden="true" />
-                  ) : (
-                    <ShieldCheckIcon aria-hidden="true" />
-                  )}
-                  {t(`modes.${id}`)}
-                </button>
-              );
-            })}
-          </div>
+        <div className="ep-deliver__board-wrap motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
+          <Card className="ep-deliver__board">
+            <CardHeader className="ep-deliver__board-head border-b">
+              <div className="min-w-0">
+                <p className="ep-deliver__kicker">{t("widget.kicker")}</p>
+                <CardTitle className="ep-deliver__board-title tracking-tight">
+                  {t("domain")}
+                </CardTitle>
+                <p className="ep-deliver__meta mt-0.5">{t("widget.ready")}</p>
+              </div>
+              <Badge variant="success-light" radius="full" className="ep-deliver__live">
+                <span className="ep-deliver__live-dot" aria-hidden="true" />
+                {t("widget.live")}
+              </Badge>
+            </CardHeader>
 
-          <div
-            id="email-deliver-panel"
-            role="tabpanel"
-            aria-labelledby={`email-deliver-${mode}`}
-            className="ep-deliver__panel"
-          >
-            {mode === "dns" ? (
-              <>
-                <p className="ep-deliver__domain">{t("domain")}</p>
-                <ul className="ep-deliver__records">
-                  {RECORDS.map((id) => {
-                    const host = t(`dns.${id}.host`);
-                    return (
-                      <li key={id} className="ep-deliver__record">
-                        <div className="min-w-0">
-                          <p className="ep-deliver__kicker">{t(`dns.${id}.name`)}</p>
-                          <p className="ep-deliver__host">{host}</p>
-                          <p className="ep-deliver__meta">{t(`dns.${id}.value`)}</p>
-                        </div>
-                        <div className="ep-deliver__record-side">
-                          <span className="ep-deliver__badge">
-                            <CheckIcon aria-hidden="true" />
-                            {t("verified")}
-                          </span>
-                          <button
-                            type="button"
-                            className="ep-deliver__copy"
-                            aria-label={
-                              copied === id ? t("copied") : t("copy", { name: t(`dns.${id}.name`) })
-                            }
-                            onClick={() => copyRecord(id, host)}
-                          >
-                            {copied === id ? (
-                              <CheckIcon aria-hidden="true" />
-                            ) : (
-                              <CopyIcon aria-hidden="true" />
-                            )}
-                          </button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </>
-            ) : (
-              <ul className="ep-deliver__guards">
-                {GUARDS.map((id) => (
-                  <li key={id} className="ep-deliver__guard">
-                    <p className="ep-deliver__kicker">{t(`reputation.${id}.label`)}</p>
-                    <p className="ep-deliver__value">{t(`reputation.${id}.value`)}</p>
-                    <p className="ep-deliver__meta">{t(`reputation.${id}.meta`)}</p>
-                    {id === "rate" ? (
-                      <div
-                        className="ep-deliver__meter"
-                        role="progressbar"
-                        aria-valuenow={42}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={t("reputation.rate.label")}
-                      >
-                        <span />
+            <CardContent className="ep-deliver__board-body">
+              <ul className="ep-deliver__records">
+                {RECORDS.map((id) => {
+                  const host = t(`dns.${id}.host`);
+                  return (
+                    <li key={id} className="ep-deliver__record">
+                      <div className="min-w-0">
+                        <p className="ep-deliver__kicker">{t(`dns.${id}.name`)}</p>
+                        <p className="ep-deliver__host">{host}</p>
+                        <p className="ep-deliver__meta">{t(`dns.${id}.value`)}</p>
                       </div>
-                    ) : null}
-                  </li>
-                ))}
+                      <div className="ep-deliver__record-side">
+                        <Badge variant="success-light" radius="full">
+                          <CheckIcon aria-hidden="true" />
+                          {t("verified")}
+                        </Badge>
+                        <button
+                          type="button"
+                          className={cn(
+                            "ep-deliver__copy",
+                            copied === id && "is-copied",
+                          )}
+                          aria-label={
+                            copied === id
+                              ? t("copied")
+                              : t("copy", { name: t(`dns.${id}.name`) })
+                          }
+                          onClick={() => copyRecord(id, host)}
+                        >
+                          {copied === id ? (
+                            <CheckIcon aria-hidden="true" />
+                          ) : (
+                            <CopyIcon aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
-            )}
-          </div>
-
-          <p className="sr-only" aria-live="polite">
-            {copied ? t("copied") : t(`status.${mode}`)}
-          </p>
+            </CardContent>
+          </Card>
         </div>
 
-        <ul className="ep-deliver__points">
-          {POINTS.map(({ id, Icon }) => (
-            <li key={id}>
-              <Icon aria-hidden="true" />
-              <h3>{t(`points.${id}.title`)}</h3>
-              <p>{t(`points.${id}.body`)}</p>
-            </li>
-          ))}
-        </ul>
+        <p className="sr-only" aria-live="polite">
+          {copied ? t("copied") : null}
+        </p>
+
+        <article className="ep-deliver__point">
+          <ShieldCheckIcon aria-hidden="true" />
+          <div className="min-w-0">
+            <h3>{t("points.dns.title")}</h3>
+            <p>{t("points.dns.body")}</p>
+          </div>
+        </article>
       </Container>
     </section>
   );
