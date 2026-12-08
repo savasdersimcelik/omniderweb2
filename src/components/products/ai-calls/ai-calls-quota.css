@@ -1,0 +1,342 @@
+/* AI Calls — line health & minute quota (marketing demo). */
+
+.ac-quota {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  min-width: 0;
+}
+
+.ac-quota__copy {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.ac-quota__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.ac-quota__intro .heading-section {
+  max-width: 18em;
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.ac-quota__intro .text-body {
+  max-width: 48ch;
+}
+
+.ac-quota__points {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ac-quota__point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  min-width: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--ac-soft);
+  padding: 0.85rem 0.95rem;
+}
+
+.ac-quota__point-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ac-ink);
+}
+
+.ac-quota__point-body {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ac-muted);
+}
+
+.ac-quota__panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ac-quota__usage,
+.ac-quota__cap,
+.ac-quota__health {
+  min-width: 0;
+  border: 0;
+  border-radius: 1.2rem;
+  background: var(--ac-soft);
+  padding: 1.1rem 1.15rem;
+}
+
+.ac-quota__usage {
+  display: grid;
+  gap: 0.9rem;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--ac-primary) 16%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ac-soft) 55%, var(--ac-primary)),
+      var(--ac-soft) 45%,
+      var(--ac-surface)
+    );
+}
+
+.ac-quota__usage-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ac-quota__tile {
+  color: var(--ac-primary);
+}
+
+.ac-quota__tile.is-cap {
+  color: #0284c7;
+}
+
+.ac-quota__tile.is-health {
+  color: #059669;
+}
+
+.ac-quota__tile.is-pulse {
+  color: var(--ac-primary);
+  animation: ac-quota-pulse 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .ac-quota__tile.is-cap {
+  color: #38bdf8;
+}
+
+.dark .ac-quota__tile.is-health {
+  color: #34d399;
+}
+
+.ac-quota__kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+}
+
+.ac-quota__usage-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0;
+  line-height: 1;
+}
+
+.ac-quota__usage-used {
+  font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ac-ink);
+}
+
+.ac-quota__usage-sep,
+.ac-quota__usage-plan {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+}
+
+.ac-quota__remain {
+  justify-self: end;
+}
+
+.ac-quota__meter {
+  --fill: #059669;
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fill) 14%, var(--ac-surface));
+}
+
+.ac-quota__meter.is-warn {
+  --fill: #d97706;
+}
+
+.ac-quota__meter.is-critical {
+  --fill: #dc2626;
+}
+
+.ac-quota__meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fill) 75%, white),
+    var(--fill)
+  );
+  transform-origin: left center;
+  animation: ac-quota-fill 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .ac-quota__meter {
+  --fill: #34d399;
+}
+
+.dark .ac-quota__meter.is-warn {
+  --fill: #fbbf24;
+}
+
+.dark .ac-quota__meter.is-critical {
+  --fill: #f87171;
+}
+
+.ac-quota__hint,
+.ac-quota__cap-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ac-muted);
+}
+
+.ac-quota__cap {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ac-quota__cap-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.ac-quota__caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ac-quota__chip {
+  flex: 1 1 5.5rem;
+  min-width: 0;
+  border: 0;
+  border-radius: 0.85rem;
+  background: var(--ac-surface);
+  padding: 0.7rem 0.85rem;
+  color: var(--ac-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition-property: color, background-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-quota__chip.is-on {
+  color: var(--ac-ink);
+  background: color-mix(in srgb, var(--ac-primary) 10%, var(--ac-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac-primary) 35%, var(--ac-line));
+}
+
+.ac-quota__chip:hover {
+  color: var(--ac-ink);
+}
+
+.ac-quota__chip:focus-visible {
+  outline: 2px solid var(--ac-primary);
+  outline-offset: 2px;
+}
+
+.ac-quota__health {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ac-quota__health-status {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ac-quota__health-text {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.ac-quota__recheck {
+  justify-self: start;
+}
+
+@keyframes ac-quota-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ac-quota-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (min-width: 900px) {
+  .ac-quota {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .ac-quota__copy {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .ac-quota__intro {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ac-quota__intro .heading-section,
+  .ac-quota__intro .text-body {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .ac-quota__usage {
+    padding: 1.25rem 1.3rem 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-quota__meter > span,
+  .ac-quota__tile.is-pulse,
+  .ac-quota__chip {
+    animation: none;
+    transition: none;
+  }
+}

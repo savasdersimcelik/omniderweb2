@@ -4089,7 +4089,7 @@
     "eyebrow": "Ürünler",
     "title": "Randevu",
     "comingSoon": "İçerik yakında.",
-    "ctaPrimary": "Demo Talep Et",
+    "ctaPrimary": "Sizi Arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "hero": {
       "badge": "7/24 AI & Flow Randevu Sistemi",
@@ -4683,14 +4683,32 @@
       "eyebrow": "HAT SAĞLIĞI & KOTA KONTROLÜ",
       "title": "Hat durumu ve dakika kotası",
       "subtitle": "Maksimum çağrı süresi sınırı koyun, kullanılan ve kalan dakika kotanızı takip edin; telefon hattınızın bağlantı ve servis sağlığını anlık izleyin.",
-      "capLabel": "max_call_minutes",
+      "capLabel": "Maks. çağrı süresi",
       "minutes": "{count} dk",
       "capHint": "Tek görüşme en fazla {count} dakika sürer.",
       "usageLabel": "Dakika kotası",
       "usage": "{used} kullanıldı · {plan} kota · {remaining} kaldı",
-      "health": "Hat Durumu: Bağlı (Live)",
+      "health": "Bağlı · servis aktif",
       "checking": "Hat durumu denetleniyor",
-      "recheck": "Hattı denetle"
+      "recheck": "Hattı denetle",
+      "remainingBadge": "{remaining} dk kaldı",
+      "healthLabel": "Telefon hattı",
+      "live": "Canlı",
+      "checkingShort": "Denetleniyor",
+      "points": {
+        "cap": {
+          "title": "Çağrı süresi sınırı",
+          "body": "Tek görüşmeyi 5, 10 veya 15 dakikada keserek kota ve bekleme süresini koruyun."
+        },
+        "usage": {
+          "title": "Dakika kotası takibi",
+          "body": "Kullanılan ve kalan dakikayı tek bakışta görün; limit yaklaşınca uyarı tonu değişir."
+        },
+        "health": {
+          "title": "Canlı hat durumu",
+          "body": "Bağlantı ve servis sağlığını anlık izleyin; gerektiğinde hattı hemen yeniden denetleyin."
+        }
+      }
     },
     "languages": {
       "eyebrow": "Her dil",
@@ -4897,7 +4915,10 @@
         "placeholder": "Hızlı yanıt yazın",
         "send": "Yanıtı gönder",
         "hiddenNote": "Gizlenen yoruma yanıt verilemez. Önce yeniden görünür yapın.",
-        "stars": "{count} yıldız"
+        "stars": "{count} yıldız",
+        "selectTitle": "Bir yorum seçin",
+        "selectBody": "Soldaki listeden bir satıra dokunun; gönderi, yorum ve yanıt burada açılır.",
+        "postContext": "Kaynak gönderi"
       },
       "items": {
         "igSize": {
@@ -4978,19 +4999,23 @@
       "eyebrow": "Akıllı Otomasyon",
       "title": "Otomatik yorum yanıtları",
       "subtitle": "İster hazır şablonlarla, ister seçtiğiniz yapay zeka modeli ve özel yönergelerle yorumlara anında yanıt verin. Görsel analizi sayesinde ürün fotoğrafındaki detayı okuyarak doğru cevabı üretir.",
-      "settingsLabel": "Otomatik yanıt ayarları",
+      "settingsLabel": "Otomatik yanıt nasıl çalışır",
+      "flowLead": "Her yorum aynı akıştan geçer: kuyruğa düşer, gerekirse görsel okunur, seçtiğiniz modda yanıt yazılır.",
       "previewLabel": "Canlı önizleme",
       "modeLabel": "Yanıt modu",
       "modeAi": "AI yanıt",
       "modeStatic": "Sabit şablon",
+      "modeBody": "AI ile bağlama uygun cevap üretin veya sabit şablonla her yorumda aynı metni gönderin.",
       "modelLabel": "AI modeli",
       "modelTenant": "Kendi AI modeliniz",
       "modelSystem": "Sistem modeli",
+      "modelBody": "Kendi modelinizi bağlayın veya sistem modeliyle başlayın; yönergeler ve ton sizde kalır.",
       "analyzeLabel": "Gönderi görselini analiz et",
       "analyzeHint": "analyze_images açıkken ürün fotoğrafı yanıta dahil edilir.",
       "topLabel": "Yalnızca ana yorumlar",
       "topHint": "Kapalıyken alt yorumlar da seçilen derinliğe kadar yanıtlanır.",
       "depthLabel": "Alt yorum derinliği",
+      "depthBody": "Yalnızca ana yorumlara yanıt verin veya thread içinde seçtiğiniz derinliğe kadar inin.",
       "depthValue": "{value} / 5",
       "templateLabel": "Sabit yanıt metni",
       "templateDefault": "Teşekkürler, ekibimiz en kısa sürede dönüş yapacak.",
@@ -4999,19 +5024,30 @@
       "play": "Animasyonu oynat",
       "thinking": "Yanıt yazılıyor",
       "stages": {
-        "comment": "Yorum",
-        "vision": "Görsel",
-        "reply": "Yanıt"
+        "comment": "Yorum gelir",
+        "vision": "Görsel okunur",
+        "reply": "Yanıt yazılır"
       },
       "steps": {
-        "comment": "Yorum tek kuyruğa düşer.",
-        "vision": "Ürün fotoğrafındaki renk ve beden okunur.",
-        "reply": "AI, seçilen model ve derinlikle yanıtlar."
+        "comment": "Instagram, Facebook veya Google yorumu kanal ayrımı olmadan tek kuyruğa düşer.",
+        "vision": "Görsel analizi açıksa ürün fotoğrafındaki renk, beden ve model yanıta dahil edilir.",
+        "reply": "Seçilen AI modeli veya sabit şablonla yanıt yazılır; ana yorum veya seçilen derinliğe kadar."
       },
       "preview": {
+        "handle": "your.brand",
+        "captionTitle": "Sade. Güvenli. Günlük.",
+        "captionBody": "Zamansız tasarım. Premium konfor.",
+        "likes": "124 beğeni",
+        "postedAgo": "3 gün önce",
+        "commentsTitle": "Yorumlar",
+        "commentCount": "1",
         "author": "@maya.r",
+        "timeAgo": "2sa",
+        "justNow": "Az önce",
+        "ready": "Yayına hazır",
         "comment": "Lacivert rengi 42 numara var mı?",
         "visualReply": "Evet — gönderideki lacivert model 42 numarada stokta. Fotoğraftaki tonla aynı renk.",
+        "visualReplyRich": "Evet — gönderideki lacivert model <highlight>42 numarada</highlight> stokta. Fotoğraftaki tonla aynı renk.",
         "textReply": "Merhaba, lacivert model için stok durumunu kontrol edip hemen yazıyoruz.",
         "badge": "AI yanıtlı",
         "staticBadge": "Sabit şablon",
@@ -5029,7 +5065,8 @@
         "delete": "Sil",
         "reply": "Yanıtla",
         "editReply": "Yanıtı düzenle",
-        "saveReply": "Yanıtı kaydet",
+        "saveReply": "Kaydet",
+        "cancelEdit": "Vazgeç",
         "deleteReply": "Yanıtı sil",
         "flag": "Bildir"
       },
@@ -5051,7 +5088,10 @@
           "visibilityLabel": "Görünürlük",
           "public": "Herkese açık. Gizlenince yorum yayından kalkar.",
           "hiddenDetail": "Gizlendi. Yalnızca ekip görür; yeniden gösterilebilir.",
-          "deletedDetail": "Silindi. Bu örnek yorum artık yok."
+          "deletedDetail": "Silindi. Bu örnek yorum artık yok.",
+          "postTitle": "Yeni sezon lacivert takım",
+          "postMeta": "IG Reels · kaynak gönderi",
+          "imageAlt": "Spam yorumun bırakıldığı Instagram Reels kreatifi"
         },
         "facebook": {
           "title": "Facebook yorumu",
@@ -5059,13 +5099,19 @@
           "note": "Sayfa yorumuna yanıt verilebilir, gizlenebilir veya silinebilir.",
           "replyText": "Aynı gün kargo 16:00’a kadar. Kapıda kart da geçiyor.",
           "awaiting": "Yanıt bekliyor",
-          "replyEmpty": "Henüz işletme yanıtı yok. Yanıtla ile örnek cevap eklenir."
+          "replyEmpty": "Henüz işletme yanıtı yok. Yanıtla ile örnek cevap eklenir.",
+          "postTitle": "Lansman reklamı",
+          "postMeta": "Facebook reklam · kaynak gönderi",
+          "imageAlt": "Müşterinin yorum yaptığı Facebook reklam görseli"
         },
         "google": {
           "title": "Google Business değerlendirmesi",
           "body": "Randevu saatinde kimse yoktu, ikinci kez geldim.",
           "note": "Müşteri değerlendirmesi silinemez. İşletme yanıtı güncellenir veya silinir; değerlendirme bildirilebilir.",
-          "starsLabel": "2 yıldız"
+          "starsLabel": "2 yıldız",
+          "postTitle": "Kadıköy mağaza konumu",
+          "postMeta": "Google Business · konum",
+          "imageAlt": "Google değerlendirmesindeki Omnider Kadıköy vitrini"
         }
       }
     },
@@ -5082,27 +5128,40 @@
       "openPost": "Gönderiye git",
       "openedStudio": "İçerik Stüdyosu bu gönderi için açılır.",
       "openedPost": "Gönderi veya işletme konumu yeni sekmede açılır.",
+      "preview": "Canlı önizleme",
       "posts": {
         "reels": {
           "label": "IG Reels: Yeni Sezon",
           "hint": "Instagram",
           "title": "Yeni sezon lacivert takım",
-          "body": "Reels altındaki yorumlar bu gönderinin küçük resmi ve özel AI kuralıyla açılır.",
-          "rule": "Beden ve renk sorularında görseli analiz et, stok cevabını marka dilinde yaz."
+          "body": "Yorumlar bu Reels kreatifiyle açılır; beden ve stok cevapları marka dilinde kalır.",
+          "rule": "Beden ve renk sorularında görseli analiz et, stok cevabını marka dilinde yaz.",
+          "handle": "@omnider",
+          "caption": "Sade. Güvenli. Günlük. — Omnider lacivert takım yayında.",
+          "likes": "1.248 izlenme",
+          "imageAlt": "Omnider Instagram Reels kreatifi: stüdyoda lacivert spor ayakkabı"
         },
         "ad": {
           "label": "FB Reklam Gönderisi",
           "hint": "Facebook",
           "title": "Lansman reklamı",
-          "body": "Reklam gönderisinin yorumları kampanya metniyle birlikte görünür. Özel kural kapalıyken kanal ayarı geçerlidir.",
-          "rule": "Kargo sorularında teslim süresini reklam vaadiyle aynı cümlede yanıtla."
+          "body": "Müşterinin tıkladığı reklamı görün. Kural açıksa teslimat cevabı kampanya vaadine uyar.",
+          "rule": "Kargo sorularında teslim süresini reklam vaadiyle aynı cümlede yanıtla.",
+          "handle": "Omnider",
+          "caption": "Lansman haftası — 16:00’a kadar aynı gün kargo. Alışverişe dokun.",
+          "likes": "Sponsorlu · 842 beğeni",
+          "imageAlt": "Omnider Facebook lansman reklamı, lacivert spor ayakkabı"
         },
         "place": {
           "label": "Google: Kadıköy Şubesi",
           "hint": "Google Business",
           "title": "Kadıköy mağaza konumu",
-          "body": "Bu konumun değerlendirmeleri şube adıyla listelenir. Özel kural yalnızca bu işletme yanıtlarında kullanılır.",
-          "rule": "Düşük puanlı değerlendirmede özür ve şube iletişim cümlesi ekle."
+          "body": "Değerlendirmeler Kadıköy şubesine kilitlenir; başka lokasyonla karışmaz.",
+          "rule": "Düşük puanlı değerlendirmede özür ve şube iletişim cümlesi ekle.",
+          "handle": "Omnider Kadıköy",
+          "caption": "Kadıköy mağazamıza uğrayın — deneme ve aynı gün teslim.",
+          "likes": "4,6 · 128 değerlendirme",
+          "imageAlt": "Omnider Kadıköy mağaza vitrini, Google Business değerlendirmeleri için"
         }
       }
     },

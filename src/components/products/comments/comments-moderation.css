@@ -54,6 +54,62 @@
   margin: 0;
 }
 
+/* Source-post preview (same assets as Post Context). */
+.cm-mod__media {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 62%;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: #0f172a;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cm-accent) 14%, transparent);
+  transition-property: opacity, filter;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-mod__media.is-muted {
+  opacity: 0.55;
+  filter: grayscale(0.35);
+}
+
+.cm-mod__image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.cm-mod__media-copy {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.85rem 0.75rem 0.7rem;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, #0f172a 78%, transparent) 48%,
+    #0f172a 100%
+  );
+  color: white;
+}
+
+.cm-mod__media-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.cm-mod__media-meta {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, white 76%, transparent);
+}
+
 .cm-mod__quote {
   margin: 0;
   border-left: 2px solid var(--cm-accent);
@@ -144,32 +200,52 @@
 }
 
 .cm-mod__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  display: grid;
   margin-top: auto;
   border-top: 1px solid color-mix(in srgb, var(--cm-accent) 18%, var(--cm-line));
   padding-top: 0.75rem;
+}
+
+.cm-mod__btn-group {
+  width: 100%;
+  min-width: 0;
+}
+
+.cm-mod__btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  min-height: var(--height-sm, 1.75rem);
+  justify-content: center;
+  white-space: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+@media (min-width: 40rem) and (max-width: 899.98px) {
+  .cm-mod {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-mod__card.is-google {
+    grid-column: 1 / -1;
+    max-width: 24rem;
+    justify-self: center;
+    width: 100%;
+  }
 }
 
 @media (min-width: 900px) {
   .cm-mod {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
+    gap: 1.15rem;
   }
+}
 
-  .cm-mod__card.is-google .cm-mod__actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-  }
-
-  .cm-mod__card.is-google .cm-mod__actions button {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    white-space: normal;
-    line-height: 1.2;
+@media (prefers-reduced-motion: reduce) {
+  .cm-mod__media {
+    transition: none;
   }
 }
 

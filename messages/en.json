@@ -4089,7 +4089,7 @@
     "eyebrow": "Products",
     "title": "Appointments",
     "comingSoon": "Content coming soon.",
-    "ctaPrimary": "Request a demo",
+    "ctaPrimary": "We'll call you",
     "ctaSecondary": "Start for free",
     "hero": {
       "badge": "24/7 AI & flow booking",
@@ -4683,14 +4683,32 @@
       "eyebrow": "Line health and quota",
       "title": "Line status and minute quotas",
       "subtitle": "Cap how long a single call can last, track minutes used and minutes left, and watch whether the phone line is connected.",
-      "capLabel": "max_call_minutes",
+      "capLabel": "Max call length",
       "minutes": "{count} min",
       "capHint": "A single call stops at {count} minutes.",
       "usageLabel": "Minute quota",
       "usage": "{used} used · {plan} quota · {remaining} left",
-      "health": "Line status: Connected (Live)",
+      "health": "Connected · service up",
       "checking": "Checking the line",
-      "recheck": "Check line"
+      "recheck": "Check line",
+      "remainingBadge": "{remaining} min left",
+      "healthLabel": "Phone line",
+      "live": "Live",
+      "checkingShort": "Checking",
+      "points": {
+        "cap": {
+          "title": "Call length cap",
+          "body": "End a single call at 5, 10, or 15 minutes to protect quota and hold time."
+        },
+        "usage": {
+          "title": "Minute quota tracking",
+          "body": "See minutes used and left at a glance; the meter shifts tone as you near the limit."
+        },
+        "health": {
+          "title": "Live line status",
+          "body": "Watch connection and service health in real time, then recheck the line when you need to."
+        }
+      }
     },
     "languages": {
       "eyebrow": "Every language",
@@ -4897,7 +4915,10 @@
         "placeholder": "Write a quick reply",
         "send": "Send reply",
         "hiddenNote": "A hidden comment cannot be replied to. Make it visible first.",
-        "stars": "{count} stars"
+        "stars": "{count} stars",
+        "selectTitle": "Select a comment",
+        "selectBody": "Pick a row on the left to open the post, comment, and reply here.",
+        "postContext": "Source post"
       },
       "items": {
         "igSize": {
@@ -4978,19 +4999,23 @@
       "eyebrow": "Smart automation",
       "title": "Automated comment replies",
       "subtitle": "Reply instantly with a fixed template, or with the AI model and custom instructions you choose. Image analysis reads the product photo and produces the right answer.",
-      "settingsLabel": "Auto-reply settings",
+      "settingsLabel": "How auto-reply works",
+      "flowLead": "Every comment follows the same path: it lands in the queue, the image is read when needed, then a reply is written in the mode you chose.",
       "previewLabel": "Live preview",
       "modeLabel": "Reply mode",
       "modeAi": "AI reply",
       "modeStatic": "Fixed template",
+      "modeBody": "Generate a contextual answer with AI, or send the same fixed template on every comment.",
       "modelLabel": "AI model",
       "modelTenant": "Your own AI model",
       "modelSystem": "System model",
+      "modelBody": "Connect your own model or start with the system model — instructions and tone stay yours.",
       "analyzeLabel": "Analyze the post image",
       "analyzeHint": "When analyze_images is on, the product photo is part of the reply.",
       "topLabel": "Top-level comments only",
       "topHint": "When off, replies continue down to the selected depth.",
       "depthLabel": "Reply depth",
+      "depthBody": "Reply only to top-level comments, or continue into the thread to the depth you set.",
       "depthValue": "{value} / 5",
       "templateLabel": "Fixed reply text",
       "templateDefault": "Thanks — our team will get back to you shortly.",
@@ -4999,19 +5024,30 @@
       "play": "Play animation",
       "thinking": "Writing the reply",
       "stages": {
-        "comment": "Comment",
-        "vision": "Image",
-        "reply": "Reply"
+        "comment": "Comment arrives",
+        "vision": "Image is read",
+        "reply": "Reply is written"
       },
       "steps": {
-        "comment": "The comment lands in one queue.",
-        "vision": "Color and size are read from the product photo.",
-        "reply": "AI replies with the chosen model and depth."
+        "comment": "An Instagram, Facebook, or Google comment lands in one queue — no channel split.",
+        "vision": "When image analysis is on, color, size, and style from the product photo feed the reply.",
+        "reply": "The chosen AI model or fixed template writes the reply — top-level only or down to your depth."
       },
       "preview": {
+        "handle": "your.brand",
+        "captionTitle": "Clean. Confident. Everyday.",
+        "captionBody": "Timeless design. Premium comfort.",
+        "likes": "124 likes",
+        "postedAgo": "3 days ago",
+        "commentsTitle": "Comments",
+        "commentCount": "1",
         "author": "@maya.r",
+        "timeAgo": "2h",
+        "justNow": "Just now",
+        "ready": "Ready to post",
         "comment": "Do you have the navy color in size 42?",
         "visualReply": "Yes — the navy style in the photo is in stock in size 42. It is the same shade as the picture.",
+        "visualReplyRich": "Yes — the navy style in the photo is <highlight>in size 42</highlight>. It is the same shade as the picture.",
         "textReply": "Hello, we are checking stock for the navy style and will reply right away.",
         "badge": "AI replied",
         "staticBadge": "Fixed template",
@@ -5030,8 +5066,9 @@
         "reply": "Reply",
         "editReply": "Edit reply",
         "saveReply": "Save reply",
-        "deleteReply": "Delete business reply",
-        "flag": "Report review"
+        "cancelEdit": "Cancel",
+        "deleteReply": "Delete reply",
+        "flag": "Report"
       },
       "states": {
         "hidden": "Hidden",
@@ -5051,7 +5088,10 @@
           "visibilityLabel": "Visibility",
           "public": "Public. Hiding it removes the comment from the feed.",
           "hiddenDetail": "Hidden. Only the team can see it, and it can be shown again.",
-          "deletedDetail": "Deleted. This sample comment is gone."
+          "deletedDetail": "Deleted. This sample comment is gone.",
+          "postTitle": "New season navy set",
+          "postMeta": "IG Reels · source post",
+          "imageAlt": "Instagram Reel creative the spam comment was left on"
         },
         "facebook": {
           "title": "Facebook comment",
@@ -5059,13 +5099,19 @@
           "note": "A Page comment can be replied to, hidden, or deleted.",
           "replyText": "Same-day shipping until 16:00. Card on delivery is available.",
           "awaiting": "Awaiting a reply",
-          "replyEmpty": "No business reply yet. Reply adds the sample answer."
+          "replyEmpty": "No business reply yet. Reply adds the sample answer.",
+          "postTitle": "Launch campaign ad",
+          "postMeta": "Facebook ad · source post",
+          "imageAlt": "Facebook ad creative the customer commented on"
         },
         "google": {
           "title": "Google Business review",
           "body": "Nobody was there at the appointment time. I came back a second time.",
           "note": "The customer review cannot be deleted. The business reply can be updated or removed, and the review can be reported.",
-          "starsLabel": "2 stars"
+          "starsLabel": "2 stars",
+          "postTitle": "Kadıköy store listing",
+          "postMeta": "Google Business · location",
+          "imageAlt": "Omnider Kadıköy storefront for the Google review"
         }
       }
     },
@@ -5082,27 +5128,40 @@
       "openPost": "Go to post",
       "openedStudio": "Content Studio opens for this post.",
       "openedPost": "The post or business location opens in a new tab.",
+      "preview": "Live preview",
       "posts": {
         "reels": {
           "label": "IG Reels: New season",
           "hint": "Instagram",
           "title": "New season navy set",
-          "body": "Comments under the Reel open with this post’s thumbnail and its own AI rule.",
-          "rule": "On size and color questions, analyze the image and answer stock in the brand voice."
+          "body": "Comments open with this Reel’s creative already attached—size and stock answers stay on-brand.",
+          "rule": "On size and color questions, analyze the image and answer stock in the brand voice.",
+          "handle": "@omnider",
+          "caption": "Clean. Confident. Everyday. — Omnider navy set is live.",
+          "likes": "1,248 views",
+          "imageAlt": "Omnider Instagram Reel creative: navy sneakers on a studio set"
         },
         "ad": {
           "label": "FB ad post",
           "hint": "Facebook",
           "title": "Launch ad",
-          "body": "Comments on the ad appear with the campaign copy. With the custom rule off, the channel setting applies.",
-          "rule": "On shipping questions, answer with the same delivery promise as the ad."
+          "body": "See the exact ad they tapped. Delivery replies follow the campaign promise when the post rule is on.",
+          "rule": "On shipping questions, answer with the same delivery promise as the ad.",
+          "handle": "Omnider",
+          "caption": "Launch week — same-day shipping until 16:00. Tap to shop.",
+          "likes": "Sponsored · 842 likes",
+          "imageAlt": "Omnider Facebook launch ad creative with navy sneakers"
         },
         "place": {
           "label": "Google: Kadıköy store",
           "hint": "Google Business",
           "title": "Kadıköy store location",
-          "body": "Reviews for this location are listed with the branch name. The custom rule applies only to these owner replies.",
-          "rule": "On a low-star review, add an apology and the branch contact line."
+          "body": "Reviews stay locked to Kadıköy—never mixed with another branch’s hours or tone.",
+          "rule": "On a low-star review, add an apology and the branch contact line.",
+          "handle": "Omnider Kadıköy",
+          "caption": "Visit our Kadıköy store — fittings and same-day pickup.",
+          "likes": "4.6 · 128 reviews",
+          "imageAlt": "Omnider Kadıköy storefront for Google Business reviews"
         }
       }
     },

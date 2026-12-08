@@ -1,33 +1,80 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { SparklesIcon } from "lucide-react";
+import { useState } from "react";
+import {
+  BotIcon,
+  CheckIcon,
+  LayersIcon,
+  MessageSquareIcon,
+  ScanSearchIcon,
+  SparklesIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
-import { BorderBeam } from "@/components/ui/border-beam";
+import { Badge } from "@/components/reui/badge";
+import { IconTile } from "@/components/reui/icon-tile";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 import "./comments-section.css";
 import "./comments-ai.css";
 
+const STAGES = [
+  { id: "comment", Icon: MessageSquareIcon },
+  { id: "vision", Icon: ScanSearchIcon },
+  { id: "reply", Icon: BotIcon },
+] as const;
+
+type StageId = (typeof STAGES)[number]["id"];
+
+const FACTS = [
+  {
+    id: "mode",
+    Icon: SparklesIcon,
+    badge: "primary-light" as const,
+    highlight: "modeAi" as const,
+    chips: ["modeAi", "modeStatic"] as const,
+  },
+  {
+    id: "model",
+    Icon: BotIcon,
+    badge: "info-light" as const,
+    highlight: "modelTenant" as const,
+    chips: ["modelTenant", "modelSystem"] as const,
+  },
+  {
+    id: "depth",
+    Icon: LayersIcon,
+    badge: "success-light" as const,
+    highlight: "topLabel" as const,
+    chips: ["topLabel", "depthChip"] as const,
+  },
+] as const;
+
 export function CommentsAiAutoReplySection() {
   const t = useTranslations("CommentsProductPage.ai");
-  const [paused, setPaused] = useState(false);
-  const [onScreen, setOnScreen] = useState(true);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<StageId>("vision");
 
-  useEffect(() => {
-    const node = stageRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setOnScreen(entry.isIntersecting),
-      { threshold: 0.3 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const factBody = (id: (typeof FACTS)[number]["id"]) => {
+    if (id === "mode") return t("modeBody");
+    if (id === "model") return t("modelBody");
+    return t("depthBody");
+  };
 
-  const playing = onScreen && !paused;
+  const chipLabel = (key: (typeof FACTS)[number]["chips"][number]) => {
+    if (key === "depthChip") return t("depthValue", { value: 1 });
+    return t(key);
+  };
+
+  const showScan = stage === "vision" || stage === "reply";
+  const showReply = stage === "reply";
 
   return (
     <section
@@ -49,74 +96,196 @@ export function CommentsAiAutoReplySection() {
           <p className="text-body text-pretty">{t("subtitle")}</p>
         </header>
 
-        <div
-          ref={stageRef}
-          className={cn("cm-board cm-ai", paused && "is-paused", !onScreen && "is-off")}
-        >
-          <ol className="cm-ai__steps">
-            <li>
-              <strong>{t("stages.comment")}</strong>
-              <span>{t("steps.comment")}</span>
-            </li>
-            <li>
-              <strong>{t("stages.vision")}</strong>
-              <span>{t("steps.vision")}</span>
-            </li>
-            <li>
-              <strong>{t("stages.reply")}</strong>
-              <span>{t("steps.reply")}</span>
-            </li>
-          </ol>
-
-          <div className="cm-ai__stage" aria-label={t("previewLabel")}>
-            {playing ? (
-              <BorderBeam
-                className="motion-reduce:hidden"
-                size={92}
-                duration={8}
-                colorFrom="#6366f1"
-                colorTo="#4f46e5"
-              />
-            ) : null}
-            <div className="cm-ai__shot" aria-hidden="true">
-              <span className="cm-ai__garment" />
-              <span className="cm-ai__scanline" />
-              <strong>{t("preview.scan")}</strong>
+        <div className="cm-ai motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
+          <div className="cm-ai__layout">
+            <div className="cm-ai__copy">
+              <p className="cm-ai__lead">{t("flowLead")}</p>
+              <div
+                className="cm-ai__stages"
+                role="tablist"
+                aria-label={t("settingsLabel")}
+              >
+                {STAGES.map(({ id, Icon }, index) => {
+                  const selected = stage === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="tab"
+                      id={`comments-ai-${id}`}
+                      aria-selected={selected}
+                      aria-controls="comments-ai-panel"
+                      className={cn("cm-ai__stage", selected && "is-on")}
+                      onClick={() => setStage(id)}
+                    >
+                      <span className="cm-ai__stage-index" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <IconTile
+                        variant={selected ? "elevated" : "soft"}
+                        size="sm"
+                        aria-hidden="true"
+                        className="cm-ai__stage-tile"
+                      >
+                        <Icon />
+                      </IconTile>
+                      <span className="min-w-0">
+                        <span className="cm-ai__stage-name">
+                          {t(`stages.${id}`)}
+                        </span>
+                        <span className="cm-ai__stage-copy">{t(`steps.${id}`)}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <article className="cm-ai__comment">
-              <p className="text-xs font-semibold">{t("preview.author")}</p>
-              <p className="text-sm leading-6">{t("preview.comment")}</p>
-            </article>
-            <article className="cm-ai__reply">
-              <p className="cm-ai__reply-meta">
-                <span className="cm-badge is-auto">{t("preview.badge")}</span>
-                <span className="text-xs text-ink-subtle">{t("modelTenant")}</span>
-              </p>
-              <p className="text-sm leading-6">{t("preview.visualReply")}</p>
-            </article>
-            <button
-              type="button"
-              className="cm-ai__pause"
-              aria-pressed={paused}
-              onClick={() => setPaused((value) => !value)}
+
+            <div
+              id="comments-ai-panel"
+              role="tabpanel"
+              aria-labelledby={`comments-ai-${stage}`}
+              className="cm-ai__media"
             >
-              {paused ? t("play") : t("pause")}
-            </button>
+              <div className="cm-ai__preview" aria-label={t("previewLabel")}>
+                <div className="cm-ai__post">
+                  <div className="cm-ai__post-head">
+                    <span className="cm-ai__avatar" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="cm-ai__handle">{t("preview.handle")}</p>
+                      <p className="cm-ai__meta">{t("preview.postedAgo")}</p>
+                    </div>
+                  </div>
+
+                  <div
+                    className={cn(
+                      "cm-ai__shot",
+                      showScan && "is-scanning",
+                      stage === "reply" && "is-done",
+                    )}
+                    aria-hidden="true"
+                  >
+                    <div className="cm-ai__product">
+                      <span className="cm-ai__product-sole" />
+                      <span className="cm-ai__product-body" />
+                      <span className="cm-ai__product-laces" />
+                    </div>
+                    {showScan ? (
+                      <>
+                        <span className="cm-ai__scan-line" />
+                        <span className="cm-ai__scan-chip">{t("preview.scan")}</span>
+                      </>
+                    ) : null}
+                  </div>
+
+                  <p className="cm-ai__caption-text">
+                    <strong>{t("preview.captionTitle")}</strong>{" "}
+                    {t("preview.captionBody")}
+                  </p>
+                  <p className="cm-ai__likes">{t("preview.likes")}</p>
+                </div>
+
+                <div className="cm-ai__thread">
+                  <div className="cm-ai__thread-head">
+                    <span>{t("preview.commentsTitle")}</span>
+                    <Badge variant="secondary" radius="full">
+                      {t("preview.commentCount")}
+                    </Badge>
+                  </div>
+
+                  <div
+                    key={stage}
+                    className="cm-ai__thread-body motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+                  >
+                    <article className="cm-ai__comment">
+                      <span className="cm-ai__avatar is-user" aria-hidden="true">
+                        MR
+                      </span>
+                      <div className="min-w-0">
+                        <p className="cm-ai__comment-meta">
+                          <strong>{t("preview.author")}</strong>
+                          <span>{t("preview.timeAgo")}</span>
+                        </p>
+                        <p className="cm-ai__comment-body">{t("preview.comment")}</p>
+                      </div>
+                    </article>
+
+                    {showReply ? (
+                      <article className="cm-ai__reply" aria-live="polite">
+                        <div className="cm-ai__reply-head">
+                          <SparklesIcon aria-hidden="true" />
+                          <Badge variant="primary-light" radius="full">
+                            {t("preview.badge")}
+                          </Badge>
+                          <span>{t("preview.justNow")}</span>
+                        </div>
+                        <p className="cm-ai__reply-body">
+                          {t.rich("preview.visualReplyRich", {
+                            highlight: (chunks) => (
+                              <span className="cm-ai__reply-hit">{chunks}</span>
+                            ),
+                          })}
+                        </p>
+                        <p className="cm-ai__reply-status">
+                          <CheckIcon aria-hidden="true" />
+                          {t("preview.ready")}
+                        </p>
+                      </article>
+                    ) : stage === "vision" ? (
+                      <p className="cm-ai__thinking" role="status">
+                        <ScanSearchIcon aria-hidden="true" />
+                        {t("thinking")}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <ul className="cm-ai__facts">
-            <li>
-              <strong>{t("modeLabel")}</strong>
-              <span>{t("modeAi")} · {t("modeStatic")}</span>
-            </li>
-            <li>
-              <strong>{t("modelLabel")}</strong>
-              <span>{t("modelTenant")} · {t("modelSystem")}</span>
-            </li>
-            <li>
-              <strong>{t("depthLabel")}</strong>
-              <span>{t("topLabel")} · {t("depthValue", { value: 1 })}</span>
-            </li>
+            {FACTS.map(({ id, Icon, badge, highlight, chips }) => (
+              <li key={id}>
+                <Card className={cn("cm-ai__fact", `is-${id}`)}>
+                  <CardHeader className="cm-ai__fact-head">
+                    <IconTile
+                      variant="soft"
+                      size="lg"
+                      aria-hidden="true"
+                      className="cm-ai__fact-tile"
+                    >
+                      <Icon />
+                    </IconTile>
+                    <Badge variant={badge} radius="full">
+                      {chipLabel(highlight)}
+                    </Badge>
+                  </CardHeader>
+                  <CardContent className="cm-ai__fact-body">
+                    <CardTitle className="tracking-tight">
+                      {t(`${id}Label`)}
+                    </CardTitle>
+                    <CardDescription className="cm-ai__fact-copy">
+                      {factBody(id)}
+                    </CardDescription>
+                  </CardContent>
+                  <CardFooter className="cm-ai__fact-foot">
+                    <div className="cm-ai__fact-chips">
+                      {chips.map((chip) => (
+                        <span
+                          key={chip}
+                          className={cn(
+                            "cm-ai__fact-chip",
+                            chip === highlight && "is-on",
+                          )}
+                        >
+                          {chipLabel(chip)}
+                        </span>
+                      ))}
+                    </div>
+                  </CardFooter>
+                </Card>
+              </li>
+            ))}
           </ul>
         </div>
       </Container>
