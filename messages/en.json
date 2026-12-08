@@ -4096,19 +4096,34 @@
       "titleLine1": "From chat to calendar.",
       "titleLine2": "Automatic booking.",
       "lead": "Understand booking requests from WhatsApp, Instagram, and webchat with AI, offer open times, and sync both ways with Google Calendar.",
-      "channelsTitle": "WhatsApp",
-      "channelsLabel": "Instagram and webchat",
+      "channelsTitle": "All channels",
+      "channelsLabel": "WhatsApp, Instagram, Webchat",
       "syncValue": "Two-way",
       "syncLabel": "Google Calendar",
       "alwaysValue": "24/7",
       "alwaysLabel": "Automatic booking",
       "previewTitle": "Live booking",
-      "previewLabel": "Preview from a plain-language message to a confirmed appointment",
-      "customer": "Ayse K.",
-      "customerMessage": "Is 14:30 open tomorrow?",
+      "previewLabel": "Preview confirming booking requests that arrive from every channel",
       "slotsLabel": "Open times",
       "confirmed": "Confirmed",
-      "confirmedDetail": "Tomorrow {time} · Europe/Istanbul"
+      "confirmedDetail": "{platform} · tomorrow {time} · Europe/Istanbul",
+      "bookings": {
+        "whatsapp": {
+          "platform": "WhatsApp",
+          "customer": "Ayse K.",
+          "message": "Is 14:30 open tomorrow?"
+        },
+        "instagram": {
+          "platform": "Instagram",
+          "customer": "@denizstudio",
+          "message": "Is Saturday 15:00 free for a haircut?"
+        },
+        "webchat": {
+          "platform": "Webchat",
+          "customer": "Elif Demir",
+          "message": "Can we book an online call tomorrow afternoon?"
+        }
+      }
     },
     "ai": {
       "eyebrow": "Flowless AI assistant",
@@ -4132,17 +4147,27 @@
       "duplicateLabel": "Same-day duplicate booking",
       "duplicateOn": "Guard on",
       "duplicateOff": "Show the guard",
-      "duplicateWarning": "This person already has a booking that day. A second one was not created."
+      "duplicateWarning": "This person already has a booking that day. A second one was not created.",
+      "previewLabel": "Preview of booking by chat with Flowless AI",
+      "previewTitle": "Booking from chat",
+      "live": "Live",
+      "slotsLabel": "Open times",
+      "slotsHint": "Open alternatives that day",
+      "summaryTitle": "Tuesday {time} saved",
+      "summaryMeta": "Europe/Istanbul · two-way calendar",
+      "summaryBadge": "Confirmed",
+      "stageCopy": {
+        "ask": "Reads a plain-language request",
+        "offer": "Offers open slots when busy",
+        "guide": "Clarifies the date-time format",
+        "booked": "Writes the summary and saves"
+      }
     },
     "flow": {
       "eyebrow": "Visual flow engine",
       "title": "Booking confirmation flow",
-      "subtitle": "Use the ready-made booking steps to check opening hours, list only open times, and send the confirmation with the chosen time.",
-      "step": "Step {index}",
-      "inside": "Inside hours",
-      "outside": "Outside hours",
+      "subtitle": "Drop times outside business hours, list only open in-hours slots, save the booking, and send the confirmation.",
       "withSlots": "Open times found",
-      "noSlots": "No open time",
       "createState": "Time is saved",
       "confirmState": "Sent to the customer",
       "nodes": {
@@ -4152,11 +4177,23 @@
         "confirm": "Confirmation"
       },
       "details": {
-        "hours": "Inside-hours and outside-hours follow the weekly schedule, holidays, and time zone. Press this step to switch the branch.",
-        "slots": "Only open times are listed. Outside hours, the customer is not offered a time.",
+        "hours": "Times outside the hours window are dropped; taken times stay marked but are not offered next.",
+        "slots": "Only free, in-hours times from the previous step are offered to the customer.",
         "create": "The chosen time is checked on the server and the booking is stored.",
         "confirm": "The confirmation sends the chosen appointment time to the customer."
-      }
+      },
+      "stepsLabel": "Booking confirmation steps",
+      "kindAction": "Action",
+      "kindSend": "Send",
+      "confirmPreviewLabel": "Confirmation",
+      "confirmPreview": "Tuesday 15:00 is confirmed · Europe/Istanbul",
+      "kindFilter": "Filter",
+      "hoursBadge": "Hours window",
+      "hoursWindow": "09:00 – 18:00 · Europe/Istanbul",
+      "hoursFilterLabel": "Business-hours filter sample",
+      "slotFree": "Free",
+      "slotBusy": "Taken",
+      "slotOut": "Outside hours"
     },
     "slots": {
       "eyebrow": "Flexible slot engine",

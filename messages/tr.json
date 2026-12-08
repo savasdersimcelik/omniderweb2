@@ -4096,19 +4096,34 @@
       "titleLine1": "Sohbetten Takvime.",
       "titleLine2": "Otomatik Randevu.",
       "lead": "WhatsApp, Instagram ve Webchat üzerinden gelen randevu taleplerini AI ile anlayın, müsait saatleri sunun ve Google Takvim ile çift yönlü senkronize edin.",
-      "channelsTitle": "WhatsApp",
-      "channelsLabel": "Instagram ve Webchat",
+      "channelsTitle": "Tüm kanallar",
+      "channelsLabel": "WhatsApp, Instagram, Webchat",
       "syncValue": "Çift yön",
       "syncLabel": "Google Takvim",
       "alwaysValue": "7/24",
       "alwaysLabel": "Otomatik Rezervasyon",
       "previewTitle": "Canlı randevu",
-      "previewLabel": "Doğal dil mesajından onaylı randevuya giden önizleme",
-      "customer": "Ayşe K.",
-      "customerMessage": "Yarın 14:30 için yer var mı?",
+      "previewLabel": "Farklı kanallardan gelen randevu taleplerinin onay önizlemesi",
       "slotsLabel": "Müsait saatler",
       "confirmed": "Onaylandı",
-      "confirmedDetail": "Yarın {time} · Europe/Istanbul"
+      "confirmedDetail": "{platform} · yarın {time} · Europe/Istanbul",
+      "bookings": {
+        "whatsapp": {
+          "platform": "WhatsApp",
+          "customer": "Ayşe K.",
+          "message": "Yarın 14:30 için yer var mı?"
+        },
+        "instagram": {
+          "platform": "Instagram",
+          "customer": "@denizstudio",
+          "message": "Cumartesi 15:00 saç kesimi açık mı?"
+        },
+        "webchat": {
+          "platform": "Webchat",
+          "customer": "Elif Demir",
+          "message": "Yarın öğleden sonra online görüşme ayarlayabilir miyiz?"
+        }
+      }
     },
     "ai": {
       "eyebrow": "Flowless AI asistanı",
@@ -4132,17 +4147,27 @@
       "duplicateLabel": "Aynı gün mükerrer randevu",
       "duplicateOn": "Koruma açık",
       "duplicateOff": "Korumayı göster",
-      "duplicateWarning": "Bu kişi için aynı gün kayıt var. İkinci randevu açılmadı."
+      "duplicateWarning": "Bu kişi için aynı gün kayıt var. İkinci randevu açılmadı.",
+      "previewLabel": "Flowless AI ile sohbetten randevu önizlemesi",
+      "previewTitle": "Sohbetten randevu",
+      "live": "Canlı",
+      "slotsLabel": "Açık saatler",
+      "slotsHint": "Aynı gün açık alternatifler",
+      "summaryTitle": "Salı {time} kaydedildi",
+      "summaryMeta": "Europe/Istanbul · çift yön takvim",
+      "summaryBadge": "Onaylı",
+      "stageCopy": {
+        "ask": "Doğal dil isteğini anlar",
+        "offer": "Doluysa açık slotları önerir",
+        "guide": "Tarih-saat formatını netleştirir",
+        "booked": "Özeti yazar ve kaydeder"
+      }
     },
     "flow": {
       "eyebrow": "Görsel akış motoru",
       "title": "Randevu onay akışı",
-      "subtitle": "Hazır randevu adımlarıyla mesai saatini kontrol edin, yalnızca boş saatleri listeleyin ve onay mesajını seçilen saatle gönderin.",
-      "step": "Adım {index}",
-      "inside": "Mesai içi",
-      "outside": "Mesai dışı",
+      "subtitle": "Mesai saatine uymayan slotları eleyin, yalnızca boş ve mesai içi saatleri listeleyin, kaydı açıp onay mesajını gönderin.",
       "withSlots": "Boş saatler var",
-      "noSlots": "Uygun saat yok",
       "createState": "Saat kayda yazılır",
       "confirmState": "Müşteriye gider",
       "nodes": {
@@ -4152,11 +4177,23 @@
         "confirm": "Onay mesajı"
       },
       "details": {
-        "hours": "Mesai içi ve mesai dışı ayrımı çalışma saatine, tatil gününe ve saat dilimine bakar. Bu adıma basınca dal değişir.",
-        "slots": "Yalnızca boş saatler listelenir. Mesai dışındayken müşteriye uygun saat gösterilmez.",
+        "hours": "Mesai penceresine uymayan saatler elenir; dolu saatler de kalır ama sonraki adımda sunulmaz.",
+        "slots": "Önceki adımdan yalnızca boş ve mesai içi saatler müşteriye sunulur.",
         "create": "Seçilen saat sunucuda doğrulanır ve randevu kaydı açılır.",
         "confirm": "Onay metni, seçilen randevu saatini müşteriye gönderir."
-      }
+      },
+      "stepsLabel": "Randevu onay adımları",
+      "kindAction": "Aksiyon",
+      "kindSend": "Gönderim",
+      "confirmPreviewLabel": "Onay mesajı",
+      "confirmPreview": "Salı 15:00 randevunuz onaylandı · Europe/Istanbul",
+      "kindFilter": "Filtre",
+      "hoursBadge": "Mesai penceresi",
+      "hoursWindow": "09:00 – 18:00 · Europe/Istanbul",
+      "hoursFilterLabel": "Mesai filtresi örneği",
+      "slotFree": "Boş",
+      "slotBusy": "Dolu",
+      "slotOut": "Mesai dışı"
     },
     "slots": {
       "eyebrow": "Esnek slot motoru",

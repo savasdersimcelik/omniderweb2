@@ -15,9 +15,16 @@ const CHANNEL_MARKS = [
   { src: "/icons/platforms/webchat.svg", label: "Webchat" },
 ] as const;
 
-const SLOTS = ["14:30", "15:00", "16:00"] as const;
+const BOOKING_CHANNELS = [
+  { id: "whatsapp", icon: "/icons/platforms/whatsapp.png" },
+  { id: "instagram", icon: "/icons/platforms/instagram.png" },
+  { id: "webchat", icon: "/icons/platforms/webchat.svg" },
+] as const;
 
-function ChannelMarks({ title, label }: { title: string; label: string }) {
+const SLOTS = ["14:30", "15:00", "16:00"] as const;
+const ROTATE_MS = 2800;
+
+function ChannelMarks({ label }: { label: string }) {
   return (
     <p className="appointments-flux-sources">
       <span className="appointments-flux-sources__marks" aria-hidden="true">
@@ -25,26 +32,40 @@ function ChannelMarks({ title, label }: { title: string; label: string }) {
           <img key={mark.src} src={mark.src} alt="" width={28} height={28} />
         ))}
       </span>
-      <span>
-        <strong>{title}</strong>
-        <span>{label}</span>
-      </span>
+      <span className="sr-only">{label}</span>
     </p>
   );
 }
 
 function LiveBooking() {
   const t = useTranslations("AppointmentsProductPage.hero");
+  const [channelIndex, setChannelIndex] = useState(0);
   const [selected, setSelected] = useState<(typeof SLOTS)[number]>("15:00");
   const [confirmedOn, setConfirmedOn] = useState(false);
   const [paused, setPaused] = useState(false);
 
+  const channel = BOOKING_CHANNELS[channelIndex];
+
+  useEffect(() => {
+    if (paused) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
+    const timer = window.setInterval(() => {
+      setChannelIndex((i) => (i + 1) % BOOKING_CHANNELS.length);
+      setConfirmedOn(false);
+    }, ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
   useEffect(() => {
     if (paused || confirmedOn) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const timer = window.setTimeout(() => setConfirmedOn(true), media.matches ? 0 : 1600);
+    const timer = window.setTimeout(
+      () => setConfirmedOn(true),
+      media.matches ? 0 : 1400,
+    );
     return () => window.clearTimeout(timer);
-  }, [paused, confirmedOn]);
+  }, [paused, confirmedOn, channelIndex]);
 
   return (
     <article
@@ -60,14 +81,26 @@ function LiveBooking() {
       }}
     >
       <header className="ap-live__head">
-        <img src="/icons/platforms/whatsapp.png" alt="" width={24} height={24} />
-        <strong>{t("previewTitle")}</strong>
+        <img src={channel.icon} alt="" width={24} height={24} />
+        <div className="ap-live__head-copy min-w-0">
+          <strong>{t("previewTitle")}</strong>
+          <span>{t(`bookings.${channel.id}.platform`)}</span>
+        </div>
         <span className="ap-live__dot" aria-hidden="true" />
       </header>
-      <div className="ap-live__msg">
-        <span>{t("customer")}</span>
-        <p>{t("customerMessage")}</p>
+
+      <div
+        key={channel.id}
+        className="ap-live__msg motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+      >
+        <span className="ap-live__msg-meta">
+          <span>{t(`bookings.${channel.id}.customer`)}</span>
+          <span aria-hidden="true">·</span>
+          <span>{t(`bookings.${channel.id}.platform`)}</span>
+        </span>
+        <p>{t(`bookings.${channel.id}.message`)}</p>
       </div>
+
       <div className="ap-live__chips" role="group" aria-label={t("slotsLabel")}>
         {SLOTS.map((slot) => (
           <button
@@ -78,15 +111,25 @@ function LiveBooking() {
             onClick={() => {
               setSelected(slot);
               setConfirmedOn(true);
+              setPaused(true);
             }}
           >
             {slot}
           </button>
         ))}
       </div>
-      <div className={cn("ap-live__confirm", confirmedOn && "is-on")} aria-live="polite">
+
+      <div
+        className={cn("ap-live__confirm", confirmedOn && "is-on")}
+        aria-live="polite"
+      >
         <strong>{t("confirmed")}</strong>
-        <span>{t("confirmedDetail", { time: selected })}</span>
+        <span>
+          {t("confirmedDetail", {
+            time: selected,
+            platform: t(`bookings.${channel.id}.platform`),
+          })}
+        </span>
       </div>
     </article>
   );
@@ -99,10 +142,8 @@ export function AppointmentsHero() {
   const stats: FluxPayStat[] = [
     {
       label: "",
-      text: `${t("hero.channelsTitle")} ${t("hero.channelsLabel")}`,
-      content: (
-        <ChannelMarks title={t("hero.channelsTitle")} label={t("hero.channelsLabel")} />
-      ),
+      text: t("hero.channelsLabel"),
+      content: <ChannelMarks label={t("hero.channelsLabel")} />,
     },
     {
       text: t("hero.syncValue"),
@@ -119,33 +160,33 @@ export function AppointmentsHero() {
       <FluxPay
         artwork={false}
         className="appointments-flux-hero"
-      badge={t("hero.badge")}
-      titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
-      lead={t("hero.lead")}
-      primaryAction={{
-        label: t("ctaPrimary"),
-        href: "#demo",
-        onClick: (event) => {
-          event.preventDefault();
-          openDemo("appointments-hero");
-        },
-      }}
-      secondaryAction={{
-        label: t("ctaSecondary"),
-        href: "/register",
-      }}
-      aside={<LiveBooking />}
-      stats={stats}
-      height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
-      fonts={{
-        sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
-        serif: "var(--font-heading, ui-serif, Georgia, serif)",
-        mono: "var(--font-mono, ui-monospace, monospace)",
-      }}
-      palette={{
-        night: "#ffffff",
-        ink: "var(--color-foreground)",
-      }}
+        badge={t("hero.badge")}
+        titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
+        lead={t("hero.lead")}
+        primaryAction={{
+          label: t("ctaPrimary"),
+          href: "#demo",
+          onClick: (event) => {
+            event.preventDefault();
+            openDemo("appointments-hero");
+          },
+        }}
+        secondaryAction={{
+          label: t("ctaSecondary"),
+          href: "/register",
+        }}
+        aside={<LiveBooking />}
+        stats={stats}
+        height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
+        fonts={{
+          sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
+          serif: "var(--font-heading, ui-serif, Georgia, serif)",
+          mono: "var(--font-mono, ui-monospace, monospace)",
+        }}
+        palette={{
+          night: "#ffffff",
+          ink: "var(--color-foreground)",
+        }}
       />
     </ProductHeroFrame>
   );

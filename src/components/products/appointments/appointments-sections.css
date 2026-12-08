@@ -362,59 +362,7 @@
   color: #a7f3d0;
 }
 
-/* Flow */
-.ap-flow {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.ap-flow__rail {
-  display: grid;
-  gap: 0.65rem;
-}
-
-.ap-node {
-  position: relative;
-  display: grid;
-  gap: 0.25rem;
-  width: 100%;
-  min-height: 5.5rem;
-  padding: 0.85rem;
-  border: 1px solid var(--ap-line);
-  border-radius: 1rem;
-  background: var(--ap-soft);
-  color: var(--ap-ink);
-  text-align: left;
-  cursor: pointer;
-}
-
-.ap-node.is-on {
-  border-color: color-mix(in srgb, var(--ap-primary) 50%, var(--ap-line));
-  background: color-mix(in srgb, var(--ap-indigo) 10%, var(--ap-surface));
-}
-
-.ap-node.is-muted {
-  opacity: 0.55;
-}
-
-.ap-node small {
-  color: var(--ap-primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ap-node strong {
-  font-size: 0.95rem;
-}
-
-.ap-node em {
-  color: var(--ap-muted);
-  font-size: 0.75rem;
-  font-style: normal;
-}
-
+/* Shared muted copy (calendar empty state, etc.) */
 .ap-flow__detail {
   margin: 0;
   color: var(--ap-muted);
@@ -425,23 +373,6 @@
 .ap-flow__detail code {
   color: var(--ap-ink);
   font-size: 0.75rem;
-}
-
-@media (min-width: 900px) {
-  .ap-flow__rail {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .ap-node:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 0.15rem);
-    width: 0.95rem;
-    height: 2px;
-    background: color-mix(in srgb, var(--ap-primary) 55%, var(--ap-line));
-  }
 }
 
 /* Slots */
