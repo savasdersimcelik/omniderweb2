@@ -1,0 +1,390 @@
+/* Appointments — conflict / double-booking guard (marketing demo). */
+
+.ap-conflict {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  min-width: 0;
+}
+
+.ap-conflict__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ap-conflict__intro .heading-section {
+  max-width: 16em;
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.ap-conflict__intro .text-body {
+  max-width: 48ch;
+}
+
+.ap-conflict__points {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .ap-conflict__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.ap-conflict__point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  min-width: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--ap-soft);
+  padding: 0.85rem 0.95rem;
+}
+
+.ap-conflict__point-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ap-ink);
+}
+
+.ap-conflict__point-body {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ap-muted);
+}
+
+.ap-conflict__tile.is-lock {
+  color: #4f46e5;
+}
+
+.ap-conflict__tile.is-race {
+  color: #ea580c;
+}
+
+.ap-conflict__tile.is-day {
+  color: #0d9488;
+}
+
+.ap-conflict__tile.is-shield {
+  color: #4f46e5;
+}
+
+.ap-conflict__stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  border: 0;
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--ap-primary) 14%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ap-soft) 50%, var(--ap-primary)),
+      var(--ap-soft) 42%,
+      var(--ap-surface)
+    );
+  padding: 1.05rem 1rem 1.1rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ap-line) 70%, transparent),
+    0 22px 48px -32px color-mix(in srgb, var(--ap-primary) 40%, transparent);
+}
+
+.ap-conflict__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ap-conflict__brand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.ap-conflict__engine-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ap-ink);
+}
+
+.ap-conflict__engine-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ap-muted);
+}
+
+.ap-conflict__arena {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .ap-conflict__arena {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+}
+
+.ap-conflict__lane {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  min-width: 0;
+  border: 0;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--ap-surface) 90%, transparent);
+  padding: 0.9rem 0.85rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-line) 75%, transparent);
+  transition-property: box-shadow, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-conflict__lane.is-locking {
+  background: color-mix(in srgb, #f59e0b 8%, var(--ap-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #d97706 28%, var(--ap-line));
+}
+
+.ap-conflict__lane.is-win {
+  background: color-mix(in srgb, #059669 10%, var(--ap-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #059669 32%, var(--ap-line));
+}
+
+.ap-conflict__lane.is-alt {
+  background: color-mix(in srgb, #ea580c 8%, var(--ap-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #ea580c 28%, var(--ap-line));
+}
+
+.ap-conflict__lane-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ap-conflict__lane-head strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ap-ink);
+}
+
+.ap-conflict__lane-msg {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ap-muted);
+}
+
+.ap-conflict__hub {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  padding: 0.35rem 0.25rem;
+}
+
+.ap-conflict__slot,
+.ap-conflict__lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-conflict__slot {
+  background: color-mix(in srgb, var(--ap-primary) 12%, var(--ap-surface));
+  color: var(--ap-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-primary) 28%, var(--ap-line));
+}
+
+.ap-conflict__slot svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--ap-primary);
+}
+
+.ap-conflict__lock {
+  background: color-mix(in srgb, #4f46e5 14%, var(--ap-soft));
+  color: var(--ap-muted);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #4f46e5 22%, var(--ap-line));
+}
+
+.ap-conflict__lock svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: #4f46e5;
+}
+
+.ap-conflict__stage.is-lock .ap-conflict__lock,
+.ap-conflict__stage.is-done .ap-conflict__lock {
+  color: var(--ap-ink);
+  background: color-mix(in srgb, #4f46e5 22%, var(--ap-surface));
+}
+
+.ap-conflict__beams {
+  position: absolute;
+  inset: 35% 8% auto;
+  display: none;
+  height: 2px;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .ap-conflict__beams {
+    display: block;
+  }
+}
+
+.ap-conflict__beams i {
+  position: absolute;
+  top: 0;
+  height: 2px;
+  width: 42%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ap-primary) 10%, transparent),
+    color-mix(in srgb, var(--ap-primary) 55%, var(--ap-line))
+  );
+  opacity: 0.45;
+  transform-origin: center;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-conflict__beams i.is-left {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #25d366 12%, transparent),
+    color-mix(in srgb, var(--ap-primary) 55%, var(--ap-line))
+  );
+}
+
+.ap-conflict__beams i.is-right {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, #e1306c 12%, transparent),
+    color-mix(in srgb, var(--ap-primary) 55%, var(--ap-line))
+  );
+}
+
+.ap-conflict__stage.is-lock .ap-conflict__beams i,
+.ap-conflict__stage.is-done .ap-conflict__beams i {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ap-conflict__stage.is-race .ap-conflict__slot {
+    animation: ap-conflict-pulse 1.2s ease-in-out infinite;
+  }
+
+  .ap-conflict__stage.is-lock .ap-conflict__beams i.is-left {
+    animation: ap-conflict-beam-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .ap-conflict__stage.is-lock .ap-conflict__beams i.is-right {
+    animation: ap-conflict-beam-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+@keyframes ap-conflict-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ap-conflict-beam-left {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ap-conflict-beam-right {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.ap-conflict__result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, #059669 10%, var(--ap-surface));
+  padding: 0.85rem 0.95rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #059669 28%, var(--ap-line));
+}
+
+.ap-conflict__result-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ap-ink);
+}
+
+.ap-conflict__result-body {
+  margin: 0.2rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ap-muted);
+}
+
+@media (min-width: 900px) {
+  .ap-conflict__stage {
+    padding: 1.2rem 1.2rem 1.25rem;
+  }
+}

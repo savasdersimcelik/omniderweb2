@@ -4095,7 +4095,7 @@
       "badge": "7/24 AI & Flow Randevu Sistemi",
       "titleLine1": "Sohbetten Takvime.",
       "titleLine2": "Otomatik Randevu.",
-      "lead": "WhatsApp, Instagram ve Webchat üzerinden gelen randevu taleplerini AI ile anlayın, müsait saatleri sunun ve Google Takvim ile çift yönlü senkronize edin.",
+      "lead": "WhatsApp, Instagram ve Webchat’ten gelen talepleri AI ile anlayın; müsait saatleri sunup Google Takvim’e senkronize edin.",
       "channelsTitle": "Tüm kanallar",
       "channelsLabel": "WhatsApp, Instagram, Webchat",
       "syncValue": "Çift yön",
@@ -4200,16 +4200,42 @@
       "title": "Müsait saat kuralları",
       "subtitle": "İster 15/30/60 dakikalık sabit aralıklarla ister özel saat listeleriyle slot üretin; öğle aralarını ve resmi tatilleri tek ekrandan hariç tutun.",
       "modesLabel": "Slot üretim modu",
-      "interval": "Aralıklı mod (30 dk)",
+      "interval": "Aralıklı",
       "custom": "Özel saatler",
+      "durationLabel": "Aralık süresi",
+      "duration15": "15 dk",
+      "duration30": "30 dk",
+      "duration60": "60 dk",
       "lunch": "12:00–13:00 Öğle arası (Hariç)",
+      "lunchShort": "Öğle arası",
       "timezone": "Europe/Istanbul",
       "timesLabel": "Üretilen saatler",
       "breakSlot": "12:00–13:00",
+      "morning": "Sabah",
+      "afternoon": "Öğleden sonra",
+      "engineLabel": "Slot motoru önizlemesi",
+      "engineTitle": "Üretilen müsaitlik",
+      "engineHint": "Mod ve aralığa göre anında yeniden hesaplanır",
+      "openCount": "{count} açık slot",
+      "emptyTitle": "Bugün slot yok",
       "holidayLabel": "Resmi tatil",
       "holidayOn": "Bu gün kapalı",
       "holidayOff": "Tatil gününü dene",
-      "holidayWarning": "Bu gün resmi tatil. Saat üretilmez."
+      "holidayWarning": "Bu gün resmi tatil. Saat üretilmez.",
+      "points": {
+        "interval": {
+          "title": "Sabit veya özel aralık",
+          "body": "15 / 30 / 60 dakikalık ızgara veya elle tanımlı saat listesi."
+        },
+        "lunch": {
+          "title": "Öğle arası otomatik çıkar",
+          "body": "12:00–13:00 gibi molalar üretilen slotlardan düşülür."
+        },
+        "holiday": {
+          "title": "Tatilde sıfır üretim",
+          "body": "Resmi tatil gününde motor hiç saat üretmez."
+        }
+      }
     },
     "conflict": {
       "eyebrow": "Sıfır çakışma garantisi",
@@ -4219,9 +4245,35 @@
       "instagram": "Instagram",
       "request": "14:00 için randevu istiyorum.",
       "waiting": "14:00 bekleniyor",
-      "locked": "Slot kilitlendi ve onaylandı",
+      "locking": "Kilit alınıyor…",
+      "locked": "Slot kilitlendi · onaylandı",
       "suggested": "14:00 dolu → 14:30 önerildi",
-      "replay": "Yeniden dene"
+      "replay": "Yeniden dene",
+      "redis": "Redis kilidi",
+      "demoLabel": "Çakışma koruması demosu",
+      "demoTitle": "Aynı saniye, iki kanal",
+      "demoHint": "İkisi de 14:00 ister; yalnızca biri kilit alır",
+      "resultTitle": "Çifte rezervasyon engellendi",
+      "resultBody": "Kazanan kanal onaylandı, diğeri bir sonraki boş saate yönlendirildi.",
+      "phase": {
+        "race": "Yarışıyor",
+        "lock": "Kilitleniyor",
+        "done": "Çözüldü"
+      },
+      "points": {
+        "lock": {
+          "title": "Dağıtık Redis kilidi",
+          "body": "Aynı slot için tek kazanan; ikinci istek anında reddedilir."
+        },
+        "race": {
+          "title": "Kanal yarışı güvenli",
+          "body": "WhatsApp ve Instagram aynı anda gelse bile çift yazım olmaz."
+        },
+        "day": {
+          "title": "Aynı gün mükerrer yok",
+          "body": "Aynı müşteri aynı güne ikinci randevu açamaz."
+        }
+      }
     },
     "ops": {
       "eyebrow": "Takvim ve operasyon paneli",
@@ -4264,7 +4316,26 @@
         "elif": "Elif S."
       },
       "moveLabel": "{name}, {day}. Sürükleyin veya ok tuşlarıyla gün değiştirin. Tıklayınca durum değişir.",
-      "dayCount": "{count} randevu"
+      "dayCount": "{count} randevu",
+      "boardLabel": "Randevu operasyon paneli",
+      "boardTitle": "Haftalık operasyon tahtası",
+      "boardHint": "Sürükleyin, tıklayın, görünümü değiştirin",
+      "agendaLabel": "Ajanda listesi",
+      "agendaTitle": "Ajanda",
+      "points": {
+        "drag": {
+          "title": "Sürükle-bırak taşıma",
+          "body": "Randevuyu günler arasında kaydırın veya ok tuşlarıyla ilerletin."
+        },
+        "status": {
+          "title": "Tek tıkla durum",
+          "body": "Beklemede → Onaylı → Tamamlandı → Gelmedi → İptal."
+        },
+        "views": {
+          "title": "Gün / hafta / ay",
+          "body": "Aynı kayıtlara üç görünümden bakın; ay hücresinden güne inin."
+        }
+      }
     },
     "sync": {
       "eyebrow": "Google Calendar entegrasyonu",
@@ -4278,7 +4349,50 @@
       "justNow": "Az önce",
       "minutesAgo": "2 dk önce",
       "active": "En az bir yön açık. Müsaitlik hesabı bu ayarı kullanır.",
-      "paused": "İki yön de kapalı. Takvimler ayrı kalır."
+      "paused": "İki yön de kapalı. Takvimler ayrı kalır.",
+      "hubLabel": "Google Takvim senkron önizlemesi",
+      "hubTitle": "Çift yönlü köprü",
+      "hubHint": "Sohbet ↔ Google Takvim",
+      "chatNode": "Omnider sohbet",
+      "chatNodeMeta": "WhatsApp · Instagram · Webchat",
+      "calNode": "Google Takvim",
+      "calNodeMeta": "Europe/Istanbul",
+      "activeShort": "Aktif",
+      "pausedShort": "Duraklatıldı",
+      "points": {
+        "out": {
+          "title": "Sohbetten takvime",
+          "body": "Onaylanan randevu anında Google Takvim’e yazılır."
+        },
+        "in": {
+          "title": "Takvimden müsaitliğe",
+          "body": "Elle eklenen etkinlikler açık slotlardan düşülür."
+        },
+        "safe": {
+          "title": "Çakışma yok",
+          "body": "Her iki yön de aynı müsaitlik motorunu besler; çift yazım olmaz."
+        }
+      },
+      "logLabel": "Son senkron olayları",
+      "logTitle": "Son aktarımlar",
+      "logHint": "Canlı köprüden örnek akış",
+      "log": {
+        "a": {
+          "badge": "Giden",
+          "title": "Ayşe K. · 15:00",
+          "meta": "WhatsApp → Google Takvim"
+        },
+        "b": {
+          "badge": "Gelen",
+          "title": "Toplantı · 11:00",
+          "meta": "Takvim → slot kapatıldı"
+        },
+        "c": {
+          "badge": "Giden",
+          "title": "Mehmet D. · 16:30",
+          "meta": "Instagram → Google Takvim"
+        }
+      }
     },
     "languages": {
       "eyebrow": "Her dil",

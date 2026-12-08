@@ -1,0 +1,409 @@
+/* Appointments — flexible slot engine (marketing demo). */
+
+.ap-slots {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  min-width: 0;
+}
+
+.ap-slots__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ap-slots__intro .heading-section {
+  max-width: 16em;
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.ap-slots__intro .text-body {
+  max-width: 48ch;
+}
+
+.ap-slots__points {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .ap-slots__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.ap-slots__point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  min-width: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--ap-soft);
+  padding: 0.85rem 0.95rem;
+}
+
+.ap-slots__point-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ap-ink);
+}
+
+.ap-slots__point-body {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ap-muted);
+}
+
+.ap-slots__tile.is-interval {
+  color: #4f46e5;
+}
+
+.ap-slots__tile.is-lunch {
+  color: #d97706;
+}
+
+.ap-slots__tile.is-holiday {
+  color: #ea580c;
+}
+
+.ap-slots__tile.is-engine {
+  color: #4f46e5;
+}
+
+.ap-slots__engine {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  border: 0;
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--ap-primary) 14%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ap-soft) 50%, var(--ap-primary)),
+      var(--ap-soft) 42%,
+      var(--ap-surface)
+    );
+  padding: 1.05rem 1rem 1.1rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ap-line) 70%, transparent),
+    0 22px 48px -32px color-mix(in srgb, var(--ap-primary) 40%, transparent);
+}
+
+.ap-slots__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ap-slots__brand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.ap-slots__engine-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ap-ink);
+}
+
+.ap-slots__engine-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ap-muted);
+}
+
+.ap-slots__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ap-slots__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ap-slots__modes,
+.ap-slots__durations {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ap-surface) 72%, var(--ap-soft));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-line) 85%, transparent);
+}
+
+.ap-slots__modes button,
+.ap-slots__durations button {
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.45rem 0.8rem;
+  color: var(--ap-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.2;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-slots__modes button.is-on,
+.ap-slots__modes button[aria-selected="true"],
+.ap-slots__durations button.is-on {
+  background: var(--ap-surface);
+  color: var(--ap-ink);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ap-line) 70%, transparent),
+    0 8px 18px -14px color-mix(in srgb, var(--ap-primary) 45%, transparent);
+}
+
+.ap-slots__modes button:focus-visible,
+.ap-slots__durations button:focus-visible {
+  outline: 2px solid var(--ap-primary);
+  outline-offset: 2px;
+}
+
+.ap-slots__day {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--ap-surface) 88%, transparent);
+  padding: 0.9rem 0.85rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-line) 75%, transparent);
+}
+
+.ap-slots__band {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ap-slots__band-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ap-muted);
+}
+
+.ap-slots__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ap-slots__chips button {
+  margin: 0;
+  min-width: 4.5rem;
+  border: 1px solid var(--ap-line);
+  border-radius: 0.75rem;
+  background: var(--ap-soft);
+  padding: 0.55rem 0.7rem;
+  color: var(--ap-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  line-height: 1.2;
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-slots__chips button:hover {
+  border-color: color-mix(in srgb, var(--ap-primary) 40%, var(--ap-line));
+  background: color-mix(in srgb, var(--ap-primary) 8%, var(--ap-soft));
+}
+
+.ap-slots__chips button.is-on {
+  border-color: color-mix(in srgb, var(--ap-primary) 55%, var(--ap-line));
+  background: color-mix(in srgb, var(--ap-primary) 16%, var(--ap-surface));
+  color: var(--ap-ink);
+}
+
+.ap-slots__chips button:focus-visible {
+  outline: 2px solid var(--ap-primary);
+  outline-offset: 2px;
+}
+
+.ap-slots__break {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 0.85rem;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, #d97706 10%, transparent),
+      color-mix(in srgb, #d97706 10%, transparent) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    color-mix(in srgb, #d97706 8%, var(--ap-soft));
+  padding: 0.55rem 0.7rem;
+  color: var(--ap-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+
+.ap-slots__empty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  min-width: 0;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, #ea580c 8%, var(--ap-surface));
+  padding: 1.1rem 1rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #ea580c 22%, var(--ap-line));
+}
+
+.ap-slots__empty-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ap-ink);
+}
+
+.ap-slots__empty-body {
+  margin: 0.3rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ap-muted);
+}
+
+.ap-slots__switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--ap-surface) 82%, transparent);
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-line) 80%, transparent);
+  transition-property: background-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-slots__switch:hover {
+  background: var(--ap-surface);
+}
+
+.ap-slots__switch:focus-visible {
+  outline: 2px solid var(--ap-primary);
+  outline-offset: 2px;
+}
+
+.ap-slots__switch-copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ap-slots__switch-copy strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ap-ink);
+}
+
+.ap-slots__switch-copy span {
+  font-size: 0.75rem;
+  color: var(--ap-muted);
+}
+
+.ap-slots__switch i {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ap-muted) 35%, var(--ap-soft));
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-slots__switch i::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--ap-surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.18);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ap-slots__switch[aria-checked="true"] i {
+  background: color-mix(in srgb, #ea580c 70%, var(--ap-primary));
+}
+
+.ap-slots__switch[aria-checked="true"] i::after {
+  transform: translateX(1.15rem);
+}
+
+@media (min-width: 900px) {
+  .ap-slots__engine {
+    padding: 1.2rem 1.2rem 1.25rem;
+  }
+
+  .ap-slots__day {
+    padding: 1rem 1.05rem;
+  }
+
+  .ap-slots__chips {
+    gap: 0.5rem;
+  }
+}

@@ -4095,7 +4095,7 @@
       "badge": "24/7 AI & flow booking",
       "titleLine1": "From chat to calendar.",
       "titleLine2": "Automatic booking.",
-      "lead": "Understand booking requests from WhatsApp, Instagram, and webchat with AI, offer open times, and sync both ways with Google Calendar.",
+      "lead": "Understand WhatsApp, Instagram, and webchat requests with AI—offer open times and sync both ways with Google Calendar.",
       "channelsTitle": "All channels",
       "channelsLabel": "WhatsApp, Instagram, Webchat",
       "syncValue": "Two-way",
@@ -4200,16 +4200,42 @@
       "title": "Appointment availability",
       "subtitle": "Generate slots on a 15, 30, or 60 minute grid, or from a custom time list. Leave out lunch and public holidays from one screen.",
       "modesLabel": "Slot mode",
-      "interval": "Interval mode (30 min)",
+      "interval": "Interval",
       "custom": "Custom times",
+      "durationLabel": "Interval length",
+      "duration15": "15 min",
+      "duration30": "30 min",
+      "duration60": "60 min",
       "lunch": "12:00–13:00 lunch (excluded)",
+      "lunchShort": "Lunch break",
       "timezone": "Europe/Istanbul",
       "timesLabel": "Generated times",
       "breakSlot": "12:00–13:00",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "engineLabel": "Slot engine preview",
+      "engineTitle": "Generated availability",
+      "engineHint": "Recalculates instantly from mode and interval",
+      "openCount": "{count} open slots",
+      "emptyTitle": "No slots today",
       "holidayLabel": "Public holiday",
       "holidayOn": "This day is closed",
       "holidayOff": "Try a holiday",
-      "holidayWarning": "This day is a public holiday. No times are generated."
+      "holidayWarning": "This day is a public holiday. No times are generated.",
+      "points": {
+        "interval": {
+          "title": "Fixed or custom cadence",
+          "body": "A 15 / 30 / 60 minute grid, or a hand-picked time list."
+        },
+        "lunch": {
+          "title": "Lunch drops out automatically",
+          "body": "Breaks like 12:00–13:00 never appear as bookable slots."
+        },
+        "holiday": {
+          "title": "Zero output on holidays",
+          "body": "On a public holiday the engine produces no times at all."
+        }
+      }
     },
     "conflict": {
       "eyebrow": "Zero double-booking",
@@ -4219,9 +4245,35 @@
       "instagram": "Instagram",
       "request": "I need 14:00.",
       "waiting": "14:00 waiting",
-      "locked": "Slot locked and confirmed",
+      "locking": "Acquiring lock…",
+      "locked": "Slot locked · confirmed",
       "suggested": "14:00 taken → 14:30 offered",
-      "replay": "Run again"
+      "replay": "Run again",
+      "redis": "Redis lock",
+      "demoLabel": "Conflict guard demo",
+      "demoTitle": "Same second, two channels",
+      "demoHint": "Both ask for 14:00; only one lock wins",
+      "resultTitle": "Double-booking blocked",
+      "resultBody": "The winning channel is confirmed; the other is offered the next free slot.",
+      "phase": {
+        "race": "Racing",
+        "lock": "Locking",
+        "done": "Resolved"
+      },
+      "points": {
+        "lock": {
+          "title": "Distributed Redis lock",
+          "body": "One winner per slot; the second request is rejected immediately."
+        },
+        "race": {
+          "title": "Safe cross-channel race",
+          "body": "WhatsApp and Instagram can hit at once without double writes."
+        },
+        "day": {
+          "title": "No same-day duplicates",
+          "body": "The same customer cannot open a second booking that day."
+        }
+      }
     },
     "ops": {
       "eyebrow": "Calendar and operations",
@@ -4264,7 +4316,26 @@
         "elif": "Elif S."
       },
       "moveLabel": "{name}, {day}. Drag, or use the arrow keys to change the day. Click to change status.",
-      "dayCount": "{count} bookings"
+      "dayCount": "{count} bookings",
+      "boardLabel": "Appointment operations board",
+      "boardTitle": "Weekly operations board",
+      "boardHint": "Drag, click, and switch views",
+      "agendaLabel": "Agenda list",
+      "agendaTitle": "Agenda",
+      "points": {
+        "drag": {
+          "title": "Drag-and-drop moves",
+          "body": "Slide bookings across days, or use the arrow keys."
+        },
+        "status": {
+          "title": "One-click status",
+          "body": "Pending → Confirmed → Completed → No-show → Cancelled."
+        },
+        "views": {
+          "title": "Day / week / month",
+          "body": "Same records in three views; jump from a month cell into day."
+        }
+      }
     },
     "sync": {
       "eyebrow": "Google Calendar integration",
@@ -4278,7 +4349,50 @@
       "justNow": "Just now",
       "minutesAgo": "2 min ago",
       "active": "At least one direction is on. Availability uses this setting.",
-      "paused": "Both directions are off. The calendars stay separate."
+      "paused": "Both directions are off. The calendars stay separate.",
+      "hubLabel": "Google Calendar sync preview",
+      "hubTitle": "Two-way bridge",
+      "hubHint": "Chat ↔ Google Calendar",
+      "chatNode": "Omnider chat",
+      "chatNodeMeta": "WhatsApp · Instagram · Webchat",
+      "calNode": "Google Calendar",
+      "calNodeMeta": "Europe/Istanbul",
+      "activeShort": "Live",
+      "pausedShort": "Paused",
+      "points": {
+        "out": {
+          "title": "Chat to calendar",
+          "body": "A confirmed booking is written to Google Calendar at once."
+        },
+        "in": {
+          "title": "Calendar to availability",
+          "body": "Events you add by hand are removed from open slots."
+        },
+        "safe": {
+          "title": "No double writes",
+          "body": "Both directions feed the same availability engine."
+        }
+      },
+      "logLabel": "Recent sync events",
+      "logTitle": "Latest transfers",
+      "logHint": "Sample flow from the live bridge",
+      "log": {
+        "a": {
+          "badge": "Out",
+          "title": "Ayse K. · 15:00",
+          "meta": "WhatsApp → Google Calendar"
+        },
+        "b": {
+          "badge": "In",
+          "title": "Meeting · 11:00",
+          "meta": "Calendar → slot closed"
+        },
+        "c": {
+          "badge": "Out",
+          "title": "Mehmet D. · 16:30",
+          "meta": "Instagram → Google Calendar"
+        }
+      }
     },
     "languages": {
       "eyebrow": "Any language",

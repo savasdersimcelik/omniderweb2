@@ -21,7 +21,6 @@ export function AppointmentsProductPage() {
       <AppointmentsCalendarSyncSection />
       <ProductLanguagesSection kind="appointments" />
       <ProductAnalyticsSection kind="appointments" />
-      <ProductRestApiSection kind="appointments" />
     </>
   );
 }
