@@ -1,102 +1,113 @@
-/* Product email campaigns. Classes stay under .ep-campaign so the
-   WhatsApp campaign stylesheet is left alone. */
-
+/**
+ * Email campaigns — once / recurring schedule board.
+ */
 .ep-campaign {
-  --ep-gmail: #ea4335;
-  --ep-gmail-ink: #9f1239;
-  --ep-outlook: #0f6cbd;
-  --ep-outlook-ink: #0c4a6e;
-  --ep-domain: #e11d48;
-  --ep-domain-ink: #881337;
-  --ep-smtp: #4f46e5;
-  --ep-smtp-ink: #312e81;
-  --ep-panel: #fff;
-  --ep-muted: #f8fafc;
-  --ep-paper: #fffaf7;
-  --ep-active: var(--ep-domain);
-}
-
-.ep-campaign.is-gmail {
-  --ep-active: var(--ep-gmail);
-}
-
-.ep-campaign.is-outlook {
-  --ep-active: var(--ep-outlook);
-}
-
-.ep-campaign.is-domain {
-  --ep-active: var(--ep-domain);
-}
-
-.ep-campaign.is-smtp {
-  --ep-active: var(--ep-smtp);
-}
-
-.dark .ep-campaign {
-  --ep-gmail: #fca5a5;
-  --ep-gmail-ink: #fecaca;
-  --ep-outlook: #7dd3fc;
-  --ep-outlook-ink: #e0f2fe;
-  --ep-domain: #fda4af;
-  --ep-domain-ink: #ffe4e6;
-  --ep-smtp: #c4b5fd;
-  --ep-smtp-ink: #ede9fe;
-  --ep-panel: #1c1917;
-  --ep-muted: #292524;
-  --ep-paper: #292524;
+  --ec-primary: var(--color-brand-600, #4f46e5);
+  --ec-deep: var(--color-brand-800, #3730a3);
+  --ec-soft: color-mix(in srgb, var(--ec-primary) 12%, white);
+  --ec-line: var(--color-line, #e2e8f0);
+  --ec-ink: var(--color-ink, #0f172a);
+  --ec-muted: var(--color-ink-subtle, #64748b);
+  --ec-surface: var(--color-surface, #ffffff);
+  --ec-wash: color-mix(in srgb, var(--ec-soft) 55%, #f8fafc);
+  --ec-gmail: #ea4335;
+  --ec-outlook: #0078d4;
+  --ec-domain: var(--ec-primary);
+  --ec-smtp: #475569;
+  color: var(--ec-ink);
 }
 
 .ep-campaign__header {
   display: grid;
+  justify-items: center;
   gap: 1rem;
-  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  text-align: center;
 }
 
-.ep-campaign__title {
-  max-width: 16em;
-  white-space: pre-line;
+.ep-campaign__header .wa-section-label {
+  margin-inline: auto;
+}
+
+.ep-campaign__header .heading-section {
+  max-width: 20ch;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
 .ep-campaign__header .text-body {
-  max-width: 42ch;
-}
-
-@media (min-width: 900px) {
-  .ep-campaign__header {
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: end;
-    gap: 1rem 3rem;
-  }
+  max-width: 50ch;
+  margin-inline: auto;
 }
 
 .ep-campaign__board {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   min-width: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 1.25rem;
-  background: var(--ep-panel);
-  padding: 1.1rem;
-  box-shadow: 0 18px 40px -28px rgb(15 23 42 / 0.22);
+  border: 1px solid var(--ec-line);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(
+      120% 70% at 100% 0%,
+      color-mix(in srgb, var(--ec-primary) 8%, transparent),
+      transparent 55%
+    ),
+    var(--ec-surface);
+  overflow: hidden;
+}
+
+.ep-campaign__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ec-line) 80%, transparent);
+  background: color-mix(in srgb, white 78%, transparent);
+}
+
+.ep-campaign__bar-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ep-campaign__bar-tile {
+  color: var(--ec-primary);
+}
+
+.ep-campaign__bar-name {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--ec-ink);
 }
 
 .ep-campaign__modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.35rem;
-  padding: 0.25rem;
-  border-radius: 0.85rem;
-  background: var(--ep-muted);
+  margin: 0 1.1rem;
+  padding: 0.3rem;
+  border-radius: 0.95rem;
+  background: var(--ec-wash);
 }
 
 .ep-campaign__mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-height: 2.5rem;
+  padding: 0.35rem 0.75rem;
   border: 0;
-  border-radius: 0.65rem;
+  border-radius: 0.7rem;
   background: transparent;
-  color: var(--color-ink-soft);
-  font-size: 0.875rem;
-  font-weight: 600;
+  color: var(--ec-muted);
+  font-size: 0.8125rem;
+  font-weight: 650;
   cursor: pointer;
   transition-property: color, background-color;
   transition-duration: 200ms;
@@ -104,20 +115,21 @@
 }
 
 .ep-campaign__mode.is-on {
-  background: var(--ep-panel);
-  color: var(--ep-active);
+  background: var(--ec-surface);
+  color: var(--ec-deep);
   box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
 }
 
 .ep-campaign__mode:focus-visible {
-  outline: 2px solid var(--ep-active);
+  outline: 2px solid var(--ec-primary);
   outline-offset: 2px;
 }
 
 .ep-campaign__panel {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   min-width: 0;
+  margin: 0 1.1rem 1.15rem;
 }
 
 @media (min-width: 960px) {
@@ -129,7 +141,7 @@
 
 .ep-campaign__steps {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -140,53 +152,54 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
-  padding: 0.85rem;
-  border: 1px solid var(--color-line);
-  border-radius: 0.9rem;
-  background: var(--ep-muted);
+  padding: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--ec-line) 85%, transparent);
+  border-radius: 1rem;
+  background: var(--ec-wash);
 }
 
-.ep-campaign__step-icon {
+.ep-campaign__step-tile {
+  color: var(--ec-primary);
+}
+
+.ep-campaign__source-tile {
   display: grid;
-  width: 2rem;
-  height: 2rem;
   place-items: center;
-  border-radius: 0.6rem;
-  background: var(--ep-panel);
-  color: var(--ep-active);
-}
-
-.ep-campaign__step-icon svg {
-  width: 1rem;
-  height: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--ec-primary) 12%, white);
+  color: var(--ec-primary);
+  border: 1px solid color-mix(in srgb, var(--ec-primary) 22%, transparent);
 }
 
 .ep-campaign__kicker {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-ink-soft);
+  color: var(--ec-muted);
 }
 
 .ep-campaign__value {
-  margin-top: 0.15rem;
+  margin: 0.2rem 0 0;
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-ink);
+  font-weight: 650;
+  color: var(--ec-ink);
   overflow-wrap: anywhere;
 }
 
 .ep-campaign__meta {
-  margin-top: 0.1rem;
+  margin: 0.15rem 0 0;
   font-size: 0.8125rem;
-  color: var(--color-ink-soft);
+  color: var(--ec-muted);
 }
 
 .ep-campaign__sources {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem;
   margin: 0.55rem 0 0;
   padding: 0;
   list-style: none;
@@ -196,73 +209,122 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.2rem 0.45rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--ep-panel);
-  color: var(--color-ink-soft);
-  font-size: 0.75rem;
+  background: var(--ec-surface);
+  color: var(--ec-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
-.ep-campaign__source.is-on {
-  color: var(--ep-active);
-  box-shadow: inset 0 0 0 1px var(--ep-active);
+.ep-campaign__source.is-on.is-gmail {
+  border-color: color-mix(in srgb, var(--ec-gmail) 40%, transparent);
+  background: color-mix(in srgb, var(--ec-gmail) 10%, white);
+  color: var(--ec-gmail);
+}
+
+.ep-campaign__source.is-on.is-outlook {
+  border-color: color-mix(in srgb, var(--ec-outlook) 40%, transparent);
+  background: color-mix(in srgb, var(--ec-outlook) 10%, white);
+  color: var(--ec-outlook);
+}
+
+.ep-campaign__source.is-on.is-domain {
+  border-color: color-mix(in srgb, var(--ec-domain) 40%, transparent);
+  background: color-mix(in srgb, var(--ec-domain) 10%, white);
+  color: var(--ec-domain);
+}
+
+.ep-campaign__source.is-on.is-smtp {
+  border-color: color-mix(in srgb, var(--ec-smtp) 40%, transparent);
+  background: color-mix(in srgb, var(--ec-smtp) 10%, white);
+  color: var(--ec-smtp);
 }
 
 .ep-campaign__draft {
   display: grid;
   align-content: start;
-  gap: 0.85rem;
+  gap: 0.9rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid var(--color-line);
-  border-radius: 0.9rem;
-  background: var(--ep-paper);
+  border: 1px solid var(--ec-line);
+  border-radius: 1.1rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ec-soft) 40%, white),
+    var(--ec-surface) 45%
+  );
 }
 
-.ep-campaign__draft-head,
-.ep-campaign__draft-foot {
+.ep-campaign__draft-head {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.ep-campaign__draft-title {
+  display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ep-active);
+  font-weight: 650;
+  color: var(--ec-deep);
 }
 
 .ep-campaign__draft-meta {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
   margin: 0;
+  padding: 0.75rem 0;
+  border-block: 1px solid color-mix(in srgb, var(--ec-line) 85%, transparent);
 }
 
 .ep-campaign__draft-meta div {
   display: grid;
-  gap: 0.1rem;
+  gap: 0.15rem;
 }
 
 .ep-campaign__draft-meta dt {
-  font-size: 0.75rem;
-  color: var(--color-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ec-muted);
 }
 
 .ep-campaign__draft-meta dd {
   margin: 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--ec-ink);
   overflow-wrap: anywhere;
+}
+
+.ep-campaign__draft-count {
+  color: var(--ec-muted);
+  font-weight: 500;
 }
 
 .ep-campaign__draft-body {
   margin: 0;
+  min-height: 4.25rem;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--color-ink);
+  color: var(--ec-ink);
 }
 
 .ep-campaign__draft-foot {
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--color-line);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--ec-line) 85%, transparent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--ec-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
