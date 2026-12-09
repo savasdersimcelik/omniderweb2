@@ -2013,7 +2013,8 @@ const BLOCK_CSS = `
 }
 
 .fxp .fxp-heading-block .fxp-title {
-  margin-inline: 0;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .fxp .fxp-lead {
@@ -2114,6 +2115,7 @@ const BLOCK_CSS = `
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-align: center;
 }
 
 /* The mask each line rises through. Padded and pulled back so the descender and the italic's overhang aren't clipped */

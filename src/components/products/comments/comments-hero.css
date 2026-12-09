@@ -44,6 +44,16 @@
   background-image: none;
   color: inherit;
   -webkit-text-fill-color: currentColor;
+  /* titleLinesPhone already define breaks — keep "*tek yanıt kuyruğu*" on one line */
+  white-space: nowrap;
+}
+
+.comments-flux-hero.fxp .fxp-title-mask {
+  text-wrap: nowrap;
+}
+
+.comments-flux-hero.fxp .fxp-title-split .fxp-title-set-phone {
+  font-size: min(1em, 8.2vw);
 }
 
 /* Primary CTA solid on light */

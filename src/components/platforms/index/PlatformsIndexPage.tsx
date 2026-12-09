@@ -122,8 +122,17 @@ export async function PlatformsIndexPage() {
           <span className="platforms-hero__eyebrow">{t("heroBadge")}</span>
           <div className="platforms-hero__heading">
             <h1 id="platforms-hero-title" className="platforms-hero__title">
-              <span>{t("heroLine1")}</span>
-              <span className="platforms-hero__title-em">{t("heroLine2")}</span>
+              <span className="sr-only">
+                {t("heroLine1")} {t("heroLine2")}
+              </span>
+              <span aria-hidden="true" className="platforms-hero__title-set platforms-hero__title-set-wide">
+                <span>{t("heroLine1")}</span>
+                <span className="platforms-hero__title-em">{t("heroLine2")}</span>
+              </span>
+              <span aria-hidden="true" className="platforms-hero__title-set platforms-hero__title-set-phone">
+                <span>{t("heroLinePhone1")}</span>
+                <span className="platforms-hero__title-em">{t("heroLinePhone2")}</span>
+              </span>
             </h1>
 
             <p className="platforms-hero__desc">

@@ -44,6 +44,16 @@
   background-image: none;
   color: inherit;
   -webkit-text-fill-color: currentColor;
+  /* titleLinesPhone already define breaks — keep "*tek gelen kutusu*" on one line */
+  white-space: nowrap;
+}
+
+.email-flux-hero.fxp .fxp-title-mask {
+  text-wrap: nowrap;
+}
+
+.email-flux-hero.fxp .fxp-title-split .fxp-title-set-phone {
+  font-size: min(1em, 8.2vw);
 }
 
 /* Primary CTA solid on light */

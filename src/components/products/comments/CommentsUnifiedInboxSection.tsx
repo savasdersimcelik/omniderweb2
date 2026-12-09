@@ -102,7 +102,8 @@ export function CommentsUnifiedInboxSection() {
   const wide = useWideBoard();
   const [view, setView] = useState<View>("all");
   const [platform, setPlatform] = useState<Platform | null>(null);
-  const [activeId, setActiveId] = useState<Item["id"] | null>("igSize");
+  // null until the user picks a row — otherwise mobile opens the bottom sheet on load
+  const [activeId, setActiveId] = useState<Item["id"] | null>(null);
   const [draft, setDraft] = useState("");
   const [sent, setSent] = useState<Partial<Record<Item["id"], string>>>({});
 

@@ -81,30 +81,26 @@ function LiveShorten() {
         <span className="ls-live__dot" aria-hidden="true" />
       </header>
       <div className="ls-live__urls">
-        <p className="ls-live__url">
+        <div className="ls-live__url">
           <span>{t("longLabel")}</span>
-          <code>
-            {seen && !reduce ? (
-              <BlurFade key={`long-${active}`} duration={0.28} offset={4} blur="3px" direction="up">
-                {longUrl}
-              </BlurFade>
-            ) : (
-              longUrl
-            )}
-          </code>
-        </p>
-        <p className="ls-live__url is-short is-ready">
+          {seen && !reduce ? (
+            <BlurFade key={`long-${active}`} duration={0.28} offset={4} blur="3px" direction="up">
+              <code>{longUrl}</code>
+            </BlurFade>
+          ) : (
+            <code>{longUrl}</code>
+          )}
+        </div>
+        <div className="ls-live__url is-short is-ready">
           <span>{t("shortLabel")}</span>
-          <code>
-            {seen && !reduce ? (
-              <BlurFade key={`short-${active}`} duration={0.28} offset={4} blur="3px" direction="up">
-                {shortUrl}
-              </BlurFade>
-            ) : (
-              shortUrl
-            )}
-          </code>
-        </p>
+          {seen && !reduce ? (
+            <BlurFade key={`short-${active}`} duration={0.28} offset={4} blur="3px" direction="up">
+              <code>{shortUrl}</code>
+            </BlurFade>
+          ) : (
+            <code>{shortUrl}</code>
+          )}
+        </div>
       </div>
       <ul className="ls-live__events">
         {EVENTS.map((id) => {

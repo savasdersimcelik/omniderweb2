@@ -12,7 +12,6 @@ import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 import { BorderBeam } from "@/components/ui/border-beam";
-import { BlurFade } from "@/components/ui/blur-fade";
 import {
   getPlatformIconSrc,
   type PlatformIconId,
@@ -81,14 +80,11 @@ function UrlMark({
 }) {
   if (phase === "sent") {
     return (
-      <span className="ls-auto__url is-short">
-        {reduce ? (
-          short
-        ) : (
-          <BlurFade key={short} duration={0.35} offset={4} blur="3px" direction="up">
-            {short}
-          </BlurFade>
-        )}
+      <span
+        key={short}
+        className={cn("ls-auto__url is-short", !reduce && "is-in")}
+      >
+        {short}
       </span>
     );
   }

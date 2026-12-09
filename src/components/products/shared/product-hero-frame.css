@@ -199,18 +199,25 @@
 .product-hero-frame.product-hero-frame .fxp .fxp-title {
   width: max-content;
   max-width: 100%;
-  margin-inline: 0;
+  margin-inline: auto;
   color: var(--color-ink, var(--color-foreground, #0f172a));
   font-family: var(--font-brand);
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.035em;
+  text-align: center;
   filter: none;
 }
 
+.product-hero-frame.product-hero-frame .fxp .fxp-title-set,
+.product-hero-frame.product-hero-frame .fxp .fxp-title-line {
+  text-align: center;
+}
+
 .product-hero-frame.product-hero-frame .fxp .fxp-title-split .fxp-title-set-phone {
-  font-size: 1em;
+  /* keep each phone title line on one row across product heroes */
+  font-size: min(1em, 8.2vw);
 }
 
 .product-hero-frame.product-hero-frame .fxp .fxp-title-line {
@@ -219,6 +226,11 @@
   background-clip: border-box;
   color: var(--color-ink, var(--color-foreground, #0f172a));
   -webkit-text-fill-color: currentColor;
+  white-space: nowrap;
+}
+
+.product-hero-frame.product-hero-frame .fxp .fxp-title-mask {
+  text-wrap: nowrap;
 }
 
 .product-hero-frame.product-hero-frame .fxp .fxp-title-set > .fxp-title-mask:not(:first-child) .fxp-title-line {

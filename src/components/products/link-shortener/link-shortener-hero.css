@@ -240,6 +240,10 @@
   white-space: nowrap;
 }
 
+.ls-live__url > div {
+  min-width: 0;
+}
+
 .ls-live__url.is-short code {
   color: #312e81;
   opacity: 0;

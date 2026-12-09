@@ -37,11 +37,7 @@ export async function MessagingPage() {
     lead: t("hero.lead"),
     leadPhone: t("hero.leadPhone"),
     titleLines: [t("hero.titleLine1"), t("hero.titleLine2")],
-    titleLinesPhone: [
-      t("hero.titleLinePhone1"),
-      t("hero.titleLinePhone2"),
-      t("hero.titleLinePhone3"),
-    ],
+    titleLinesPhone: [t("hero.titleLinePhone1"), t("hero.titleLinePhone2")],
     primaryAction: {
       label: t("ctaPrimary"),
     },

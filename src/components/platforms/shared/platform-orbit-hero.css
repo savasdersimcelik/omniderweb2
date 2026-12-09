@@ -48,7 +48,53 @@
 .platform-orbit-hero__title {
   width: max-content;
   max-width: 100%;
-  margin-inline: 0;
+  margin-inline: auto;
+  font-size: clamp(1.85rem, 7.6vw, 2.25rem);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .platform-orbit-hero__title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .platform-orbit-hero__title {
+    font-size: 4.5rem;
+  }
+}
+
+.platform-orbit-hero__title-set {
+  display: block;
+}
+
+.platform-orbit-hero__title-set-wide {
+  display: none;
+}
+
+.platform-orbit-hero__title-set-phone {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .platform-orbit-hero__title-set-wide {
+    display: block;
+  }
+
+  .platform-orbit-hero__title-set-phone {
+    display: none;
+  }
+}
+
+.platform-orbit-hero__title-line {
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.platform-orbit-hero__title-line--accent {
+  color: var(--an-secondary, var(--an-primary));
 }
 
 .platform-orbit-hero__lead {

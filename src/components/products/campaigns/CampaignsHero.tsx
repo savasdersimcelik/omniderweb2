@@ -194,6 +194,7 @@ export function CampaignsHero() {
         className="campaigns-flux-hero"
         badge={t("hero.badge")}
         titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
+        titleLinesPhone={[t("hero.titleLinePhone1"), t("hero.titleLinePhone2")]}
         lead={t("hero.lead")}
         leadPhone={t("hero.leadPhone")}
         primaryAction={{

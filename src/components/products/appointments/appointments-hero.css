@@ -43,7 +43,11 @@
   background-image: none;
   color: inherit;
   -webkit-text-fill-color: currentColor;
-  text-wrap: balance;
+  white-space: nowrap;
+}
+
+.appointments-flux-hero.fxp .fxp-title-mask {
+  text-wrap: nowrap;
 }
 
 .appointments-flux-hero.fxp .fxp-btn-primary {

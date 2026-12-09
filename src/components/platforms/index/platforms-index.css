@@ -79,18 +79,48 @@
 .platforms-hero__title {
   width: max-content;
   max-width: 100%;
-  margin: 0;
+  margin: 0 auto;
   font-family: var(--font-brand);
-  font-size: clamp(2.85rem, 6.6vw, 5.25rem);
+  font-size: clamp(1.95rem, 8vw, 2.85rem);
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.03em;
   color: #0f172a;
-  text-wrap: balance;
+  text-align: center;
 }
 
-.platforms-hero__title span {
+@media (min-width: 640px) {
+  .platforms-hero__title {
+    font-size: clamp(2.85rem, 6.6vw, 5.25rem);
+  }
+}
+
+.platforms-hero__title-set {
   display: block;
+}
+
+.platforms-hero__title-set-wide {
+  display: none;
+}
+
+.platforms-hero__title-set-phone {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .platforms-hero__title-set-wide {
+    display: block;
+  }
+
+  .platforms-hero__title-set-phone {
+    display: none;
+  }
+}
+
+.platforms-hero__title-set > span {
+  display: block;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .platforms-hero__title-em {

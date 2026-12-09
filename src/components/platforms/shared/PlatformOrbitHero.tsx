@@ -11,6 +11,9 @@ export type PlatformOrbitHeroProps = {
   badge: string;
   titleLine1: string;
   titleLine2: string;
+  /** Shorter two-line title for phones. Omit to reuse desktop lines with nowrap. */
+  titleLinePhone1?: string;
+  titleLinePhone2?: string;
   description: string;
   /** Shorter two-line description for phones. Omit to use `description` everywhere. */
   descriptionPhone?: string;
@@ -30,6 +33,8 @@ export function PlatformOrbitHero({
   badge,
   titleLine1,
   titleLine2,
+  titleLinePhone1,
+  titleLinePhone2,
   description,
   descriptionPhone,
   trust,
@@ -38,6 +43,9 @@ export function PlatformOrbitHero({
   icon,
   className,
 }: PlatformOrbitHeroProps) {
+  const phoneLine1 = titleLinePhone1 ?? titleLine1;
+  const phoneLine2 = titleLinePhone2 ?? titleLine2;
+
   return (
     <section
       className={cn(
@@ -106,11 +114,28 @@ export function PlatformOrbitHero({
             <div className="platform-orbit-hero__heading">
               <h1
                 id={titleId}
-                className="platform-orbit-hero__title text-center font-sans text-4xl font-bold !leading-tight tracking-[-0.035em] text-[var(--an-deep,var(--color-ink))] md:text-5xl lg:text-7xl"
+                className="platform-orbit-hero__title text-center font-sans font-bold !leading-tight tracking-[-0.035em] text-[var(--an-deep,var(--color-ink))]"
               >
-                <span className="block">{titleLine1}</span>
-                <span className="block text-[var(--an-secondary,var(--an-primary))]">
-                  {titleLine2}
+                <span className="sr-only">
+                  {titleLine1} {titleLine2}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="platform-orbit-hero__title-set platform-orbit-hero__title-set-wide"
+                >
+                  <span className="platform-orbit-hero__title-line">{titleLine1}</span>
+                  <span className="platform-orbit-hero__title-line platform-orbit-hero__title-line--accent">
+                    {titleLine2}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="platform-orbit-hero__title-set platform-orbit-hero__title-set-phone"
+                >
+                  <span className="platform-orbit-hero__title-line">{phoneLine1}</span>
+                  <span className="platform-orbit-hero__title-line platform-orbit-hero__title-line--accent">
+                    {phoneLine2}
+                  </span>
                 </span>
               </h1>
 

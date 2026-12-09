@@ -1891,7 +1891,9 @@
       "Tek Gelen Kutusu",
       "7/24 AI Asistan"
     ],
-    "heroDescriptionPhone": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun."
+    "heroDescriptionPhone": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun.",
+    "heroLinePhone1": "Tüm kanallarınız",
+    "heroLinePhone2": "tek panelde"
   },
   "MessagingProductPage": {
     "eyebrow": "Ürünler",
@@ -1905,8 +1907,7 @@
       "titleLine1": "Tüm mesajlar için,",
       "titleLine2": "*tek gelen kutusu*",
       "titleLinePhone1": "Tüm mesajlar için,",
-      "titleLinePhone2": "*tek gelen*",
-      "titleLinePhone3": "*kutusu*",
+      "titleLinePhone2": "*tek gelen kutusu*",
       "liveInbox": "Canlı gelen kutusu",
       "liveInboxLabel": "WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat ve SMS üzerinden gelen örnek müşteri mesajları",
       "stats": {
@@ -2977,8 +2978,7 @@
       "titleLine1": "Her müşteri e-postası için,",
       "titleLine2": "*tek gelen kutusu*",
       "titleLinePhone1": "Her müşteri e-postası,",
-      "titleLinePhone2": "*tek gelen*",
-      "titleLinePhone3": "*kutusu*",
+      "titleLinePhone2": "*tek gelen kutusu*",
       "liveInbox": "Canlı gelen kutusu",
       "liveInboxLabel": "Gmail, Outlook ve alan adı kutularından gelen örnek müşteri e-postaları",
       "providers": {
@@ -3823,7 +3823,9 @@
           "detail": "Yarın 14:00 · Europe/Istanbul · saate kadar bekler"
         }
       },
-      "leadPhone": "WhatsApp, Email, SMS ve AI Araması;\ntekrarlı veya planlı gönderin."
+      "leadPhone": "WhatsApp, Email, SMS ve AI Araması;\ntekrarlı veya planlı gönderin.",
+      "titleLinePhone1": "Doğru kitleye,",
+      "titleLinePhone2": "tam zamanında."
     },
     "audience": {
       "eyebrow": "Hedef kitle",
@@ -4841,7 +4843,9 @@
           "replyWaveLabel": "AI sesli onayı"
         }
       },
-      "leadPhone": "WhatsApp, Instagram, Webchat ve AI ses;\nmüsait saatleri Takvim’e yazın."
+      "leadPhone": "WhatsApp, Instagram, Webchat ve AI ses;\nmüsait saatleri Takvim’e yazın.",
+      "titleLinePhone1": "Sohbetten takvime.",
+      "titleLinePhone2": "Otomatik randevu."
     },
     "ai": {
       "eyebrow": "Flowless AI asistanı",
@@ -5243,7 +5247,9 @@
       "thread": "Konuşma kaydına git",
       "threadId": "# 13892",
       "waveLabel": "Kayıt ses dalgası",
-      "leadPhone": "Telefon ve web aramalarını doğal sesle;\nsoru yanıtlayın, ekibe aktarın."
+      "leadPhone": "Telefon ve web aramalarını doğal sesle;\nsoru yanıtlayın, ekibe aktarın.",
+      "titleLinePhone1": "Çağrı kaçırmayın.",
+      "titleLinePhone2": "AI sesle yanıtlasın."
     },
     "inbox": {
       "eyebrow": "Ortak gelen kutu",
@@ -5693,8 +5699,7 @@
       "titleLine1": "Her açık yorum için,",
       "titleLine2": "*tek yanıt kuyruğu*",
       "titleLinePhone1": "Her açık yorum için,",
-      "titleLinePhone2": "*tek yanıt*",
-      "titleLinePhone3": "*kuyruğu*",
+      "titleLinePhone2": "*tek yanıt kuyruğu*",
       "liveInbox": "Canlı yorumlar",
       "liveInboxLabel": "Instagram, Google Business ve Facebook üzerinden gelen örnek yorum ve değerlendirmeler",
       "sources": {
@@ -6227,13 +6232,17 @@
     "contacts": {
       "eyebrow": "Kişi bazlı etkileşim zekası",
       "title": "Kişi bazında tıklamalar",
-      "subtitle": "Her kısa link; gönderildiği kampanya, gönderim turu, mesaj ve kişi kimliğiyle etiketlenir. Böylece kimlerin linki kaç kez açtığını ve kimlerin hiç tıklamadığını net olarak ayırabilirsiniz.",
+      "subtitle": "Her kısa link; kampanya, gönderim turu, mesaj ve kişi kimliğiyle etiketlenir. Kimlerin açtığını, kimlerin tıkladığını ve kimlerin sessiz kaldığını net ayırırsınız.",
+      "widgetLabel": "Kişi etkileşim panosu",
       "filtersLabel": "Etkileşim",
-      "listLabel": "Kişi ve kampanya etkileşimleri",
+      "listLabel": "Kişi listesi",
+      "chainLabel": "Etiket zinciri",
       "opens": "Açılma",
       "clicks": "Tıklama",
       "last": "Son etkileşim",
-      "run": "Kampanya Turu #14",
+      "run": "Tur #14",
+      "runTitle": "Yaz indirimi kampanyası",
+      "runMeta": "Kısa linkler kişiye bağlanır; panelde kişi satırına tıklayın.",
       "empty": "Bu filtrede kişi yok.",
       "reset": "Tümünü göster",
       "filters": {
@@ -6242,55 +6251,149 @@
         "opened": "Açıp tıklamayanlar",
         "silent": "Hiç açmayanlar"
       },
+      "chain": {
+        "campaign": {
+          "label": "Kampanya",
+          "value": "Yaz indirimi"
+        },
+        "run": {
+          "label": "Gönderim turu",
+          "value": "Tur #14"
+        },
+        "message": {
+          "label": "Mesaj",
+          "value": "Outbound #8821"
+        },
+        "contact": {
+          "label": "Kişi",
+          "value": ""
+        },
+        "link": {
+          "label": "Kısa link",
+          "value": ""
+        }
+      },
       "rows": {
         "ahmet": {
           "name": "Ahmet Yılmaz",
           "channel": "WhatsApp",
           "opens": "2",
-          "clicks": "3 kez",
-          "last": "4 dk önce"
+          "clicks": "3",
+          "last": "4 dk önce",
+          "summary": "Linki açtı ve üç kez tıkladı.",
+          "shortUrl": "https://omndr.link/x9k2m",
+          "initials": "AY"
         },
         "selin": {
           "name": "Selin Kaya",
           "channel": "Email",
           "opens": "1",
-          "clicks": "Tıklamadı",
-          "last": "18 dk önce"
+          "clicks": "0",
+          "last": "18 dk önce",
+          "summary": "E-postayı açtı ama linke tıklamadı.",
+          "shortUrl": "https://omndr.link/p4n8q",
+          "initials": "SK"
         },
         "mert": {
           "name": "Mert Demir",
           "channel": "Email",
           "opens": "0",
-          "clicks": "Tıklamadı",
-          "last": "—"
+          "clicks": "0",
+          "last": "—",
+          "summary": "Henüz açma veya tıklama yok.",
+          "shortUrl": "https://omndr.link/r7t2c",
+          "initials": "MD"
+        },
+        "elif": {
+          "name": "Elif Aydın",
+          "channel": "Instagram",
+          "opens": "3",
+          "clicks": "2",
+          "last": "1 dk önce",
+          "summary": "DM’den girdi ve iki kez tıkladı.",
+          "shortUrl": "https://omndr.link/i5g3m",
+          "initials": "EA"
+        },
+        "can": {
+          "name": "Can Yıldız",
+          "channel": "SMS",
+          "opens": "1",
+          "clicks": "0",
+          "last": "42 dk önce",
+          "summary": "SMS’i gördü, linke dokunmadı.",
+          "shortUrl": "https://omndr.link/s9m0s",
+          "initials": "CY"
+        },
+        "deniz": {
+          "name": "Deniz Koç",
+          "channel": "Telegram",
+          "opens": "4",
+          "clicks": "1",
+          "last": "9 dk önce",
+          "summary": "Telegram’dan girdi ve bir kez tıkladı.",
+          "shortUrl": "https://omndr.link/t6g4m",
+          "initials": "DK"
+        },
+        "ayse": {
+          "name": "Ayşe Nur",
+          "channel": "Messenger",
+          "opens": "0",
+          "clicks": "0",
+          "last": "—",
+          "summary": "Henüz açma veya tıklama yok.",
+          "shortUrl": "https://omndr.link/m2s8r",
+          "initials": "AN"
         }
       }
     },
     "pixel": {
       "eyebrow": "Açılma pikseli ve tıklama hunisi",
       "title": "E-posta açılma takibi",
-      "subtitle": "Omnider e-posta gönderimlerinde görünmez açılma pikseli ile kısa link takibini birleştirir; mesajın görülüp görülmediğini ve CTA bağlantısına olan ilgiyi aynı hunide ölçer.",
+      "subtitle": "Gönderilen HTML’e 1×1 görünmez piksel eklenir (/track/open). Açılma, omndr.link tıklamasıyla aynı hunide kişiye yazılır.",
+      "widgetLabel": "Açılma pikseli önizlemesi",
       "funnelLabel": "Gönderim hunisi",
+      "runTitle": "Tur #14 · e-posta gönderimi",
+      "runMeta": "Pixel yüklenince açılma; CTA kısa linke tıklanınca tıklama kaydı düşer.",
+      "runBadge": "Email + omndr.link",
+      "mailLabel": "Örnek e-posta",
+      "toLabel": "Kime",
+      "toValue": "selin@ornek.com",
+      "subjectLabel": "Konu",
+      "subjectValue": "Yaz indirimi sizin için hazır",
+      "bodyLead": "Merhaba Selin, koleksiyon linki aşağıda. Görünmez piksel gövde sonuna eklenir.",
+      "ctaUrl": "https://omndr.link/p4n8q",
+      "pixelLabel": "Açılma pikseli",
+      "pixelTitle": "Gizli 1×1 açılma pikseli",
+      "pixelHint": "İstemci görseli yükleyince /track/open tetiklenir.",
+      "statusSent": "Gönderildi",
+      "statusOpened": "Açıldı",
+      "simulateOpen": "Açılmayı simüle et",
+      "resetOpen": "Sıfırla",
+      "simulateNote": "Gerçekte 1×1 img istemci tarafından yüklenir.",
       "steps": {
         "sent": {
           "label": "Gönderildi",
           "count": "1.200",
-          "detail": "Tur #14 e-posta kuyruğundan çıktı. Her mesaj bir kişi ve bir gönderim kaydı taşır."
+          "share": "%100",
+          "detail": "Tur kuyruktan çıktı. Her mesaj bir kişi ve UUID taşır; HTML sonuna piksel eklenir."
         },
         "opened": {
           "label": "Görüldü / Açıldı",
           "count": "780",
-          "detail": "Görünmez açılma pikseli, iletinin görüldüğünü kişi kartına yazar."
+          "share": "%65",
+          "detail": "Gizli piksel /track/open/:uuid isteği atar; açılma kişi kartına yazılır."
         },
         "clicked": {
           "label": "Linke tıklandı",
           "count": "312",
-          "detail": "CTA adresi omndr.link oldu. Tıklama aynı mesaj ve kişiye bağlanır."
+          "share": "%26",
+          "detail": "CTA omndr.link oldu. Tıklama aynı mesaj ve kişiye bağlanır."
         },
         "repeat": {
           "label": "Tekrar tıklayanlar",
           "count": "94",
-          "detail": "Aynı kişi linki birden çok kez açtı. Sayı toplam tıklamadan ayrı durur."
+          "share": "%8",
+          "detail": "Aynı kişi linki birden çok kez açtı; tekrar sayısı ayrı tutulur."
         }
       }
     },
@@ -6478,7 +6581,9 @@
           "status": "WhatsApp Bildirimi İletildi"
         }
       },
-      "leadPhone": "Trendyol, Hepsiburada, Amazon ve N11;\nstok ve sipariş bildirimi tek panelde."
+      "leadPhone": "Trendyol, Hepsiburada, Amazon ve N11;\nstok ve sipariş bildirimi tek panelde.",
+      "titleLinePhone1": "Pazaryerleri tek yerde.",
+      "titleLinePhone2": "Siparişler sohbette."
     },
     "platforms": {
       "eyebrow": "13+ entegre platform",
@@ -7339,7 +7444,9 @@
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "WhatsApp gelen kutusu"
       },
-      "descriptionPhone": "Onaylı hatta 7/24 chatbot karşılasın;\nekibiniz aynı sohbette devam etsin."
+      "descriptionPhone": "Onaylı hatta 7/24 chatbot karşılasın;\nekibiniz aynı sohbette devam etsin.",
+      "titleLinePhone1": "Resmi WhatsApp API,",
+      "titleLinePhone2": "Yapay Zeka Chatbot"
     },
     "inbox": {
       "titleLine1": "WhatsApp Business",
@@ -8382,7 +8489,9 @@
           }
         ]
       },
-      "descriptionPhone": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nAI yanıtlar, geçmiş yerinde kalır."
+      "descriptionPhone": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nAI yanıtlar, geçmiş yerinde kalır.",
+      "titleLinePhone1": "QR ile okutun,",
+      "titleLinePhone2": "ekipçe yönetin"
     },
     "inbox": {
       "titleLine1": "WhatsApp Personal",
@@ -9145,7 +9254,9 @@
           "tone": "c"
         }
       ],
-      "descriptionPhone": "DM ve gönderi yorumlarını tek kutuda toplayın;\nAI yanıtlar, ekibiniz kontrolde kalır."
+      "descriptionPhone": "DM ve gönderi yorumlarını tek kutuda toplayın;\nAI yanıtlar, ekibiniz kontrolde kalır.",
+      "titleLinePhone1": "DM veya yorum gelsin,",
+      "titleLinePhone2": "AI yanıtlasın"
     },
     "inbox": {
       "titleLine1": "Instagram",
@@ -9967,7 +10078,9 @@
         "assistTitle": "AI Destekli",
         "assistDetail": "Akıllı. Hızlı. Etkili."
       },
-      "descriptionPhone": "Reklam sohbeti, yorum ve DM aynı kutuda;\nAI yanıtlar, ekibiniz dilerseniz alır."
+      "descriptionPhone": "Reklam sohbeti, yorum ve DM aynı kutuda;\nAI yanıtlar, ekibiniz dilerseniz alır.",
+      "titleLinePhone1": "Reklam ve mesaj,",
+      "titleLinePhone2": "tek kutuda cevap"
     },
     "inbox": {
       "titleLine1": "Messenger",
@@ -10751,7 +10864,9 @@
         "title": "Telegram",
         "body": "Resmi Bağlantıdır"
       },
-      "descriptionPhone": "Bot veya kişisel Telegram’ınızı bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette kalsın."
+      "descriptionPhone": "Bot veya kişisel Telegram’ınızı bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette kalsın.",
+      "titleLinePhone1": "Telegram’dan yazanı",
+      "titleLinePhone2": "satışa dönüştürün"
     },
     "inbox": {
       "titleLine1": "Telegram",
@@ -11504,7 +11619,9 @@
         "title": "LINE",
         "body": "Resmi Bağlantıdır"
       },
-      "descriptionPhone": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 AI ile satın."
+      "descriptionPhone": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 AI ile satın.",
+      "titleLinePhone1": "LINE’dan yazana",
+      "titleLinePhone2": "kartlarla yanıt"
     },
     "inbox": {
       "titleLine1": "LINE",
@@ -12257,7 +12374,9 @@
         "title": "Omnider Webchat",
         "body": "Kendi widget’ınız"
       },
-      "descriptionPhone": "Tek satır kodla sitenize canlı sohbet ekleyin;\nAI karşılar, ekibiniz istediğinde alır."
+      "descriptionPhone": "Tek satır kodla sitenize canlı sohbet ekleyin;\nAI karşılar, ekibiniz istediğinde alır.",
+      "titleLinePhone1": "Web siteniz artık",
+      "titleLinePhone2": "müşteriyle konuşuyor"
     },
     "widgetDemo": {
       "title": "Canlı destek sekmeleri",
@@ -13016,7 +13135,9 @@
       "titleLine1": "Kendi domaininizle",
       "titleLine2": "güvenle yönetin",
       "description": "DKIM’li gönderim ve AI klasörleme tek ortak posta kutusunda;\nitibar koruması ile ekip yanıtı aynı panelde yürür.",
-      "descriptionPhone": "DKIM’li gönderim ve AI klasörleme tek kutuda;\nitibar koruması ve ekip yanıtı bir arada."
+      "descriptionPhone": "DKIM’li gönderim ve AI klasörleme tek kutuda;\nitibar koruması ve ekip yanıtı bir arada.",
+      "titleLinePhone1": "Kendi domaininizle",
+      "titleLinePhone2": "güvenle yönetin"
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -14071,7 +14192,9 @@
       "titleLine1": "Gmail’inizi 1 dakikada",
       "titleLine2": "ekibe açın",
       "description": "DNS ayarı olmadan Gmail hesabınızı Omnider’a bağlayın;\nmobil ve web yanıtları dahil her şey senkron kalır.",
-      "descriptionPhone": "DNS ayarı olmadan Gmail’i Omnider’a bağlayın;\ncepten yanıtlar dahil her şey senkron kalsın."
+      "descriptionPhone": "DNS ayarı olmadan Gmail’i Omnider’a bağlayın;\ncepten yanıtlar dahil her şey senkron kalsın.",
+      "titleLinePhone1": "Gmail’i 1 dakikada",
+      "titleLinePhone2": "ekibe açın"
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -14995,7 +15118,9 @@
       "titleLine1": "Outlook’u ekibinizle",
       "titleLine2": "tek yerden yönetin",
       "description": "Microsoft 365 Outlook’u tek tıkla Omnider ortak kutusuna bağlayın;\nortak kuyruk, etiket ve teklif takibi bir arada kalır.",
-      "descriptionPhone": "Microsoft 365’i tek tıkla Omnider’a bağlayın;\nortak kuyruk ve teklif takibi bir arada."
+      "descriptionPhone": "Microsoft 365’i tek tıkla Omnider’a bağlayın;\nortak kuyruk ve teklif takibi bir arada.",
+      "titleLinePhone1": "Outlook’u ekibinizle",
+      "titleLinePhone2": "tek yerden yönetin"
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -15919,7 +16044,9 @@
       "titleLine1": "Google Haritalar’dan",
       "titleLine2": "müşteri kaçırmayın",
       "description": "Google Arama ve Haritalar mesajlarını tek gelen kutusunda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır veya satışa çevirir.",
-      "descriptionPhone": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır."
+      "descriptionPhone": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır.",
+      "titleLinePhone1": "Haritalar’dan yazanı",
+      "titleLinePhone2": "kaçırmayın"
     },
     "try": {
       "eyebrow": "Canlı Deneme • Google İnceleme",
@@ -16324,7 +16451,9 @@
       "titleLine1": "15 SMS firması,",
       "titleLine2": "tek akıllı panel",
       "description": "Netgsm ve Twilio ile başlıklı SMS kampanyası veya OTP gönderin;\nbilgilendirme ve teslimat raporunu tek yerde izleyin.",
-      "descriptionPhone": "Netgsm ve Twilio ile başlıklı SMS gönderin;\nOTP, bilgilendirme ve teslimat tek yerde."
+      "descriptionPhone": "Netgsm ve Twilio ile başlıklı SMS gönderin;\nOTP, bilgilendirme ve teslimat tek yerde.",
+      "titleLinePhone1": "15 SMS firması,",
+      "titleLinePhone2": "tek akıllı panel"
     },
     "notifications": {
       "eyebrow": "Bildirim kuralları",

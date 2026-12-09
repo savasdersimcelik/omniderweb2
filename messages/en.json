@@ -1891,7 +1891,9 @@
       "Unified Inbox",
       "24/7 AI Assistant"
     ],
-    "heroDescriptionPhone": "Connect WhatsApp, Instagram, Telegram, and SMS;\ntalk to customers from one panel."
+    "heroDescriptionPhone": "Connect WhatsApp, Instagram, Telegram, and SMS;\ntalk to customers from one panel.",
+    "heroLinePhone1": "All your channels",
+    "heroLinePhone2": "in one panel"
   },
   "MessagingProductPage": {
     "eyebrow": "Products",
@@ -1905,8 +1907,7 @@
       "titleLine1": "For every message,",
       "titleLine2": "*one shared inbox*",
       "titleLinePhone1": "For every message,",
-      "titleLinePhone2": "*one shared*",
-      "titleLinePhone3": "*inbox*",
+      "titleLinePhone2": "*one shared inbox*",
       "liveInbox": "Live inbox",
       "liveInboxLabel": "Sample customer messages arriving from WhatsApp, Instagram, Messenger, Telegram, LINE, Webchat and SMS",
       "stats": {
@@ -2977,8 +2978,7 @@
       "titleLine1": "Every customer email,",
       "titleLine2": "*one shared inbox*",
       "titleLinePhone1": "Every customer email,",
-      "titleLinePhone2": "*one shared*",
-      "titleLinePhone3": "*inbox*",
+      "titleLinePhone2": "*one shared inbox*",
       "liveInbox": "Live inbox",
       "liveInboxLabel": "Sample customer emails arriving from Gmail, Outlook, and a custom domain mailbox",
       "providers": {
@@ -3823,7 +3823,9 @@
           "detail": "Tomorrow 14:00 · Europe/Istanbul · waits until then"
         }
       },
-      "leadPhone": "WhatsApp, email, SMS, and AI voice campaigns;\nsend once, recurring, or on a schedule."
+      "leadPhone": "WhatsApp, email, SMS, and AI voice campaigns;\nsend once, recurring, or on a schedule.",
+      "titleLinePhone1": "The right audience,",
+      "titleLinePhone2": "Right on time."
     },
     "audience": {
       "eyebrow": "Audience",
@@ -4841,7 +4843,9 @@
           "replyWaveLabel": "AI voice confirmation"
         }
       },
-      "leadPhone": "Book via WhatsApp, Instagram, webchat, AI voice;\nsync open slots to Google Calendar."
+      "leadPhone": "Book via WhatsApp, Instagram, webchat, AI voice;\nsync open slots to Google Calendar.",
+      "titleLinePhone1": "From chat to calendar.",
+      "titleLinePhone2": "Automatic booking."
     },
     "ai": {
       "eyebrow": "Flowless AI assistant",
@@ -5243,7 +5247,9 @@
       "thread": "Go to conversation thread",
       "threadId": "# 13892",
       "waveLabel": "Recording waveform",
-      "leadPhone": "Greet phone and web calls in a natural voice;\nanswer, book, then hand off to your team."
+      "leadPhone": "Greet phone and web calls in a natural voice;\nanswer, book, then hand off to your team.",
+      "titleLinePhone1": "Never miss a call.",
+      "titleLinePhone2": "AI answers by voice."
     },
     "inbox": {
       "eyebrow": "Shared inbox",
@@ -5693,8 +5699,7 @@
       "titleLine1": "Every public comment,",
       "titleLine2": "*one reply queue*",
       "titleLinePhone1": "Every public comment,",
-      "titleLinePhone2": "*one reply*",
-      "titleLinePhone3": "*queue*",
+      "titleLinePhone2": "*one reply queue*",
       "liveInbox": "Live comments",
       "liveInboxLabel": "Sample comments and reviews arriving from Instagram, Google Business, and Facebook",
       "sources": {
@@ -6227,70 +6232,168 @@
     "contacts": {
       "eyebrow": "Per-person engagement",
       "title": "Clicks by contact",
-      "subtitle": "Each short link is tagged with the campaign, run, message, and contact. You can separate people who opened it several times from people who never clicked.",
+      "subtitle": "Each short link is tagged with campaign, run, message, and contact. Separate people who clicked from those who only opened — or stayed silent.",
+      "widgetLabel": "Contact engagement board",
       "filtersLabel": "Engagement",
-      "listLabel": "Contact and campaign engagement",
+      "listLabel": "People list",
+      "chainLabel": "Attribution chain",
       "opens": "Opens",
       "clicks": "Clicks",
       "last": "Last activity",
-      "run": "Campaign run #14",
+      "run": "Run #14",
+      "runTitle": "Summer sale campaign",
+      "runMeta": "Short links are bound to people; pick a row to inspect the tag chain.",
       "empty": "No people in this filter.",
       "reset": "Show everyone",
       "filters": {
         "all": "All",
         "clicked": "Clicked",
-        "opened": "Opened, did not click",
+        "opened": "Opened, no click",
         "silent": "Never opened"
+      },
+      "chain": {
+        "campaign": {
+          "label": "Campaign",
+          "value": "Summer sale"
+        },
+        "run": {
+          "label": "Send run",
+          "value": "Run #14"
+        },
+        "message": {
+          "label": "Message",
+          "value": "Outbound #8821"
+        },
+        "contact": {
+          "label": "Contact",
+          "value": ""
+        },
+        "link": {
+          "label": "Short link",
+          "value": ""
+        }
       },
       "rows": {
         "ahmet": {
-          "name": "Ahmet Yılmaz",
+          "name": "James Walker",
           "channel": "WhatsApp",
           "opens": "2",
-          "clicks": "3 times",
-          "last": "4 min ago"
+          "clicks": "3",
+          "last": "4 min ago",
+          "summary": "Opened the link and clicked three times.",
+          "shortUrl": "https://omndr.link/x9k2m",
+          "initials": "JW"
         },
         "selin": {
-          "name": "Selin Kaya",
+          "name": "Maya Brooks",
           "channel": "Email",
           "opens": "1",
-          "clicks": "No click",
-          "last": "18 min ago"
+          "clicks": "0",
+          "last": "18 min ago",
+          "summary": "Opened the email but did not click.",
+          "shortUrl": "https://omndr.link/p4n8q",
+          "initials": "MB"
         },
         "mert": {
-          "name": "Mert Demir",
+          "name": "Noah Reed",
           "channel": "Email",
           "opens": "0",
-          "clicks": "No click",
-          "last": "—"
+          "clicks": "0",
+          "last": "—",
+          "summary": "No open or click yet.",
+          "shortUrl": "https://omndr.link/r7t2c",
+          "initials": "NR"
+        },
+        "elif": {
+          "name": "Ava Quinn",
+          "channel": "Instagram",
+          "opens": "3",
+          "clicks": "2",
+          "last": "1 min ago",
+          "summary": "Came from DM and clicked twice.",
+          "shortUrl": "https://omndr.link/i5g3m",
+          "initials": "AQ"
+        },
+        "can": {
+          "name": "Liam Chase",
+          "channel": "SMS",
+          "opens": "1",
+          "clicks": "0",
+          "last": "42 min ago",
+          "summary": "Saw the SMS, did not tap the link.",
+          "shortUrl": "https://omndr.link/s9m0s",
+          "initials": "LC"
+        },
+        "deniz": {
+          "name": "Owen Hale",
+          "channel": "Telegram",
+          "opens": "4",
+          "clicks": "1",
+          "last": "9 min ago",
+          "summary": "Came from Telegram and clicked once.",
+          "shortUrl": "https://omndr.link/t6g4m",
+          "initials": "OH"
+        },
+        "ayse": {
+          "name": "Chloe Hart",
+          "channel": "Messenger",
+          "opens": "0",
+          "clicks": "0",
+          "last": "—",
+          "summary": "No open or click yet.",
+          "shortUrl": "https://omndr.link/m2s8r",
+          "initials": "CH"
         }
       }
     },
     "pixel": {
       "eyebrow": "Open pixel and click funnel",
       "title": "Email open tracking",
-      "subtitle": "Omnider email sends combine a hidden open pixel with short-link tracking, so you measure whether the message was seen and whether the call to action drew a click in the same funnel.",
+      "subtitle": "A hidden 1×1 pixel is appended to outbound HTML (/track/open). Opens land in the same funnel as omndr.link clicks, on the contact.",
+      "widgetLabel": "Open pixel preview",
       "funnelLabel": "Send funnel",
+      "runTitle": "Run #14 · email send",
+      "runMeta": "Pixel load records an open; CTA short-link click records engagement.",
+      "runBadge": "Email + omndr.link",
+      "mailLabel": "Sample email",
+      "toLabel": "To",
+      "toValue": "maya@example.com",
+      "subjectLabel": "Subject",
+      "subjectValue": "Your summer sale is ready",
+      "bodyLead": "Hi Maya, your collection link is below. The invisible pixel is appended at the end of the body.",
+      "ctaUrl": "https://omndr.link/p4n8q",
+      "pixelLabel": "Open pixel",
+      "pixelTitle": "Hidden 1×1 open pixel",
+      "pixelHint": "When the client loads the image, /track/open fires.",
+      "statusSent": "Sent",
+      "statusOpened": "Opened",
+      "simulateOpen": "Simulate open",
+      "resetOpen": "Reset",
+      "simulateNote": "In production the 1×1 img is loaded by the client.",
       "steps": {
         "sent": {
           "label": "Sent",
           "count": "1,200",
-          "detail": "Run #14 left the email queue. Each message carries one contact and one send record."
+          "share": "100%",
+          "detail": "The run left the queue. Each message carries a contact and UUID; the pixel is appended to HTML."
         },
         "opened": {
           "label": "Seen / opened",
           "count": "780",
-          "detail": "The hidden open pixel writes that the message was seen on the contact."
+          "share": "65%",
+          "detail": "The hidden pixel hits /track/open/:uuid and writes the open on the contact."
         },
         "clicked": {
           "label": "Link clicked",
           "count": "312",
-          "detail": "The call-to-action address became omndr.link. The click stays on that message and contact."
+          "share": "26%",
+          "detail": "The CTA became omndr.link. The click stays on that message and contact."
         },
         "repeat": {
           "label": "Clicked again",
           "count": "94",
-          "detail": "The same person opened the link more than once. That count stays apart from the total."
+          "share": "8%",
+          "detail": "The same person opened the link more than once; repeat count stays separate."
         }
       }
     },
@@ -6478,7 +6581,9 @@
           "status": "WhatsApp notice delivered"
         }
       },
-      "leadPhone": "Trendyol, Hepsiburada, Amazon, and N11 together;\nsync stock and automate order updates."
+      "leadPhone": "Trendyol, Hepsiburada, Amazon, and N11 together;\nsync stock and automate order updates.",
+      "titleLinePhone1": "Marketplaces in one place.",
+      "titleLinePhone2": "Orders in the chat."
     },
     "platforms": {
       "eyebrow": "13+ connected platforms",
@@ -7339,7 +7444,9 @@
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "WhatsApp inbox"
       },
-      "descriptionPhone": "Chatbot greets 24/7 on your approved line;\nyour team continues in the same thread."
+      "descriptionPhone": "Chatbot greets 24/7 on your approved line;\nyour team continues in the same thread.",
+      "titleLinePhone1": "Official WhatsApp API,",
+      "titleLinePhone2": "AI Chatbot"
     },
     "inbox": {
       "titleLine1": "WhatsApp Business",
@@ -8382,7 +8489,9 @@
           }
         ]
       },
-      "descriptionPhone": "Connect your existing WhatsApp number as-is;\nAI replies and chat history stay intact."
+      "descriptionPhone": "Connect your existing WhatsApp number as-is;\nAI replies and chat history stay intact.",
+      "titleLinePhone1": "Scan a QR code,",
+      "titleLinePhone2": "manage as a team"
     },
     "inbox": {
       "titleLine1": "WhatsApp Personal",
@@ -9145,7 +9254,9 @@
           "tone": "c"
         }
       ],
-      "descriptionPhone": "Pull DMs and post comments into one inbox;\nAI replies first, your team stays in control."
+      "descriptionPhone": "Pull DMs and post comments into one inbox;\nAI replies first, your team stays in control.",
+      "titleLinePhone1": "DM or comment comes in,",
+      "titleLinePhone2": "AI replies"
     },
     "inbox": {
       "titleLine1": "Instagram",
@@ -9967,7 +10078,9 @@
         "assistTitle": "AI assisted",
         "assistDetail": "Smart. Fast. Effective."
       },
-      "descriptionPhone": "Ad chats, comments, and DMs in one inbox;\nAI replies first, your team takes over anytime."
+      "descriptionPhone": "Ad chats, comments, and DMs in one inbox;\nAI replies first, your team takes over anytime.",
+      "titleLinePhone1": "Ads and messages,",
+      "titleLinePhone2": "one shared inbox"
     },
     "inbox": {
       "titleLine1": "Messenger",
@@ -10751,7 +10864,9 @@
         "title": "Telegram",
         "body": "Official connection"
       },
-      "descriptionPhone": "Connect your bot or personal Telegram;\nAI answers, your team stays in the same chat."
+      "descriptionPhone": "Connect your bot or personal Telegram;\nAI answers, your team stays in the same chat.",
+      "titleLinePhone1": "Telegram chats",
+      "titleLinePhone2": "into loyal buyers"
     },
     "inbox": {
       "titleLine1": "Telegram",
@@ -11504,7 +11619,9 @@
         "title": "LINE",
         "body": "Official connection"
       },
-      "descriptionPhone": "Connect your Official Account bot to Omnider;\nsell with Flex cards, buttons, and 24/7 AI."
+      "descriptionPhone": "Connect your Official Account bot to Omnider;\nsell with Flex cards, buttons, and 24/7 AI.",
+      "titleLinePhone1": "Engage LINE users",
+      "titleLinePhone2": "with Flex cards"
     },
     "inbox": {
       "titleLine1": "LINE",
@@ -12257,7 +12374,9 @@
         "title": "Omnider Webchat",
         "body": "Your own widget"
       },
-      "descriptionPhone": "Add live chat with one line of code;\nAI greets visitors, your team steps in anytime."
+      "descriptionPhone": "Add live chat with one line of code;\nAI greets visitors, your team steps in anytime.",
+      "titleLinePhone1": "Your website can now",
+      "titleLinePhone2": "talk to customers"
     },
     "widgetDemo": {
       "title": "Live chat tabs",
@@ -13016,7 +13135,9 @@
       "titleLine1": "Your own domain,",
       "titleLine2": "trusted delivery",
       "description": "DKIM sending and AI folder routing in one shared mailbox;\nreputation protection with team replies in the same panel.",
-      "descriptionPhone": "DKIM sending and AI folders in one inbox;\nreputation protection with team replies together."
+      "descriptionPhone": "DKIM sending and AI folders in one inbox;\nreputation protection with team replies together.",
+      "titleLinePhone1": "Your own domain,",
+      "titleLinePhone2": "trusted delivery"
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -14071,7 +14192,9 @@
       "titleLine1": "Share your Gmail",
       "titleLine2": "in 60 seconds",
       "description": "Connect Gmail to Omnider with no DNS changes required;\nmobile and web replies stay fully synced.",
-      "descriptionPhone": "Connect Gmail to Omnider with no DNS edits;\nmobile and web replies stay fully synced."
+      "descriptionPhone": "Connect Gmail to Omnider with no DNS edits;\nmobile and web replies stay fully synced.",
+      "titleLinePhone1": "Share your Gmail",
+      "titleLinePhone2": "in 60 seconds"
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -14995,7 +15118,9 @@
       "titleLine1": "Run Outlook together",
       "titleLine2": "without IT hassle",
       "description": "Link Microsoft 365 Outlook to Omnider in one click;\nshared queues, labels, and quote tracking stay together.",
-      "descriptionPhone": "Link Microsoft 365 to Omnider in one click;\nshared queues and quote tracking stay together."
+      "descriptionPhone": "Link Microsoft 365 to Omnider in one click;\nshared queues and quote tracking stay together.",
+      "titleLinePhone1": "Run Outlook together",
+      "titleLinePhone2": "without IT hassle"
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -15919,7 +16044,9 @@
       "titleLine1": "Turn Maps searches",
       "titleLine2": "into real customers",
       "description": "Catch Google Search and Maps messages in one inbox;\nAI replies first, your team closes the chat or turns it into a sale.",
-      "descriptionPhone": "Catch Search and Maps questions in one inbox;\nAI replies first, your team closes the chat."
+      "descriptionPhone": "Catch Search and Maps questions in one inbox;\nAI replies first, your team closes the chat.",
+      "titleLinePhone1": "Maps searches",
+      "titleLinePhone2": "into real customers"
     },
     "try": {
       "eyebrow": "Live Demo • Google Review",
@@ -16324,7 +16451,9 @@
       "titleLine1": "15 SMS carriers,",
       "titleLine2": "one smart workspace",
       "description": "Send branded SMS campaigns or OTPs with Netgsm and Twilio;\ntrack alerts and delivery reports in one place.",
-      "descriptionPhone": "Send branded SMS with Netgsm and Twilio;\nOTPs, alerts, and delivery reports in one place."
+      "descriptionPhone": "Send branded SMS with Netgsm and Twilio;\nOTPs, alerts, and delivery reports in one place.",
+      "titleLinePhone1": "15 SMS carriers,",
+      "titleLinePhone2": "one smart workspace"
     },
     "notifications": {
       "eyebrow": "Notification rules",
