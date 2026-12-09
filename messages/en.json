@@ -1642,7 +1642,7 @@
     "heroBadge": "Platforms",
     "heroLine1": "All your channels",
     "heroLine2": "in one panel",
-    "heroDescription": "Connect WhatsApp, Instagram, Telegram, Email, SMS and more to Omnider. Communicate with your customers across every channel from a single panel.",
+    "heroDescription": "Connect WhatsApp, Instagram, Telegram, and SMS;\ntalk across every channel in one panel.",
     "learnMore": "Learn more",
     "sections": {
       "whatsapp-business": {
@@ -1895,7 +1895,7 @@
   "MessagingProductPage": {
     "eyebrow": "Products",
     "title": "Messaging",
-    "subtitle": "Unify every messaging channel in one inbox. Shared inbox, assignment, and replies in one place.",
+    "subtitle": "Unify messaging channels in one shared inbox;\nassignment and AI replies stay in one place.",
     "ctaPrimary": "We'll call you",
     "ctaSecondary": "Start for free",
     "comingSoon": "Product page content coming soon.",
@@ -2970,7 +2970,7 @@
     "comingSoon": "Content coming soon.",
     "hero": {
       "badge": "Omnider Shared Email Inbox",
-      "lead": "Gmail, Outlook, and your own domain come together in one inbox.",
+      "lead": "Gmail, Outlook, and your domain in one shared inbox;\nreplies and assignment stay in the same panel.",
       "titleLine1": "Every customer email,",
       "titleLine2": "*one shared inbox*",
       "titleLinePhone1": "Every customer email,",
@@ -3768,39 +3768,56 @@
   "CampaignsProductPage": {
     "eyebrow": "Products",
     "title": "Campaigns",
-    "ctaPrimary": "Request a demo",
+    "ctaPrimary": "We'll call you",
     "ctaSecondary": "Start for free",
     "hero": {
       "badge": "Multi-channel bulk campaign engine",
       "titleLine1": "The right audience,",
       "titleLine2": "Right on time.",
-      "lead": "Target WhatsApp Business, email, and SMS with live segments. Send once or on a repeating run, and watch delivery, reads, and replies as they happen.",
+      "lead": "Run WhatsApp, email, SMS, and AI voice campaigns;\nsend once, on a schedule, or as a recurring run.",
       "channelsTitle": "WhatsApp Business",
-      "channelsLabel": "Email and SMS",
-      "stagesValue": "6 stages",
-      "stagesLabel": "Live conversion funnel",
+      "channelsLabel": "Email, SMS, AI Voice",
+      "modesValue": "3 types",
+      "modesLabel": "One-time, recurring, scheduled",
       "guardValue": "Automatic",
       "guardLabel": "Repeats and quota protection",
-      "previewTitle": "Live send run",
-      "previewLabel": "Personalized message and delivery status for the selected run",
+      "previewTitle": "Campaign send types",
+      "previewLabel": "Preview of one-time, recurring, and scheduled campaign sends across channels",
+      "modeTabs": "Send type",
       "channelTabs": "Channel",
-      "stageTabs": "Delivery status",
       "recipient": "Ayse Kaya",
       "channels": {
-        "whatsapp": "WhatsApp Business",
+        "whatsapp": "WhatsApp",
         "email": "Email",
-        "sms": "SMS"
+        "sms": "SMS",
+        "voice": "AI Voice"
       },
       "messages": {
         "whatsapp": "Hi Ayse, code YAZ20 is 20% off.",
         "email": "Subject: Ayse, 20% off with YAZ20. Image and catalog attached.",
-        "sms": "Ayse, your YAZ20 code is ready. The offer ends today."
+        "sms": "Ayse, your YAZ20 code is ready. The offer ends today.",
+        "voiceWave": "AI voice campaign message",
+        "voiceDuration": "0:12"
       },
-      "stages": {
-        "sent": "Sent",
-        "delivered": "Delivered",
-        "read": "Read",
-        "replied": "Replied"
+      "modes": {
+        "once": {
+          "tab": "One-time",
+          "tag": "Now",
+          "title": "Send once",
+          "detail": "Today 10:30 · Europe/Istanbul · 4,820 contacts"
+        },
+        "recurring": {
+          "tab": "Recurring",
+          "tag": "Weekly",
+          "title": "Repeat on a schedule",
+          "detail": "Every Monday 10:00 · same audience · auto next run"
+        },
+        "scheduled": {
+          "tab": "Scheduled",
+          "tag": "Queued",
+          "title": "Send at a set time",
+          "detail": "Tomorrow 14:00 · Europe/Istanbul · waits until then"
+        }
       }
     },
     "audience": {
@@ -4095,7 +4112,7 @@
       "badge": "24/7 AI & flow booking",
       "titleLine1": "From chat to calendar.",
       "titleLine2": "Automatic booking.",
-      "lead": "Understand WhatsApp, Instagram, webchat, and AI voice search requests—offer open times and sync both ways with Google Calendar.",
+      "lead": "Book via WhatsApp, Instagram, webchat, and AI voice;\noffer slots and sync to Google Calendar.",
       "channelsTitle": "All channels",
       "channelsLabel": "WhatsApp, Instagram, Webchat, AI Voice",
       "syncValue": "Two-way",
@@ -4517,7 +4534,7 @@
       "badge": "24/7 AI voice phone and web assistant",
       "titleLine1": "Never miss a call.",
       "titleLine2": "Let AI answer by voice.",
-      "lead": "Greet inbound phone calls and web voice chats in a natural voice, answer questions, book appointments live, and transfer to your team when it matters.",
+      "lead": "Greet phone and web calls in a natural voice;\nanswer, book appointments, hand off to your team.",
       "alwaysValue": "24/7",
       "alwaysLabel": "Always-on greeting",
       "liveValue": "Live",
@@ -4979,7 +4996,7 @@
     "comingSoon": "Content coming soon.",
     "hero": {
       "badge": "Omnider Comment Replies",
-      "lead": "Instagram, Google, and marketplace comments are answered from one queue.",
+      "lead": "Instagram, Google, and market comments in one queue;\nAI replies first, your team stays in control.",
       "titleLine1": "Every public comment,",
       "titleLine2": "*one reply queue*",
       "titleLinePhone1": "Every public comment,",
@@ -5413,7 +5430,7 @@
       "badge": "For Omnider customers • omndr.link",
       "titleLine1": "Shorten every link.",
       "titleLine2": "Tie every click to a person.",
-      "lead": "Links you send from email and messaging become an omndr.link address on their own. See who opened, who clicked, who never touched it, and how many times, on one screen.",
+      "lead": "Turn message links into omndr.link automatically;\nsee opens and clicks on one screen.",
       "domainValue": "omndr.link",
       "domainLabel": "Automatic short domain",
       "personValue": "Per person",
@@ -5700,7 +5717,7 @@
       "badge": "Multi-marketplace and Omnider commerce bridge",
       "titleLine1": "Every marketplace in one place.",
       "titleLine2": "Orders in the chat.",
-      "lead": "Run Trendyol, Hepsiburada, Amazon, N11 and your storefronts from one panel. Sync stock, send WhatsApp or email when an order status changes, and let customers ask the chatbot where their order is.",
+      "lead": "Run marketplaces from one panel together;\nsync stock and send order updates automatically.",
       "statPlatformsValue": "13+",
       "statPlatformsLabel": "Marketplaces and storefronts",
       "statSyncValue": "Automatic",
@@ -6514,7 +6531,7 @@
       "badge": "WhatsApp Business",
       "titleLine1": "Official WhatsApp API,",
       "titleLine2": "AI Chatbot",
-      "description": "Chatbot replies 24/7; your team picks up in the same thread.",
+      "description": "Chatbot greets customers 24/7 on your approved line;\nyour team continues in the same thread.",
       "chat": {
         "businessName": "Atelier",
         "online": "online",
@@ -7561,7 +7578,7 @@
       "badge": "WhatsApp Personal",
       "titleLine1": "Scan a QR code,",
       "titleLine2": "manage as a team",
-      "description": "Connect your existing WhatsApp number in seconds—AI replies fast and history stays intact.",
+      "description": "Connect your existing WhatsApp number as-is;\nAI replies and your chat history stays intact.",
       "disclaimer": {
         "title": "Not an official connection",
         "body": "It is a session-based connection"
@@ -8347,7 +8364,7 @@
       "badge": "Instagram",
       "titleLine1": "A DM or comment comes in,",
       "titleLine2": "AI replies",
-      "description": "Unify Instagram DMs and post comments in one inbox—AI replies first, your team stays in control.",
+      "description": "Pull DMs and post comments into one inbox;\nAI replies first, your team stays in control.",
       "bubbles": [
         {
           "name": "Maya Rivera",
@@ -9167,7 +9184,7 @@
       "title": "<line>Ads, comments and messages</line><line>answered <accent>in one inbox</accent></line>",
       "titleLine1": "Ads, comments and messages,",
       "titleLine2": "answered in one inbox",
-      "description": "Ad chats, comments, and DMs land in one inbox—AI sends the first reply, your team takes over.",
+      "description": "Ad chats, comments, and DMs in one inbox;\nAI replies first, your team takes over anytime.",
       "cta": "We'll call you",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
@@ -9989,7 +10006,7 @@
       "badge": "Telegram",
       "titleLine1": "Turn Telegram chats",
       "titleLine2": "into loyal buyers",
-      "description": "Connect your bot or personal Telegram account—AI answers in seconds, your team steps in.",
+      "description": "Connect your bot or personal Telegram;\nAI answers, your team stays in the same chat.",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
       "provider": {
@@ -10741,7 +10758,7 @@
       "badge": "LINE",
       "titleLine1": "Engage LINE users",
       "titleLine2": "with rich Flex cards",
-      "description": "Connect your Official Account bot—reply with interactive Flex cards, buttons, and 24/7 AI.",
+      "description": "Connect your Official Account bot to Omnider;\nsell with Flex cards, buttons, and 24/7 AI.",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
       "provider": {
@@ -11495,7 +11512,7 @@
       "badge": "Webchat",
       "titleLine1": "Your website can now",
       "titleLine2": "talk to customers",
-      "description": "Add live chat with one line of code—AI greets visitors instantly, your team steps in anytime.",
+      "description": "Add live chat with one line of code;\nAI greets visitors, your team steps in anytime.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Your own widget"
@@ -12257,7 +12274,7 @@
       },
       "titleLine1": "Your own domain,",
       "titleLine2": "trusted delivery",
-      "description": "DKIM-verified sending, AI folder routing, and domain reputation protection in one inbox."
+      "description": "DKIM sending and AI folder routing in one inbox;\nreputation protection with team replies together."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -13311,7 +13328,7 @@
       },
       "titleLine1": "Share your Gmail",
       "titleLine2": "in 60 seconds",
-      "description": "Connect with zero DNS edits; every reply from Gmail mobile or web stays synced."
+      "description": "Connect Gmail to Omnider with no DNS edits;\nmobile and web replies stay fully synced."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -14234,7 +14251,7 @@
       },
       "titleLine1": "Run Outlook together",
       "titleLine2": "without IT hassle",
-      "description": "Link Microsoft 365 in one click; shared queues, CC/BCC rules, and quote tracking."
+      "description": "Link Microsoft 365 to Omnider in one click;\nshared queues and quote tracking stay together."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -15157,7 +15174,7 @@
       },
       "titleLine1": "Turn Maps searches",
       "titleLine2": "into real customers",
-      "description": "Catch every Google Search and Maps inquiry in one inbox—AI replies first, your team closes."
+      "description": "Catch Search and Maps questions in one inbox;\nAI replies first, your team closes the chat."
     },
     "try": {
       "eyebrow": "Live Demo • Google Review",
@@ -15561,7 +15578,7 @@
       },
       "titleLine1": "15 SMS carriers,",
       "titleLine2": "one smart workspace",
-      "description": "Connect Netgsm, Twilio, or 15 providers for branded alerts, OTPs, and live DLR tracking."
+      "description": "Send branded SMS with Netgsm and Twilio;\nOTPs, alerts, and delivery reports in one place."
     },
     "notifications": {
       "eyebrow": "Notification rules",

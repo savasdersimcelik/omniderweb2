@@ -35,6 +35,20 @@
   z-index: 1;
 }
 
+/* Same width as the h1 (max-w-4xl / 56rem); two explicit lines from copy. */
+.platform-orbit-hero__lead {
+  display: grid;
+  gap: 0.15rem;
+  width: min(100%, 56rem);
+  max-width: 56rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.platform-orbit-hero__lead-line {
+  display: block;
+}
+
 .platform-orbit-hero--with-demo {
   padding-bottom: 0 !important;
 }

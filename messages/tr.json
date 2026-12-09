@@ -1642,7 +1642,7 @@
     "heroBadge": "Platformlar",
     "heroLine1": "Tüm kanallarınız",
     "heroLine2": "tek panelde",
-    "heroDescription": "WhatsApp, Instagram, Telegram, E-posta, SMS ve daha fazlasını Omnider'a bağlayın. Müşterilerinizle her kanaldan tek bir panelde iletişim kurun.",
+    "heroDescription": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun.",
     "learnMore": "Daha fazla bilgi",
     "sections": {
       "whatsapp-business": {
@@ -1895,7 +1895,7 @@
   "MessagingProductPage": {
     "eyebrow": "Ürünler",
     "title": "Mesajlaşma",
-    "subtitle": "Tüm mesajlaşma kanallarını tek gelen kutusunda birleştirin. Ortak inbox, atama ve yanıtlar tek yerde.",
+    "subtitle": "Tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve AI yanıtları aynı yerde.",
     "ctaPrimary": "Sizi Arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "comingSoon": "Ürün sayfası içeriği yakında.",
@@ -2970,7 +2970,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Ortak E-posta Gelen Kutusu",
-      "lead": "Gmail, Outlook ve kendi alan adınız tek gelen kutusunda birleşir.",
+      "lead": "Gmail, Outlook ve alan adınız tek gelen kutusunda;\nortak yanıt ve atama aynı panelde.",
       "titleLine1": "Her müşteri e-postası için,",
       "titleLine2": "*tek gelen kutusu*",
       "titleLinePhone1": "Her müşteri e-postası,",
@@ -3768,39 +3768,56 @@
   "CampaignsProductPage": {
     "eyebrow": "Ürünler",
     "title": "Kampanyalar",
-    "ctaPrimary": "Demo Talep Et",
+    "ctaPrimary": "Sizi Arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "hero": {
       "badge": "Çok Kanallı Toplu Kampanya Motoru",
       "titleLine1": "Doğru Kitleye,",
       "titleLine2": "Tam Zamanında Ulaşın.",
-      "lead": "WhatsApp Business, Email ve SMS kampanyalarınızı dinamik segmentlerle hedefleyin; tek seferlik veya tekrarlayan turlarla gönderip teslimat, okunma ve yanıt dönüşümünü canlı izleyin.",
+      "lead": "WhatsApp, Email, SMS ve AI Araması kampanyaları;\ntek seferlik, tekrarlı veya planlı gönderin.",
       "channelsTitle": "WhatsApp Business",
-      "channelsLabel": "Email ve SMS",
-      "stagesValue": "6 Aşamalı",
-      "stagesLabel": "Canlı Dönüşüm Hunisi",
+      "channelsLabel": "Email, SMS, AI Araması",
+      "modesValue": "3 tür",
+      "modesLabel": "Tek seferlik, tekrarlı, planlı",
       "guardValue": "Otomatik",
       "guardLabel": "Tekrar ve Kota Koruması",
-      "previewTitle": "Canlı gönderim turu",
-      "previewLabel": "Seçili kampanya turunda kişiselleştirilmiş mesaj ve teslimat durumu",
+      "previewTitle": "Kampanya gönderim türleri",
+      "previewLabel": "Tek seferlik, tekrarlı ve planlı kampanya gönderimlerinin kanal önizlemesi",
+      "modeTabs": "Gönderim türü",
       "channelTabs": "Kanal",
-      "stageTabs": "Teslimat durumu",
       "recipient": "Ayşe Kaya",
       "channels": {
-        "whatsapp": "WhatsApp Business",
+        "whatsapp": "WhatsApp",
         "email": "Email",
-        "sms": "SMS"
+        "sms": "SMS",
+        "voice": "AI Araması"
       },
       "messages": {
         "whatsapp": "Merhaba Ayşe, YAZ20 koduyla %20 indirim seni bekliyor.",
         "email": "Konu: Ayşe, YAZ20 ile %20 indirim. Görsel ve katalog ektedir.",
-        "sms": "Ayşe, YAZ20 kodun hazır. İndirim bugün bitiyor."
+        "sms": "Ayşe, YAZ20 kodun hazır. İndirim bugün bitiyor.",
+        "voiceWave": "AI sesli kampanya mesajı",
+        "voiceDuration": "0:12"
       },
-      "stages": {
-        "sent": "Gönderildi",
-        "delivered": "İletildi",
-        "read": "Okundu",
-        "replied": "Yanıtlandı"
+      "modes": {
+        "once": {
+          "tab": "Tek seferlik",
+          "tag": "Şimdi",
+          "title": "Bir kez gönder",
+          "detail": "Bugün 10:30 · Europe/Istanbul · 4.820 kişi"
+        },
+        "recurring": {
+          "tab": "Tekrarlı",
+          "tag": "Haftalık",
+          "title": "Takvime göre tekrarla",
+          "detail": "Her Pazartesi 10:00 · aynı kitle · sonraki tur otomatik"
+        },
+        "scheduled": {
+          "tab": "Planlı",
+          "tag": "Kuyrukta",
+          "title": "Belirlenen saatte gönder",
+          "detail": "Yarın 14:00 · Europe/Istanbul · saate kadar bekler"
+        }
       }
     },
     "audience": {
@@ -4095,7 +4112,7 @@
       "badge": "7/24 AI & Flow Randevu Sistemi",
       "titleLine1": "Sohbetten Takvime.",
       "titleLine2": "Otomatik Randevu.",
-      "lead": "WhatsApp, Instagram, Webchat ve AI ses aramasından gelen talepleri anlayın; müsait saatleri sunup Google Takvim’e senkronize edin.",
+      "lead": "WhatsApp, Instagram, Webchat ve AI sesten alın;\nmüsait saatleri Google Takvim’e yazın.",
       "channelsTitle": "Tüm kanallar",
       "channelsLabel": "WhatsApp, Instagram, Webchat, AI Ses",
       "syncValue": "Çift yön",
@@ -4517,7 +4534,7 @@
       "badge": "7/24 AI Sesli Telefon & Web Asistanı",
       "titleLine1": "Hiçbir Çağrıyı Kaçırmayın.",
       "titleLine2": "AI Sesle Yanıtlasın.",
-      "lead": "Gelen telefon aramalarını ve web sesli görüşmelerini doğal insan sesiyle karşılayın; soruları yanıtlayın, canlı randevu alın ve gerektiğinde ekibinize aktarın.",
+      "lead": "Telefon ve web aramalarını doğal sesle karşılayın;\nsoru yanıtlayın, randevu alın, ekibe aktarın.",
       "alwaysValue": "7/24",
       "alwaysLabel": "Kesintisiz Karşılama",
       "liveValue": "Canlı",
@@ -4979,7 +4996,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Yorum Yanıtları",
-      "lead": "Instagram, Google ve pazaryeri yorumları tek kuyrukta yanıtlanır.",
+      "lead": "Instagram, Google ve pazar yeri yorumları bir arada;\nAI yanıtlar, ekibiniz aynı yerden yönetir.",
       "titleLine1": "Her açık yorum için,",
       "titleLine2": "*tek yanıt kuyruğu*",
       "titleLinePhone1": "Her açık yorum için,",
@@ -5413,7 +5430,7 @@
       "badge": "Omnider müşterilerine özel • omndr.link",
       "titleLine1": "Her Linki Kısaltın.",
       "titleLine2": "Her Tıklamayı Kişiye Bağlayın.",
-      "lead": "E-posta ve mesajlaşma kanallarından gönderdiğiniz bağlantıları otomatik omndr.link adresine çevirin; kim açtı, kim tıkladı, kim hiç dokunmadı ve kaç kez görüntülendi tek ekranda görün.",
+      "lead": "Mesajdaki linkleri omndr.link’e otomatik çevirin;\naçılma ve tıklamayı tek ekranda görün.",
       "domainValue": "omndr.link",
       "domainLabel": "Otomatik Kısa Alan Adı",
       "personValue": "Kişi Bazlı",
@@ -5700,7 +5717,7 @@
       "badge": "Çoklu Pazaryeri & Omnider Ticaret Köprüsü",
       "titleLine1": "Tüm Pazaryerleri Tek Yerde.",
       "titleLine2": "Siparişler Sohbette.",
-      "lead": "Trendyol, Hepsiburada, Amazon, N11 ve e-ticaret sitelerinizi tek panelden yönetin; stokları eşitleyin, sipariş durumu değiştikçe WhatsApp/Email bildirimi atın ve müşterilerinize chatbot ile anında sipariş sorgulatın.",
+      "lead": "Trendyol, Hepsiburada, Amazon ve N11 tek panelde;\nstok eşitleyin, sipariş bildirimini otomatik atın.",
       "statPlatformsValue": "13+",
       "statPlatformsLabel": "Pazaryeri & Altyapı",
       "statSyncValue": "Otomatik",
@@ -6514,7 +6531,7 @@
       "badge": "WhatsApp Business",
       "titleLine1": "Resmi WhatsApp API,",
       "titleLine2": "Yapay Zeka Chatbot",
-      "description": "7/24 chatbot yanıtlasın, ekibiniz aynı sohbette devam etsin.",
+      "description": "Onaylı hatta 7/24 chatbot müşteriyi karşılasın;\nekibiniz aynı sohbette kaldığı yerden devam etsin.",
       "chat": {
         "businessName": "Atölye",
         "online": "çevrimiçi",
@@ -7561,7 +7578,7 @@
       "badge": "WhatsApp Personal",
       "titleLine1": "QR ile okutun,",
       "titleLine2": "ekipçe yönetin",
-      "description": "Mevcut WhatsApp numaranızı bozmadan bağlayın; AI yanıtlasın, tüm sohbetler kalsın.",
+      "description": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nAI yanıtlar, sohbet geçmişi yerinde kalır.",
       "disclaimer": {
         "title": "Resmi bağlantı değildir",
         "body": "Oturum tabanlı bir bağlantıdır"
@@ -8347,7 +8364,7 @@
       "badge": "Instagram",
       "titleLine1": "DM veya Yorum gelsin,",
       "titleLine2": "yapay zeka yanıtlasın",
-      "description": "DM’leri ve gönderi yorumlarını tek kutuda toplayın; yapay zeka yanıtlasın, ekibiniz yönetsin.",
+      "description": "DM ve gönderi yorumlarını tek kutuda toplayın;\nAI yanıtlar, ekibiniz kontrolü elinde tutar.",
       "bubbles": [
         {
           "name": "Ayşe Yılmaz",
@@ -9167,7 +9184,7 @@
       "title": "<line>Reklam, yorum ve mesaj</line><line><accent>tek kutuda</accent> cevaplanır</line>",
       "titleLine1": "Reklam, yorum ve mesaj,",
       "titleLine2": "tek kutuda cevaplanır",
-      "description": "Facebook reklam sohbeti, yorum ve DM’ler aynı kutuda; AI ilk yanıtı verir, ekibiniz devralır.",
+      "description": "Reklam sohbeti, yorum ve DM aynı gelen kutusunda;\nAI ilk yanıtı verir, ekibiniz dilerseniz alır.",
       "cta": "Sizi arayalım",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
@@ -9989,7 +10006,7 @@
       "badge": "Telegram",
       "titleLine1": "Telegram’dan yazanı",
       "titleLine2": "satışa dönüştürün",
-      "description": "Botunuzu veya kişisel Telegram’ınızı bağlayın; AI anında yanıtlasın, ekibiniz devralsın.",
+      "description": "Bot veya kişisel Telegram’ınızı bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette kalsın.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
@@ -10741,7 +10758,7 @@
       "badge": "LINE",
       "titleLine1": "LINE’dan yazana",
       "titleLine2": "kartlarla yanıt verin",
-      "description": "Official Account botunuzu bağlayın; Flex kartlar, butonlar ve AI ile satışa dönüştürün.",
+      "description": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 AI ile satış yapın.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
@@ -11495,7 +11512,7 @@
       "badge": "Webchat",
       "titleLine1": "Web siteniz artık",
       "titleLine2": "müşterilerinizle konuşuyor",
-      "description": "Tek satır kodla canlı sohbeti ekleyin; yapay zeka ziyaretçiyi karşılasın, ekibiniz devralsın.",
+      "description": "Tek satır kodla sitenize canlı sohbet ekleyin;\nAI karşılar, ekibiniz istediğinde devralır.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Kendi widget’ınız"
@@ -12257,7 +12274,7 @@
       },
       "titleLine1": "Kendi domaininizle",
       "titleLine2": "güvenle yönetin",
-      "description": "DKIM doğrulamalı gönderim, AI klasörleme ve alan adı itibar koruması tek ortak kutuda."
+      "description": "DKIM’li gönderim ve AI klasörleme tek ortak kutuda;\nitibar koruması ve ekip yanıtı bir arada."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -13311,7 +13328,7 @@
       },
       "titleLine1": "Gmail’inizi 1 dakikada",
       "titleLine2": "ekibe açın",
-      "description": "DNS ayarı olmadan bağlanın; cepten attığınız yanıtlar dahil tüm akış senkron kalsın."
+      "description": "DNS ayarı olmadan Gmail’i Omnider’a bağlayın;\ncepten yanıtlar dahil her şey senkron kalsın."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -14234,7 +14251,7 @@
       },
       "titleLine1": "Outlook’u ekibinizle",
       "titleLine2": "tek yerden yönetin",
-      "description": "IT’yi yormadan Microsoft 365’i bağlayın; ortak kutu, CC/BCC ve teklif takibi tek yerde."
+      "description": "Microsoft 365’i tek tıkla Omnider’a bağlayın;\nortak kuyruk ve teklif takibi bir arada."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -15157,7 +15174,7 @@
       },
       "titleLine1": "Google Haritalar’dan",
       "titleLine2": "müşteri kaçırmayın",
-      "description": "Arama ve Haritalar’dan yazan müşterilere AI anında yanıt versin, ekibiniz devralsın."
+      "description": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır."
     },
     "try": {
       "eyebrow": "Canlı Deneme • Google İnceleme",
@@ -15561,7 +15578,7 @@
       },
       "titleLine1": "15 SMS firması,",
       "titleLine2": "tek akıllı panel",
-      "description": "Netgsm, Twilio ve 15 sağlayıcıdan onaylı başlıklı gönderim, OTP ve teslimat raporları."
+      "description": "Netgsm ve Twilio ile başlıklı SMS gönderin;\nOTP, bilgilendirme ve teslimat raporu tek yerde."
     },
     "notifications": {
       "eyebrow": "Bildirim kuralları",

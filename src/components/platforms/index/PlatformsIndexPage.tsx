@@ -125,7 +125,16 @@ export async function PlatformsIndexPage() {
             <span className="platforms-hero__title-em">{t("heroLine2")}</span>
           </h1>
 
-          <p className="platforms-hero__desc">{t("heroDescription")}</p>
+          <p className="platforms-hero__desc">
+            {t("heroDescription")
+              .split("\n")
+              .filter(Boolean)
+              .map((line) => (
+                <span key={line} className="platforms-hero__desc-line">
+                  {line}
+                </span>
+              ))}
+          </p>
 
           <ul className="platforms-hero__pills">
             {heroPills.map((pill) => (

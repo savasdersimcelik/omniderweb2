@@ -46,20 +46,6 @@
   text-wrap: balance;
 }
 
-.appointments-flux-hero.fxp .fxp-lead {
-  display: -webkit-box;
-  width: min(100%, 34rem);
-  margin: 0.85rem auto 0;
-  overflow: hidden;
-  color: #475569;
-  font-size: clamp(0.95rem, 0.35rem + 0.9vw, 1.05rem);
-  line-height: 1.55;
-  text-align: center;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
 .appointments-flux-hero.fxp .fxp-btn-primary {
   background-color: var(--color-primary);
   background-image: none;

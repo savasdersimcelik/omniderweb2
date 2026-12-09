@@ -110,8 +110,12 @@ export function PlatformOrbitHero({
               </span>
             </h1>
 
-            <p className="mx-auto mt-2 max-w-lg text-balance text-center text-base text-muted-foreground lg:text-lg">
-              {description}
+            <p className="platform-orbit-hero__lead mx-auto mt-2 max-w-4xl text-center text-base text-muted-foreground lg:text-lg">
+              {description.split("\n").filter(Boolean).map((line) => (
+                <span key={line} className="platform-orbit-hero__lead-line">
+                  {line}
+                </span>
+              ))}
             </p>
 
             <div className="mt-5 flex justify-center">{trust}</div>

@@ -220,14 +220,21 @@
 }
 
 .product-hero-frame.product-hero-frame .fxp .fxp-lead {
-  width: min(100%, 32rem);
-  max-width: 32rem;
+  display: grid;
+  gap: 0.15rem;
+  width: min(100%, 56rem);
+  max-width: 56rem;
   margin: 0.5rem auto 0;
   color: var(--color-muted-foreground, #64748b);
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.55;
   text-align: center;
+  text-wrap: pretty;
+}
+
+.product-hero-frame.product-hero-frame .fxp .fxp-lead-line {
+  display: block;
 }
 
 .analytics-product-hero .heading-page {

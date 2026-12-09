@@ -88,11 +88,19 @@
 }
 
 .platforms-hero__desc {
+  display: grid;
+  gap: 0.15rem;
+  width: min(100%, 52rem);
+  max-width: 52rem;
   margin-top: 1.4rem;
-  max-width: 39rem;
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.55;
   color: #475569;
+  text-wrap: pretty;
+}
+
+.platforms-hero__desc-line {
+  display: block;
 }
 
 .platforms-hero__pills {

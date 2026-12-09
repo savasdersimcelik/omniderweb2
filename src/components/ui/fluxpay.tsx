@@ -2806,7 +2806,11 @@ export function FluxPay({
 
                 {lead ? (
                   <m.p {...rise(0.58)} className='fxp-lead'>
-                    {lead}
+                    {lead.split('\n').filter(Boolean).map((line, index) => (
+                      <span key={`${index}-${line}`} className='fxp-lead-line'>
+                        {line}
+                      </span>
+                    ))}
                   </m.p>
                 ) : null}
 

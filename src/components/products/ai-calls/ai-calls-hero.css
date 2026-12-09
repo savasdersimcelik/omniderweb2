@@ -47,15 +47,6 @@
   text-wrap: balance;
 }
 
-.ai-calls-flux-hero.fxp .fxp-lead {
-  width: min(100%, 36rem);
-  margin: 0.85rem auto 0;
-  color: #475569;
-  font-size: clamp(0.95rem, 0.35rem + 0.9vw, 1.05rem);
-  line-height: 1.6;
-  text-align: center;
-}
-
 .ai-calls-flux-hero.fxp .fxp-btn-primary {
   background-color: var(--color-primary);
   background-image: none;
