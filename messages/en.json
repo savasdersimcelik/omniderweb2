@@ -4095,9 +4095,9 @@
       "badge": "24/7 AI & flow booking",
       "titleLine1": "From chat to calendar.",
       "titleLine2": "Automatic booking.",
-      "lead": "Understand WhatsApp, Instagram, and webchat requests with AI—offer open times and sync both ways with Google Calendar.",
+      "lead": "Understand WhatsApp, Instagram, webchat, and AI voice search requests—offer open times and sync both ways with Google Calendar.",
       "channelsTitle": "All channels",
-      "channelsLabel": "WhatsApp, Instagram, Webchat",
+      "channelsLabel": "WhatsApp, Instagram, Webchat, AI Voice",
       "syncValue": "Two-way",
       "syncLabel": "Google Calendar",
       "alwaysValue": "24/7",
@@ -4122,6 +4122,15 @@
           "platform": "Webchat",
           "customer": "Elif Demir",
           "message": "Can we book an online call tomorrow afternoon?"
+        },
+        "voice": {
+          "platform": "AI Voice",
+          "customer": "Caller",
+          "assistant": "Flowless AI",
+          "duration": "0:08",
+          "replyDuration": "0:06",
+          "waveLabel": "Customer voice request",
+          "replyWaveLabel": "AI voice confirmation"
         }
       }
     },

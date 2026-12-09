@@ -4095,9 +4095,9 @@
       "badge": "7/24 AI & Flow Randevu Sistemi",
       "titleLine1": "Sohbetten Takvime.",
       "titleLine2": "Otomatik Randevu.",
-      "lead": "WhatsApp, Instagram ve Webchat’ten gelen talepleri AI ile anlayın; müsait saatleri sunup Google Takvim’e senkronize edin.",
+      "lead": "WhatsApp, Instagram, Webchat ve AI ses aramasından gelen talepleri anlayın; müsait saatleri sunup Google Takvim’e senkronize edin.",
       "channelsTitle": "Tüm kanallar",
-      "channelsLabel": "WhatsApp, Instagram, Webchat",
+      "channelsLabel": "WhatsApp, Instagram, Webchat, AI Ses",
       "syncValue": "Çift yön",
       "syncLabel": "Google Takvim",
       "alwaysValue": "7/24",
@@ -4122,6 +4122,15 @@
           "platform": "Webchat",
           "customer": "Elif Demir",
           "message": "Yarın öğleden sonra online görüşme ayarlayabilir miyiz?"
+        },
+        "voice": {
+          "platform": "AI Ses",
+          "customer": "Arayan",
+          "assistant": "Flowless AI",
+          "duration": "0:08",
+          "replyDuration": "0:06",
+          "waveLabel": "Müşteri sesli talebi",
+          "replyWaveLabel": "AI sesli onayı"
         }
       }
     },

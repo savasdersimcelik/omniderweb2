@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MicIcon, SparklesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useDemoModal } from "@/components/demo";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
@@ -16,13 +17,17 @@ const CHANNEL_MARKS = [
 ] as const;
 
 const BOOKING_CHANNELS = [
-  { id: "whatsapp", icon: "/icons/platforms/whatsapp.png" },
-  { id: "instagram", icon: "/icons/platforms/instagram.png" },
-  { id: "webchat", icon: "/icons/platforms/webchat.svg" },
+  { id: "whatsapp", kind: "chat", icon: "/icons/platforms/whatsapp.png" },
+  { id: "instagram", kind: "chat", icon: "/icons/platforms/instagram.png" },
+  { id: "webchat", kind: "chat", icon: "/icons/platforms/webchat.svg" },
+  { id: "voice", kind: "voice" },
 ] as const;
 
 const SLOTS = ["14:30", "15:00", "16:00"] as const;
+const WAVE = [6, 14, 9, 18, 11, 16, 8, 15, 10, 17, 7, 13] as const;
 const ROTATE_MS = 2800;
+
+type BookingChannelId = (typeof BOOKING_CHANNELS)[number]["id"];
 
 function ChannelMarks({ label }: { label: string }) {
   return (
@@ -31,9 +36,65 @@ function ChannelMarks({ label }: { label: string }) {
         {CHANNEL_MARKS.map((mark) => (
           <img key={mark.src} src={mark.src} alt="" width={28} height={28} />
         ))}
+        <span className="appointments-flux-sources__ai" title="AI Voice">
+          <SparklesIcon />
+        </span>
       </span>
       <span className="sr-only">{label}</span>
     </p>
+  );
+}
+
+function VoiceWave({
+  active,
+  label,
+}: {
+  active: boolean;
+  label: string;
+}) {
+  return (
+    <span
+      className={cn("ap-live__bars", active && "is-on")}
+      role="img"
+      aria-label={label}
+    >
+      {WAVE.map((height, index) => (
+        <i key={index} style={{ height: `${height}px` }} />
+      ))}
+    </span>
+  );
+}
+
+function VoiceBubble({
+  who,
+  platform,
+  duration,
+  active,
+  tone,
+  waveLabel,
+}: {
+  who: string;
+  platform: string;
+  duration: string;
+  active: boolean;
+  tone: "inbound" | "reply";
+  waveLabel: string;
+}) {
+  return (
+    <div className={cn("ap-live__voice", tone === "reply" && "is-reply")}>
+      <span className="ap-live__msg-meta">
+        <span>{who}</span>
+        <span aria-hidden="true">·</span>
+        <span>{platform}</span>
+      </span>
+      <div className="ap-live__voice-row">
+        <span className="ap-live__voice-mic" aria-hidden="true">
+          <MicIcon />
+        </span>
+        <VoiceWave active={active} label={waveLabel} />
+        <span className="ap-live__voice-time tabular-nums">{duration}</span>
+      </div>
+    </div>
   );
 }
 
@@ -45,6 +106,9 @@ function LiveBooking() {
   const [paused, setPaused] = useState(false);
 
   const channel = BOOKING_CHANNELS[channelIndex];
+  const isVoice = channel.kind === "voice";
+  const channelId = channel.id as BookingChannelId;
+  const waveLive = !paused && (isVoice || confirmedOn);
 
   useEffect(() => {
     if (paused) return;
@@ -81,24 +145,43 @@ function LiveBooking() {
       }}
     >
       <header className="ap-live__head">
-        <img src={channel.icon} alt="" width={24} height={24} />
+        {isVoice ? (
+          <span className="ap-live__head-ai" aria-hidden="true">
+            <SparklesIcon />
+          </span>
+        ) : (
+          <img src={channel.icon} alt="" width={24} height={24} />
+        )}
         <div className="ap-live__head-copy min-w-0">
           <strong>{t("previewTitle")}</strong>
-          <span>{t(`bookings.${channel.id}.platform`)}</span>
+          <span>{t(`bookings.${channelId}.platform`)}</span>
         </div>
         <span className="ap-live__dot" aria-hidden="true" />
       </header>
 
       <div
-        key={channel.id}
-        className="ap-live__msg motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+        key={channelId}
+        className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
       >
-        <span className="ap-live__msg-meta">
-          <span>{t(`bookings.${channel.id}.customer`)}</span>
-          <span aria-hidden="true">·</span>
-          <span>{t(`bookings.${channel.id}.platform`)}</span>
-        </span>
-        <p>{t(`bookings.${channel.id}.message`)}</p>
+        {isVoice ? (
+          <VoiceBubble
+            who={t("bookings.voice.customer")}
+            platform={t("bookings.voice.platform")}
+            duration={t("bookings.voice.duration")}
+            active={waveLive}
+            tone="inbound"
+            waveLabel={t("bookings.voice.waveLabel")}
+          />
+        ) : (
+          <div className="ap-live__msg">
+            <span className="ap-live__msg-meta">
+              <span>{t(`bookings.${channelId}.customer`)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{t(`bookings.${channelId}.platform`)}</span>
+            </span>
+            <p>{t(`bookings.${channelId}.message`)}</p>
+          </div>
+        )}
       </div>
 
       <div className="ap-live__chips" role="group" aria-label={t("slotsLabel")}>
@@ -120,16 +203,41 @@ function LiveBooking() {
       </div>
 
       <div
-        className={cn("ap-live__confirm", confirmedOn && "is-on")}
+        className={cn(
+          isVoice ? "ap-live__confirm-voice" : "ap-live__confirm",
+          confirmedOn && "is-on",
+        )}
         aria-live="polite"
       >
-        <strong>{t("confirmed")}</strong>
-        <span>
-          {t("confirmedDetail", {
-            time: selected,
-            platform: t(`bookings.${channel.id}.platform`),
-          })}
-        </span>
+        {isVoice ? (
+          <>
+            <span className="sr-only">
+              {t("confirmed")}.{" "}
+              {t("confirmedDetail", {
+                time: selected,
+                platform: t("bookings.voice.platform"),
+              })}
+            </span>
+            <VoiceBubble
+              who={t("bookings.voice.assistant")}
+              platform={t("confirmed")}
+              duration={t("bookings.voice.replyDuration")}
+              active={confirmedOn && !paused}
+              tone="reply"
+              waveLabel={t("bookings.voice.replyWaveLabel")}
+            />
+          </>
+        ) : (
+          <>
+            <strong>{t("confirmed")}</strong>
+            <span>
+              {t("confirmedDetail", {
+                time: selected,
+                platform: t(`bookings.${channelId}.platform`),
+              })}
+            </span>
+          </>
+        )}
       </div>
     </article>
   );
