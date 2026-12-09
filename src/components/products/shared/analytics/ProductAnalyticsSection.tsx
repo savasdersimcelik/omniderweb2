@@ -223,12 +223,12 @@ const CONFIG = {
   },
 } as const satisfies Record<ProductAnalyticsKind, KindConfig>;
 
-function fillStyle(width: string): CSSProperties {
-  return { width };
+function barStyle(ratio: number): CSSProperties {
+  return { "--bar": `${Math.max(12, Math.round(ratio * 100))}%` } as CSSProperties;
 }
 
-function trackStyle(ratio: number): CSSProperties {
-  return { "--fill": `${Math.round(ratio * 100)}%` } as CSSProperties;
+function fillStyle(width: string): CSSProperties {
+  return { width };
 }
 
 export function ProductAnalyticsSection({
@@ -240,6 +240,12 @@ export function ProductAnalyticsSection({
   const config = CONFIG[kind];
   const { SpeedIcon, RateIcon, MixIcon, TotalIcon } = config;
 
+  const kpis = [
+    { id: "response", Icon: SpeedIcon, tone: "speed" },
+    { id: "rate", Icon: RateIcon, tone: "rate" },
+    { id: "total", Icon: TotalIcon, tone: "total" },
+  ] as const;
+
   return (
     <section
       id={config.sectionId}
@@ -247,122 +253,100 @@ export function ProductAnalyticsSection({
       aria-labelledby={config.titleId}
     >
       <Container className="section">
-        <header className="section-intro pd-an__header">
-          <div>
+        <div className="pd-an__shell motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
+          <header className="section-intro pd-an__intro">
             <p className="wa-section-label">
               <ChartColumnIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2 id={config.titleId} className="heading-section mt-3">
+            <h2 id={config.titleId} className="heading-section">
               {t("title")}
             </h2>
-          </div>
-          <p className="text-body text-pretty">{t("subtitle")}</p>
-        </header>
+            <p className="text-body text-pretty">{t("subtitle")}</p>
+          </header>
 
-        <div className="pd-an__bento">
-          <article className="pd-an__hero">
-            <div className="pd-an__hero-top">
-              <IconTile
-                variant="soft"
-                size="lg"
-                aria-hidden="true"
-                className="pd-an__hero-tile"
-              >
-                <MixIcon />
-              </IconTile>
-              <div className="min-w-0">
-                <p className="pd-an__kicker">{t("queue.hint")}</p>
-                <h3 className="pd-an__hero-title">{t("queue.label")}</h3>
-              </div>
-              <p className="pd-an__hero-value tabular-nums">{t("queue.value")}</p>
-            </div>
-
-            <p className="pd-an__hero-copy text-pretty">{t("queue.barLabel")}</p>
-
-            <ol
-              className="pd-an__funnel"
-              aria-label={t("queue.barLabel")}
-            >
-              {config.segments.map((segment) => (
-                <li
-                  key={segment.id}
-                  className={cn("pd-an__funnel-row", `is-${segment.tone}`)}
-                >
-                  <div className="pd-an__funnel-meta">
-                    <span>{t(`queue.segments.${segment.id}.label`)}</span>
-                    <strong className="tabular-nums">
-                      {t(`queue.segments.${segment.id}.count`)}
-                    </strong>
-                  </div>
-                  <div className="pd-an__funnel-track" aria-hidden="true">
-                    <i style={trackStyle(segment.height)} />
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </article>
-
-          <div className="pd-an__side">
-            <article className="pd-an__metric is-speed">
-              <IconTile
-                variant="soft"
-                size="default"
-                aria-hidden="true"
-                className="pd-an__metric-tile"
-              >
-                <SpeedIcon />
-              </IconTile>
-              <div className="min-w-0">
-                <p className="pd-an__metric-value tabular-nums">
-                  {t("response.value")}
-                </p>
-                <h3 className="pd-an__metric-label">{t("response.label")}</h3>
-                <p className="pd-an__metric-hint text-pretty">
-                  {t("response.hint")}
-                </p>
-              </div>
-            </article>
-
-            <article className="pd-an__metric is-rate">
-              <IconTile
-                variant="soft"
-                size="default"
-                aria-hidden="true"
-                className="pd-an__metric-tile"
-              >
-                <RateIcon />
-              </IconTile>
-              <div className="min-w-0">
-                <p className="pd-an__metric-value tabular-nums">
-                  {t("rate.value")}
-                </p>
-                <h3 className="pd-an__metric-label">{t("rate.label")}</h3>
-                <p className="pd-an__metric-hint text-pretty">{t("rate.hint")}</p>
-              </div>
-            </article>
-
-            <article className="pd-an__channels">
-              <div className="pd-an__channels-head">
+          <div className="pd-an__kpis">
+            {kpis.map(({ id, Icon, tone }) => (
+              <article key={id} className={cn("pd-an__kpi", `is-${tone}`)}>
                 <IconTile
                   variant="soft"
                   size="default"
                   aria-hidden="true"
-                  className="pd-an__channels-tile"
+                  className="pd-an__kpi-tile"
                 >
-                  <TotalIcon />
+                  <Icon />
                 </IconTile>
                 <div className="min-w-0">
-                  <div className="pd-an__channels-title-row">
-                    <h3 className="pd-an__metric-label">{t("total.label")}</h3>
-                    <Badge variant="outline" radius="full">
-                      <span className="tabular-nums">{t("total.value")}</span>
-                    </Badge>
-                  </div>
-                  <p className="pd-an__metric-hint text-pretty">
-                    {t("total.hint")}
-                  </p>
+                  <p className="pd-an__kpi-value tabular-nums">{t(`${id}.value`)}</p>
+                  <h3 className="pd-an__kpi-label">{t(`${id}.label`)}</h3>
+                  <p className="pd-an__kpi-hint text-pretty">{t(`${id}.hint`)}</p>
                 </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="pd-an__board">
+            <div className="pd-an__panel is-mix">
+              <div className="pd-an__panel-head">
+                <div className="pd-an__brand">
+                  <IconTile
+                    variant="soft"
+                    size="lg"
+                    aria-hidden="true"
+                    className="pd-an__brand-tile"
+                  >
+                    <MixIcon />
+                  </IconTile>
+                  <div className="min-w-0">
+                    <p className="pd-an__panel-kicker">{t("queue.hint")}</p>
+                    <h3 className="pd-an__panel-title">{t("queue.label")}</h3>
+                  </div>
+                </div>
+                <Badge variant="primary-light" radius="full">
+                  <span className="tabular-nums">{t("queue.value")}</span>
+                </Badge>
+              </div>
+
+              <p className="pd-an__panel-copy text-pretty">{t("queue.barLabel")}</p>
+
+              <ol className="pd-an__bars" aria-label={t("queue.barLabel")}>
+                {config.segments.map((segment) => (
+                  <li
+                    key={segment.id}
+                    className={cn("pd-an__bar", `is-${segment.tone}`)}
+                    style={barStyle(segment.height)}
+                  >
+                    <strong className="tabular-nums">
+                      {t(`queue.segments.${segment.id}.count`)}
+                    </strong>
+                    <div className="pd-an__bar-track" aria-hidden="true">
+                      <i />
+                    </div>
+                    <span>{t(`queue.segments.${segment.id}.label`)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="pd-an__panel is-channels">
+              <div className="pd-an__panel-head">
+                <div className="pd-an__brand">
+                  <IconTile
+                    variant="soft"
+                    size="lg"
+                    aria-hidden="true"
+                    className="pd-an__brand-tile is-channels"
+                  >
+                    <TotalIcon />
+                  </IconTile>
+                  <div className="min-w-0">
+                    <p className="pd-an__panel-kicker">{t("total.hint")}</p>
+                    <h3 className="pd-an__panel-title">{t("total.label")}</h3>
+                  </div>
+                </div>
+                <Badge variant="warning-light" radius="full">
+                  <span className="tabular-nums">{t("total.value")}</span>
+                </Badge>
               </div>
 
               <div
@@ -403,10 +387,13 @@ export function ProductAnalyticsSection({
                     <span className="pd-an__channel-value tabular-nums">
                       {t(`total.channels.${channel.id}`)}
                     </span>
+                    <span className="pd-an__channel-share tabular-nums">
+                      {channel.width}
+                    </span>
                   </li>
                 ))}
               </ul>
-            </article>
+            </div>
           </div>
         </div>
       </Container>

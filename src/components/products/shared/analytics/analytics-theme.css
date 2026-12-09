@@ -1,4 +1,5 @@
-/* Product analytics — marketing sample report (bento). */
+/* Product analytics — marketing sample report. */
+
 .pd-an {
   --pd-ink: #0f172a;
   --pd-muted: var(--color-ink-muted, #64748b);
@@ -37,199 +38,80 @@
   color: var(--pd-primary);
 }
 
-.pd-an__header {
+.pd-an__shell {
   display: grid;
-  gap: 1rem;
-  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  min-width: 0;
 }
 
-.pd-an__header .heading-section {
-  max-width: 22em;
+.pd-an__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
-.pd-an__header .text-body {
+.pd-an__intro .heading-section {
+  max-width: 18em;
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.pd-an__intro .text-body {
   max-width: 48ch;
 }
 
-.pd-an__bento {
-  display: grid;
-  gap: 1rem;
-  min-width: 0;
-}
-
-.pd-an__hero {
-  display: grid;
-  gap: 1rem;
-  min-width: 0;
-  padding: 1.15rem 1.2rem 1.25rem;
-  border: 0;
-  border-radius: 1.25rem;
-  background:
-    radial-gradient(
-      ellipse at top right,
-      color-mix(in srgb, var(--pd-primary) 18%, transparent),
-      transparent 62%
-    ),
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--pd-wash) 70%, var(--pd-primary)),
-      var(--pd-wash) 42%,
-      var(--pd-surface)
-    );
-}
-
-.pd-an__hero-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.pd-an__hero-tile {
-  color: var(--pd-primary);
-}
-
-.pd-an__kicker {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--pd-muted);
-}
-
-.pd-an__hero-title {
-  margin: 0.15rem 0 0;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  text-wrap: pretty;
-}
-
-.pd-an__hero-value {
-  margin: 0;
-  font-size: clamp(2.25rem, 4vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.pd-an__hero-copy {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--pd-muted);
-}
-
-.pd-an__funnel {
+.pd-an__kpis {
   display: grid;
   gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pd-an__funnel-row {
-  --tone: var(--pd-auto);
-  display: grid;
-  gap: 0.35rem;
   min-width: 0;
 }
 
-.pd-an__funnel-row.is-awaiting {
-  --tone: var(--pd-awaiting);
+@media (min-width: 720px) {
+  .pd-an__kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.pd-an__funnel-row.is-replied {
-  --tone: var(--pd-replied);
-}
-
-.pd-an__funnel-row.is-auto {
-  --tone: var(--pd-auto);
-}
-
-.pd-an__funnel-row.is-muted {
-  --tone: var(--pd-muted-tone);
-}
-
-.pd-an__funnel-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.8125rem;
-}
-
-.pd-an__funnel-meta span {
-  color: var(--pd-muted);
-  font-weight: 500;
-}
-
-.pd-an__funnel-meta strong {
-  font-weight: 600;
-  color: var(--pd-ink);
-}
-
-.pd-an__funnel-track {
-  height: 0.55rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tone) 14%, var(--pd-surface));
-}
-
-.pd-an__funnel-track i {
-  display: block;
-  width: var(--fill);
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--tone) 72%, white),
-    var(--tone)
-  );
-  transform-origin: left center;
-  animation: pd-an-fill 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.pd-an__side {
-  display: grid;
-  gap: 1rem;
-  min-width: 0;
-  align-content: start;
-}
-
-.pd-an__metric {
+.pd-an__kpi {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.85rem;
   align-items: start;
   min-width: 0;
-  padding: 1rem 1.1rem;
-  border: 0;
   border-radius: 1.15rem;
   background: var(--pd-wash);
+  padding: 1rem 1.05rem;
 }
 
-.pd-an__metric.is-speed {
+.pd-an__kpi.is-speed {
   --metric: #0284c7;
 }
 
-.pd-an__metric.is-rate {
+.pd-an__kpi.is-rate {
   --metric: var(--pd-primary);
 }
 
-.pd-an__metric-tile {
+.pd-an__kpi.is-total {
+  --metric: #d97706;
+}
+
+.pd-an__kpi-tile {
   color: var(--metric, var(--pd-primary));
 }
 
-.pd-an__metric-value {
+.pd-an__kpi-value {
   margin: 0;
   font-size: clamp(1.65rem, 2.8vw, 2rem);
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1;
 }
 
-.pd-an__metric-label {
+.pd-an__kpi-label {
   margin: 0.4rem 0 0;
   font-size: 0.875rem;
   font-weight: 600;
@@ -238,49 +120,190 @@
   text-wrap: pretty;
 }
 
-.pd-an__metric-hint {
+.pd-an__kpi-hint {
   margin: 0.25rem 0 0;
   font-size: 0.75rem;
   line-height: 1.45;
   color: var(--pd-muted);
 }
 
-.pd-an__channels {
+.pd-an__board {
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
   min-width: 0;
-  padding: 1rem 1.1rem 1.15rem;
-  border: 0;
-  border-radius: 1.15rem;
+}
+
+@media (min-width: 960px) {
+  .pd-an__board {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    align-items: stretch;
+  }
+}
+
+.pd-an__panel {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+  border-radius: 1.35rem;
+  padding: 1.1rem 1.05rem 1.15rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--pd-line) 70%, transparent),
+    0 22px 48px -32px color-mix(in srgb, var(--pd-primary) 35%, transparent);
+}
+
+.pd-an__panel.is-mix {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--pd-primary) 16%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--pd-wash) 55%, var(--pd-primary)),
+      var(--pd-wash) 42%,
+      var(--pd-surface)
+    );
+}
+
+.pd-an__panel.is-channels {
   background: var(--pd-wash);
 }
 
-.pd-an__channels-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.pd-an__channels-tile {
-  color: #d97706;
-}
-
-.dark .pd-an__channels-tile {
-  color: #fbbf24;
-}
-
-.pd-an__channels-title-row {
+.pd-an__panel-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.6rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pd-an__brand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.pd-an__brand-tile {
+  color: var(--pd-primary);
+}
+
+.pd-an__brand-tile.is-channels {
+  color: #d97706;
+}
+
+.dark .pd-an__brand-tile.is-channels {
+  color: #fbbf24;
+}
+
+.pd-an__panel-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pd-muted);
+}
+
+.pd-an__panel-title {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.pd-an__panel-copy {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--pd-muted);
+}
+
+.pd-an__bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: end;
+  min-height: 11.5rem;
+  margin: 0;
+  padding: 0.85rem 0.55rem 0.35rem;
+  list-style: none;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--pd-surface) 88%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pd-line) 75%, transparent);
+}
+
+.pd-an__bar {
+  --tone: var(--pd-auto);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.4rem;
+  justify-items: center;
+  min-width: 0;
+  height: 100%;
+  text-align: center;
+}
+
+.pd-an__bar.is-awaiting {
+  --tone: var(--pd-awaiting);
+}
+
+.pd-an__bar.is-replied {
+  --tone: var(--pd-replied);
+}
+
+.pd-an__bar.is-auto {
+  --tone: var(--pd-auto);
+}
+
+.pd-an__bar.is-muted {
+  --tone: var(--pd-muted-tone);
+}
+
+.pd-an__bar strong {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--pd-ink);
+}
+
+.pd-an__bar span {
+  font-size: 0.7rem;
+  font-weight: 550;
+  line-height: 1.3;
+  color: var(--pd-muted);
+}
+
+.pd-an__bar-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.pd-an__bar-track i {
+  display: block;
+  width: min(100%, 2.4rem);
+  height: var(--bar, 40%);
+  border-radius: 0.75rem 0.75rem 0.45rem 0.45rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tone) 72%, white),
+    var(--tone)
+  );
+  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--tone) 70%, transparent);
+  transform-origin: bottom center;
+  animation: pd-an-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .pd-an__stack {
   display: flex;
   width: 100%;
-  height: 0.7rem;
+  height: 0.85rem;
   overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--pd-line) 65%, transparent);
@@ -316,7 +339,7 @@
 
 .pd-an__channel-list {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -324,10 +347,13 @@
 
 .pd-an__channel {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--pd-surface) 88%, transparent);
+  padding: 0.55rem 0.65rem;
 }
 
 .pd-an__channel-dot {
@@ -344,7 +370,16 @@
 
 .pd-an__channel-value {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 650;
+  color: var(--pd-ink);
+}
+
+.pd-an__channel-share {
+  min-width: 2.5rem;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--pd-muted);
 }
 
 @keyframes pd-an-fill {
@@ -353,36 +388,38 @@
   }
 }
 
-@media (min-width: 900px) {
-  .pd-an__header {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: end;
-    gap: 1rem 3rem;
+@keyframes pd-an-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (max-width: 519px) {
+  .pd-an__bars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: auto;
+    gap: 0.85rem 0.65rem;
+    padding: 0.9rem 0.7rem;
   }
 
-  .pd-an__bento {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-    gap: 1.15rem;
-    align-items: stretch;
+  .pd-an__bar {
+    min-height: 7.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .pd-an__panel {
+    padding: 1.25rem 1.2rem 1.3rem;
   }
 
-  .pd-an__hero {
-    height: 100%;
-    align-content: start;
-    padding: 1.35rem 1.4rem 1.45rem;
-  }
-
-  .pd-an__side {
-    height: 100%;
-  }
-
-  .pd-an__channels {
-    margin-top: auto;
+  .pd-an__bars {
+    min-height: 13rem;
+    padding: 1rem 0.75rem 0.45rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pd-an__funnel-track i,
+  .pd-an__bar-track i,
   .pd-an__stack-slice {
     animation: none;
   }
