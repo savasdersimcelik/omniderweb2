@@ -6118,11 +6118,11 @@
   "LinkShortenerProductPage": {
     "eyebrow": "Products",
     "title": "Link Shortener",
-    "ctaPrimary": "Request a demo",
-    "ctaSecondary": "Start free",
+    "ctaPrimary": "We'll call you",
+    "ctaSecondary": "Start for free",
     "hero": {
       "badge": "For Omnider customers • omndr.link",
-      "titleLine1": "Shorten every link,",
+      "titleLine1": "Shorten every link,",
       "titleLine2": "*tie clicks to people*",
       "lead": "Turn long message links into omndr.link automatically;\nsee opens, clicks, and device data on one screen.",
       "domainValue": "omndr.link",
@@ -6132,61 +6132,96 @@
       "previewTitle": "Live shorten",
       "previewLabel": "A long campaign URL turning into omndr.link, with person events",
       "longLabel": "Address you sent",
-      "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14",
       "shortLabel": "Short link that went out",
-      "shortUrl": "https://omndr.link/x9k2m",
       "waiting": "Shortening",
-      "pause": "Pause",
-      "resume": "Resume",
       "events": {
         "ahmet": {
           "name": "Ahmet Y.",
           "channel": "WhatsApp",
-          "detail": "Clicked twice"
+          "detail": "Clicked twice",
+          "longUrl": "https://store.example.com/campaign/summer?utm_campaign=run-14&utm_content=wa-james",
+          "shortUrl": "https://omndr.link/x9k2m"
         },
         "selin": {
           "name": "Selin K.",
           "channel": "Email",
-          "detail": "Opened, did not click"
+          "detail": "Opened, did not click",
+          "longUrl": "https://store.example.com/campaign/summer?utm_campaign=run-14&utm_content=mail-maya",
+          "shortUrl": "https://omndr.link/p4n8q"
         },
         "mert": {
           "name": "Mert D.",
           "channel": "Campaign",
-          "detail": "Has not opened"
+          "detail": "Has not opened",
+          "longUrl": "https://store.example.com/campaign/summer?utm_campaign=run-14&utm_content=camp-noah",
+          "shortUrl": "https://omndr.link/r7t2c"
         }
       },
       "leadPhone": "Turn message links into omndr.link automatically;\nsee opens and clicks on one screen.",
-      "titleLinePhone1": "Shorten every",
-      "titleLinePhone2": "*link,*",
-      "titleLinePhone3": "*tie to people*"
+      "titleLinePhone1": "Shorten every link,",
+      "titleLinePhone2": "*tie clicks to people*"
     },
     "channels": {
       "eyebrow": "Native Omnider integration",
       "title": "Automatic link shortening",
-      "subtitle": "Links in email HTML and URLs in WhatsApp, Instagram, and SMS become omndr.link during send. mailto, tel, and '{{variable}}' fields stay as they are.",
+      "subtitle": "URLs on WhatsApp, Instagram, Telegram, Email, SMS, and other channels become omndr.link at send time; mailto, tel, and '{{variable}}' fields stay intact. The saved draft never changes.",
+      "widgetLabel": "Send preview",
       "tabsLabel": "Channel",
-      "original": "Draft",
-      "sent": "Sent",
-      "keepsLabel": "Fields left untouched",
+      "send": "Send",
+      "replay": "Replay",
+      "statusDraft": "Draft",
+      "statusSending": "Shortening…",
+      "statusSent": "Sent",
+      "pipelineHint": "Only the outbound copy is rewritten; the saved draft stays the same.",
+      "sendNote": "Press Send to turn long URLs into omndr.link.",
+      "keepsLabel": "Protected fields",
       "tabs": {
-        "email": "Email (HTML)",
-        "text": "WhatsApp and SMS"
-      },
-      "drafts": {
-        "email": {
-          "original": "Hello '{{name}}', summer offer: https://magaza.ornek.com/kampanya/yaz — Unsubscribe: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com",
-          "sent": "Hello '{{name}}', summer offer: https://omndr.link/x9k2m — Unsubscribe: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com"
-        },
-        "text": {
-          "original": "Hello '{{name}}', the collection is ready: https://magaza.ornek.com/yaz — Info: tel:+900000000000",
-          "sent": "Hello '{{name}}', the collection is ready: https://omndr.link/x9k2m — Info: tel:+900000000000"
-        }
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "telegram": "Telegram",
+        "line": "LINE",
+        "webchat": "Webchat",
+        "googleBusiness": "Google Business",
+        "sms": "SMS"
       },
       "keeps": {
         "unsubscribe": "Unsubscribe kept",
         "variable": "'{{variable}}' kept",
         "mailto": "mailto kept",
         "tel": "tel kept"
+      },
+      "parts": {
+        "email": {
+          "greeting": "Hi ",
+          "varName": "'{{name}}'",
+          "afterVar": ", summer sale: ",
+          "longUrl": "https://store.example.com/campaign/summer",
+          "afterCampaign": " — Unsubscribe: ",
+          "unsub": "https://app.omnider.com/unsubscribe/'{{token}}'",
+          "afterUnsub": " — ",
+          "mailto": "mailto:support@example.com"
+        },
+        "text": {
+          "greeting": "Hi ",
+          "varName": "'{{name}}'",
+          "afterVar": ", collection is ready: ",
+          "longUrl": "https://store.example.com/summer",
+          "afterUrl": " — Info: ",
+          "tel": "tel:+10000000000"
+        }
+      },
+      "panels": {
+        "whatsapp": "WhatsApp message",
+        "email": "Email body",
+        "instagram": "Instagram DM",
+        "messenger": "Messenger message",
+        "telegram": "Telegram message",
+        "line": "LINE message",
+        "webchat": "Webchat message",
+        "googleBusiness": "Google Business message",
+        "sms": "SMS message"
       }
     },
     "contacts": {

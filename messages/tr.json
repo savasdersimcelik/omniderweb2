@@ -6118,11 +6118,11 @@
   "LinkShortenerProductPage": {
     "eyebrow": "Ürünler",
     "title": "Link Kısaltma",
-    "ctaPrimary": "Demo Talep Et",
+    "ctaPrimary": "Sizi arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "hero": {
       "badge": "Omnider müşterilerine özel • omndr.link",
-      "titleLine1": "Her linki kısaltın,",
+      "titleLine1": "Her linki kısaltın,",
       "titleLine2": "*kişiye bağlayın*",
       "lead": "Mesajdaki uzun linkleri omndr.link’e otomatik çevirin;\naçılma, tıklama ve cihaz bilgisini tek ekranda görün.",
       "domainValue": "omndr.link",
@@ -6132,61 +6132,96 @@
       "previewTitle": "Canlı kısaltma",
       "previewLabel": "Uzun kampanya adresinin omndr.link kısasına dönüşmesi ve kişi olayları",
       "longLabel": "Gönderdiğiniz adres",
-      "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14",
       "shortLabel": "Giden kısa link",
-      "shortUrl": "https://omndr.link/x9k2m",
       "waiting": "Kısaltılıyor",
-      "pause": "Duraklat",
-      "resume": "Sürdür",
       "events": {
         "ahmet": {
           "name": "Ahmet Y.",
           "channel": "WhatsApp",
-          "detail": "2 kez tıkladı"
+          "detail": "2 kez tıkladı",
+          "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14&utm_content=wa-ahmet",
+          "shortUrl": "https://omndr.link/x9k2m"
         },
         "selin": {
           "name": "Selin K.",
           "channel": "Email",
-          "detail": "Açtı ama tıklamadı"
+          "detail": "Açtı ama tıklamadı",
+          "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14&utm_content=mail-selin",
+          "shortUrl": "https://omndr.link/p4n8q"
         },
         "mert": {
           "name": "Mert D.",
           "channel": "Kampanya",
-          "detail": "Henüz açmadı"
+          "detail": "Henüz açmadı",
+          "longUrl": "https://magaza.ornek.com/kampanya/yaz-indirimi?utm_campaign=run-14&utm_content=camp-mert",
+          "shortUrl": "https://omndr.link/r7t2c"
         }
       },
       "leadPhone": "Linkleri omndr.link’e otomatik çevirin;\naçılma ve tıklamayı tek ekranda görün.",
-      "titleLinePhone1": "Her linki",
-      "titleLinePhone2": "*kısaltın,*",
-      "titleLinePhone3": "*kişiye bağlayın*"
+      "titleLinePhone1": "Her linki kısaltın,",
+      "titleLinePhone2": "*kişiye bağlayın*"
     },
     "channels": {
       "eyebrow": "Omnider ile doğal entegrasyon",
       "title": "Otomatik bağlantı kısaltma",
-      "subtitle": "E-posta HTML gövdelerindeki bağlantılar ve WhatsApp, Instagram, SMS gibi metin kanallarındaki URL adresleri gönderim sırasında otomatik olarak omndr.link adresine dönüşür; mailto, tel ve '{{değişken}}' alanları akıllıca korunur.",
+      "subtitle": "WhatsApp, Instagram, Telegram, Email, SMS ve diğer kanallardaki URL’ler gönderim anında omndr.link olur; mailto, tel ve '{{değişken}}' alanları korunur. Kayıtlı taslak değişmez.",
+      "widgetLabel": "Gönderim önizlemesi",
       "tabsLabel": "Kanal",
-      "original": "Taslak",
-      "sent": "Gönderilen",
+      "send": "Gönder",
+      "replay": "Tekrar göster",
+      "statusDraft": "Taslak",
+      "statusSending": "Kısaltılıyor…",
+      "statusSent": "Gönderildi",
+      "pipelineHint": "Yalnızca giden kopya dönüşür; kayıtlı taslak aynı kalır.",
+      "sendNote": "Gönder’e basınca uzun URL’ler omndr.link’e çevrilir.",
       "keepsLabel": "Korunan alanlar",
       "tabs": {
-        "email": "Email (HTML)",
-        "text": "WhatsApp ve SMS"
-      },
-      "drafts": {
-        "email": {
-          "original": "Merhaba '{{ad}}', yaz indirimi: https://magaza.ornek.com/kampanya/yaz — Abonelikten çık: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com",
-          "sent": "Merhaba '{{ad}}', yaz indirimi: https://omndr.link/x9k2m — Abonelikten çık: https://app.omnider.com/unsubscribe/'{{token}}' — mailto:destek@ornek.com"
-        },
-        "text": {
-          "original": "Merhaba '{{ad}}', koleksiyon hazır: https://magaza.ornek.com/yaz — Bilgi: tel:+900000000000",
-          "sent": "Merhaba '{{ad}}', koleksiyon hazır: https://omndr.link/x9k2m — Bilgi: tel:+900000000000"
-        }
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "telegram": "Telegram",
+        "line": "LINE",
+        "webchat": "Webchat",
+        "googleBusiness": "Google Business",
+        "sms": "SMS"
       },
       "keeps": {
         "unsubscribe": "Abonelikten çık korundu",
         "variable": "'{{değişken}}' korundu",
         "mailto": "mailto korundu",
         "tel": "tel korundu"
+      },
+      "parts": {
+        "email": {
+          "greeting": "Merhaba ",
+          "varName": "'{{ad}}'",
+          "afterVar": ", yaz indirimi: ",
+          "longUrl": "https://magaza.ornek.com/kampanya/yaz",
+          "afterCampaign": " — Abonelikten çık: ",
+          "unsub": "https://app.omnider.com/unsubscribe/'{{token}}'",
+          "afterUnsub": " — ",
+          "mailto": "mailto:destek@ornek.com"
+        },
+        "text": {
+          "greeting": "Merhaba ",
+          "varName": "'{{ad}}'",
+          "afterVar": ", koleksiyon hazır: ",
+          "longUrl": "https://magaza.ornek.com/yaz",
+          "afterUrl": " — Bilgi: ",
+          "tel": "tel:+900000000000"
+        }
+      },
+      "panels": {
+        "whatsapp": "WhatsApp mesajı",
+        "email": "Email gövdesi",
+        "instagram": "Instagram DM",
+        "messenger": "Messenger mesajı",
+        "telegram": "Telegram mesajı",
+        "line": "LINE mesajı",
+        "webchat": "Webchat mesajı",
+        "googleBusiness": "Google Business mesajı",
+        "sms": "SMS mesajı"
       }
     },
     "contacts": {

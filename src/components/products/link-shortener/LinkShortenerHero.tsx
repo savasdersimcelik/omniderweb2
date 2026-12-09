@@ -44,6 +44,7 @@ function EventLine({ id }: { id: EventId }) {
 
 function LiveShorten() {
   const t = useTranslations("LinkShortenerProductPage.hero");
+  const te = useTranslations("LinkShortenerProductPage.hero.events");
   const reduce = usePrefersReducedMotion();
   const [eventIndex, setEventIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -59,6 +60,8 @@ function LiveShorten() {
   }, [paused, reduce]);
 
   const active = EVENTS[eventIndex];
+  const longUrl = te(`${active}.longUrl`);
+  const shortUrl = te(`${active}.shortUrl`);
 
   return (
     <article
@@ -80,11 +83,27 @@ function LiveShorten() {
       <div className="ls-live__urls">
         <p className="ls-live__url">
           <span>{t("longLabel")}</span>
-          <code>{t("longUrl")}</code>
+          <code>
+            {seen && !reduce ? (
+              <BlurFade key={`long-${active}`} duration={0.28} offset={4} blur="3px" direction="up">
+                {longUrl}
+              </BlurFade>
+            ) : (
+              longUrl
+            )}
+          </code>
         </p>
         <p className="ls-live__url is-short is-ready">
           <span>{t("shortLabel")}</span>
-          <code>{t("shortUrl")}</code>
+          <code>
+            {seen && !reduce ? (
+              <BlurFade key={`short-${active}`} duration={0.28} offset={4} blur="3px" direction="up">
+                {shortUrl}
+              </BlurFade>
+            ) : (
+              shortUrl
+            )}
+          </code>
         </p>
       </div>
       <ul className="ls-live__events">
@@ -108,19 +127,10 @@ function LiveShorten() {
           );
         })}
       </ul>
-      <div className="ls-live__foot">
-        <p className="sr-only" aria-live="polite">
-          {t(`events.${active}.name`)} {t(`events.${active}.channel`)} {t(`events.${active}.detail`)}
-        </p>
-        <button
-          type="button"
-          className="ls-live__pause"
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? t("resume") : t("pause")}
-        </button>
-      </div>
+      <p className="sr-only" aria-live="polite">
+        {te(`${active}.name`)} {te(`${active}.channel`)} {te(`${active}.detail`)} {longUrl}{" "}
+        {shortUrl}
+      </p>
     </article>
   );
 }
@@ -141,11 +151,7 @@ export function LinkShortenerHero() {
         className="link-shortener-flux-hero"
         badge={t("hero.badge")}
         titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
-        titleLinesPhone={[
-          t("hero.titleLinePhone1"),
-          t("hero.titleLinePhone2"),
-          t("hero.titleLinePhone3"),
-        ]}
+        titleLinesPhone={[t("hero.titleLinePhone1"), t("hero.titleLinePhone2")]}
         lead={t("hero.lead")}
         leadPhone={t("hero.leadPhone")}
         primaryAction={{

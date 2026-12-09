@@ -43,6 +43,12 @@
   background-image: none;
   color: inherit;
   -webkit-text-fill-color: currentColor;
+  /* titleLines already define breaks — don't re-wrap "kısaltın" onto its own line */
+  white-space: nowrap;
+}
+
+.link-shortener-flux-hero.fxp .fxp-title-mask {
+  text-wrap: nowrap;
 }
 
 .link-shortener-flux-hero.fxp .fxp-btn-primary {
@@ -116,7 +122,7 @@
     width: min(100%, 72rem);
     min-height: 22rem;
     margin-inline: auto;
-    padding-right: clamp(19rem, 44%, 28rem);
+    padding-right: clamp(18rem, 38%, 26rem);
     text-align: left !important;
   }
 
@@ -126,10 +132,15 @@
 
   .link-shortener-flux-hero.fxp .fxp-heading-block {
     align-self: flex-start !important;
-    width: min(100%, 34rem) !important;
-    max-width: 34rem;
+    width: max-content !important;
+    max-width: min(100%, 42rem);
     margin-inline: 0 !important;
     text-align: left !important;
+  }
+
+  /* Split column is narrower than centered heroes — keep line 1 from wrapping */
+  .link-shortener-flux-hero.fxp .fxp-title {
+    font-size: clamp(2.25rem, 3.4vw, 3.75rem);
   }
 
   .link-shortener-flux-hero.fxp .fxp-heading-block .fxp-title,
@@ -174,8 +185,7 @@
     0 24px 48px -28px color-mix(in oklab, #4f46e5 35%, transparent);
 }
 
-.ls-live__head,
-.ls-live__foot {
+.ls-live__head {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -277,37 +287,6 @@
   font-size: 0.75rem;
 }
 
-.ls-live__pause {
-  min-height: 2.75rem;
-  margin-left: auto;
-  padding-inline: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  background: #fff;
-  color: #0f172a;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition-property: color, background-color, border-color;
-  transition-duration: 200ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ls-live__pause:focus-visible {
-  outline: 2px solid #4f46e5;
-  outline-offset: 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ls-live__pause:hover {
-    border-color: #6366f1;
-    background: #f8fafc;
-  }
-}
-
 @keyframes ls-arrive {
   from {
     opacity: 0;
@@ -322,11 +301,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ls-live__url.is-short code,
-  .ls-live__url.is-short.is-ready code,
-  .ls-live__pause {
+  .ls-live__url.is-short.is-ready code {
     animation: none;
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }

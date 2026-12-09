@@ -1,0 +1,275 @@
+/* Full-width auto-shorten send stage (below section intro). */
+
+.ls-auto {
+  display: grid;
+  gap: 1rem;
+}
+
+.ls-auto__channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.ls-auto__channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--ls-line);
+  border-radius: 999px;
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-auto__channel svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.ls-auto__channel-icon {
+  flex: none;
+  border-radius: 0.2rem;
+}
+
+.ls-auto__channel.is-on {
+  border-color: color-mix(in srgb, var(--ls-primary) 55%, var(--ls-line));
+  background: color-mix(in srgb, var(--ls-indigo) 12%, var(--ls-surface));
+  color: var(--ls-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ls-auto__channel:hover {
+    border-color: color-mix(in srgb, var(--ls-primary) 40%, var(--ls-line));
+    background: var(--ls-soft);
+  }
+}
+
+.ls-auto__stage {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: 1.25rem;
+  background: var(--ls-surface);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 22px 48px -28px color-mix(in oklab, var(--ls-primary) 28%, transparent);
+  animation: ls-fade 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-auto__stage.is-sent {
+  border-color: color-mix(in srgb, var(--ls-primary) 28%, var(--ls-line));
+}
+
+.ls-auto__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ls-auto__head-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ls-auto__head-copy strong {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ls-auto__head-copy p {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.ls-auto__message {
+  padding: 1rem 1.05rem;
+  border-radius: 1rem;
+  background: var(--ls-soft);
+  box-shadow: inset 0 0 0 1px var(--ls-line);
+}
+
+.ls-auto__body {
+  margin: 0;
+  color: var(--ls-ink);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.ls-auto__var {
+  display: inline;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--ls-indigo) 14%, transparent);
+  color: var(--ls-primary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ls-auto__keep {
+  display: inline;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, #10b981 12%, transparent);
+  color: #047857;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.dark .ls-auto__keep {
+  color: #6ee7b7;
+}
+
+.ls-auto__url {
+  display: inline;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  word-break: break-all;
+}
+
+.ls-auto__url.is-long {
+  color: #b45309;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, #b45309 35%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+.ls-auto__url.is-long.is-morph {
+  opacity: 0.45;
+  filter: blur(1.5px);
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-auto__url.is-short {
+  color: var(--ls-primary);
+  text-decoration: none;
+}
+
+.ls-auto__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.ls-auto__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ls-primary);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition-property: background-color, box-shadow, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 12px 28px -14px color-mix(in oklab, var(--ls-primary) 55%, transparent);
+}
+
+.ls-auto__send svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ls-auto__send:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ls-auto__send:hover:not(:disabled) {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--ls-primary) 16%, transparent),
+      0 14px 32px -12px color-mix(in oklab, var(--ls-primary) 55%, transparent);
+  }
+}
+
+.ls-auto__note {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ls-auto__keeps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ls-auto__keeps li {
+  display: inline-flex;
+}
+
+.ls-auto__keeps svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .ls-auto__channels,
+  .ls-auto__keeps {
+    justify-content: flex-start;
+  }
+
+  .ls-auto__stage {
+    padding: 1.25rem 1.35rem 1.35rem;
+    gap: 1.15rem;
+  }
+
+  .ls-auto__message {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .ls-auto__body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-auto__stage,
+  .ls-auto__channel,
+  .ls-auto__send,
+  .ls-auto__url.is-long.is-morph {
+    animation: none;
+    transition: none;
+    filter: none;
+  }
+}
