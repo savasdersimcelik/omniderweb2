@@ -1,0 +1,277 @@
+/* Omnider → passwordless SSO → omndr.link portal handoff */
+
+.ls-sso {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.ls-sso__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.ls-sso__meta strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ls-sso__meta p {
+  margin: 0.2rem 0 0;
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.ls-sso__stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(
+      110% 70% at 0% 0%,
+      color-mix(in srgb, var(--ls-indigo) 10%, transparent),
+      transparent 55%
+    ),
+    var(--ls-surface);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 22px 44px -28px color-mix(in oklab, var(--ls-primary) 28%, transparent);
+}
+
+.ls-sso__steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.ls-sso__step {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.ls-sso__bridge {
+  display: none;
+}
+
+.ls-sso__card {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  height: 100%;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid var(--ls-line);
+  border-radius: 1.05rem;
+  background: var(--ls-surface);
+  overflow: hidden;
+}
+
+.ls-sso__step.is-ticket .ls-sso__card {
+  border-color: color-mix(in srgb, var(--ls-indigo) 32%, var(--ls-line));
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ls-indigo) 8%, var(--ls-surface)),
+      var(--ls-surface) 55%
+    );
+}
+
+.ls-sso__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.ls-sso__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--ls-indigo) 14%, var(--ls-surface));
+  color: var(--ls-primary);
+}
+
+.ls-sso__step.is-portal .ls-sso__mark {
+  background: color-mix(in srgb, #16a34a 14%, var(--ls-surface));
+  color: #15803d;
+}
+
+.dark .ls-sso__step.is-portal .ls-sso__mark {
+  color: #4ade80;
+}
+
+.ls-sso__mark svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ls-sso__card strong {
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ls-sso__card p {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.ls-sso__guarantees {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ls-sso__guarantee {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--ls-line);
+  border-radius: 1rem;
+  background: var(--ls-soft);
+}
+
+.ls-sso__guarantee.is-plan {
+  border-color: color-mix(in srgb, #16a34a 24%, var(--ls-line));
+}
+
+.ls-sso__guarantee.is-fallback {
+  border-color: color-mix(in srgb, var(--ls-indigo) 26%, var(--ls-line));
+}
+
+.ls-sso__guarantee-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 0.65rem;
+  background: var(--ls-surface);
+  color: var(--ls-primary);
+}
+
+.ls-sso__guarantee.is-plan .ls-sso__guarantee-icon {
+  color: #15803d;
+  background: color-mix(in srgb, #16a34a 12%, var(--ls-surface));
+}
+
+.dark .ls-sso__guarantee.is-plan .ls-sso__guarantee-icon {
+  color: #4ade80;
+}
+
+.ls-sso__guarantee-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ls-sso__guarantee strong {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.ls-sso__guarantee p {
+  margin: 0.15rem 0 0;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@container (min-width: 40rem) {
+  .ls-sso__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .ls-sso__step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .ls-sso__step:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ls-sso__bridge {
+    display: block;
+    align-self: center;
+    width: 1.1rem;
+    height: 1px;
+    margin-inline: 0.15rem;
+    background: color-mix(in srgb, var(--ls-indigo) 45%, var(--ls-line));
+  }
+
+  .ls-sso__bridge::after {
+    content: "";
+    display: block;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-top: -0.15rem;
+    margin-left: auto;
+    border-top: 1px solid color-mix(in srgb, var(--ls-indigo) 45%, var(--ls-line));
+    border-right: 1px solid color-mix(in srgb, var(--ls-indigo) 45%, var(--ls-line));
+    transform: rotate(45deg);
+    opacity: 0.9;
+  }
+
+  .ls-sso__step.is-ticket .ls-sso__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      80% 70% at 50% 0%,
+      color-mix(in srgb, var(--ls-indigo) 16%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    animation: ls-sso-pulse 3.6s ease-in-out infinite;
+  }
+
+  .ls-sso__guarantees {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@keyframes ls-sso-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-sso__step.is-ticket .ls-sso__card::after {
+    animation: none;
+    opacity: 0.3;
+  }
+}

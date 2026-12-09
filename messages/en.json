@@ -6401,17 +6401,33 @@
       "eyebrow": "Campaign feedback loop",
       "title": "Click-based follow-ups",
       "subtitle": "omndr.link click data flows into Omnider campaign reports and the contact timeline. Hand interested people to sales, and plan another run for people who never opened.",
-      "rulesLabel": "Follow-up rule",
+      "widgetLabel": "Click feedback loop into campaign actions",
+      "runTitle": "Run #14 · Spring offer",
+      "runMeta": "Short-link clicks update the campaign report and the contact timeline.",
+      "runBadge": "Live loop",
+      "source": {
+        "title": "Click signal in",
+        "body": "Each omndr.link open lands on the same contact as the outbound message.",
+        "badge": "omndr.link"
+      },
+      "branchLabel": "Follow-up paths",
+      "whenLabel": "When",
       "rules": {
         "hot": {
           "when": "Clicked the link 2+ times",
           "then": "Hand off to an agent",
-          "result": "Ahmet Yılmaz lands in the sales queue. Run #14 points at the same contact."
+          "person": "Jordan Wells",
+          "initials": "JW",
+          "queue": "Sales queue",
+          "result": "Jordan Wells lands in the sales queue. Run #14 points at the same contact."
         },
         "quiet": {
           "when": "No click for 48 hours",
           "then": "Start a reminder run",
-          "result": "Mert Demir is written into the next quiet reminder run."
+          "person": "Noah Reed",
+          "initials": "NR",
+          "queue": "Reminder run",
+          "result": "Noah Reed is written into the next quiet reminder run."
         }
       }
     },
@@ -6419,23 +6435,39 @@
       "eyebrow": "One account • one-click SSO",
       "title": "Link portal sign-in",
       "subtitle": "An account is created for every Omnider customer and the subscription plan stays in sync. One click from the panel opens the omndr.link analytics portal without a password.",
+      "widgetLabel": "Passwordless handoff from Omnider to the omndr.link portal",
+      "accountTitle": "Customer account linked",
+      "accountMeta": "Provision, verify, and plan sync stay on the Omnider tenant.",
+      "accountBadge": "Passwordless",
       "pathLabel": "Portal handoff",
+      "guaranteesLabel": "Always on",
       "steps": {
         "panel": {
+          "badge": "Omnider",
           "title": "Omnider panel",
           "body": "Shortening is tied to this customer account."
         },
         "ticket": {
+          "badge": "SSO ticket",
           "title": "Passwordless SSO ticket",
           "body": "No separate password is asked."
         },
         "portal": {
+          "badge": "omndr.link",
           "title": "omndr.link portal",
           "body": "Click analytics opens on the same plan."
         }
       },
-      "plan": "Plan sync: Active",
-      "fallback": "Safe send: if the service does not answer, the original link goes out"
+      "guarantees": {
+        "plan": {
+          "label": "Plan sync",
+          "body": "Active — the portal mirrors the Omnider subscription."
+        },
+        "fallback": {
+          "label": "Safe send",
+          "body": "If the service does not answer, the original link still goes out."
+        }
+      }
     },
     "languages": {
       "eyebrow": "Every language",

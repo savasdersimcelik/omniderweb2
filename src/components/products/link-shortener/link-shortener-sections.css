@@ -378,43 +378,6 @@
   line-height: 1.45;
 }
 
-.ls-rules {
-  display: grid;
-  gap: 0.6rem;
-}
-
-.ls-rule {
-  display: grid;
-  gap: 0.25rem;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.8rem;
-  border: 1px solid var(--ls-line);
-  border-radius: 1rem;
-  background: var(--ls-surface);
-  color: var(--ls-ink);
-  text-align: left;
-  cursor: pointer;
-  transition-property: color, background-color, border-color;
-  transition-duration: 200ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ls-rule.is-on {
-  border-color: color-mix(in srgb, var(--ls-primary) 55%, var(--ls-line));
-  background: color-mix(in srgb, var(--ls-indigo) 10%, var(--ls-surface));
-}
-
-.ls-rule strong {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.ls-rule span {
-  color: var(--ls-muted);
-  font-size: 0.75rem;
-}
-
 .ls-path {
   display: grid;
   gap: 0.45rem;
@@ -475,8 +438,7 @@
   .ls-panel,
   .ls-tabs button,
   .ls-text-btn,
-  .ls-funnel button,
-  .ls-rule {
+  .ls-funnel button {
     animation: none;
     transition: none;
   }

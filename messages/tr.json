@@ -6401,16 +6401,32 @@
       "eyebrow": "Kampanya geri bildirim döngüsü",
       "title": "Tıklamaya göre takip mesajları",
       "subtitle": "omndr.link tıklama verileri doğrudan Omnider kampanya raporlarına ve kişi etkileşim geçmişine akar; ilgi gösterenleri satış ekibine yönlendirin, açmayanlara yeni tur planlayın.",
-      "rulesLabel": "Takip kuralı",
+      "widgetLabel": "Tıklamadan kampanya aksiyonuna geri bildirim döngüsü",
+      "runTitle": "Tur #14 · Bahar teklifi",
+      "runMeta": "Kısa link tıklamaları kampanya raporunu ve kişi etkileşim geçmişini günceller.",
+      "runBadge": "Canlı döngü",
+      "source": {
+        "title": "Tıklama sinyali girer",
+        "body": "Her omndr.link açılışı, giden mesajla aynı kişi kaydına düşer.",
+        "badge": "omndr.link"
+      },
+      "branchLabel": "Takip yolları",
+      "whenLabel": "Ne zaman",
       "rules": {
         "hot": {
           "when": "Linke 2+ kez tıkladı",
           "then": "Temsilciye aktar",
+          "person": "Ahmet Yılmaz",
+          "initials": "AY",
+          "queue": "Satış kuyruğu",
           "result": "Ahmet Yılmaz satış kuyruğuna düşer. Tur #14 raporu aynı kişiyi işaretler."
         },
         "quiet": {
           "when": "48 saattir tıklamadı",
           "then": "Hatırlatma turu başlat",
+          "person": "Mert Demir",
+          "initials": "MD",
+          "queue": "Hatırlatma turu",
           "result": "Mert Demir bir sonraki nazik hatırlatma turuna yazılır."
         }
       }
@@ -6419,23 +6435,39 @@
       "eyebrow": "Tek hesap • tek tık SSO",
       "title": "Bağlantı portalına giriş",
       "subtitle": "Her Omnider müşterisi için otomatik hesap oluşturulur ve abonelik planınız senkronize edilir. Panelden tek tıkla şifresiz SSO ile omndr.link analiz portalına bağlanın.",
+      "widgetLabel": "Omnider’dan omndr.link portalına şifresiz geçiş",
+      "accountTitle": "Müşteri hesabı bağlı",
+      "accountMeta": "Hesap oluşturma, doğrulama ve plan senkronu Omnider kiracısında kalır.",
+      "accountBadge": "Şifresiz",
       "pathLabel": "Portala geçiş",
+      "guaranteesLabel": "Her zaman açık",
       "steps": {
         "panel": {
+          "badge": "Omnider",
           "title": "Omnider Panel",
           "body": "Kısaltma bu müşteri hesabına bağlıdır."
         },
         "ticket": {
+          "badge": "SSO bileti",
           "title": "Şifresiz SSO bileti",
           "body": "Ayrı parola istenmez."
         },
         "portal": {
+          "badge": "omndr.link",
           "title": "omndr.link Portal",
           "body": "Tıklama analitiği aynı planda açılır."
         }
       },
-      "plan": "Plan senkronizasyonu: Aktif",
-      "fallback": "Hata koruması: Servis yanıt vermezse orijinal linkle güvenli gönderim"
+      "guarantees": {
+        "plan": {
+          "label": "Plan senkronu",
+          "body": "Aktif — portal Omnider aboneliğini yansıtır."
+        },
+        "fallback": {
+          "label": "Güvenli gönderim",
+          "body": "Servis yanıt vermezse orijinal link yine gider."
+        }
+      }
     },
     "languages": {
       "eyebrow": "Her dil",
