@@ -34,7 +34,8 @@ export async function MessagingPage() {
 
   const copy: MessagingHeroCopy = {
     badge: t("hero.badge"),
-    lead: t("subtitle"),
+    lead: t("hero.lead"),
+    leadPhone: t("hero.leadPhone"),
     titleLines: [t("hero.titleLine1"), t("hero.titleLine2")],
     titleLinesPhone: [
       t("hero.titleLinePhone1"),

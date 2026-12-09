@@ -1642,7 +1642,7 @@
     "heroBadge": "Platforms",
     "heroLine1": "All your channels",
     "heroLine2": "in one panel",
-    "heroDescription": "Connect WhatsApp, Instagram, Telegram, and SMS;\ntalk across every channel in one panel.",
+    "heroDescription": "Connect WhatsApp, Instagram, Telegram, and SMS to Omnider;\ntalk to every channel’s customers from one panel.",
     "learnMore": "Learn more",
     "sections": {
       "whatsapp-business": {
@@ -1890,12 +1890,13 @@
       "12 Integrated Channels",
       "Unified Inbox",
       "24/7 AI Assistant"
-    ]
+    ],
+    "heroDescriptionPhone": "Connect WhatsApp, Instagram, Telegram, and SMS;\ntalk to customers from one panel."
   },
   "MessagingProductPage": {
     "eyebrow": "Products",
     "title": "Messaging",
-    "subtitle": "Unify messaging channels in one shared inbox;\nassignment and AI replies stay in one place.",
+    "subtitle": "Collect every messaging channel from WhatsApp to SMS in one inbox;\nshared assignment and AI replies run in the same place.",
     "ctaPrimary": "We'll call you",
     "ctaSecondary": "Start for free",
     "comingSoon": "Product page content coming soon.",
@@ -1963,7 +1964,9 @@
           "text": "Code 849201 — verification for my appointment.",
           "time": "2m ago"
         }
-      }
+      },
+      "lead": "Collect every messaging channel from WhatsApp to SMS in one inbox;\nshared assignment and AI replies run in the same place.",
+      "leadPhone": "Collect every message channel in one inbox;\nshared assignment and AI in the same place."
     },
     "platformsMarquee": {
       "eyebrow": "Channels",
@@ -2970,7 +2973,7 @@
     "comingSoon": "Content coming soon.",
     "hero": {
       "badge": "Omnider Shared Email Inbox",
-      "lead": "Gmail, Outlook, and your domain in one shared inbox;\nreplies and assignment stay in the same panel.",
+      "lead": "Unite Gmail, Outlook, and your domain in one shared inbox;\nshared replies, assignment, and folders stay in the same panel.",
       "titleLine1": "Every customer email,",
       "titleLine2": "*one shared inbox*",
       "titleLinePhone1": "Every customer email,",
@@ -3025,7 +3028,8 @@
           "text": "The quote PDF landed in Spam — move it to Inbox?",
           "time": "2m ago"
         }
-      }
+      },
+      "leadPhone": "Gmail, Outlook, and your domain in one inbox;\nreplies and assignment stay in one panel."
     },
     "connect": {
       "eyebrow": "Mailbox source",
@@ -3774,7 +3778,7 @@
       "badge": "Multi-channel bulk campaign engine",
       "titleLine1": "The right audience,",
       "titleLine2": "Right on time.",
-      "lead": "Run WhatsApp, email, SMS, and AI voice campaigns;\nsend once, on a schedule, or as a recurring run.",
+      "lead": "Reach your audience once with WhatsApp, email, SMS, and AI voice;\nrecurring or scheduled sends with a live recipient count in the panel.",
       "channelsTitle": "WhatsApp Business",
       "channelsLabel": "Email, SMS, AI Voice",
       "modesValue": "3 types",
@@ -3818,28 +3822,109 @@
           "title": "Send at a set time",
           "detail": "Tomorrow 14:00 · Europe/Istanbul · waits until then"
         }
-      }
+      },
+      "leadPhone": "WhatsApp, email, SMS, and AI voice campaigns;\nsend once, recurring, or on a schedule."
     },
     "audience": {
-      "eyebrow": "Audience and segmentation",
-      "title": "Audience selection rules",
-      "subtitle": "Include and exclude tags to form a dynamic recipient group, see the exact headcount before send, or import people from a CSV or Excel file.",
-      "includeLabel": "Include tags",
-      "excludeLabel": "Exclude tag",
-      "operatorLabel": "Match",
-      "tags": {
-        "vip": "VIP",
-        "active": "Active customer",
-        "cancel": "Cancelled"
+      "eyebrow": "Audience",
+      "title": "Pick who gets the campaign",
+      "subtitle": "Three ways to build recipients in the tenant panel: a fixed contact list, live tag filters, or a CSV / Excel import — with a headcount before you send.",
+      "modesLabel": "Audience type",
+      "widgetLabel": "Audience builder preview",
+      "footerHint": "Choose a method to see the recipient estimate.",
+      "modes": {
+        "static": {
+          "tab": "Fixed list",
+          "title": "Fixed list",
+          "blurb": "Hand-pick contacts once; the same people get every send of that campaign."
+        },
+        "dynamic": {
+          "tab": "Dynamic",
+          "title": "Dynamic filters",
+          "blurb": "Include and exclude tags with AND / OR; the live count refreshes before send."
+        },
+        "import": {
+          "tab": "Import",
+          "title": "CSV / Excel",
+          "blurb": "Upload a file of recipients when the list lives outside Omnider."
+        }
       },
-      "operators": {
-        "or": "OR",
-        "and": "AND"
+      "static": {
+        "panelTitle": "Selected contacts",
+        "panelHint": "Toggle people on the campaign list.",
+        "badge": "Static",
+        "estimate": "{count} contacts selected",
+        "ruleHint": "Only checked contacts receive this campaign.",
+        "people": {
+          "p1": {
+            "initials": "AY",
+            "name": "Ayşe Yılmaz",
+            "detail": "WhatsApp · VIP"
+          },
+          "p2": {
+            "initials": "MK",
+            "name": "Mehmet Kaya",
+            "detail": "Email · Active"
+          },
+          "p3": {
+            "initials": "ED",
+            "name": "Elif Demir",
+            "detail": "SMS · Lead"
+          },
+          "p4": {
+            "initials": "CO",
+            "name": "Can Özkan",
+            "detail": "WhatsApp · Active"
+          }
+        }
       },
-      "estimate": "Estimated recipients: {count}",
-      "ruleHint": "The live rule is counted again before send.",
-      "empty": "Choose at least one include tag or a file import.",
-      "import": "Import CSV / Excel"
+      "dynamic": {
+        "panelTitle": "Live audience filters",
+        "panelHint": "Same include / exclude tags and match logic as the panel.",
+        "badge": "Live rule",
+        "includeLabel": "Include tags",
+        "excludeLabel": "Exclude tags",
+        "operatorLabel": "Match",
+        "tags": {
+          "vip": "VIP",
+          "active": "Active customer",
+          "cancel": "Cancelled"
+        },
+        "operators": {
+          "or": "OR",
+          "and": "AND"
+        },
+        "estimate": "Estimated recipients: {count}",
+        "ruleHint": "Counted again from live contacts right before send.",
+        "empty": "Choose at least one include tag."
+      },
+      "import": {
+        "panelTitle": "File import",
+        "panelHint": "Drop CSV or Excel; map columns in the panel.",
+        "badge": "Bulk upload",
+        "dropTitle": "Drop CSV or Excel",
+        "dropHint": "Click to simulate a sample import",
+        "fileName": "november-vip-list.xlsx",
+        "fileMeta": "320 rows · phone + name mapped",
+        "estimate": "{count} rows ready to send",
+        "ruleHint": "Duplicates and invalid numbers are skipped at send time.",
+        "empty": "Add a file to see the import estimate.",
+        "more": "+{count} more rows",
+        "rows": {
+          "r1": {
+            "name": "Ayşe Yılmaz",
+            "channel": "+90 532 ··· 14"
+          },
+          "r2": {
+            "name": "Mehmet Kaya",
+            "channel": "mehmet@…"
+          },
+          "r3": {
+            "name": "Elif Demir",
+            "channel": "+90 555 ··· 02"
+          }
+        }
+      }
     },
     "templates": {
       "eyebrow": "Personalized content",
@@ -4112,7 +4197,7 @@
       "badge": "24/7 AI & flow booking",
       "titleLine1": "From chat to calendar.",
       "titleLine2": "Automatic booking.",
-      "lead": "Book via WhatsApp, Instagram, webchat, and AI voice;\noffer slots and sync to Google Calendar.",
+      "lead": "Book appointments from WhatsApp, Instagram, webchat, and AI voice;\nwrite open slots to Google Calendar and prevent conflicts.",
       "channelsTitle": "All channels",
       "channelsLabel": "WhatsApp, Instagram, Webchat, AI Voice",
       "syncValue": "Two-way",
@@ -4149,7 +4234,8 @@
           "waveLabel": "Customer voice request",
           "replyWaveLabel": "AI voice confirmation"
         }
-      }
+      },
+      "leadPhone": "Book via WhatsApp, Instagram, webchat, AI voice;\nsync open slots to Google Calendar."
     },
     "ai": {
       "eyebrow": "Flowless AI assistant",
@@ -4534,7 +4620,7 @@
       "badge": "24/7 AI voice phone and web assistant",
       "titleLine1": "Never miss a call.",
       "titleLine2": "Let AI answer by voice.",
-      "lead": "Greet phone and web calls in a natural voice;\nanswer, book appointments, hand off to your team.",
+      "lead": "Greet phone and web calls in a natural voice around the clock;\nanswer questions, book appointments, hand off to your team.",
       "alwaysValue": "24/7",
       "alwaysLabel": "Always-on greeting",
       "liveValue": "Live",
@@ -4550,7 +4636,8 @@
       "recording": "Recording",
       "thread": "Go to conversation thread",
       "threadId": "# 13892",
-      "waveLabel": "Recording waveform"
+      "waveLabel": "Recording waveform",
+      "leadPhone": "Greet phone and web calls in a natural voice;\nanswer, book, then hand off to your team."
     },
     "inbox": {
       "eyebrow": "Shared inbox",
@@ -4996,7 +5083,7 @@
     "comingSoon": "Content coming soon.",
     "hero": {
       "badge": "Omnider Comment Replies",
-      "lead": "Instagram, Google, and market comments in one queue;\nAI replies first, your team stays in control.",
+      "lead": "Pull Instagram, Google, and marketplace comments into one queue;\nAI replies first, your team approves or edits in the same panel.",
       "titleLine1": "Every public comment,",
       "titleLine2": "*one reply queue*",
       "titleLinePhone1": "Every public comment,",
@@ -5051,7 +5138,8 @@
           "text": "Please hide the spam under the launch post.",
           "time": "2m ago"
         }
-      }
+      },
+      "leadPhone": "Instagram, Google, and market comments together;\nAI replies first, your team stays in control."
     },
     "inbox": {
       "eyebrow": "Unified inbox",
@@ -5430,7 +5518,7 @@
       "badge": "For Omnider customers • omndr.link",
       "titleLine1": "Shorten every link.",
       "titleLine2": "Tie every click to a person.",
-      "lead": "Turn message links into omndr.link automatically;\nsee opens and clicks on one screen.",
+      "lead": "Turn long message links into omndr.link automatically;\nsee opens, clicks, and device data on one screen.",
       "domainValue": "omndr.link",
       "domainLabel": "Automatic short domain",
       "personValue": "Per person",
@@ -5460,7 +5548,8 @@
           "channel": "Campaign",
           "detail": "Has not opened"
         }
-      }
+      },
+      "leadPhone": "Turn message links into omndr.link automatically;\nsee opens and clicks on one screen."
     },
     "channels": {
       "eyebrow": "Native Omnider integration",
@@ -5717,7 +5806,7 @@
       "badge": "Multi-marketplace and Omnider commerce bridge",
       "titleLine1": "Every marketplace in one place.",
       "titleLine2": "Orders in the chat.",
-      "lead": "Run marketplaces from one panel together;\nsync stock and send order updates automatically.",
+      "lead": "Run Trendyol, Hepsiburada, Amazon, and N11 orders from one panel;\nsync stock and send order updates automatically.",
       "statPlatformsValue": "13+",
       "statPlatformsLabel": "Marketplaces and storefronts",
       "statSyncValue": "Automatic",
@@ -5744,7 +5833,8 @@
           "number": "#SH-119",
           "status": "WhatsApp notice delivered"
         }
-      }
+      },
+      "leadPhone": "Trendyol, Hepsiburada, Amazon, and N11 together;\nsync stock and automate order updates."
     },
     "platforms": {
       "eyebrow": "13+ connected platforms",
@@ -6531,7 +6621,7 @@
       "badge": "WhatsApp Business",
       "titleLine1": "Official WhatsApp API,",
       "titleLine2": "AI Chatbot",
-      "description": "Chatbot greets customers 24/7 on your approved line;\nyour team continues in the same thread.",
+      "description": "Let a chatbot greet customers 24/7 on your approved WhatsApp Business line;\nyour team continues the same thread into sales or support.",
       "chat": {
         "businessName": "Atelier",
         "online": "online",
@@ -6604,7 +6694,8 @@
         ],
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "WhatsApp inbox"
-      }
+      },
+      "descriptionPhone": "Chatbot greets 24/7 on your approved line;\nyour team continues in the same thread."
     },
     "inbox": {
       "titleLine1": "WhatsApp Business",
@@ -7578,7 +7669,7 @@
       "badge": "WhatsApp Personal",
       "titleLine1": "Scan a QR code,",
       "titleLine2": "manage as a team",
-      "description": "Connect your existing WhatsApp number as-is;\nAI replies and your chat history stays intact.",
+      "description": "Connect your existing personal WhatsApp number without changing it;\nAI replies, chat history, and team handoff stay intact.",
       "disclaimer": {
         "title": "Not an official connection",
         "body": "It is a session-based connection"
@@ -7646,7 +7737,8 @@
             "unread": 0
           }
         ]
-      }
+      },
+      "descriptionPhone": "Connect your existing WhatsApp number as-is;\nAI replies and chat history stay intact."
     },
     "inbox": {
       "titleLine1": "WhatsApp Personal",
@@ -8364,7 +8456,7 @@
       "badge": "Instagram",
       "titleLine1": "A DM or comment comes in,",
       "titleLine2": "AI replies",
-      "description": "Pull DMs and post comments into one inbox;\nAI replies first, your team stays in control.",
+      "description": "Pull Instagram DMs and post comments into one shared inbox;\nAI replies first, your team stays in control.",
       "bubbles": [
         {
           "name": "Maya Rivera",
@@ -8408,7 +8500,8 @@
           "side": "right",
           "tone": "c"
         }
-      ]
+      ],
+      "descriptionPhone": "Pull DMs and post comments into one inbox;\nAI replies first, your team stays in control."
     },
     "inbox": {
       "titleLine1": "Instagram",
@@ -9184,7 +9277,7 @@
       "title": "<line>Ads, comments and messages</line><line>answered <accent>in one inbox</accent></line>",
       "titleLine1": "Ads, comments and messages,",
       "titleLine2": "answered in one inbox",
-      "description": "Ad chats, comments, and DMs in one inbox;\nAI replies first, your team takes over anytime.",
+      "description": "Ad chats, comments, and Messenger DMs land in one inbox;\nAI replies first, your team takes over anytime.",
       "cta": "We'll call you",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
@@ -9229,7 +9322,8 @@
         ],
         "assistTitle": "AI assisted",
         "assistDetail": "Smart. Fast. Effective."
-      }
+      },
+      "descriptionPhone": "Ad chats, comments, and DMs in one inbox;\nAI replies first, your team takes over anytime."
     },
     "inbox": {
       "titleLine1": "Messenger",
@@ -10006,13 +10100,14 @@
       "badge": "Telegram",
       "titleLine1": "Turn Telegram chats",
       "titleLine2": "into loyal buyers",
-      "description": "Connect your bot or personal Telegram;\nAI answers, your team stays in the same chat.",
+      "description": "Connect your bot or personal Telegram to the shared inbox;\nAI answers, your team continues the sale in the same chat.",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
       "provider": {
         "title": "Telegram",
         "body": "Official connection"
-      }
+      },
+      "descriptionPhone": "Connect your bot or personal Telegram;\nAI answers, your team stays in the same chat."
     },
     "inbox": {
       "titleLine1": "Telegram",
@@ -10758,13 +10853,14 @@
       "badge": "LINE",
       "titleLine1": "Engage LINE users",
       "titleLine2": "with rich Flex cards",
-      "description": "Connect your Official Account bot to Omnider;\nsell with Flex cards, buttons, and 24/7 AI.",
+      "description": "Connect your LINE Official Account bot to the Omnider inbox;\nsell with Flex cards, quick buttons, and 24/7 AI.",
       "ctaPrimary": "We'll call you",
       "ctaSecondary": "Start for free",
       "provider": {
         "title": "LINE",
         "body": "Official connection"
-      }
+      },
+      "descriptionPhone": "Connect your Official Account bot to Omnider;\nsell with Flex cards, buttons, and 24/7 AI."
     },
     "inbox": {
       "titleLine1": "LINE",
@@ -11512,11 +11608,12 @@
       "badge": "Webchat",
       "titleLine1": "Your website can now",
       "titleLine2": "talk to customers",
-      "description": "Add live chat with one line of code;\nAI greets visitors, your team steps in anytime.",
+      "description": "Add a live chat widget to your site with one line of code;\nAI greets visitors, your team steps into the thread anytime.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Your own widget"
-      }
+      },
+      "descriptionPhone": "Add live chat with one line of code;\nAI greets visitors, your team steps in anytime."
     },
     "widgetDemo": {
       "title": "Live chat tabs",
@@ -12274,7 +12371,8 @@
       },
       "titleLine1": "Your own domain,",
       "titleLine2": "trusted delivery",
-      "description": "DKIM sending and AI folder routing in one inbox;\nreputation protection with team replies together."
+      "description": "DKIM sending and AI folder routing in one shared mailbox;\nreputation protection with team replies in the same panel.",
+      "descriptionPhone": "DKIM sending and AI folders in one inbox;\nreputation protection with team replies together."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -13328,7 +13426,8 @@
       },
       "titleLine1": "Share your Gmail",
       "titleLine2": "in 60 seconds",
-      "description": "Connect Gmail to Omnider with no DNS edits;\nmobile and web replies stay fully synced."
+      "description": "Connect Gmail to Omnider with no DNS changes required;\nmobile and web replies stay fully synced.",
+      "descriptionPhone": "Connect Gmail to Omnider with no DNS edits;\nmobile and web replies stay fully synced."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -14251,7 +14350,8 @@
       },
       "titleLine1": "Run Outlook together",
       "titleLine2": "without IT hassle",
-      "description": "Link Microsoft 365 to Omnider in one click;\nshared queues and quote tracking stay together."
+      "description": "Link Microsoft 365 Outlook to Omnider in one click;\nshared queues, labels, and quote tracking stay together.",
+      "descriptionPhone": "Link Microsoft 365 to Omnider in one click;\nshared queues and quote tracking stay together."
     },
     "folderRouting": {
       "eyebrow": "AI folder routing",
@@ -15174,7 +15274,8 @@
       },
       "titleLine1": "Turn Maps searches",
       "titleLine2": "into real customers",
-      "description": "Catch Search and Maps questions in one inbox;\nAI replies first, your team closes the chat."
+      "description": "Catch Google Search and Maps messages in one inbox;\nAI replies first, your team closes the chat or turns it into a sale.",
+      "descriptionPhone": "Catch Search and Maps questions in one inbox;\nAI replies first, your team closes the chat."
     },
     "try": {
       "eyebrow": "Live Demo • Google Review",
@@ -15578,7 +15679,8 @@
       },
       "titleLine1": "15 SMS carriers,",
       "titleLine2": "one smart workspace",
-      "description": "Send branded SMS with Netgsm and Twilio;\nOTPs, alerts, and delivery reports in one place."
+      "description": "Send branded SMS campaigns or OTPs with Netgsm and Twilio;\ntrack alerts and delivery reports in one place.",
+      "descriptionPhone": "Send branded SMS with Netgsm and Twilio;\nOTPs, alerts, and delivery reports in one place."
     },
     "notifications": {
       "eyebrow": "Notification rules",

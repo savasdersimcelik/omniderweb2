@@ -14,6 +14,7 @@ export async function LineHero() {
       titleLine1={t("hero.titleLine1")}
       titleLine2={t("hero.titleLine2")}
       description={t("hero.description")}
+      descriptionPhone={t("hero.descriptionPhone")}
       iconSrc="/icons/platforms/line.png"
       trust={
         <PlatformProviderTrust

@@ -12,6 +12,8 @@ export type PlatformOrbitHeroProps = {
   titleLine1: string;
   titleLine2: string;
   description: string;
+  /** Shorter two-line description for phones. Omit to use `description` everywhere. */
+  descriptionPhone?: string;
   trust: ReactNode;
   demo?: ReactNode;
   iconSrc?: string;
@@ -29,6 +31,7 @@ export function PlatformOrbitHero({
   titleLine1,
   titleLine2,
   description,
+  descriptionPhone,
   trust,
   demo,
   iconSrc,
@@ -100,23 +103,44 @@ export function PlatformOrbitHero({
               </span>
             </div>
 
-            <h1
-              id={titleId}
-              className="mx-auto max-w-4xl text-center font-sans text-4xl font-bold !leading-tight tracking-[-0.035em] text-[var(--an-deep,var(--color-ink))] md:text-5xl lg:text-7xl"
-            >
-              <span className="block">{titleLine1}</span>
-              <span className="block text-[var(--an-secondary,var(--an-primary))]">
-                {titleLine2}
-              </span>
-            </h1>
-
-            <p className="platform-orbit-hero__lead mx-auto mt-2 max-w-4xl text-center text-base text-muted-foreground lg:text-lg">
-              {description.split("\n").filter(Boolean).map((line) => (
-                <span key={line} className="platform-orbit-hero__lead-line">
-                  {line}
+            <div className="platform-orbit-hero__heading">
+              <h1
+                id={titleId}
+                className="platform-orbit-hero__title text-center font-sans text-4xl font-bold !leading-tight tracking-[-0.035em] text-[var(--an-deep,var(--color-ink))] md:text-5xl lg:text-7xl"
+              >
+                <span className="block">{titleLine1}</span>
+                <span className="block text-[var(--an-secondary,var(--an-primary))]">
+                  {titleLine2}
                 </span>
-              ))}
-            </p>
+              </h1>
+
+              <p className="platform-orbit-hero__lead mt-2 text-center text-base text-muted-foreground lg:text-lg">
+                {descriptionPhone ? (
+                  <>
+                    <span className="platform-orbit-hero__lead-set-wide">
+                      {description.split("\n").filter(Boolean).map((line) => (
+                        <span key={`w-${line}`} className="platform-orbit-hero__lead-line">
+                          {line}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="platform-orbit-hero__lead-set-phone">
+                      {descriptionPhone.split("\n").filter(Boolean).map((line) => (
+                        <span key={`p-${line}`} className="platform-orbit-hero__lead-line">
+                          {line}
+                        </span>
+                      ))}
+                    </span>
+                  </>
+                ) : (
+                  description.split("\n").filter(Boolean).map((line) => (
+                    <span key={line} className="platform-orbit-hero__lead-line">
+                      {line}
+                    </span>
+                  ))
+                )}
+              </p>
+            </div>
 
             <div className="mt-5 flex justify-center">{trust}</div>
           </div>

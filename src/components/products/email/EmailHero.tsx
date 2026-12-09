@@ -18,6 +18,7 @@ const EMAIL_MARKS = [
 export type EmailHeroCopy = {
   badge: string;
   lead: string;
+  leadPhone?: string;
   titleLines: string[];
   titleLinesPhone: string[];
   primaryAction: { label: string };
@@ -105,6 +106,7 @@ export function EmailHero({ copy }: EmailHeroProps) {
         className="email-flux-hero"
       badge={copy.badge}
       lead={copy.lead}
+      leadPhone={copy.leadPhone}
       titleLines={copy.titleLines}
       titleLinesPhone={copy.titleLinesPhone}
       primaryAction={{

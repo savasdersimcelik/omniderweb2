@@ -11,6 +11,7 @@ export async function WhatsAppBusinessHero() {
       titleLine1={t("hero.titleLine1")}
       titleLine2={t("hero.titleLine2")}
       description={t("hero.description")}
+      descriptionPhone={t("hero.descriptionPhone")}
       trust={
         <HeroTrust className="home-hero__trust max-w-none flex-row flex-nowrap items-center justify-center" />
       }

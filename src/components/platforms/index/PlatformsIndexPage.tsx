@@ -120,21 +120,35 @@ export async function PlatformsIndexPage() {
 
         <div className="platforms-hero__copy">
           <span className="platforms-hero__eyebrow">{t("heroBadge")}</span>
-          <h1 id="platforms-hero-title" className="platforms-hero__title">
-            <span>{t("heroLine1")}</span>
-            <span className="platforms-hero__title-em">{t("heroLine2")}</span>
-          </h1>
+          <div className="platforms-hero__heading">
+            <h1 id="platforms-hero-title" className="platforms-hero__title">
+              <span>{t("heroLine1")}</span>
+              <span className="platforms-hero__title-em">{t("heroLine2")}</span>
+            </h1>
 
-          <p className="platforms-hero__desc">
-            {t("heroDescription")
-              .split("\n")
-              .filter(Boolean)
-              .map((line) => (
-                <span key={line} className="platforms-hero__desc-line">
-                  {line}
-                </span>
-              ))}
-          </p>
+            <p className="platforms-hero__desc">
+              <span className="platforms-hero__desc-set-wide">
+                {t("heroDescription")
+                  .split("\n")
+                  .filter(Boolean)
+                  .map((line) => (
+                    <span key={`w-${line}`} className="platforms-hero__desc-line">
+                      {line}
+                    </span>
+                  ))}
+              </span>
+              <span className="platforms-hero__desc-set-phone">
+                {t("heroDescriptionPhone")
+                  .split("\n")
+                  .filter(Boolean)
+                  .map((line) => (
+                    <span key={`p-${line}`} className="platforms-hero__desc-line">
+                      {line}
+                    </span>
+                  ))}
+              </span>
+            </p>
+          </div>
 
           <ul className="platforms-hero__pills">
             {heroPills.map((pill) => (

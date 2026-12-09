@@ -1642,7 +1642,7 @@
     "heroBadge": "Platformlar",
     "heroLine1": "Tüm kanallarınız",
     "heroLine2": "tek panelde",
-    "heroDescription": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun.",
+    "heroDescription": "WhatsApp, Instagram, Telegram ve SMS’i Omnider’a bağlayın;\nher kanaldan gelen müşteriyle tek panelde konuşun.",
     "learnMore": "Daha fazla bilgi",
     "sections": {
       "whatsapp-business": {
@@ -1890,12 +1890,13 @@
       "12 Entegre Kanal",
       "Tek Gelen Kutusu",
       "7/24 AI Asistan"
-    ]
+    ],
+    "heroDescriptionPhone": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun."
   },
   "MessagingProductPage": {
     "eyebrow": "Ürünler",
     "title": "Mesajlaşma",
-    "subtitle": "Tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve AI yanıtları aynı yerde.",
+    "subtitle": "WhatsApp’tan SMS’e tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve AI yanıtları aynı yerde çalışır.",
     "ctaPrimary": "Sizi Arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "comingSoon": "Ürün sayfası içeriği yakında.",
@@ -1963,7 +1964,9 @@
           "text": "Kod 849201 — randevu doğrulaması.",
           "time": "2 dk önce"
         }
-      }
+      },
+      "lead": "WhatsApp’tan SMS’e tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve AI yanıtları aynı yerde çalışır.",
+      "leadPhone": "Tüm mesaj kanallarını tek kutuda toplayın;\nortak inbox, atama ve AI aynı yerde."
     },
     "platformsMarquee": {
       "eyebrow": "Kanallar",
@@ -2970,7 +2973,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Ortak E-posta Gelen Kutusu",
-      "lead": "Gmail, Outlook ve alan adınız tek gelen kutusunda;\nortak yanıt ve atama aynı panelde.",
+      "lead": "Gmail, Outlook ve alan adınızı tek ortak gelen kutusunda birleştirin;\nortak yanıt, atama ve klasörleme aynı panelde kalır.",
       "titleLine1": "Her müşteri e-postası için,",
       "titleLine2": "*tek gelen kutusu*",
       "titleLinePhone1": "Her müşteri e-postası,",
@@ -3025,7 +3028,8 @@
           "text": "Teklif PDF’i Spam’e düşmüş, Gelen’e taşır mısınız?",
           "time": "2 dk önce"
         }
-      }
+      },
+      "leadPhone": "Gmail, Outlook ve alan adınız tek kutuda;\nortak yanıt ve atama aynı panelde."
     },
     "connect": {
       "eyebrow": "Posta kaynağı",
@@ -3774,7 +3778,7 @@
       "badge": "Çok Kanallı Toplu Kampanya Motoru",
       "titleLine1": "Doğru Kitleye,",
       "titleLine2": "Tam Zamanında Ulaşın.",
-      "lead": "WhatsApp, Email, SMS ve AI Araması kampanyaları;\ntek seferlik, tekrarlı veya planlı gönderin.",
+      "lead": "WhatsApp, Email, SMS ve AI Araması ile kitleye tek seferde ulaşın;\ntekrarlı veya planlı gönderim, canlı alıcı sayısı panelde hazır.",
       "channelsTitle": "WhatsApp Business",
       "channelsLabel": "Email, SMS, AI Araması",
       "modesValue": "3 tür",
@@ -3818,28 +3822,109 @@
           "title": "Belirlenen saatte gönder",
           "detail": "Yarın 14:00 · Europe/Istanbul · saate kadar bekler"
         }
-      }
+      },
+      "leadPhone": "WhatsApp, Email, SMS ve AI Araması;\ntekrarlı veya planlı gönderin."
     },
     "audience": {
-      "eyebrow": "Hedef kitle ve segmentasyon",
-      "title": "Hedef kitle kuralları",
-      "subtitle": "Etiketleri dahil edip hariç tutarak dinamik alıcı grupları oluşturun, gönderim öncesi net kişi sayısını anında görün veya CSV/Excel dosyalarından toplu kişi aktarın.",
-      "includeLabel": "Dahil etiketler",
-      "excludeLabel": "Hariç etiket",
-      "operatorLabel": "Eşleşme",
-      "tags": {
-        "vip": "VIP",
-        "active": "Aktif Müşteri",
-        "cancel": "İptal"
+      "eyebrow": "Hedef kitle",
+      "title": "Kampanyayı kim alır, siz seçin",
+      "subtitle": "Tenant panelde üç yol: sabit kişi listesi, canlı etiket filtreleri veya CSV / Excel içe aktarma — gönderimden önce kişi sayısı görünür.",
+      "modesLabel": "Hedef kitle türü",
+      "widgetLabel": "Hedef kitle oluşturucu önizlemesi",
+      "footerHint": "Tahmini görmek için bir yöntem seçin.",
+      "modes": {
+        "static": {
+          "tab": "Sabit liste",
+          "title": "Sabit liste",
+          "blurb": "Kişileri bir kez seçin; kampanyanın her gönderiminde aynı kişiler alır."
+        },
+        "dynamic": {
+          "tab": "Dinamik",
+          "title": "Dinamik filtre",
+          "blurb": "Etiketleri dahil / hariç tutun, VE / VEYA ile eşleştirin; canlı sayı gönderim öncesi yenilenir."
+        },
+        "import": {
+          "tab": "İçe aktar",
+          "title": "CSV / Excel",
+          "blurb": "Liste Omnider dışındaysa dosyadan toplu alıcı yükleyin."
+        }
       },
-      "operators": {
-        "or": "VEYA",
-        "and": "VE"
+      "static": {
+        "panelTitle": "Seçili kişiler",
+        "panelHint": "Kampanya listesindeki kişileri açıp kapatın.",
+        "badge": "Sabit",
+        "estimate": "{count} kişi seçili",
+        "ruleHint": "Yalnızca işaretli kişiler bu kampanyayı alır.",
+        "people": {
+          "p1": {
+            "initials": "AY",
+            "name": "Ayşe Yılmaz",
+            "detail": "WhatsApp · VIP"
+          },
+          "p2": {
+            "initials": "MK",
+            "name": "Mehmet Kaya",
+            "detail": "Email · Aktif"
+          },
+          "p3": {
+            "initials": "ED",
+            "name": "Elif Demir",
+            "detail": "SMS · Lead"
+          },
+          "p4": {
+            "initials": "CO",
+            "name": "Can Özkan",
+            "detail": "WhatsApp · Aktif"
+          }
+        }
       },
-      "estimate": "Tahmini alıcı: {count} kişi",
-      "ruleHint": "Canlı kural, gönderimden önce yeniden sayılır.",
-      "empty": "En az bir dahil etiket veya dosya aktarımı seçin.",
-      "import": "CSV / Excel içe aktar"
+      "dynamic": {
+        "panelTitle": "Canlı kitle filtreleri",
+        "panelHint": "Paneldeki dahil / hariç etiket ve eşleşme mantığıyla aynı.",
+        "badge": "Canlı kural",
+        "includeLabel": "Dahil etiketler",
+        "excludeLabel": "Hariç etiketler",
+        "operatorLabel": "Eşleşme",
+        "tags": {
+          "vip": "VIP",
+          "active": "Aktif müşteri",
+          "cancel": "İptal"
+        },
+        "operators": {
+          "or": "VEYA",
+          "and": "VE"
+        },
+        "estimate": "Tahmini alıcı: {count}",
+        "ruleHint": "Gönderimden hemen önce canlı kişilerden yeniden sayılır.",
+        "empty": "En az bir dahil etiket seçin."
+      },
+      "import": {
+        "panelTitle": "Dosya içe aktarma",
+        "panelHint": "CSV veya Excel bırakın; sütun eşlemesi panelde yapılır.",
+        "badge": "Toplu yükleme",
+        "dropTitle": "CSV veya Excel bırakın",
+        "dropHint": "Örnek içe aktarmayı simüle etmek için tıklayın",
+        "fileName": "kasim-vip-listesi.xlsx",
+        "fileMeta": "320 satır · telefon + ad eşlendi",
+        "estimate": "{count} satır gönderime hazır",
+        "ruleHint": "Tekrarlar ve geçersiz numaralar gönderimde atlanır.",
+        "empty": "Tahmini görmek için bir dosya ekleyin.",
+        "more": "+{count} satır daha",
+        "rows": {
+          "r1": {
+            "name": "Ayşe Yılmaz",
+            "channel": "+90 532 ··· 14"
+          },
+          "r2": {
+            "name": "Mehmet Kaya",
+            "channel": "mehmet@…"
+          },
+          "r3": {
+            "name": "Elif Demir",
+            "channel": "+90 555 ··· 02"
+          }
+        }
+      }
     },
     "templates": {
       "eyebrow": "Kişiselleştirilmiş içerik",
@@ -4112,7 +4197,7 @@
       "badge": "7/24 AI & Flow Randevu Sistemi",
       "titleLine1": "Sohbetten Takvime.",
       "titleLine2": "Otomatik Randevu.",
-      "lead": "WhatsApp, Instagram, Webchat ve AI sesten alın;\nmüsait saatleri Google Takvim’e yazın.",
+      "lead": "WhatsApp, Instagram, Webchat ve AI sesten randevu alın;\nmüsait saatleri Google Takvim’e yazın, çakışmayı önleyin.",
       "channelsTitle": "Tüm kanallar",
       "channelsLabel": "WhatsApp, Instagram, Webchat, AI Ses",
       "syncValue": "Çift yön",
@@ -4149,7 +4234,8 @@
           "waveLabel": "Müşteri sesli talebi",
           "replyWaveLabel": "AI sesli onayı"
         }
-      }
+      },
+      "leadPhone": "WhatsApp, Instagram, Webchat ve AI ses;\nmüsait saatleri Takvim’e yazın."
     },
     "ai": {
       "eyebrow": "Flowless AI asistanı",
@@ -4534,7 +4620,7 @@
       "badge": "7/24 AI Sesli Telefon & Web Asistanı",
       "titleLine1": "Hiçbir Çağrıyı Kaçırmayın.",
       "titleLine2": "AI Sesle Yanıtlasın.",
-      "lead": "Telefon ve web aramalarını doğal sesle karşılayın;\nsoru yanıtlayın, randevu alın, ekibe aktarın.",
+      "lead": "Telefon ve web aramalarını doğal sesle 7/24 karşılayın;\nsoru yanıtlayın, randevu alın, gerektiğinde ekibe aktarın.",
       "alwaysValue": "7/24",
       "alwaysLabel": "Kesintisiz Karşılama",
       "liveValue": "Canlı",
@@ -4550,7 +4636,8 @@
       "recording": "Kayıtta",
       "thread": "Konuşma kaydına git",
       "threadId": "# 13892",
-      "waveLabel": "Kayıt ses dalgası"
+      "waveLabel": "Kayıt ses dalgası",
+      "leadPhone": "Telefon ve web aramalarını doğal sesle;\nsoru yanıtlayın, ekibe aktarın."
     },
     "inbox": {
       "eyebrow": "Ortak gelen kutu",
@@ -4996,7 +5083,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Yorum Yanıtları",
-      "lead": "Instagram, Google ve pazar yeri yorumları bir arada;\nAI yanıtlar, ekibiniz aynı yerden yönetir.",
+      "lead": "Instagram, Google ve pazar yeri yorumlarını tek kuyrukta toplayın;\nAI yanıtlar, ekibiniz aynı panelden onaylar veya düzeltir.",
       "titleLine1": "Her açık yorum için,",
       "titleLine2": "*tek yanıt kuyruğu*",
       "titleLinePhone1": "Her açık yorum için,",
@@ -5051,7 +5138,8 @@
           "text": "Lansman gönderisinin altındaki spam yorumu gizler misiniz?",
           "time": "2 dk önce"
         }
-      }
+      },
+      "leadPhone": "Instagram, Google ve pazar yeri yorumları;\nAI yanıtlar, ekibiniz yönetir."
     },
     "inbox": {
       "eyebrow": "Birleşik Gelen Kutusu",
@@ -5430,7 +5518,7 @@
       "badge": "Omnider müşterilerine özel • omndr.link",
       "titleLine1": "Her Linki Kısaltın.",
       "titleLine2": "Her Tıklamayı Kişiye Bağlayın.",
-      "lead": "Mesajdaki linkleri omndr.link’e otomatik çevirin;\naçılma ve tıklamayı tek ekranda görün.",
+      "lead": "Mesajdaki uzun linkleri omndr.link’e otomatik çevirin;\naçılma, tıklama ve cihaz bilgisini tek ekranda görün.",
       "domainValue": "omndr.link",
       "domainLabel": "Otomatik Kısa Alan Adı",
       "personValue": "Kişi Bazlı",
@@ -5460,7 +5548,8 @@
           "channel": "Kampanya",
           "detail": "Henüz açmadı"
         }
-      }
+      },
+      "leadPhone": "Linkleri omndr.link’e otomatik çevirin;\naçılma ve tıklamayı tek ekranda görün."
     },
     "channels": {
       "eyebrow": "Omnider ile doğal entegrasyon",
@@ -5717,7 +5806,7 @@
       "badge": "Çoklu Pazaryeri & Omnider Ticaret Köprüsü",
       "titleLine1": "Tüm Pazaryerleri Tek Yerde.",
       "titleLine2": "Siparişler Sohbette.",
-      "lead": "Trendyol, Hepsiburada, Amazon ve N11 tek panelde;\nstok eşitleyin, sipariş bildirimini otomatik atın.",
+      "lead": "Trendyol, Hepsiburada, Amazon ve N11 siparişlerini tek panelde yönetin;\nstok eşitleyin, sipariş bildirimini otomatik gönderin.",
       "statPlatformsValue": "13+",
       "statPlatformsLabel": "Pazaryeri & Altyapı",
       "statSyncValue": "Otomatik",
@@ -5744,7 +5833,8 @@
           "number": "#SH-119",
           "status": "WhatsApp Bildirimi İletildi"
         }
-      }
+      },
+      "leadPhone": "Trendyol, Hepsiburada, Amazon ve N11;\nstok ve sipariş bildirimi tek panelde."
     },
     "platforms": {
       "eyebrow": "13+ entegre platform",
@@ -6531,7 +6621,7 @@
       "badge": "WhatsApp Business",
       "titleLine1": "Resmi WhatsApp API,",
       "titleLine2": "Yapay Zeka Chatbot",
-      "description": "Onaylı hatta 7/24 chatbot müşteriyi karşılasın;\nekibiniz aynı sohbette kaldığı yerden devam etsin.",
+      "description": "Onaylı WhatsApp Business hattında 7/24 chatbot müşteriyi karşılasın;\nekibiniz aynı sohbette kaldığı yerden satışa veya desteke devam etsin.",
       "chat": {
         "businessName": "Atölye",
         "online": "çevrimiçi",
@@ -6604,7 +6694,8 @@
         ],
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "WhatsApp gelen kutusu"
-      }
+      },
+      "descriptionPhone": "Onaylı hatta 7/24 chatbot karşılasın;\nekibiniz aynı sohbette devam etsin."
     },
     "inbox": {
       "titleLine1": "WhatsApp Business",
@@ -7578,7 +7669,7 @@
       "badge": "WhatsApp Personal",
       "titleLine1": "QR ile okutun,",
       "titleLine2": "ekipçe yönetin",
-      "description": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nAI yanıtlar, sohbet geçmişi yerinde kalır.",
+      "description": "Mevcut kişisel WhatsApp numaranızı bozmadan Omnider’a bağlayın;\nAI yanıtlar, sohbet geçmişi ve ekip devri yerinde kalır.",
       "disclaimer": {
         "title": "Resmi bağlantı değildir",
         "body": "Oturum tabanlı bir bağlantıdır"
@@ -7646,7 +7737,8 @@
             "unread": 0
           }
         ]
-      }
+      },
+      "descriptionPhone": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nAI yanıtlar, geçmiş yerinde kalır."
     },
     "inbox": {
       "titleLine1": "WhatsApp Personal",
@@ -8364,7 +8456,7 @@
       "badge": "Instagram",
       "titleLine1": "DM veya Yorum gelsin,",
       "titleLine2": "yapay zeka yanıtlasın",
-      "description": "DM ve gönderi yorumlarını tek kutuda toplayın;\nAI yanıtlar, ekibiniz kontrolü elinde tutar.",
+      "description": "Instagram DM ve gönderi yorumlarını tek gelen kutusunda toplayın;\nAI ilk yanıtı verir, ekibiniz kontrolü elinde tutar.",
       "bubbles": [
         {
           "name": "Ayşe Yılmaz",
@@ -8408,7 +8500,8 @@
           "side": "right",
           "tone": "c"
         }
-      ]
+      ],
+      "descriptionPhone": "DM ve gönderi yorumlarını tek kutuda toplayın;\nAI yanıtlar, ekibiniz kontrolde kalır."
     },
     "inbox": {
       "titleLine1": "Instagram",
@@ -9184,7 +9277,7 @@
       "title": "<line>Reklam, yorum ve mesaj</line><line><accent>tek kutuda</accent> cevaplanır</line>",
       "titleLine1": "Reklam, yorum ve mesaj,",
       "titleLine2": "tek kutuda cevaplanır",
-      "description": "Reklam sohbeti, yorum ve DM aynı gelen kutusunda;\nAI ilk yanıtı verir, ekibiniz dilerseniz alır.",
+      "description": "Reklam sohbeti, yorum ve Messenger DM aynı gelen kutusunda;\nAI ilk yanıtı verir, ekibiniz dilerseniz sohbeti alır.",
       "cta": "Sizi arayalım",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
@@ -9229,7 +9322,8 @@
         ],
         "assistTitle": "AI Destekli",
         "assistDetail": "Akıllı. Hızlı. Etkili."
-      }
+      },
+      "descriptionPhone": "Reklam sohbeti, yorum ve DM aynı kutuda;\nAI yanıtlar, ekibiniz dilerseniz alır."
     },
     "inbox": {
       "titleLine1": "Messenger",
@@ -10006,13 +10100,14 @@
       "badge": "Telegram",
       "titleLine1": "Telegram’dan yazanı",
       "titleLine2": "satışa dönüştürün",
-      "description": "Bot veya kişisel Telegram’ınızı bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette kalsın.",
+      "description": "Bot veya kişisel Telegram hesabınızı ortak gelen kutusuna bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette satışa devam etsin.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
         "title": "Telegram",
         "body": "Resmi Bağlantıdır"
-      }
+      },
+      "descriptionPhone": "Bot veya kişisel Telegram’ınızı bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette kalsın."
     },
     "inbox": {
       "titleLine1": "Telegram",
@@ -10758,13 +10853,14 @@
       "badge": "LINE",
       "titleLine1": "LINE’dan yazana",
       "titleLine2": "kartlarla yanıt verin",
-      "description": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 AI ile satış yapın.",
+      "description": "LINE Official Account botunuzu Omnider ortak kutusuna bağlayın;\nFlex kart, hızlı buton ve 7/24 AI ile satış yapın.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
         "title": "LINE",
         "body": "Resmi Bağlantıdır"
-      }
+      },
+      "descriptionPhone": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 AI ile satın."
     },
     "inbox": {
       "titleLine1": "LINE",
@@ -11512,11 +11608,12 @@
       "badge": "Webchat",
       "titleLine1": "Web siteniz artık",
       "titleLine2": "müşterilerinizle konuşuyor",
-      "description": "Tek satır kodla sitenize canlı sohbet ekleyin;\nAI karşılar, ekibiniz istediğinde devralır.",
+      "description": "Tek satır kodla web sitenize canlı sohbet widget’ı ekleyin;\nAI ziyaretçiyi karşılar, ekibiniz istediğinde sohbeti devralır.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Kendi widget’ınız"
-      }
+      },
+      "descriptionPhone": "Tek satır kodla sitenize canlı sohbet ekleyin;\nAI karşılar, ekibiniz istediğinde alır."
     },
     "widgetDemo": {
       "title": "Canlı destek sekmeleri",
@@ -12274,7 +12371,8 @@
       },
       "titleLine1": "Kendi domaininizle",
       "titleLine2": "güvenle yönetin",
-      "description": "DKIM’li gönderim ve AI klasörleme tek ortak kutuda;\nitibar koruması ve ekip yanıtı bir arada."
+      "description": "DKIM’li gönderim ve AI klasörleme tek ortak posta kutusunda;\nitibar koruması ile ekip yanıtı aynı panelde yürür.",
+      "descriptionPhone": "DKIM’li gönderim ve AI klasörleme tek kutuda;\nitibar koruması ve ekip yanıtı bir arada."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -13328,7 +13426,8 @@
       },
       "titleLine1": "Gmail’inizi 1 dakikada",
       "titleLine2": "ekibe açın",
-      "description": "DNS ayarı olmadan Gmail’i Omnider’a bağlayın;\ncepten yanıtlar dahil her şey senkron kalsın."
+      "description": "DNS ayarı olmadan Gmail hesabınızı Omnider’a bağlayın;\nmobil ve web yanıtları dahil her şey senkron kalır.",
+      "descriptionPhone": "DNS ayarı olmadan Gmail’i Omnider’a bağlayın;\ncepten yanıtlar dahil her şey senkron kalsın."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -14251,7 +14350,8 @@
       },
       "titleLine1": "Outlook’u ekibinizle",
       "titleLine2": "tek yerden yönetin",
-      "description": "Microsoft 365’i tek tıkla Omnider’a bağlayın;\nortak kuyruk ve teklif takibi bir arada."
+      "description": "Microsoft 365 Outlook’u tek tıkla Omnider ortak kutusuna bağlayın;\nortak kuyruk, etiket ve teklif takibi bir arada kalır.",
+      "descriptionPhone": "Microsoft 365’i tek tıkla Omnider’a bağlayın;\nortak kuyruk ve teklif takibi bir arada."
     },
     "folderRouting": {
       "eyebrow": "AI klasör dağıtımı",
@@ -15174,7 +15274,8 @@
       },
       "titleLine1": "Google Haritalar’dan",
       "titleLine2": "müşteri kaçırmayın",
-      "description": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır."
+      "description": "Google Arama ve Haritalar mesajlarını tek gelen kutusunda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır veya satışa çevirir.",
+      "descriptionPhone": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır."
     },
     "try": {
       "eyebrow": "Canlı Deneme • Google İnceleme",
@@ -15578,7 +15679,8 @@
       },
       "titleLine1": "15 SMS firması,",
       "titleLine2": "tek akıllı panel",
-      "description": "Netgsm ve Twilio ile başlıklı SMS gönderin;\nOTP, bilgilendirme ve teslimat raporu tek yerde."
+      "description": "Netgsm ve Twilio ile başlıklı SMS kampanyası veya OTP gönderin;\nbilgilendirme ve teslimat raporunu tek yerde izleyin.",
+      "descriptionPhone": "Netgsm ve Twilio ile başlıklı SMS gönderin;\nOTP, bilgilendirme ve teslimat tek yerde."
     },
     "notifications": {
       "eyebrow": "Bildirim kuralları",

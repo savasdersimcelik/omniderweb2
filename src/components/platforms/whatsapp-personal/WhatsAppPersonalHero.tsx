@@ -16,6 +16,7 @@ export async function WhatsAppPersonalHero() {
       titleLine1={t("hero.titleLine1")}
       titleLine2={t("hero.titleLine2")}
       description={t("hero.description")}
+      descriptionPhone={t("hero.descriptionPhone")}
       iconSrc="/icons/platforms/whatsapp-personal.png"
       trust={
         <div className="wa-personal-hero__trust flex flex-row flex-wrap items-center justify-center gap-x-4 gap-y-3">

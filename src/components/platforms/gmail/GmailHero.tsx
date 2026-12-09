@@ -14,6 +14,7 @@ export async function GmailHero() {
       titleLine1={t("hero.titleLine1")}
       titleLine2={t("hero.titleLine2")}
       description={t("hero.description")}
+      descriptionPhone={t("hero.descriptionPhone")}
       iconSrc="/icons/platforms/gmail.png"
       trust={
         <PlatformProviderTrust

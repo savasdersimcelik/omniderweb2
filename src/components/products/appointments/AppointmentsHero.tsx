@@ -271,6 +271,7 @@ export function AppointmentsHero() {
         badge={t("hero.badge")}
         titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
         lead={t("hero.lead")}
+        leadPhone={t("hero.leadPhone")}
         primaryAction={{
           label: t("ctaPrimary"),
           href: "#demo",

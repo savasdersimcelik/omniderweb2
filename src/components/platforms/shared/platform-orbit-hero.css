@@ -35,18 +35,51 @@
   z-index: 1;
 }
 
-/* Same width as the h1 (max-w-4xl / 56rem); two explicit lines from copy. */
+/* Title sizes the block; lead stretches to the same content width. */
+.platform-orbit-hero__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: min(100%, 56rem);
+  margin-inline: auto;
+}
+
+.platform-orbit-hero__title {
+  width: max-content;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
 .platform-orbit-hero__lead {
   display: grid;
   gap: 0.15rem;
-  width: min(100%, 56rem);
-  max-width: 56rem;
+  width: 100%;
   line-height: 1.55;
-  text-wrap: pretty;
 }
 
 .platform-orbit-hero__lead-line {
   display: block;
+}
+
+.platform-orbit-hero__lead-set-phone {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.platform-orbit-hero__lead-set-wide {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .platform-orbit-hero__lead-set-phone {
+    display: none;
+  }
+
+  .platform-orbit-hero__lead-set-wide {
+    display: grid;
+    gap: 0.15rem;
+  }
 }
 
 .platform-orbit-hero--with-demo {

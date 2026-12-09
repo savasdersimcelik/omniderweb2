@@ -13,6 +13,7 @@ export async function GoogleBusinessHero() {
       titleLine1={t("hero.titleLine1")}
       titleLine2={t("hero.titleLine2")}
       description={t("hero.description")}
+      descriptionPhone={t("hero.descriptionPhone")}
       iconSrc="/icons/platforms/google-business.png"
       trust={
         <PlatformProviderTrust

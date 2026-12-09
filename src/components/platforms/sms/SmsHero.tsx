@@ -14,6 +14,7 @@ export async function SmsHero() {
       titleLine1={t("hero.titleLine1")}
       titleLine2={t("hero.titleLine2")}
       description={t("hero.description")}
+      descriptionPhone={t("hero.descriptionPhone")}
       iconSrc="/icons/platforms/sms.png"
       trust={
         <PlatformProviderTrust

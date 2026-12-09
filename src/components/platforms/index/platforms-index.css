@@ -67,7 +67,18 @@
   color: var(--color-brand-700);
 }
 
+.platforms-hero__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: min(100%, 52rem);
+  margin-inline: auto;
+}
+
 .platforms-hero__title {
+  width: max-content;
+  max-width: 100%;
   margin: 0;
   font-family: var(--font-brand);
   font-size: clamp(2.85rem, 6.6vw, 5.25rem);
@@ -90,17 +101,36 @@
 .platforms-hero__desc {
   display: grid;
   gap: 0.15rem;
-  width: min(100%, 52rem);
-  max-width: 52rem;
+  width: 100%;
   margin-top: 1.4rem;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: #475569;
-  text-wrap: pretty;
+  text-align: center;
 }
 
 .platforms-hero__desc-line {
   display: block;
+}
+
+.platforms-hero__desc-set-phone {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.platforms-hero__desc-set-wide {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .platforms-hero__desc-set-phone {
+    display: none;
+  }
+
+  .platforms-hero__desc-set-wide {
+    display: grid;
+    gap: 0.15rem;
+  }
 }
 
 .platforms-hero__pills {

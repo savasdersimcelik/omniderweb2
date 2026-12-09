@@ -267,8 +267,10 @@ export interface FluxPayProps extends Omit< HTMLAttributes< HTMLElement >, 'chil
    * the rest in the sans. Omit for no headline.
    */
   titleLines?: string[]
-  /** Supporting sentence under the headline. Omit to hide it. */
+  /** Supporting sentence under the headline (two `\n` lines for tablets and up). Omit to hide it. */
   lead?: string
+  /** Shorter two-line lead for phones (under 640px). Omit to use `lead` at every width. */
+  leadPhone?: string
   /** Custom card in place of the message or transfer card. */
   aside?: ReactNode
   /** The same headline broken into shorter lines for phones (under 640px). Omit to use `titleLines` at every width. */
@@ -1987,6 +1989,45 @@ const BLOCK_CSS = `
 
 .fxp .fxp-copy { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
 
+/* Title sizes the block; lead stretches to the same width so both share one measure. */
+.fxp .fxp-heading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: min(100%, 56rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.fxp .fxp-heading-block .fxp-title {
+  margin-inline: 0;
+}
+
+.fxp .fxp-lead {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  color: var(--fxp-muted, rgb(148 163 184));
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.fxp .fxp-lead-line {
+  display: block;
+}
+
+.fxp .fxp-lead-set-phone { display: grid; gap: 0.15rem; }
+.fxp .fxp-lead-set-wide { display: none; }
+
+@media (min-width: 640px) {
+  .fxp .fxp-lead-set-phone { display: none; }
+  .fxp .fxp-lead-set-wide { display: grid; gap: 0.15rem; }
+}
+
 /* A dark pill with a glowing dot and mono capitals, the quietest step of the hierarchy */
 .fxp .fxp-badge {
   display: inline-flex;
@@ -2628,6 +2669,7 @@ export function FluxPay({
   titleLines,
   titleLinesPhone,
   lead,
+  leadPhone,
   aside,
   headingLevel = 1,
   primaryAction,
@@ -2781,38 +2823,62 @@ export function FluxPay({
                   </m.p>
                 )}
 
-                {/* Two visual line sets, one for phones and one for wider screens; screen readers get the plain sentence once */}
-                {lines.length > 0 && (
-                  <Heading id={titleId} className={cn('fxp-title', hasPhoneTitle && 'fxp-title-split')}>
-                    <span className='fxp-sr'>{plainTitle}</span>
-                    <span aria-hidden='true' className='fxp-title-set fxp-title-set-wide'>
-                      {lines.map((line, index) => (
-                        <TitleLine key={`${index}-${line}`} delay={0.42 + index * 0.12}>
-                          <TitleText line={line} />
-                        </TitleLine>
-                      ))}
-                    </span>
-                    {hasPhoneTitle && (
-                      <span aria-hidden='true' className='fxp-title-set fxp-title-set-phone'>
-                        {phoneLines.map((line, index) => (
-                          <TitleLine key={`${index}-${line}`} delay={0.42 + index * 0.1}>
-                            <TitleText line={line} />
-                          </TitleLine>
-                        ))}
-                      </span>
+                {/* Title + lead share one fit-content measure so the lead is title-wide. */}
+                {(lines.length > 0 || lead) && (
+                  <div className='fxp-heading-block'>
+                    {/* Two visual line sets, one for phones and one for wider screens; screen readers get the plain sentence once */}
+                    {lines.length > 0 && (
+                      <Heading id={titleId} className={cn('fxp-title', hasPhoneTitle && 'fxp-title-split')}>
+                        <span className='fxp-sr'>{plainTitle}</span>
+                        <span aria-hidden='true' className='fxp-title-set fxp-title-set-wide'>
+                          {lines.map((line, index) => (
+                            <TitleLine key={`${index}-${line}`} delay={0.42 + index * 0.12}>
+                              <TitleText line={line} />
+                            </TitleLine>
+                          ))}
+                        </span>
+                        {hasPhoneTitle && (
+                          <span aria-hidden='true' className='fxp-title-set fxp-title-set-phone'>
+                            {phoneLines.map((line, index) => (
+                              <TitleLine key={`${index}-${line}`} delay={0.42 + index * 0.1}>
+                                <TitleText line={line} />
+                              </TitleLine>
+                            ))}
+                          </span>
+                        )}
+                      </Heading>
                     )}
-                  </Heading>
-                )}
 
-                {lead ? (
-                  <m.p {...rise(0.58)} className='fxp-lead'>
-                    {lead.split('\n').filter(Boolean).map((line, index) => (
-                      <span key={`${index}-${line}`} className='fxp-lead-line'>
-                        {line}
-                      </span>
-                    ))}
-                  </m.p>
-                ) : null}
+                    {lead ? (
+                      <m.p {...rise(0.58)} className='fxp-lead'>
+                        {leadPhone ? (
+                          <>
+                            <span className='fxp-lead-set-wide'>
+                              {lead.split('\n').filter(Boolean).map((line, index) => (
+                                <span key={`w-${index}-${line}`} className='fxp-lead-line'>
+                                  {line}
+                                </span>
+                              ))}
+                            </span>
+                            <span className='fxp-lead-set-phone'>
+                              {leadPhone.split('\n').filter(Boolean).map((line, index) => (
+                                <span key={`p-${index}-${line}`} className='fxp-lead-line'>
+                                  {line}
+                                </span>
+                              ))}
+                            </span>
+                          </>
+                        ) : (
+                          lead.split('\n').filter(Boolean).map((line, index) => (
+                            <span key={`${index}-${line}`} className='fxp-lead-line'>
+                              {line}
+                            </span>
+                          ))
+                        )}
+                      </m.p>
+                    ) : null}
+                  </div>
+                )}
 
                 {aside ? (
                   <m.div {...rise(0.72)} className='fxp-aside'>

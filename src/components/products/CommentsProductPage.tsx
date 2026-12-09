@@ -26,6 +26,7 @@ export async function CommentsProductPage() {
   const copy: CommentsHeroCopy = {
     badge: t("hero.badge"),
     lead: t("hero.lead"),
+    leadPhone: t("hero.leadPhone"),
     titleLines: [t("hero.titleLine1"), t("hero.titleLine2")],
     titleLinesPhone: [
       t("hero.titleLinePhone1"),

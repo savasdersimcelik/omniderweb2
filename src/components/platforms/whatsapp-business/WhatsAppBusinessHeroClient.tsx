@@ -9,6 +9,7 @@ type WhatsAppBusinessHeroClientProps = {
   titleLine1: string;
   titleLine2: string;
   description: string;
+  descriptionPhone?: string;
   trust: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function WhatsAppBusinessHeroClient({
   titleLine1,
   titleLine2,
   description,
+  descriptionPhone,
   trust,
 }: WhatsAppBusinessHeroClientProps) {
   return (
@@ -27,6 +29,7 @@ export function WhatsAppBusinessHeroClient({
       titleLine1={titleLine1}
       titleLine2={titleLine2}
       description={description}
+      descriptionPhone={descriptionPhone}
       trust={trust}
       iconSrc="/icons/platforms/whatsapp-business.png"
       demo={
