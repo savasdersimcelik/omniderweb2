@@ -3928,72 +3928,293 @@
     },
     "templates": {
       "eyebrow": "Personalized content",
-      "title": "Campaign templates",
-      "subtitle": "Fill approved WhatsApp Business templates with per-person variables. Keep email campaigns on brand with a custom subject, images, and file attachments.",
-      "tabsLabel": "Channel preview",
-      "previewLabel": "Message preview",
-      "subjectLabel": "Subject",
-      "tabs": {
-        "whatsapp": "WhatsApp Business",
-        "email": "Email"
-      },
-      "sampleName": "Ayse",
-      "sampleCode": "YAZ20",
-      "varName": "name",
-      "varCode": "discount_code",
-      "waBody": "Hi <name>Ayse</name>, code <code>YAZ20</code> is 20% off.",
-      "emailSubject": "<name>Ayse</name>, 20% off with <code>YAZ20</code>",
-      "emailBody": "Campaign with an image and a catalog. Your code: <code>YAZ20</code>.",
-      "attachment": "catalog.pdf · campaign image",
+      "title": "A message for every person",
+      "subtitle": "Fill WhatsApp, email, SMS, and AI voice campaigns with per-person variables — the same preview language as the panel.",
+      "tabsLabel": "Channel",
+      "previewLabel": "Template preview",
+      "widgetLabel": "Campaign template preview",
+      "varsLabel": "Contact variables",
+      "recipient": "Sample recipient: {name}",
+      "filledHint": "Values are filled from each contact record before send.",
+      "tokenHint": "{{variable}} placeholders stay visible in the template.",
       "showTokens": "Show variables",
-      "fillValues": "Fill values"
+      "fillValues": "Fill values",
+      "tabs": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "sms": "SMS",
+        "voice": "AI Voice"
+      },
+      "points": {
+        "channels": {
+          "title": "Four channels, one story",
+          "blurb": "WhatsApp, email, SMS, and AI voice share the same campaign copy."
+        },
+        "variables": {
+          "title": "Per-person fields",
+          "blurb": "Name, codes, and custom fields fill at send time."
+        },
+        "preview": {
+          "title": "Channel preview",
+          "blurb": "Bubble, email, SMS, and voice script like the panel."
+        }
+      },
+      "vars": {
+        "name": "name",
+        "code": "discount_code"
+      },
+      "samples": {
+        "name": "Ayse",
+        "code": "YAZ20"
+      },
+      "whatsapp": {
+        "panelTitle": "WhatsApp Business template",
+        "panelHint": "Approved body plus dynamic parameters.",
+        "badge": "Approved",
+        "templateName": "summer_offer_v2",
+        "category": "Marketing · en",
+        "body": "Hi <name></name>, code <code></code> is 20% off.",
+        "time": "10:30"
+      },
+      "email": {
+        "panelTitle": "Email campaign template",
+        "panelHint": "Subject, body, and attachments stay on brand.",
+        "badge": "Branded",
+        "toLabel": "To",
+        "toValue": "ayse@example.com",
+        "subjectLabel": "Subject",
+        "subject": "<name></name>, 20% off with <code></code>",
+        "body": "Hi <name></name>, catalog and image attached. Your code: <code></code>.",
+        "files": {
+          "pdf": "catalog.pdf",
+          "pdfSize": "240 KB",
+          "image": "campaign.jpg",
+          "imageSize": "180 KB"
+        }
+      },
+      "sms": {
+        "panelTitle": "SMS campaign text",
+        "panelHint": "Short copy, branded sender, contact fields.",
+        "badge": "Short text",
+        "sender": "OMNIDER",
+        "meta": "Branded SMS · EN",
+        "body": "<name></name>, your <code></code> code is ready. Offer ends today.",
+        "time": "10:30",
+        "limit": "Single SMS · about 120 characters"
+      },
+      "voice": {
+        "panelTitle": "AI voice script",
+        "panelHint": "A natural-voice call with per-person lines.",
+        "badge": "Voice",
+        "callTitle": "Summer offer call",
+        "callMeta": "Outbound AI call · EN",
+        "duration": "0:12",
+        "waveLabel": "AI voice waveform",
+        "body": "Hi <name></name>, your <code></code> code unlocks twenty percent off."
+      }
     },
     "recurrence": {
       "eyebrow": "Automatic scheduling",
-      "title": "Campaign schedules",
-      "subtitle": "Schedule a single send in the account time zone, or repeat weekly, monthly, and every X days. Each send is stored as its own run.",
+      "title": "Repeat sends on a calendar",
+      "subtitle": "Build monthly days, weekly days, every-X-days, or a scheduled template list like the panel — each send is stored as its own run.",
       "modesLabel": "Repeat rule",
-      "modes": {
-        "monthly_days": "Days of the month",
-        "weekly_days": "Days of the week",
-        "every_x_days": "Every X days",
-        "scheduled_templates": "Scheduled templates"
-      },
-      "details": {
-        "monthly_days": "The 1st and the 15th, at 10:00. Time zone Europe/Istanbul.",
-        "weekly_days": "Every Tuesday and Thursday at 10:00. No weekend run.",
-        "every_x_days": "A new run opens 14 days after the last one, at the same time.",
-        "scheduled_templates": "Each run carries its own template and time. Nothing is created after the end date."
-      },
+      "widgetLabel": "Campaign recurrence preview",
+      "monthDaysLabel": "Days of the month",
+      "weekDaysLabel": "Days of the week",
+      "intervalLabel": "Every X days",
+      "intervalDec": "Decrease interval",
+      "intervalInc": "Increase interval",
+      "startLabel": "Start date",
+      "startValue": "9 Dec 2026",
+      "timeLabel": "Time",
       "timezone": "Europe/Istanbul",
       "endDate": "Ends 31 Mar 2027",
       "upcoming": "Upcoming runs",
+      "runBadge": "Own run",
+      "summary": {
+        "emptyDays": "no days selected",
+        "monthly": "On day {days} each month · {time}",
+        "weekly": "Every {days} · {time}",
+        "interval": "Every {count} days · {time}",
+        "scheduled": "Each listed item opens its own run at its own time."
+      },
+      "points": {
+        "rules": {
+          "title": "Four recurrence rules",
+          "blurb": "Month days, weekdays, interval, or a scheduled list."
+        },
+        "timezone": {
+          "title": "Timezone safe",
+          "blurb": "Sends stay locked to the account timezone."
+        },
+        "runs": {
+          "title": "Each send is a run",
+          "blurb": "Tracking and reports keep every send separate."
+        }
+      },
+      "modes": {
+        "monthly_days": {
+          "tab": "Month days",
+          "hint": "Pick 1–31",
+          "badge": "Monthly",
+          "panelTitle": "Days inside the month",
+          "panelHint": "A run opens on selected days at the same time."
+        },
+        "weekly_days": {
+          "tab": "Weekdays",
+          "hint": "Tue / Thu",
+          "badge": "Weekly",
+          "panelTitle": "Days of the week",
+          "panelHint": "Selected weekdays send in the account timezone."
+        },
+        "every_x_days": {
+          "tab": "Every X days",
+          "hint": "Interval + start",
+          "badge": "Interval",
+          "panelTitle": "Fixed day interval",
+          "panelHint": "A new run is created X days after the last one."
+        },
+        "scheduled_templates": {
+          "tab": "Scheduled list",
+          "hint": "Date + template",
+          "badge": "List",
+          "panelTitle": "Scheduled template list",
+          "panelHint": "Each item carries its own template and time."
+        }
+      },
+      "weekdays": {
+        "monday": "Mon",
+        "tuesday": "Tue",
+        "wednesday": "Wed",
+        "thursday": "Thu",
+        "friday": "Fri",
+        "saturday": "Sat",
+        "sunday": "Sun"
+      },
+      "weekdaysShort": {
+        "monday": "M",
+        "tuesday": "T",
+        "wednesday": "W",
+        "thursday": "T",
+        "friday": "F",
+        "saturday": "S",
+        "sunday": "S"
+      },
+      "scheduled": {
+        "i1": {
+          "label": "Item 1",
+          "template": "summer_offer_v2",
+          "when": "15 Dec · 10:00 · WhatsApp"
+        },
+        "i2": {
+          "label": "Item 2",
+          "template": "new_year_mail",
+          "when": "1 Jan · 09:30 · Email"
+        },
+        "i3": {
+          "label": "Item 3",
+          "template": "reminder_sms",
+          "when": "15 Jan · 11:00 · SMS"
+        }
+      },
       "runs": {
-        "first": {
-          "iso": "2026-12-15T07:00:00.000Z",
-          "when": "15 Dec · 10:00",
-          "name": "Summer offer",
-          "channel": "WhatsApp Business"
+        "monthly_days": {
+          "r1": {
+            "iso": "2026-12-15T07:00:00.000Z",
+            "when": "15 Dec · 10:00",
+            "name": "Day 15 run",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2027-01-01T07:00:00.000Z",
+            "when": "1 Jan · 10:00",
+            "name": "Day 1 run",
+            "channel": "Email"
+          },
+          "r3": {
+            "iso": "2027-01-15T07:00:00.000Z",
+            "when": "15 Jan · 10:00",
+            "name": "Day 15 run",
+            "channel": "SMS"
+          }
         },
-        "second": {
-          "iso": "2027-01-01T07:00:00.000Z",
-          "when": "1 Jan · 10:00",
-          "name": "New year run",
-          "channel": "Email"
+        "weekly_days": {
+          "r1": {
+            "iso": "2026-12-09T07:00:00.000Z",
+            "when": "Tue 9 Dec · 10:00",
+            "name": "Weekly run",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2026-12-11T07:00:00.000Z",
+            "when": "Thu 11 Dec · 10:00",
+            "name": "Weekly run",
+            "channel": "WhatsApp"
+          },
+          "r3": {
+            "iso": "2026-12-16T07:00:00.000Z",
+            "when": "Tue 16 Dec · 10:00",
+            "name": "Weekly run",
+            "channel": "Email"
+          }
         },
-        "third": {
-          "iso": "2027-01-15T07:00:00.000Z",
-          "when": "15 Jan · 10:00",
-          "name": "Reminder",
-          "channel": "SMS"
+        "every_x_days": {
+          "r1": {
+            "iso": "2026-12-09T07:00:00.000Z",
+            "when": "9 Dec · 10:00",
+            "name": "Start run",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2026-12-23T07:00:00.000Z",
+            "when": "23 Dec · 10:00",
+            "name": "+14 days",
+            "channel": "SMS"
+          },
+          "r3": {
+            "iso": "2027-01-06T07:00:00.000Z",
+            "when": "6 Jan · 10:00",
+            "name": "+14 days",
+            "channel": "AI Voice"
+          }
+        },
+        "scheduled_templates": {
+          "r1": {
+            "iso": "2026-12-15T07:00:00.000Z",
+            "when": "15 Dec · 10:00",
+            "name": "summer_offer_v2",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2027-01-01T06:30:00.000Z",
+            "when": "1 Jan · 09:30",
+            "name": "new_year_mail",
+            "channel": "Email"
+          },
+          "r3": {
+            "iso": "2027-01-15T08:00:00.000Z",
+            "when": "15 Jan · 11:00",
+            "name": "reminder_sms",
+            "channel": "SMS"
+          }
         }
       }
     },
     "routing": {
       "eyebrow": "Smart reply routing",
-      "title": "Reply routing rules",
-      "subtitle": "When a customer replies, choose whether the conversation follows the channel default, an AI or flow bot, a department, or one agent.",
-      "optionsLabel": "Reply routing",
+      "title": "Where should replies land?",
+      "subtitle": "Route campaign replies to the channel default, an AI or flow bot, a department queue, one agent, or the shared pool.",
+      "widgetLabel": "Reply routing preview",
+      "optionsLabel": "Reply destination",
+      "journeyLabel": "Reply journey",
+      "destinationLabel": "Destination inbox",
+      "journey": {
+        "sendTitle": "Campaign sent",
+        "sendHint": "Template reached the contact",
+        "replyTitle": "Customer replied",
+        "replyHint": "A new conversation opened",
+        "landTitle": "Lands here"
+      },
       "options": {
         "channel": "Channel default",
         "bot": "AI / flow bot",
@@ -4002,11 +4223,11 @@
         "public": "Shared pool"
       },
       "hints": {
-        "channel": "The channel assignment rule",
-        "bot": "A flow or AI answers",
-        "department": "That team queue",
+        "channel": "Channel rule",
+        "bot": "Bot answers",
+        "department": "Team queue",
         "agent": "One person",
-        "public": "Anyone in the pool can take it"
+        "public": "Anyone can take it"
       },
       "details": {
         "channel": "The conversation uses the channel default. The campaign does not set another target.",
@@ -4014,27 +4235,199 @@
         "department": "The reply lands in the Sales queue. An agent picks it up there.",
         "agent": "The reply is written straight into the selected agent inbox.",
         "public": "The reply stays in the shared pool. The first available agent takes it."
+      },
+      "destination": {
+        "channel": {
+          "title": "Channel default",
+          "subtitle": "Uses the assignment rule already on the WhatsApp channel.",
+          "badge": "Default",
+          "inboxTitle": "Channel queue",
+          "inboxMeta": "WhatsApp · TR",
+          "threads": {
+            "t1": {
+              "initials": "EK",
+              "name": "Elif Kaya",
+              "preview": "I tried the campaign code — did it work?",
+              "time": "2m"
+            },
+            "t2": {
+              "initials": "MO",
+              "name": "Mert Oz",
+              "preview": "Is the discount still valid?",
+              "time": "9m"
+            }
+          }
+        },
+        "bot": {
+          "title": "AI / flow bot",
+          "subtitle": "The first reply opens in the bot flow, then can hand off.",
+          "badge": "Bot",
+          "typing": "Omni Assist is typing…",
+          "inboxTitle": "Bot session",
+          "inboxMeta": "Omni Assist",
+          "threads": {
+            "t1": {
+              "initials": "AY",
+              "name": "Ayse Yilmaz",
+              "preview": "Where should I enter my code?",
+              "time": "now"
+            },
+            "t2": {
+              "initials": "HK",
+              "name": "Hakan Kilic",
+              "preview": "When does shipping leave?",
+              "time": "4m"
+            }
+          }
+        },
+        "department": {
+          "title": "Department queue",
+          "subtitle": "Lands in the selected team’s shared queue.",
+          "badge": "Queue",
+          "chipLabel": "Department",
+          "chipValue": "Sales",
+          "inboxTitle": "Sales queue",
+          "inboxMeta": "2 waiting",
+          "threads": {
+            "t1": {
+              "initials": "ZD",
+              "name": "Zeynep Demir",
+              "preview": "I want a quote for the summer offer.",
+              "time": "1m"
+            },
+            "t2": {
+              "initials": "BA",
+              "name": "Burak Arslan",
+              "preview": "Do you have an enterprise plan?",
+              "time": "6m"
+            }
+          }
+        },
+        "agent": {
+          "title": "Agent inbox",
+          "subtitle": "The reply is written straight to the selected person.",
+          "badge": "Assigned",
+          "chipLabel": "Agent",
+          "chipValue": "Selin Acar",
+          "inboxTitle": "Selin Acar",
+          "inboxMeta": "1 new",
+          "threads": {
+            "t1": {
+              "initials": "NK",
+              "name": "Nur Koc",
+              "preview": "Hi — the campaign link will not open.",
+              "time": "now"
+            },
+            "t2": {
+              "initials": "IC",
+              "name": "Irem Can",
+              "preview": "I approved the quote we discussed yesterday.",
+              "time": "12m"
+            }
+          }
+        },
+        "public": {
+          "title": "Shared pool",
+          "subtitle": "Stays unassigned until the first free agent takes it.",
+          "badge": "Pool",
+          "inboxTitle": "Shared pool",
+          "inboxMeta": "Unassigned",
+          "threads": {
+            "t1": {
+              "initials": "?",
+              "name": "Unassigned reply",
+              "preview": "I saw the campaign — send me details.",
+              "time": "3m"
+            },
+            "t2": {
+              "initials": "?",
+              "name": "Unassigned reply",
+              "preview": "I could not use the SMS code.",
+              "time": "8m"
+            }
+          }
+        }
       }
     },
     "guard": {
       "eyebrow": "Safe send protection",
-      "title": "Campaign sending limits",
-      "subtitle": "Sends stay under the channel ceiling. When the quota is full or the channel goes inactive, the campaign pauses, then continues from the same person once the channel is open.",
-      "limitLabel": "Channel limit",
-      "limitValue": "1,840 / 2,000",
-      "limitPaused": "360 / 2,000",
-      "limitHint": "People past the ceiling wait in line. When the channel opens, the run continues from that person.",
+      "title": "Stay under the ceiling, resume where you stopped",
+      "subtitle": "When the channel limit or bulk quota runs out, or the channel goes inactive, the campaign pauses — then continues from the same person once conditions recover.",
+      "widgetLabel": "Send protection preview",
+      "scenariosLabel": "Protection scenario",
+      "timelineLabel": "Send timeline",
+      "channelLimit": "Channel limit",
+      "bulkQuota": "Bulk send quota",
+      "queueLabel": "Queue position",
       "quality": "WhatsApp quality protection: On",
-      "stepsLabel": "Channel state",
-      "steps": {
-        "inactive": "Channel inactive",
-        "active": "Channel active",
-        "resume": "Automatic resume"
+      "localeTag": "en-US",
+      "timeline": {
+        "send": { "title": "Sending" },
+        "halt": { "title": "Paused" },
+        "recover": { "title": "Channel / quota open" },
+        "continue": { "title": "Resume here" }
       },
-      "stepHints": {
-        "inactive": "Pause reason: channel_inactive",
-        "active": "The channel is accepting messages again",
-        "resume": "Status is scheduled. The queue continues"
+      "scenarios": {
+        "ceiling": {
+          "tab": "Near the ceiling",
+          "hint": "Extras wait in line",
+          "status": "Throttled",
+          "panelTitle": "Approaching the channel ceiling",
+          "panelHint": "When the ceiling fills, remaining recipients wait in queue — the run does not break.",
+          "queue": "Person 1,840 / 2,400 — next recipients waiting",
+          "detail": "Sends slow as the channel limit fills. Quota and quality protection stay on.",
+          "timeline": {
+            "send": "Handing messages to the WhatsApp channel.",
+            "halt": "Ceiling is near; remaining contacts stay queued.",
+            "recover": "Queue opens again when the limit refreshes.",
+            "continue": "Same run continues from the next person."
+          }
+        },
+        "inactive": {
+          "tab": "Channel inactive",
+          "hint": "channel_inactive",
+          "status": "Paused",
+          "panelTitle": "Channel temporarily inactive",
+          "panelHint": "The campaign pauses safely and resumes when the channel accepts messages again.",
+          "queue": "Person 360 / 2,400 — waiting here",
+          "detail": "Pause reason: channel_inactive. Deleted channels do not resume; inactive ones wait automatically.",
+          "timeline": {
+            "send": "Delivered through person 360.",
+            "halt": "Channel inactive — sending stopped.",
+            "recover": "Waiting for the channel to come back.",
+            "continue": "Continues from person 361 when open."
+          }
+        },
+        "quota": {
+          "tab": "Quota exhausted",
+          "hint": "bulk_send_quota",
+          "status": "Paused",
+          "panelTitle": "Bulk send quota is empty",
+          "panelHint": "The run stays on hold until the subscription quota refreshes.",
+          "queue": "Person 920 / 2,400 — waiting on quota",
+          "detail": "Pause reason: bulk_send_quota. When quota returns, sending continues from the same contact.",
+          "timeline": {
+            "send": "Sent up to the available quota.",
+            "halt": "Bulk send quota is 0.",
+            "recover": "Quota refills when the plan renews.",
+            "continue": "Picks up after person 920."
+          }
+        },
+        "resume": {
+          "tab": "Auto resume",
+          "hint": "scheduled",
+          "status": "Resuming",
+          "panelTitle": "Channel open — run continues here",
+          "panelHint": "Status scheduled. The queue flows from the same person — no restart needed.",
+          "queue": "Person 1,847 / 2,400 — continuing here",
+          "detail": "Inactivity or quota cleared. The campaign resumes without resetting the recipient cursor.",
+          "timeline": {
+            "send": "First batch completed.",
+            "halt": "Previous pause record closed.",
+            "recover": "Channel and quota are healthy again.",
+            "continue": "Sending continues from person 1,847."
+          }
+        }
       }
     },
     "runs": {

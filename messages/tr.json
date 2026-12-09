@@ -3928,72 +3928,293 @@
     },
     "templates": {
       "eyebrow": "Kişiselleştirilmiş içerik",
-      "title": "Kampanya şablonları",
-      "subtitle": "WhatsApp Business şablonlarını dinamik değişkenlerle kişiye özel doldurun; e-posta kampanyalarında özel konu satırı, görsel ve belge ekleriyle marka tutarlılığını koruyun.",
-      "tabsLabel": "Kanal önizlemesi",
-      "previewLabel": "Mesaj önizlemesi",
-      "subjectLabel": "Konu",
-      "tabs": {
-        "whatsapp": "WhatsApp Business",
-        "email": "Email"
-      },
-      "sampleName": "Ayşe",
-      "sampleCode": "YAZ20",
-      "varName": "ad",
-      "varCode": "indirim_kodu",
-      "waBody": "Merhaba <name>Ayşe</name>, <code>YAZ20</code> koduyla %20 indirim seni bekliyor.",
-      "emailSubject": "<name>Ayşe</name>, <code>YAZ20</code> ile %20 indirim",
-      "emailBody": "Görsel ve katalog ekli kampanya. Kodunuz: <code>YAZ20</code>.",
-      "attachment": "katalog.pdf · kampanya görseli",
+      "title": "Her kişiye kendi mesajı",
+      "subtitle": "WhatsApp, Email, SMS ve AI Araması kampanyalarını kişi değişkenleriyle doldurun; her kanalda aynı panel önizlemesi.",
+      "tabsLabel": "Kanal",
+      "previewLabel": "Şablon önizlemesi",
+      "widgetLabel": "Kampanya şablon önizleyicisi",
+      "varsLabel": "Kişi değişkenleri",
+      "recipient": "Örnek alıcı: {name}",
+      "filledHint": "Değerler gönderimden önce kişi kaydından doldurulur.",
+      "tokenHint": "Şablonda {{değişken}} yer tutucuları görünür.",
       "showTokens": "Değişkenleri göster",
-      "fillValues": "Değerleri doldur"
+      "fillValues": "Değerleri doldur",
+      "tabs": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "sms": "SMS",
+        "voice": "AI Araması"
+      },
+      "points": {
+        "channels": {
+          "title": "Dört kanal, tek içerik",
+          "blurb": "WhatsApp, Email, SMS ve AI Araması aynı kampanya dilinde."
+        },
+        "variables": {
+          "title": "Kişiye özel alanlar",
+          "blurb": "Ad, kod ve özel alanlar gönderim anında dolar."
+        },
+        "preview": {
+          "title": "Kanal önizlemesi",
+          "blurb": "Balon, e-posta, SMS ve ses script’i paneldeki gibi."
+        }
+      },
+      "vars": {
+        "name": "ad",
+        "code": "indirim_kodu"
+      },
+      "samples": {
+        "name": "Ayşe",
+        "code": "YAZ20"
+      },
+      "whatsapp": {
+        "panelTitle": "WhatsApp Business şablonu",
+        "panelHint": "Onaylı gövde + dinamik parametreler.",
+        "badge": "Onaylı",
+        "templateName": "yaz_indirim_v2",
+        "category": "Marketing · tr",
+        "body": "Merhaba <name></name>, <code></code> koduyla %20 indirim seni bekliyor.",
+        "time": "10:30"
+      },
+      "email": {
+        "panelTitle": "E-posta kampanya şablonu",
+        "panelHint": "Konu, gövde ve ekler markaya uygun kalır.",
+        "badge": "Markalı",
+        "toLabel": "Kime",
+        "toValue": "ayse@ornek.com",
+        "subjectLabel": "Konu",
+        "subject": "<name></name>, <code></code> ile %20 indirim",
+        "body": "Merhaba <name></name>, katalog ve görsel ekte. Kodunuz: <code></code>.",
+        "files": {
+          "pdf": "katalog.pdf",
+          "pdfSize": "240 KB",
+          "image": "kampanya.jpg",
+          "imageSize": "180 KB"
+        }
+      },
+      "sms": {
+        "panelTitle": "SMS kampanya metni",
+        "panelHint": "Kısa metin, başlıklı gönderici, kişi alanları.",
+        "badge": "Kısa metin",
+        "sender": "OMNIDER",
+        "meta": "Başlıklı SMS · TR",
+        "body": "<name></name>, <code></code> kodun hazır. İndirim bugün bitiyor.",
+        "time": "10:30",
+        "limit": "Tek SMS · yaklaşık 120 karakter"
+      },
+      "voice": {
+        "panelTitle": "AI Araması script’i",
+        "panelHint": "Doğal sesle okunan kişiye özel konuşma.",
+        "badge": "Sesli",
+        "callTitle": "Yaz indirimi araması",
+        "callMeta": "Giden AI araması · TR",
+        "duration": "0:12",
+        "waveLabel": "AI ses dalgası",
+        "body": "Merhaba <name></name>, <code></code> kodunuzla yüzde yirmi indiriminiz hazır."
+      }
     },
     "recurrence": {
       "eyebrow": "Otomatik zamanlama",
-      "title": "Gönderim takvimi",
-      "subtitle": "Saat dilimine duyarlı tekil planlama yapın ya da haftalık, aylık ve X günde bir tekrar eden kampanyalar kurun; her gönderim turu ayrı bir run olarak kayıt altına alınsın.",
+      "title": "Takvime göre tekrarlayan gönderim",
+      "subtitle": "Paneldeki gibi ay günü, hafta günü, X günde bir veya planlı şablon listesi kurun; her tur ayrı bir run olarak kaydolur.",
       "modesLabel": "Tekrar kuralı",
-      "modes": {
-        "monthly_days": "Ayın günleri",
-        "weekly_days": "Haftanın günleri",
-        "every_x_days": "X günde bir",
-        "scheduled_templates": "Planlı şablonlar"
-      },
-      "details": {
-        "monthly_days": "Her ayın 1. ve 15. günü, 10:00. Saat dilimi Europe/Istanbul.",
-        "weekly_days": "Her salı ve perşembe, 10:00. Hafta sonu turu açılmaz.",
-        "every_x_days": "Son turdan 14 gün sonra aynı saatte yeni bir run açılır.",
-        "scheduled_templates": "Her tur kendi şablonunu ve saatini taşır. Bitiş tarihinden sonra tur üretilmez."
-      },
+      "widgetLabel": "Kampanya tekrar kuralı önizlemesi",
+      "monthDaysLabel": "Ayın günleri",
+      "weekDaysLabel": "Haftanın günleri",
+      "intervalLabel": "Kaç günde bir",
+      "intervalDec": "Aralığı azalt",
+      "intervalInc": "Aralığı artır",
+      "startLabel": "Başlangıç",
+      "startValue": "9 Ara 2026",
+      "timeLabel": "Saat",
       "timezone": "Europe/Istanbul",
-      "endDate": "Bitiş: 31 Mart 2027",
+      "endDate": "Bitiş: 31 Mar 2027",
       "upcoming": "Yaklaşan turlar",
+      "runBadge": "Ayrı run",
+      "summary": {
+        "emptyDays": "gün seçilmedi",
+        "monthly": "Her ayın {days}. günü · {time}",
+        "weekly": "Her {days} · {time}",
+        "interval": "Her {count} günde bir · {time}",
+        "scheduled": "Listedeki her madde kendi saatinde ayrı run açar."
+      },
+      "points": {
+        "rules": {
+          "title": "Dört tekrar kuralı",
+          "blurb": "Ay, hafta, aralık veya planlı şablon listesi."
+        },
+        "timezone": {
+          "title": "Saat dilimi koruması",
+          "blurb": "Gönderim hesabın saat diliminde planlanır."
+        },
+        "runs": {
+          "title": "Her tur ayrı run",
+          "blurb": "İzleme ve rapor için her gönderim ayrı kayıt."
+        }
+      },
+      "modes": {
+        "monthly_days": {
+          "tab": "Ayın günleri",
+          "hint": "1–31 seç",
+          "badge": "Aylık",
+          "panelTitle": "Ay içi gün seçimi",
+          "panelHint": "Seçtiğiniz günlerde aynı saatte tur açılır."
+        },
+        "weekly_days": {
+          "tab": "Haftanın günleri",
+          "hint": "Salı / Per",
+          "badge": "Haftalık",
+          "panelTitle": "Haftalık gün seçimi",
+          "panelHint": "Seçili günlerde saat dilimine göre gönderilir."
+        },
+        "every_x_days": {
+          "tab": "X günde bir",
+          "hint": "Aralık + başlangıç",
+          "badge": "Aralık",
+          "panelTitle": "Sabit gün aralığı",
+          "panelHint": "Son turdan X gün sonra yeni run üretilir."
+        },
+        "scheduled_templates": {
+          "tab": "Planlı şablonlar",
+          "hint": "Tarih + şablon",
+          "badge": "Liste",
+          "panelTitle": "Planlı şablon listesi",
+          "panelHint": "Her madde kendi şablonunu ve saatini taşır."
+        }
+      },
+      "weekdays": {
+        "monday": "Pzt",
+        "tuesday": "Sal",
+        "wednesday": "Çar",
+        "thursday": "Per",
+        "friday": "Cum",
+        "saturday": "Cmt",
+        "sunday": "Paz"
+      },
+      "weekdaysShort": {
+        "monday": "Pt",
+        "tuesday": "Sa",
+        "wednesday": "Ça",
+        "thursday": "Pe",
+        "friday": "Cu",
+        "saturday": "Ct",
+        "sunday": "Pz"
+      },
+      "scheduled": {
+        "i1": {
+          "label": "Madde 1",
+          "template": "yaz_indirim_v2",
+          "when": "15 Ara · 10:00 · WhatsApp"
+        },
+        "i2": {
+          "label": "Madde 2",
+          "template": "yilbasi_mail",
+          "when": "1 Oca · 09:30 · Email"
+        },
+        "i3": {
+          "label": "Madde 3",
+          "template": "hatirlatma_sms",
+          "when": "15 Oca · 11:00 · SMS"
+        }
+      },
       "runs": {
-        "first": {
-          "iso": "2026-12-15T07:00:00.000Z",
-          "when": "15 Ara · 10:00",
-          "name": "Yaz indirimi",
-          "channel": "WhatsApp Business"
+        "monthly_days": {
+          "r1": {
+            "iso": "2026-12-15T07:00:00.000Z",
+            "when": "15 Ara · 10:00",
+            "name": "Ayın 15’i turu",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2027-01-01T07:00:00.000Z",
+            "when": "1 Oca · 10:00",
+            "name": "Ayın 1’i turu",
+            "channel": "Email"
+          },
+          "r3": {
+            "iso": "2027-01-15T07:00:00.000Z",
+            "when": "15 Oca · 10:00",
+            "name": "Ayın 15’i turu",
+            "channel": "SMS"
+          }
         },
-        "second": {
-          "iso": "2027-01-01T07:00:00.000Z",
-          "when": "1 Oca · 10:00",
-          "name": "Yılbaşı turu",
-          "channel": "Email"
+        "weekly_days": {
+          "r1": {
+            "iso": "2026-12-09T07:00:00.000Z",
+            "when": "Sal 9 Ara · 10:00",
+            "name": "Haftalık tur",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2026-12-11T07:00:00.000Z",
+            "when": "Per 11 Ara · 10:00",
+            "name": "Haftalık tur",
+            "channel": "WhatsApp"
+          },
+          "r3": {
+            "iso": "2026-12-16T07:00:00.000Z",
+            "when": "Sal 16 Ara · 10:00",
+            "name": "Haftalık tur",
+            "channel": "Email"
+          }
         },
-        "third": {
-          "iso": "2027-01-15T07:00:00.000Z",
-          "when": "15 Oca · 10:00",
-          "name": "Hatırlatma",
-          "channel": "SMS"
+        "every_x_days": {
+          "r1": {
+            "iso": "2026-12-09T07:00:00.000Z",
+            "when": "9 Ara · 10:00",
+            "name": "Başlangıç turu",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2026-12-23T07:00:00.000Z",
+            "when": "23 Ara · 10:00",
+            "name": "+14 gün",
+            "channel": "SMS"
+          },
+          "r3": {
+            "iso": "2027-01-06T07:00:00.000Z",
+            "when": "6 Oca · 10:00",
+            "name": "+14 gün",
+            "channel": "AI Araması"
+          }
+        },
+        "scheduled_templates": {
+          "r1": {
+            "iso": "2026-12-15T07:00:00.000Z",
+            "when": "15 Ara · 10:00",
+            "name": "yaz_indirim_v2",
+            "channel": "WhatsApp"
+          },
+          "r2": {
+            "iso": "2027-01-01T06:30:00.000Z",
+            "when": "1 Oca · 09:30",
+            "name": "yilbasi_mail",
+            "channel": "Email"
+          },
+          "r3": {
+            "iso": "2027-01-15T08:00:00.000Z",
+            "when": "15 Oca · 11:00",
+            "name": "hatirlatma_sms",
+            "channel": "SMS"
+          }
         }
       }
     },
     "routing": {
       "eyebrow": "Akıllı yanıt yönlendirme",
-      "title": "Yanıt yönlendirme kuralları",
-      "subtitle": "Müşteri kampanya mesajınıza yanıt verdiğinde konuşmanın kanal varsayılanına, AI/Flow botuna, belirli bir departmana veya doğrudan bir temsilciye düşmesini seçin.",
-      "optionsLabel": "Yanıt yönlendirme",
+      "title": "Yanıt nereye düşsün?",
+      "subtitle": "Kampanya mesajına gelen yanıtı kanal varsayılanına, AI/Flow botuna, departman kuyruğuna, tek temsilciye veya ortak havuza yönlendirin.",
+      "widgetLabel": "Yanıt yönlendirme önizlemesi",
+      "optionsLabel": "Yanıt hedefi",
+      "journeyLabel": "Yanıt yolculuğu",
+      "destinationLabel": "Hedef gelen kutusu",
+      "journey": {
+        "sendTitle": "Kampanya gitti",
+        "sendHint": "Şablon alıcıya ulaştı",
+        "replyTitle": "Müşteri yanıtladı",
+        "replyHint": "Yeni konuşma açıldı",
+        "landTitle": "Buraya düşer"
+      },
       "options": {
         "channel": "Kanal varsayılanı",
         "bot": "AI / Flow bot",
@@ -4002,39 +4223,211 @@
         "public": "Ortak havuz"
       },
       "hints": {
-        "channel": "Kanalın kendi atama kuralı",
-        "bot": "Flow veya AI karşılık verir",
-        "department": "Seçilen ekibin kuyruğu",
-        "agent": "Tek bir temsilci",
-        "public": "Havuzdaki herkes görür"
+        "channel": "Kanal kuralı",
+        "bot": "Bot yanıtlar",
+        "department": "Ekip kuyruğu",
+        "agent": "Tek kişi",
+        "public": "Herkes görür"
       },
       "details": {
-        "channel": "Konuşma, kanalda kayıtlı varsayılan atamaya düşer. Kampanya ekstra bir hedef yazmaz.",
+        "channel": "Konuşma, kanalda kayıtlı varsayılan atamaya düşer. Kampanya ekstra hedef yazmaz.",
         "bot": "Yanıt, kampanyaya bağlı AI veya Flow botunun akışında açılır.",
-        "department": "Yanıt Satış departmanının kuyruğuna düşer. Temsilci oradan alır.",
+        "department": "Yanıt Satış kuyruğuna düşer. Temsilci oradan alır.",
         "agent": "Yanıt doğrudan seçilen temsilcinin gelen kutusuna yazılır.",
-        "public": "Yanıt ortak havuzda kalır. Müsait olan ilk temsilci üstlenir."
+        "public": "Yanıt ortak havuzda kalır. Müsait ilk temsilci üstlenir."
+      },
+      "destination": {
+        "channel": {
+          "title": "Kanal varsayılanı",
+          "subtitle": "WhatsApp kanalındaki mevcut atama kuralı uygulanır.",
+          "badge": "Varsayılan",
+          "inboxTitle": "Kanal kuyruğu",
+          "inboxMeta": "WhatsApp · TR",
+          "threads": {
+            "t1": {
+              "initials": "EK",
+              "name": "Elif Kaya",
+              "preview": "Kampanyadaki kodu denedim, çalıştı mı?",
+              "time": "2dk"
+            },
+            "t2": {
+              "initials": "MO",
+              "name": "Mert Öz",
+              "preview": "İndirim hâlâ geçerli mi?",
+              "time": "9dk"
+            }
+          }
+        },
+        "bot": {
+          "title": "AI / Flow bot",
+          "subtitle": "İlk yanıt bot akışında açılır; gerekirse temsilciye geçer.",
+          "badge": "Bot",
+          "typing": "Omni Assist yazıyor…",
+          "inboxTitle": "Bot oturumu",
+          "inboxMeta": "Omni Assist",
+          "threads": {
+            "t1": {
+              "initials": "AY",
+              "name": "Ayşe Yılmaz",
+              "preview": "Kodumu nereye girmeliyim?",
+              "time": "şimdi"
+            },
+            "t2": {
+              "initials": "HK",
+              "name": "Hakan Kılıç",
+              "preview": "Kargo ne zaman çıkar?",
+              "time": "4dk"
+            }
+          }
+        },
+        "department": {
+          "title": "Departman kuyruğu",
+          "subtitle": "Seçilen ekibin ortak kuyruğuna düşer.",
+          "badge": "Kuyruk",
+          "chipLabel": "Departman",
+          "chipValue": "Satış",
+          "inboxTitle": "Satış kuyruğu",
+          "inboxMeta": "2 bekleyen",
+          "threads": {
+            "t1": {
+              "initials": "ZD",
+              "name": "Zeynep Demir",
+              "preview": "Yaz indirimi için teklif istiyorum.",
+              "time": "1dk"
+            },
+            "t2": {
+              "initials": "BA",
+              "name": "Burak Arslan",
+              "preview": "Kurumsal paket var mı?",
+              "time": "6dk"
+            }
+          }
+        },
+        "agent": {
+          "title": "Temsilci gelen kutusu",
+          "subtitle": "Yanıt doğrudan seçilen kişiye yazılır.",
+          "badge": "Atandı",
+          "chipLabel": "Temsilci",
+          "chipValue": "Selin Acar",
+          "inboxTitle": "Selin Acar",
+          "inboxMeta": "1 yeni",
+          "threads": {
+            "t1": {
+              "initials": "NK",
+              "name": "Nur Koç",
+              "preview": "Merhaba, kampanyadaki link açılmıyor.",
+              "time": "şimdi"
+            },
+            "t2": {
+              "initials": "IC",
+              "name": "İrem Can",
+              "preview": "Dün konuştuğumuz teklifi onayladım.",
+              "time": "12dk"
+            }
+          }
+        },
+        "public": {
+          "title": "Ortak havuz",
+          "subtitle": "Atanmamış kalır; müsait ilk temsilci üstlenir.",
+          "badge": "Havuz",
+          "inboxTitle": "Ortak havuz",
+          "inboxMeta": "Atanmamış",
+          "threads": {
+            "t1": {
+              "initials": "?",
+              "name": "Atanmamış yanıt",
+              "preview": "Kampanyayı gördüm, detay isterim.",
+              "time": "3dk"
+            },
+            "t2": {
+              "initials": "?",
+              "name": "Atanmamış yanıt",
+              "preview": "SMS’teki kodu kullanamadım.",
+              "time": "8dk"
+            }
+          }
+        }
       }
     },
     "guard": {
       "eyebrow": "Güvenli gönderim koruması",
-      "title": "Gönderim sınırları",
-      "subtitle": "Kanal mesajlaşma tavanını aşmadan gönderim yapar; kota dolduğunda veya kanal geçici olarak pasife düştüğünde kampanyayı güvenle duraklatır ve kanal açılınca kaldığı yerden devam ettirir.",
-      "limitLabel": "Kanal limiti",
-      "limitValue": "1.840 / 2.000",
-      "limitPaused": "360 / 2.000",
-      "limitHint": "Tavan dolunca kalan alıcılar sırada bekler. Kanal açılınca tur kaldığı kişiden sürer.",
+      "title": "Tavanı aşmadan, kaldığı yerden devam",
+      "subtitle": "Kanal limiti veya kota dolduğunda ya da kanal pasife düştüğünde kampanya durur; koşullar düzelince kuyruk aynı kişiden otomatik sürer.",
+      "widgetLabel": "Gönderim koruması önizlemesi",
+      "scenariosLabel": "Koruma senaryosu",
+      "timelineLabel": "Gönderim zaman çizelgesi",
+      "channelLimit": "Kanal limiti",
+      "bulkQuota": "Toplu gönderim kotası",
+      "queueLabel": "Kuyruk konumu",
       "quality": "WhatsApp kalite koruması: Aktif",
-      "stepsLabel": "Kanal durumu",
-      "steps": {
-        "inactive": "Kanal pasif",
-        "active": "Kanal aktif",
-        "resume": "Otomatik devam"
+      "localeTag": "tr-TR",
+      "timeline": {
+        "send": { "title": "Gönderiyor" },
+        "halt": { "title": "Durakladı" },
+        "recover": { "title": "Kanal / kota açıldı" },
+        "continue": { "title": "Kaldığı yerden" }
       },
-      "stepHints": {
-        "inactive": "Duraklatma nedeni: channel_inactive",
-        "active": "Kanal yeniden mesaj kabul ediyor",
-        "resume": "Durum scheduled. Kuyruk kaldığı yerden akar"
+      "scenarios": {
+        "ceiling": {
+          "tab": "Tavana yaklaşıyor",
+          "hint": "Kalanlar sırada",
+          "status": "Yavaşlatıldı",
+          "panelTitle": "Kanal tavanına yaklaşıldı",
+          "panelHint": "Tavan dolunca ekstra alıcılar sırada bekler; tur kırılmaz.",
+          "queue": "Kişi 1.840 / 2.400 — sıradaki bekliyor",
+          "detail": "Kanal limiti dolunca gönderim yavaşlar. Kota ve kalite koruması açık kalır.",
+          "timeline": {
+            "send": "WhatsApp kanalına aktarım sürüyor.",
+            "halt": "Tavan yakında; kalan alıcılar kuyrukta.",
+            "recover": "Limit yenilenince kuyruk açılır.",
+            "continue": "Aynı tur, sıradaki kişiden devam eder."
+          }
+        },
+        "inactive": {
+          "tab": "Kanal pasif",
+          "hint": "channel_inactive",
+          "status": "Duraklatıldı",
+          "panelTitle": "Kanal geçici olarak pasif",
+          "panelHint": "Kampanya güvenle durur; kanal yeniden mesaj kabul edince sürer.",
+          "queue": "Kişi 360 / 2.400 — burada bekliyor",
+          "detail": "Duraklatma nedeni: channel_inactive. Silinen kanalda devam edilmez; pasifte otomatik bekler.",
+          "timeline": {
+            "send": "360 kişiye kadar iletildi.",
+            "halt": "Kanal pasif — gönderim durdu.",
+            "recover": "Kanal yeniden aktif olmayı bekliyor.",
+            "continue": "Açılınca 361. kişiden devam."
+          }
+        },
+        "quota": {
+          "tab": "Kota doldu",
+          "hint": "bulk_send_quota",
+          "status": "Duraklatıldı",
+          "panelTitle": "Toplu gönderim kotası tükendi",
+          "panelHint": "Abonelik kotası yenilenene kadar tur beklemede kalır.",
+          "queue": "Kişi 920 / 2.400 — kota bekleniyor",
+          "detail": "Duraklatma nedeni: bulk_send_quota. Kota gelince kaldığı alıcıdan sürer.",
+          "timeline": {
+            "send": "Kotaya kadar gönderildi.",
+            "halt": "Toplu gönderim kotası 0.",
+            "recover": "Paket yenilenince kota dolacak.",
+            "continue": "920. kişiden sonra sıradaki akar."
+          }
+        },
+        "resume": {
+          "tab": "Otomatik devam",
+          "hint": "scheduled",
+          "status": "Devam ediyor",
+          "panelTitle": "Kanal açıldı — tur kaldığı yerden",
+          "panelHint": "Durum scheduled. Kuyruk aynı kişiden otomatik akar; yeniden başlatmaya gerek yok.",
+          "queue": "Kişi 1.847 / 2.400 — buradan sürüyor",
+          "detail": "Pasiflik veya kota kalktı. Kampanya sıfırlanmadan kaldığı alıcıdan devam eder.",
+          "timeline": {
+            "send": "İlk parti tamamlandı.",
+            "halt": "Önceki duraklatma kaydı kapandı.",
+            "recover": "Kanal ve kota yeniden uygun.",
+            "continue": "1.847. kişiden gönderim sürüyor."
+          }
+        }
       }
     },
     "runs": {
