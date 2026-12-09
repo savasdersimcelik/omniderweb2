@@ -78,13 +78,13 @@ export async function MessagingPage() {
       <MessagingPlatformsMarqueeSection />
       <MessagingConnectSection />
       <MessagingAiHandoffSection />
-      <ProductLanguagesSection kind="message" />
       <MessagingFlowSystemSection />
       <MessagingRichInteractiveSection />
       <MessagingCampaignSection />
       <MessagingAdsSection />
       <MessagingMediaAiSection />
       <MessagingHealthSection />
+      <ProductLanguagesSection kind="message" />
       <ProductAnalyticsSection kind="message" />
       <MessagingCrmExportSection />
       <ProductRestApiSection kind="message" />

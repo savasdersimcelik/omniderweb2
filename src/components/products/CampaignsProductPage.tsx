@@ -19,8 +19,8 @@ export function CampaignsProductPage() {
       <CampaignsRoutingSection />
       <CampaignsGuardrailsSection />
       <CampaignsRunAnalyticsSection />
-      <ProductLanguagesSection kind="campaigns" />
       <ProductAnalyticsSection kind="campaigns" />
+      <ProductLanguagesSection kind="campaigns" />
       <ProductRestApiSection kind="campaigns" />
     </>
   );

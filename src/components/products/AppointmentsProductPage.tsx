@@ -19,8 +19,8 @@ export function AppointmentsProductPage() {
       <AppointmentsConflictGuardSection />
       <AppointmentsCalendarOpsSection />
       <AppointmentsCalendarSyncSection />
-      <ProductLanguagesSection kind="appointments" />
       <ProductAnalyticsSection kind="appointments" />
+      <ProductLanguagesSection kind="appointments" />
     </>
   );
 }

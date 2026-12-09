@@ -21,8 +21,8 @@ export function AiCallsProductPage() {
       <AiCallsToolsWebhookSection />
       <AiCallsTranscriptPlayerSection />
       <AiCallsQuotaHealthSection />
-      <ProductLanguagesSection kind="ai-calls" />
       <ProductAnalyticsSection kind="ai-calls" />
+      <ProductLanguagesSection kind="ai-calls" />
       <ProductRestApiSection kind="ai-calls" />
     </>
   );

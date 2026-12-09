@@ -17,8 +17,8 @@ export function MarketplaceProductPage() {
       <MarketplaceOrderNotifySection />
       <MarketplaceChatbotLookupSection />
       <MarketplaceUnifiedOrdersSection />
-      <ProductLanguagesSection kind="marketplace" />
       <ProductAnalyticsSection kind="marketplace" />
+      <ProductLanguagesSection kind="marketplace" />
       <ProductRestApiSection kind="marketplace" />
     </>
   );
