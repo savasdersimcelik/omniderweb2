@@ -17,8 +17,8 @@ export function LinkShortenerProductPage() {
       <LinkShortenerEmailOpenPixelSection />
       <LinkShortenerCampaignFeedbackSection />
       <LinkShortenerSsoPortalSection />
-      <ProductLanguagesSection kind="link-shortener" />
       <ProductAnalyticsSection kind="link-shortener" />
+      <ProductLanguagesSection kind="link-shortener" />
       <ProductRestApiSection kind="link-shortener" />
     </>
   );
