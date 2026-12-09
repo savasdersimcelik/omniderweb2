@@ -3789,7 +3789,7 @@
       "previewLabel": "Preview of one-time, recurring, and scheduled campaign sends across channels",
       "modeTabs": "Send type",
       "channelTabs": "Channel",
-      "recipient": "Ayse Kaya",
+      "recipient": "Maya Rivera",
       "channels": {
         "whatsapp": "WhatsApp",
         "email": "Email",
@@ -3797,9 +3797,9 @@
         "voice": "AI Voice"
       },
       "messages": {
-        "whatsapp": "Hi Ayse, code YAZ20 is 20% off.",
-        "email": "Subject: Ayse, 20% off with YAZ20. Image and catalog attached.",
-        "sms": "Ayse, your YAZ20 code is ready. The offer ends today.",
+        "whatsapp": "Hi Maya, code SUMMER20 is 20% off.",
+        "email": "Subject: Maya, 20% off with SUMMER20. Image and catalog attached.",
+        "sms": "Maya, your SUMMER20 code is ready. The offer ends today.",
         "voiceWave": "AI voice campaign message",
         "voiceDuration": "0:12"
       },
@@ -3857,23 +3857,23 @@
         "ruleHint": "Only checked contacts receive this campaign.",
         "people": {
           "p1": {
-            "initials": "AY",
-            "name": "Ayşe Yılmaz",
+            "initials": "MR",
+            "name": "Maya Rivera",
             "detail": "WhatsApp · VIP"
           },
           "p2": {
-            "initials": "MK",
-            "name": "Mehmet Kaya",
+            "initials": "JC",
+            "name": "James Cole",
             "detail": "Email · Active"
           },
           "p3": {
-            "initials": "ED",
-            "name": "Elif Demir",
+            "initials": "SL",
+            "name": "Sara Lee",
             "detail": "SMS · Lead"
           },
           "p4": {
-            "initials": "CO",
-            "name": "Can Özkan",
+            "initials": "OA",
+            "name": "Omar Ali",
             "detail": "WhatsApp · Active"
           }
         }
@@ -3912,16 +3912,16 @@
         "more": "+{count} more rows",
         "rows": {
           "r1": {
-            "name": "Ayşe Yılmaz",
-            "channel": "+90 532 ··· 14"
+            "name": "Maya Rivera",
+            "channel": "+1 415 ··· 14"
           },
           "r2": {
-            "name": "Mehmet Kaya",
-            "channel": "mehmet@…"
+            "name": "James Cole",
+            "channel": "james@…"
           },
           "r3": {
-            "name": "Elif Demir",
-            "channel": "+90 555 ··· 02"
+            "name": "Sara Lee",
+            "channel": "+1 212 ··· 02"
           }
         }
       }
@@ -3964,8 +3964,8 @@
         "code": "discount_code"
       },
       "samples": {
-        "name": "Ayse",
-        "code": "YAZ20"
+        "name": "Maya",
+        "code": "SUMMER20"
       },
       "whatsapp": {
         "panelTitle": "WhatsApp Business template",
@@ -4245,14 +4245,14 @@
           "inboxMeta": "WhatsApp · TR",
           "threads": {
             "t1": {
-              "initials": "EK",
-              "name": "Elif Kaya",
+              "initials": "MR",
+              "name": "Maya Rivera",
               "preview": "I tried the campaign code — did it work?",
               "time": "2m"
             },
             "t2": {
-              "initials": "MO",
-              "name": "Mert Oz",
+              "initials": "JC",
+              "name": "James Cole",
               "preview": "Is the discount still valid?",
               "time": "9m"
             }
@@ -4267,14 +4267,14 @@
           "inboxMeta": "Omni Assist",
           "threads": {
             "t1": {
-              "initials": "AY",
-              "name": "Ayse Yilmaz",
+              "initials": "SL",
+              "name": "Sara Lee",
               "preview": "Where should I enter my code?",
               "time": "now"
             },
             "t2": {
-              "initials": "HK",
-              "name": "Hakan Kilic",
+              "initials": "OA",
+              "name": "Omar Ali",
               "preview": "When does shipping leave?",
               "time": "4m"
             }
@@ -4290,14 +4290,14 @@
           "inboxMeta": "2 waiting",
           "threads": {
             "t1": {
-              "initials": "ZD",
-              "name": "Zeynep Demir",
+              "initials": "AQ",
+              "name": "Ava Quinn",
               "preview": "I want a quote for the summer offer.",
               "time": "1m"
             },
             "t2": {
-              "initials": "BA",
-              "name": "Burak Arslan",
+              "initials": "NB",
+              "name": "Noah Blake",
               "preview": "Do you have an enterprise plan?",
               "time": "6m"
             }
@@ -4308,19 +4308,19 @@
           "subtitle": "The reply is written straight to the selected person.",
           "badge": "Assigned",
           "chipLabel": "Agent",
-          "chipValue": "Selin Acar",
-          "inboxTitle": "Selin Acar",
+          "chipValue": "Lena Hart",
+          "inboxTitle": "Lena Hart",
           "inboxMeta": "1 new",
           "threads": {
             "t1": {
-              "initials": "NK",
-              "name": "Nur Koc",
+              "initials": "NP",
+              "name": "Nina Park",
               "preview": "Hi — the campaign link will not open.",
               "time": "now"
             },
             "t2": {
-              "initials": "IC",
-              "name": "Irem Can",
+              "initials": "LH",
+              "name": "Leo Hart",
               "preview": "I approved the quote we discussed yesterday.",
               "time": "12m"
             }
@@ -4362,10 +4362,18 @@
       "quality": "WhatsApp quality protection: On",
       "localeTag": "en-US",
       "timeline": {
-        "send": { "title": "Sending" },
-        "halt": { "title": "Paused" },
-        "recover": { "title": "Channel / quota open" },
-        "continue": { "title": "Resume here" }
+        "send": {
+          "title": "Sending"
+        },
+        "halt": {
+          "title": "Paused"
+        },
+        "recover": {
+          "title": "Channel / quota open"
+        },
+        "continue": {
+          "title": "Resume here"
+        }
       },
       "scenarios": {
         "ceiling": {
@@ -4432,16 +4440,39 @@
     },
     "runs": {
       "eyebrow": "Live tracking",
-      "title": "Campaign run results",
-      "subtitle": "For each run, watch pending, sent, delivered, read, replied, and link clicks. Inspect the error behind a failed message.",
+      "title": "Run funnel and contact drill-down",
+      "subtitle": "Watch pending → sent → delivered → read → reply / clicks on each run. Click a stage to see people and failure codes.",
+      "widgetLabel": "Campaign run analytics preview",
       "funnelLabel": "Run funnel",
+      "ratesLabel": "Engagement rates",
+      "peopleLabel": "People",
+      "runTitle": "Summer offer · Run #12",
+      "runMeta": "WhatsApp Business · 9 Dec 2026 · 10:00",
+      "runStatus": "Completed",
+      "dropOff": "−{value}%",
+      "drillHint": "{stage} filter · {count} people — opens contacts in the panel",
+      "rates": {
+        "delivery": {
+          "label": "Delivery rate",
+          "value": "95%"
+        },
+        "read": {
+          "label": "Read rate",
+          "value": "67%"
+        },
+        "reply": {
+          "label": "Reply rate",
+          "value": "15%"
+        }
+      },
       "stages": {
         "pending": "Pending",
         "sent": "Sent",
         "delivered": "Delivered",
         "read": "Read",
         "replied": "Replied",
-        "clicks": "Link clicks"
+        "clicks": "Link clicks",
+        "failed": "Failed"
       },
       "counts": {
         "pending": "1,480",
@@ -4449,7 +4480,8 @@
         "delivered": "1,390",
         "read": "980",
         "replied": "214",
-        "clicks": "86"
+        "clicks": "86",
+        "failed": "18"
       },
       "details": {
         "pending": "The run is open. Recipients are not queued yet.",
@@ -4457,22 +4489,203 @@
         "delivered": "Messages confirmed on the device.",
         "read": "WhatsApp messages with a read receipt.",
         "replied": "People who answered the campaign message.",
-        "clicks": "People who opened a link in the message."
+        "clicks": "People who opened a link in the message.",
+        "failed": "People with a provider rejection or error code."
       },
-      "peopleLabel": "Person status",
       "people": {
-        "ayse": {
-          "name": "Ayse Kaya",
-          "status": "Replied"
+        "pending": {
+          "p1": {
+            "initials": "MR",
+            "name": "Maya Rivera",
+            "detail": "Queued · next up"
+          },
+          "p2": {
+            "initials": "JC",
+            "name": "James Cole",
+            "detail": "Queued · next up"
+          },
+          "p3": {
+            "initials": "SL",
+            "name": "Sara Lee",
+            "detail": "Queued · next up"
+          },
+          "p4": {
+            "initials": "OA",
+            "name": "Omar Ali",
+            "detail": "Queued · next up"
+          },
+          "p5": {
+            "initials": "AQ",
+            "name": "Ava Quinn",
+            "detail": "Queued · next up"
+          }
         },
-        "mehmet": {
-          "name": "Mehmet Demir",
-          "status": "Read"
+        "sent": {
+          "p1": {
+            "initials": "NB",
+            "name": "Noah Blake",
+            "detail": "Accepted by provider"
+          },
+          "p2": {
+            "initials": "LH",
+            "name": "Lena Hart",
+            "detail": "Accepted by provider"
+          },
+          "p3": {
+            "initials": "NP",
+            "name": "Nina Park",
+            "detail": "Accepted by provider"
+          },
+          "p4": {
+            "initials": "LO",
+            "name": "Lina Ortiz",
+            "detail": "Accepted by provider"
+          },
+          "p5": {
+            "initials": "DB",
+            "name": "Daniel Brooks",
+            "detail": "Accepted by provider"
+          }
         },
-        "elif": {
-          "name": "Elif Yilmaz",
-          "status": "Failed",
-          "error": "131026"
+        "delivered": {
+          "p1": {
+            "initials": "MR",
+            "name": "Maya Rivera",
+            "detail": "Delivered to device"
+          },
+          "p2": {
+            "initials": "JC",
+            "name": "James Cole",
+            "detail": "Delivered to device"
+          },
+          "p3": {
+            "initials": "SL",
+            "name": "Sara Lee",
+            "detail": "Delivered to device"
+          },
+          "p4": {
+            "initials": "OA",
+            "name": "Omar Ali",
+            "detail": "Delivered to device"
+          },
+          "p5": {
+            "initials": "AQ",
+            "name": "Ava Quinn",
+            "detail": "Delivered to device"
+          }
+        },
+        "read": {
+          "p1": {
+            "initials": "NP",
+            "name": "Nina Park",
+            "detail": "Read · 2m ago"
+          },
+          "p2": {
+            "initials": "LH",
+            "name": "Leo Hart",
+            "detail": "Read · 5m ago"
+          },
+          "p3": {
+            "initials": "LO",
+            "name": "Lina Ortiz",
+            "detail": "Read · 11m ago"
+          },
+          "p4": {
+            "initials": "DB",
+            "name": "Daniel Brooks",
+            "detail": "Read · 18m ago"
+          },
+          "p5": {
+            "initials": "EG",
+            "name": "Emma Green",
+            "detail": "Read · 24m ago"
+          }
+        },
+        "replied": {
+          "p1": {
+            "initials": "MR",
+            "name": "Maya Rivera",
+            "detail": "“Tried the code — it worked”"
+          },
+          "p2": {
+            "initials": "JC",
+            "name": "James Cole",
+            "detail": "“I want a quote”"
+          },
+          "p3": {
+            "initials": "SL",
+            "name": "Sara Lee",
+            "detail": "“The link will not open”"
+          },
+          "p4": {
+            "initials": "AQ",
+            "name": "Ava Quinn",
+            "detail": "“Is it in stock?”"
+          },
+          "p5": {
+            "initials": "NB",
+            "name": "Noah Blake",
+            "detail": "“When does it ship?”"
+          }
+        },
+        "clicks": {
+          "p1": {
+            "initials": "OA",
+            "name": "Omar Ali",
+            "detail": "Landing · 1 click"
+          },
+          "p2": {
+            "initials": "NP",
+            "name": "Nina Park",
+            "detail": "Landing · 2 clicks"
+          },
+          "p3": {
+            "initials": "LO",
+            "name": "Lina Ortiz",
+            "detail": "Landing · 1 click"
+          },
+          "p4": {
+            "initials": "EG",
+            "name": "Emma Green",
+            "detail": "Landing · 3 clicks"
+          },
+          "p5": {
+            "initials": "DB",
+            "name": "Daniel Brooks",
+            "detail": "Landing · 1 click"
+          }
+        },
+        "failed": {
+          "p1": {
+            "initials": "SL",
+            "name": "Sara Lee",
+            "detail": "Recipient unavailable",
+            "error": "131026"
+          },
+          "p2": {
+            "initials": "JC",
+            "name": "James Cole",
+            "detail": "Template rejected",
+            "error": "132001"
+          },
+          "p3": {
+            "initials": "MR",
+            "name": "Maya Rivera",
+            "detail": "Rate limited",
+            "error": "130429"
+          },
+          "p4": {
+            "initials": "OA",
+            "name": "Omar Ali",
+            "detail": "Invalid number",
+            "error": "131031"
+          },
+          "p5": {
+            "initials": "AQ",
+            "name": "Ava Quinn",
+            "detail": "Window closed",
+            "error": "131047"
+          }
         }
       }
     },
@@ -4573,9 +4786,9 @@
         "order": "Marketing system",
         "event": "Campaign scheduled",
         "preview": "The first run is on the calendar",
-        "contact": "Ayse Kaya",
+        "contact": "Maya Rivera",
         "campaign": "Summer offer",
-        "message": "Hi Ayse, code YAZ20 is 20% off.",
+        "message": "Hi Maya, code SUMMER20 is 20% off.",
         "footer": "Record created"
       }
     }

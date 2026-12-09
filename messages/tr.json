@@ -4432,16 +4432,30 @@
     },
     "runs": {
       "eyebrow": "Gerçek zamanlı takip",
-      "title": "Kampanya sonuçları",
-      "subtitle": "Her kampanya turu için bekleyen, gönderilen, iletilen, okunan, yanıtlanan ve linke tıklanan kişi sayılarını anlık takip edin; başarısız iletilerin hata nedenlerini inceleyin.",
+      "title": "Tur hunisi ve kişi detayı",
+      "subtitle": "Her turda bekleyen → gönderilen → iletilen → okunan → yanıt / tıklama sayısını izleyin; aşamaya tıklayınca kişileri ve hata kodlarını görün.",
+      "widgetLabel": "Kampanya turu analitiği önizlemesi",
       "funnelLabel": "Tur hunisi",
+      "ratesLabel": "İletişim oranları",
+      "peopleLabel": "Kişiler",
+      "runTitle": "Yaz indirimi · Tur #12",
+      "runMeta": "WhatsApp Business · 9 Ara 2026 · 10:00",
+      "runStatus": "Tamamlandı",
+      "dropOff": "−{value}%",
+      "drillHint": "{stage} filtresi · {count} kişi — panelde kişilere gider",
+      "rates": {
+        "delivery": { "label": "İletim oranı", "value": "%95" },
+        "read": { "label": "Okuma oranı", "value": "%67" },
+        "reply": { "label": "Yanıt oranı", "value": "%15" }
+      },
       "stages": {
         "pending": "Bekleyen",
         "sent": "Gönderilen",
         "delivered": "İletilen",
         "read": "Okunan",
         "replied": "Yanıtlanan",
-        "clicks": "Link tıklama"
+        "clicks": "Link tıklama",
+        "failed": "Başarısız"
       },
       "counts": {
         "pending": "1.480",
@@ -4449,30 +4463,67 @@
         "delivered": "1.390",
         "read": "980",
         "replied": "214",
-        "clicks": "86"
+        "clicks": "86",
+        "failed": "18"
       },
       "details": {
         "pending": "Tur açıldı. Alıcılar henüz kuyruğa alınmadı.",
-        "sent": "Sağlayıcıya iletilen kişi sayısı. Başarısızlar bu sayının dışındadır.",
+        "sent": "Sağlayıcıya iletilen kişiler. Başarısızlar bu sayının dışındadır.",
         "delivered": "Cihaza ulaştığı doğrulanan iletiler.",
         "read": "Okundu bilgisi gelen WhatsApp iletileri.",
         "replied": "Kampanya mesajına cevap yazan kişiler.",
-        "clicks": "İleti içindeki bağlantıya tıklayan kişiler."
+        "clicks": "İleti içindeki bağlantıya tıklayan kişiler.",
+        "failed": "Sağlayıcı reddi veya hata kodu alan kişiler."
       },
-      "peopleLabel": "Kişi durumu",
       "people": {
-        "ayse": {
-          "name": "Ayşe Kaya",
-          "status": "Yanıtlandı"
+        "pending": {
+          "p1": { "initials": "AK", "name": "Ayşe Kaya", "detail": "Kuyrukta · sıradaki" },
+          "p2": { "initials": "MD", "name": "Mehmet Demir", "detail": "Kuyrukta · sıradaki" },
+          "p3": { "initials": "ZY", "name": "Zeynep Yıldız", "detail": "Kuyrukta · sıradaki" },
+          "p4": { "initials": "CO", "name": "Can Özkan", "detail": "Kuyrukta · sıradaki" },
+          "p5": { "initials": "DA", "name": "Deniz Aydın", "detail": "Kuyrukta · sıradaki" }
         },
-        "mehmet": {
-          "name": "Mehmet Demir",
-          "status": "Okundu"
+        "sent": {
+          "p1": { "initials": "BK", "name": "Burak Koç", "detail": "Sağlayıcıya iletildi" },
+          "p2": { "initials": "SA", "name": "Selin Acar", "detail": "Sağlayıcıya iletildi" },
+          "p3": { "initials": "HK", "name": "Hakan Kılıç", "detail": "Sağlayıcıya iletildi" },
+          "p4": { "initials": "PE", "name": "Pelin Ersoy", "detail": "Sağlayıcıya iletildi" },
+          "p5": { "initials": "YU", "name": "Yusuf Uçar", "detail": "Sağlayıcıya iletildi" }
         },
-        "elif": {
-          "name": "Elif Yılmaz",
-          "status": "Başarısız",
-          "error": "131026"
+        "delivered": {
+          "p1": { "initials": "EK", "name": "Elif Kaya", "detail": "Cihazda teslim" },
+          "p2": { "initials": "MO", "name": "Mert Öz", "detail": "Cihazda teslim" },
+          "p3": { "initials": "ND", "name": "Nur Demir", "detail": "Cihazda teslim" },
+          "p4": { "initials": "RT", "name": "Rüya Tekin", "detail": "Cihazda teslim" },
+          "p5": { "initials": "VG", "name": "Volkan Güneş", "detail": "Cihazda teslim" }
+        },
+        "read": {
+          "p1": { "initials": "IC", "name": "İrem Can", "detail": "Okundu · 2 dk önce" },
+          "p2": { "initials": "BA", "name": "Berk Arslan", "detail": "Okundu · 5 dk önce" },
+          "p3": { "initials": "GY", "name": "Gizem Yılmaz", "detail": "Okundu · 11 dk önce" },
+          "p4": { "initials": "ES", "name": "Emre Şahin", "detail": "Okundu · 18 dk önce" },
+          "p5": { "initials": "LK", "name": "Lale Kara", "detail": "Okundu · 24 dk önce" }
+        },
+        "replied": {
+          "p1": { "initials": "AK", "name": "Ayşe Kaya", "detail": "“Kodu denedim, çalıştı”" },
+          "p2": { "initials": "TD", "name": "Tolga Demir", "detail": "“Teklif istiyorum”" },
+          "p3": { "initials": "SY", "name": "Seda Yılmaz", "detail": "“Link açılmıyor”" },
+          "p4": { "initials": "MB", "name": "Melis Baran", "detail": "“Stok var mı?”" },
+          "p5": { "initials": "OK", "name": "Okan Kurt", "detail": "“Kargo ne zaman?”" }
+        },
+        "clicks": {
+          "p1": { "initials": "CK", "name": "Canan Korkmaz", "detail": "Landing · 1 tıklama" },
+          "p2": { "initials": "OA", "name": "Onur Aslan", "detail": "Landing · 2 tıklama" },
+          "p3": { "initials": "FY", "name": "Fulya Yurt", "detail": "Landing · 1 tıklama" },
+          "p4": { "initials": "HB", "name": "Hande Bilgin", "detail": "Landing · 3 tıklama" },
+          "p5": { "initials": "SC", "name": "Serkan Çetin", "detail": "Landing · 1 tıklama" }
+        },
+        "failed": {
+          "p1": { "initials": "EY", "name": "Elif Yılmaz", "detail": "Alıcı kullanılamıyor", "error": "131026" },
+          "p2": { "initials": "KM", "name": "Kerem Mutlu", "detail": "Mesaj şablonu reddi", "error": "132001" },
+          "p3": { "initials": "AS", "name": "Aslı Sönmez", "detail": "Hız limiti", "error": "130429" },
+          "p4": { "initials": "NT", "name": "Nilay Taş", "detail": "Geçersiz numara", "error": "131031" },
+          "p5": { "initials": "BG", "name": "Barış Güler", "detail": "Pencere kapalı", "error": "131047" }
         }
       }
     },
