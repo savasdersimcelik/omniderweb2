@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
@@ -139,6 +140,7 @@ export function MarketplaceHero() {
       primaryAction={{
         label: t("ctaPrimary"),
         href: "#demo",
+        ...ctaActionMarkers("demo", "hero-marketplace"),
         onClick: (event) => {
           event.preventDefault();
           openDemo("marketplace-hero");
@@ -147,6 +149,7 @@ export function MarketplaceHero() {
       secondaryAction={{
         label: t("ctaSecondary"),
         href: "/register",
+        ...ctaActionMarkers("register", "hero-marketplace"),
       }}
       aside={<LiveOrders />}
       stats={stats}

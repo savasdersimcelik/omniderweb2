@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { RegisterCtaLink } from "@/components/cta";
 import { Container } from "@/components/layout/Container";
-import { Link } from "@/i18n/navigation";
 
 export async function PricingHero() {
   const t = await getTranslations("PricingPage.hero");
@@ -35,9 +35,9 @@ export async function PricingHero() {
               {t("ctaPrimary")}
               <ArrowRight className="size-4" aria-hidden />
             </a>
-            <Link href="/register" className="btn-secondary">
+            <RegisterCtaLink placement="hero-pricing" className="btn-secondary">
               {t("ctaSecondary")}
-            </Link>
+            </RegisterCtaLink>
           </div>
         </div>
 

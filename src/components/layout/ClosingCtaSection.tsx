@@ -6,9 +6,9 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+import { RegisterCtaLink } from "@/components/cta";
 import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
-import { Link } from "@/i18n/navigation";
 
 const TRUST_AVATARS = [
   "/images/hero/trust/1.jpg",
@@ -81,11 +81,15 @@ export async function ClosingCtaSection() {
             </div>
 
             <div className="closing-cta__actions">
-              <Link href="/register" className="btn-primary closing-cta__btn-primary">
+              <RegisterCtaLink
+                placement="closing"
+                className="btn-primary closing-cta__btn-primary"
+              >
                 {t("ctaPrimary")}
                 <ArrowUpRight className="size-4" aria-hidden />
-              </Link>
+              </RegisterCtaLink>
               <DemoRequestButton
+                placement="closing"
                 source="closing-cta"
                 className="btn-secondary closing-cta__btn-secondary"
               >

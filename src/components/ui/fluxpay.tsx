@@ -43,6 +43,12 @@ export interface FluxPayLink {
   href: string
   /** Optional click handler. When set, the default navigation is prevented unless the handler leaves the event alone and `href` is a real URL. */
   onClick?: ( event: MouseEvent< HTMLAnchorElement > ) => void
+  /** Unique element id (intent analytics). */
+  id?: string
+  /** Extra classes (e.g. `cta-modal-demo` / `cta-register`). */
+  className?: string
+  /** Intent analytics marker: `demo` | `register`. */
+  dataCta?: string
 }
 
 /** One link in the nav tab (desktop) and the dropdown menu (phones and tablets). */
@@ -2000,6 +2006,12 @@ const BLOCK_CSS = `
   text-align: center;
 }
 
+/* Title is :first-child inside the heading block, so its own margin-top collapses to 0 —
+   put the badge → title breathing room on the block instead (all FluxPay heroes). */
+.fxp .fxp-badge + .fxp-heading-block {
+  margin-top: clamp(20px, 3.2dvh, 36px);
+}
+
 .fxp .fxp-heading-block .fxp-title {
   margin-inline: 0;
 }
@@ -2914,8 +2926,12 @@ export function FluxPay({
                       {primaryAction && (
                         <a
                           href={primaryAction.href}
+                          id={primaryAction.id}
                           data-slot='fluxpay-primary'
-                          className='fxp-btn fxp-btn-primary'
+                          data-cta={primaryAction.dataCta}
+                          className={['fxp-btn', 'fxp-btn-primary', primaryAction.className]
+                            .filter(Boolean)
+                            .join(' ')}
                           onClick={primaryAction.onClick}
                         >
                           {primaryAction.label}
@@ -2924,8 +2940,12 @@ export function FluxPay({
                       {secondaryAction && (
                         <a
                           href={secondaryAction.href}
+                          id={secondaryAction.id}
                           data-slot='fluxpay-secondary'
-                          className='fxp-btn fxp-btn-secondary'
+                          data-cta={secondaryAction.dataCta}
+                          className={['fxp-btn', 'fxp-btn-secondary', secondaryAction.className]
+                            .filter(Boolean)
+                            .join(' ')}
                           onClick={secondaryAction.onClick}
                         >
                           {secondaryAction.label}

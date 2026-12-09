@@ -10,6 +10,7 @@ import {
   SparklesIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import { Badge } from "@/components/reui/badge";
@@ -198,6 +199,7 @@ export function CampaignsHero() {
         primaryAction={{
           label: t("ctaPrimary"),
           href: "#demo",
+          ...ctaActionMarkers("demo", "hero-campaigns"),
           onClick: (event) => {
             event.preventDefault();
             openDemo("campaigns-hero");
@@ -206,6 +208,7 @@ export function CampaignsHero() {
         secondaryAction={{
           label: t("ctaSecondary"),
           href: "/register",
+          ...ctaActionMarkers("register", "hero-campaigns"),
         }}
         aside={<LiveRun />}
         height="calc(100svh - var(--header-height, 3.5rem) - 1px)"

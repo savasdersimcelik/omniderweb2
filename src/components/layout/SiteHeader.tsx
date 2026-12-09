@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDownIcon, MenuIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
 import { Link } from "@/i18n/navigation";
 import { navigation, type NavItem, type NavMega } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -177,14 +178,13 @@ export function SiteHeader() {
               >
                 {t("login")}
               </Link>
-              <Link
-                href="/register"
-                id="cta-register"
+              <RegisterCtaLink
+                placement="header"
                 className="header-cta-primary hidden md:inline-flex"
                 onMouseEnter={closeMega}
               >
                 {t("startFree")}
-              </Link>
+              </RegisterCtaLink>
 
               <Sheet
                 open={open}
@@ -354,14 +354,13 @@ export function SiteHeader() {
                       >
                         {t("login")}
                       </Link>
-                      <Link
-                        href="/register"
-                        id="cta-register"
+                      <RegisterCtaLink
+                        placement="header-mobile"
                         className="btn-primary w-full"
                         onClick={() => setOpen(false)}
                       >
                         {t("startFree")}
-                      </Link>
+                      </RegisterCtaLink>
                     </div>
                     <LanguageSwitcher />
                   </div>

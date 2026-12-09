@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { MicIcon, SparklesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, { type FluxPayStat } from "@/components/ui/fluxpay";
@@ -275,6 +276,7 @@ export function AppointmentsHero() {
         primaryAction={{
           label: t("ctaPrimary"),
           href: "#demo",
+          ...ctaActionMarkers("demo", "hero-appointments"),
           onClick: (event) => {
             event.preventDefault();
             openDemo("appointments-hero");
@@ -283,6 +285,7 @@ export function AppointmentsHero() {
         secondaryAction={{
           label: t("ctaSecondary"),
           href: "/register",
+          ...ctaActionMarkers("register", "hero-appointments"),
         }}
         aside={<LiveBooking />}
         stats={stats}

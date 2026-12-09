@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { RegisterCtaLink } from "@/components/cta";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -20,7 +21,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export type PricingFeatureIcon =
@@ -264,7 +264,12 @@ export function AdaptivePricingSection({
                         : "border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700",
                     )}
                   >
-                    <Link href={tier.href as "/register"}>{tier.buttonText}</Link>
+                    <RegisterCtaLink
+                      placement={`pricing-${tier.id}`}
+                      href={tier.href as "/register"}
+                    >
+                      {tier.buttonText}
+                    </RegisterCtaLink>
                   </Button>
                 ) : (
                   <Button

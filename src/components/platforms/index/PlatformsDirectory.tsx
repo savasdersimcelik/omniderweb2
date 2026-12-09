@@ -36,6 +36,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { RegisterCtaLink } from "@/components/cta";
 import { DemoRequestButton } from "@/components/demo";
 import { Link } from "@/i18n/navigation";
 import type { PlatformPageSlug } from "@/config/platform-pages";
@@ -201,16 +202,20 @@ export function PlatformsDirectory({
         {/* Bottom conversion bar */}
         <div className="platforms-directory__closing">
           <DemoRequestButton
+            placement="platforms-directory"
             source="platforms-directory-bottom"
             className="platform-block__cta-secondary"
           >
             <PhoneCallIcon size={15} aria-hidden />
             {callYouLabel}
           </DemoRequestButton>
-          <Link href="/register" className="platform-block__cta-primary">
+          <RegisterCtaLink
+            placement="platforms-directory"
+            className="platform-block__cta-primary"
+          >
             {startFreeLabel}
             <ArrowRightIcon size={15} aria-hidden />
-          </Link>
+          </RegisterCtaLink>
         </div>
       </Container>
     </section>

@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { ArrowRightIcon, CheckCircle2Icon, PhoneCallIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { getPlatformIconSrc } from "@/config/platforms";
 import {
   platformNavKeyBySlug,
   type PlatformPageSlug,
 } from "@/config/platform-pages";
 import { HeroTrust } from "@/components/trust";
+import { RegisterCtaLink } from "@/components/cta";
 import { DemoRequestButton } from "@/components/demo";
 import {
   PlatformsDirectory,
@@ -161,16 +161,20 @@ export async function PlatformsIndexPage() {
 
           <div className="platforms-hero__ctas">
             <DemoRequestButton
+              placement="hero-platforms"
               source="platforms-hero"
               className="platform-block__cta-secondary"
             >
               <PhoneCallIcon size={15} aria-hidden />
               {tClosing("ctaSecondary")}
             </DemoRequestButton>
-            <Link href="/register" className="platform-block__cta-primary">
+            <RegisterCtaLink
+              placement="hero-platforms"
+              className="platform-block__cta-primary"
+            >
               {tNav("startFree")}
               <ArrowRightIcon size={15} aria-hidden />
-            </Link>
+            </RegisterCtaLink>
           </div>
 
           <HeroTrust className="platforms-hero__trust" />

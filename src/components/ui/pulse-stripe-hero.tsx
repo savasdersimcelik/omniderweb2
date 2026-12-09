@@ -42,12 +42,18 @@ export type PulseStripeHeroProps = {
     label: string
     href?: string
     onClick?: (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void
+    id?: string
+    className?: string
+    dataCta?: string
   }
   /** Optional outline / secondary action next to the primary CTA. */
   secondaryCta?: {
     label: string
     href?: string
     onClick?: (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void
+    id?: string
+    className?: string
+    dataCta?: string
   }
   stats?: PulseStat[]
   /** Customer names, set as wordmarks in the drifting band. Empty hides the band. */
@@ -288,7 +294,9 @@ export default function PulseStripeHero({
                   ? React.createElement(
                       cta.href ? "a" : "button",
                       {
-                        className: "psh-cta",
+                        id: cta.id,
+                        "data-cta": cta.dataCta,
+                        className: ["psh-cta", cta.className].filter(Boolean).join(" "),
                         href: cta.href,
                         type: cta.href ? undefined : "button",
                         onClick: cta.onClick,
@@ -311,7 +319,11 @@ export default function PulseStripeHero({
                   ? React.createElement(
                       secondaryCta.href ? "a" : "button",
                       {
-                        className: "psh-cta psh-cta-secondary",
+                        id: secondaryCta.id,
+                        "data-cta": secondaryCta.dataCta,
+                        className: ["psh-cta", "psh-cta-secondary", secondaryCta.className]
+                          .filter(Boolean)
+                          .join(" "),
                         href: secondaryCta.href,
                         type: secondaryCta.href ? undefined : "button",
                         onClick: secondaryCta.onClick,

@@ -6122,8 +6122,8 @@
     "ctaSecondary": "Start free",
     "hero": {
       "badge": "For Omnider customers • omndr.link",
-      "titleLine1": "Shorten every link.",
-      "titleLine2": "Tie every click to a person.",
+      "titleLine1": "Shorten every link,",
+      "titleLine2": "*tie clicks to people*",
       "lead": "Turn long message links into omndr.link automatically;\nsee opens, clicks, and device data on one screen.",
       "domainValue": "omndr.link",
       "domainLabel": "Automatic short domain",
@@ -6155,7 +6155,10 @@
           "detail": "Has not opened"
         }
       },
-      "leadPhone": "Turn message links into omndr.link automatically;\nsee opens and clicks on one screen."
+      "leadPhone": "Turn message links into omndr.link automatically;\nsee opens and clicks on one screen.",
+      "titleLinePhone1": "Shorten every",
+      "titleLinePhone2": "*link,*",
+      "titleLinePhone3": "*tie to people*"
     },
     "channels": {
       "eyebrow": "Native Omnider integration",

@@ -13,9 +13,9 @@ import {
 } from "react";
 import { ArrowUpRight, Bot, Pause, Play, RotateCcw, Sparkles, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
 import { DemoRequestButton } from "@/components/demo";
 import { PlatformIcon } from "@/components/ui/PlatformIcon";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import "./inbox-theme.css";
 
@@ -679,13 +679,20 @@ function InboxSectionBody({
             {tInbox("description")}
           </p>
           <div className="inbox-section__actions inbox-enter" style={enterStyle("230ms", "8px", "360ms")}>
-            <DemoRequestButton source={config.ctaSource ?? `${config.platform}-inbox`} className="btn-primary">
+            <DemoRequestButton
+              placement={`inbox-${config.platform}`}
+              source={config.ctaSource ?? `${config.platform}-inbox`}
+              className="btn-primary"
+            >
               {tInbox("cta")}
               <ArrowUpRight className="size-4" aria-hidden />
             </DemoRequestButton>
-            <Link href="/register" className="btn-secondary">
+            <RegisterCtaLink
+              placement={`inbox-${config.platform}`}
+              className="btn-secondary"
+            >
               {nav("startFree")}
-            </Link>
+            </RegisterCtaLink>
           </div>
           <p className="sr-only">{tDemo("summary", { script: scriptOf(steps) })}</p>
         </div>

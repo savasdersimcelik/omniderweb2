@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
@@ -138,34 +139,41 @@ export function LinkShortenerHero() {
       <FluxPay
         artwork={false}
         className="link-shortener-flux-hero"
-      badge={t("hero.badge")}
-      titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
-      lead={t("hero.lead")}
+        badge={t("hero.badge")}
+        titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
+        titleLinesPhone={[
+          t("hero.titleLinePhone1"),
+          t("hero.titleLinePhone2"),
+          t("hero.titleLinePhone3"),
+        ]}
+        lead={t("hero.lead")}
         leadPhone={t("hero.leadPhone")}
-      primaryAction={{
-        label: t("ctaPrimary"),
-        href: "#demo",
-        onClick: (event) => {
-          event.preventDefault();
-          openDemo("link-shortener-hero");
-        },
-      }}
-      secondaryAction={{
-        label: t("ctaSecondary"),
-        href: "/register",
-      }}
-      aside={<LiveShorten />}
-      stats={stats}
-      height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
-      fonts={{
-        sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
-        serif: "var(--font-heading, ui-serif, Georgia, serif)",
-        mono: "var(--font-mono, ui-monospace, monospace)",
-      }}
-      palette={{
-        night: "#ffffff",
-        ink: "var(--color-foreground)",
-      }}
+        primaryAction={{
+          label: t("ctaPrimary"),
+          href: "#demo",
+          ...ctaActionMarkers("demo", "hero-link-shortener"),
+          onClick: (event) => {
+            event.preventDefault();
+            openDemo("link-shortener-hero");
+          },
+        }}
+        secondaryAction={{
+          label: t("ctaSecondary"),
+          href: "/register",
+          ...ctaActionMarkers("register", "hero-link-shortener"),
+        }}
+        aside={<LiveShorten />}
+        stats={stats}
+        height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
+        fonts={{
+          sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
+          serif: "var(--font-heading, ui-serif, Georgia, serif)",
+          mono: "var(--font-mono, ui-monospace, monospace)",
+        }}
+        palette={{
+          night: "#ffffff",
+          ink: "#0f172a",
+        }}
       />
     </ProductHeroFrame>
   );

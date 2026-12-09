@@ -4,8 +4,8 @@ import { ContactChannels } from "@/components/contact/ContactChannels";
 import { ContactDirect } from "@/components/contact/ContactDirect";
 import { ContactForm } from "@/components/contact/ContactForm";
 import "@/components/contact/contact.css";
+import { RegisterCtaLink } from "@/components/cta";
 import { Container } from "@/components/layout/Container";
-import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -48,9 +48,9 @@ export default async function ContactPage() {
                 {t("ctaPrimary")}
                 <ArrowRight className="size-4" aria-hidden />
               </a>
-              <Link href="/register" className="btn-secondary">
+              <RegisterCtaLink placement="hero-contact" className="btn-secondary">
                 {t("ctaSecondary")}
-              </Link>
+              </RegisterCtaLink>
             </div>
           </div>
 

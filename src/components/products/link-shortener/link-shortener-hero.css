@@ -1,6 +1,6 @@
 /* Full-bleed under the site header. Specificity uses `.link-shortener-flux-hero.fxp`
    so these overrides beat FluxPay's runtime `.fxp …` stylesheet.
-   One centered column: badge, title, lead, widget, actions. */
+   Mobile: stacked copy → widget. Desktop: title/lead/actions left, widget right. */
 
 .link-shortener-flux-hero.fxp {
   position: relative;
@@ -35,7 +35,7 @@
 }
 
 .link-shortener-flux-hero.fxp .fxp-title {
-  color: #0f172a;
+  color: var(--color-foreground);
   filter: none;
 }
 
@@ -43,7 +43,6 @@
   background-image: none;
   color: inherit;
   -webkit-text-fill-color: currentColor;
-  text-wrap: balance;
 }
 
 .link-shortener-flux-hero.fxp .fxp-btn-primary {
@@ -76,17 +75,17 @@
 }
 
 .link-shortener-flux-hero.fxp .fxp-btn-secondary {
-  background-color: #fff;
+  background-color: var(--color-background);
   background-image: none;
-  color: #0f172a;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
 .link-shortener-flux-hero.fxp .fxp-btn-secondary:is(:hover, :focus-visible) {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--color-muted);
+  color: var(--color-foreground);
   box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, #e2e8f0),
+    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, var(--color-border)),
     0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
 }
 
@@ -97,6 +96,69 @@
 
 .link-shortener-flux-hero.fxp .fxp-actions {
   justify-content: center;
+}
+
+@media (min-width: 960px) {
+  .link-shortener-flux-hero.fxp .fxp-stage {
+    place-items: stretch !important;
+    align-content: center;
+  }
+
+  /* Badge → title/lead → CTAs as a left column; widget floats on the right
+     so actions sit directly under the description (aside is out of flow).
+     !important beats FluxPay's runtime <style> (same props, later in DOM). */
+  .link-shortener-flux-hero.fxp .fxp-copy {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center;
+    width: min(100%, 72rem);
+    min-height: 22rem;
+    margin-inline: auto;
+    padding-right: clamp(19rem, 44%, 28rem);
+    text-align: left !important;
+  }
+
+  .link-shortener-flux-hero.fxp .fxp-badge {
+    align-self: flex-start !important;
+  }
+
+  .link-shortener-flux-hero.fxp .fxp-heading-block {
+    align-self: flex-start !important;
+    width: min(100%, 34rem) !important;
+    max-width: 34rem;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  .link-shortener-flux-hero.fxp .fxp-heading-block .fxp-title,
+  .link-shortener-flux-hero.fxp .fxp-title,
+  .link-shortener-flux-hero.fxp .fxp-lead,
+  .link-shortener-flux-hero.fxp .fxp-lead-line {
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  .link-shortener-flux-hero.fxp .fxp-aside {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 26rem);
+    max-width: 26rem;
+    height: fit-content;
+    margin: auto 0;
+  }
+
+  .link-shortener-flux-hero.fxp .fxp-actions-row {
+    align-self: flex-start !important;
+    margin-top: clamp(16px, 3.4dvh, 32px);
+  }
+
+  .link-shortener-flux-hero.fxp .fxp-actions {
+    justify-content: flex-start !important;
+  }
 }
 
 .ls-live {

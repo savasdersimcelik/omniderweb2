@@ -1,5 +1,6 @@
 "use client";
 
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, {
@@ -110,12 +111,16 @@ export function CommentsHero({ copy }: CommentsHeroProps) {
       primaryAction={{
         label: copy.primaryAction.label,
         href: "#demo",
+        ...ctaActionMarkers("demo", "hero-comments"),
         onClick: (event) => {
           event.preventDefault();
           openDemo("comments-hero");
         },
       }}
-      secondaryAction={copy.secondaryAction}
+      secondaryAction={{
+        ...copy.secondaryAction,
+        ...ctaActionMarkers("register", "hero-comments"),
+      }}
       messages={messages}
       messageTitle={copy.messageTitle}
       messageLabel={copy.messageLabel}

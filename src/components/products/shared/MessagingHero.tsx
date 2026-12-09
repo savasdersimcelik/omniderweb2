@@ -1,5 +1,6 @@
 "use client";
 
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { MetaTechProvider } from "@/components/trust";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
@@ -86,12 +87,16 @@ export function MessagingHero({ copy }: MessagingHeroProps) {
         primaryAction={{
           label: copy.primaryAction.label,
           href: "#demo",
+          ...ctaActionMarkers("demo", "hero-messaging"),
           onClick: (event) => {
             event.preventDefault();
             openDemo("messaging-hero");
           },
         }}
-        secondaryAction={copy.secondaryAction}
+        secondaryAction={{
+          ...copy.secondaryAction,
+          ...ctaActionMarkers("register", "hero-messaging"),
+        }}
         messages={messages}
         messageTitle={copy.messageTitle}
         messageLabel={copy.messageLabel}

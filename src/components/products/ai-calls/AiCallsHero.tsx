@@ -3,6 +3,7 @@
 import { ChevronRightIcon, MicIcon, PhoneOffIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { ctaActionMarkers } from "@/components/cta";
 import { useDemoModal } from "@/components/demo";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
 import FluxPay, { type FluxPayStat } from "@/components/ui/fluxpay";
@@ -152,6 +153,7 @@ export function AiCallsHero() {
       primaryAction={{
         label: t("ctaPrimary"),
         href: "#demo",
+        ...ctaActionMarkers("demo", "hero-ai-calls"),
         onClick: (event) => {
           event.preventDefault();
           openDemo("ai-calls-hero");
@@ -160,6 +162,7 @@ export function AiCallsHero() {
       secondaryAction={{
         label: t("ctaSecondary"),
         href: "/register",
+        ...ctaActionMarkers("register", "hero-ai-calls"),
       }}
       aside={<LiveCall />}
       stats={stats}
