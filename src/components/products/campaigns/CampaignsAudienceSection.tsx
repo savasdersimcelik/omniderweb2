@@ -8,6 +8,8 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 import { cn } from "@/lib/utils";
@@ -38,6 +40,7 @@ const MODE_ESTIMATE = {
 
 export function CampaignsAudienceSection() {
   const t = useTranslations("CampaignsProductPage.audience");
+  const tHero = useTranslations("ProductHero");
   const locale = useLocale();
   const format = useMemo(
     () => new Intl.NumberFormat(locale === "tr" ? "tr-TR" : "en-US"),
@@ -75,6 +78,21 @@ export function CampaignsAudienceSection() {
                 </li>
               ))}
             </ul>
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoRequestButton
+                placement="campaigns-audience"
+                source="campaigns-audience"
+                className="btn-primary"
+              >
+                {tHero("ctaPrimary")}
+              </DemoRequestButton>
+              <RegisterCtaLink
+                placement="campaigns-audience"
+                className="btn-secondary"
+              >
+                {tHero("ctaSecondary")}
+              </RegisterCtaLink>
+            </div>
           </header>
 
           <article

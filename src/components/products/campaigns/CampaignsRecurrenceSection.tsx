@@ -9,6 +9,8 @@ import {
   LayoutListIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 import { cn } from "@/lib/utils";
@@ -34,6 +36,7 @@ type ModeId = (typeof MODES)[number];
 
 export function CampaignsRecurrenceSection() {
   const t = useTranslations("CampaignsProductPage.recurrence");
+  const tHero = useTranslations("ProductHero");
   const [mode, setMode] = useState<ModeId>("weekly_days");
 
   const summary = useMemo(() => {
@@ -96,6 +99,22 @@ export function CampaignsRecurrenceSection() {
             </div>
 
             <p className="cp-rec-summary w-full">{summary}</p>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoRequestButton
+                placement="campaigns-recurrence"
+                source="campaigns-recurrence"
+                className="btn-primary"
+              >
+                {tHero("ctaPrimary")}
+              </DemoRequestButton>
+              <RegisterCtaLink
+                placement="campaigns-recurrence"
+                className="btn-secondary"
+              >
+                {tHero("ctaSecondary")}
+              </RegisterCtaLink>
+            </div>
           </header>
 
           <article

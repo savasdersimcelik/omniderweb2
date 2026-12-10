@@ -12,6 +12,8 @@ import {
   VariableIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 import { cn } from "@/lib/utils";
@@ -69,6 +71,7 @@ function VoiceWave({ label }: { label: string }) {
 
 export function CampaignsTemplatesSection() {
   const t = useTranslations("CampaignsProductPage.templates");
+  const tHero = useTranslations("ProductHero");
   const [channel, setChannel] = useState<ChannelId>("whatsapp");
   const [filled, setFilled] = useState(true);
   const [activeVars, setActiveVars] = useState<Record<VarId, boolean>>({
@@ -143,6 +146,21 @@ export function CampaignsTemplatesSection() {
                 </li>
               ))}
             </ul>
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoRequestButton
+                placement="campaigns-templates"
+                source="campaigns-templates"
+                className="btn-primary"
+              >
+                {tHero("ctaPrimary")}
+              </DemoRequestButton>
+              <RegisterCtaLink
+                placement="campaigns-templates"
+                className="btn-secondary"
+              >
+                {tHero("ctaSecondary")}
+              </RegisterCtaLink>
+            </div>
           </header>
 
           <div className="cp-widget cp-tpl" aria-label={t("widgetLabel")}>
