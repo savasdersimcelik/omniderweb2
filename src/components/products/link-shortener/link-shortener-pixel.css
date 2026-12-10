@@ -365,6 +365,10 @@
     gap: 1rem;
   }
 
+  .ls-split .ls-pixel__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .ls-pixel__funnel {
     position: sticky;
     top: 5.5rem;

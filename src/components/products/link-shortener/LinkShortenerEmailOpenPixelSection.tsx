@@ -73,11 +73,11 @@ export function LinkShortenerEmailOpenPixelSection() {
   return (
     <section
       id="link-shortener-pixel"
-      className="ls-section border-t border-line"
+      className="ls-section ls-section--pixel border-t border-line"
       aria-labelledby="link-shortener-pixel-title"
     >
       <Container className="section">
-        <div className="ls-stack">
+        <div className="ls-split ls-split--widget-lead">
           <header className="section-intro ls-copy">
             <p className="wa-section-label">
               <MailIcon aria-hidden="true" />

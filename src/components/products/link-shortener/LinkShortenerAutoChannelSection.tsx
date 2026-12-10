@@ -206,7 +206,7 @@ export function LinkShortenerAutoChannelSection() {
   return (
     <section
       id="link-shortener-channels"
-      className="ls-section border-t border-line"
+      className="ls-section ls-section--auto border-t border-line"
       aria-labelledby="link-shortener-channels-title"
     >
       <Container className="section">
