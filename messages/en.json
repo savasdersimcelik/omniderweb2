@@ -81,6 +81,10 @@
       "description": "Manage Trendyol, Hepsiburada, and other marketplace messages in Omnider."
     }
   },
+  "ProductHero": {
+    "ctaPrimary": "We'll call you",
+    "ctaSecondary": "Start for free"
+  },
   "DemoModal": {
     "eyebrow": "Demo request",
     "title": "We’ll call you",
@@ -6349,7 +6353,7 @@
     "pixel": {
       "eyebrow": "Open pixel and click funnel",
       "title": "Email open tracking",
-      "subtitle": "A hidden 1×1 pixel is appended to outbound HTML (/track/open). Opens land in the same funnel as omndr.link clicks, on the contact.",
+      "subtitle": "A hidden 1×1 pixel is appended to outbound HTML. Opens land in the same funnel as omndr.link clicks, on the contact.",
       "widgetLabel": "Open pixel preview",
       "funnelLabel": "Send funnel",
       "runTitle": "Run #14 · email send",
@@ -6583,8 +6587,8 @@
     "ctaSecondary": "Start free",
     "hero": {
       "badge": "Multi-marketplace and Omnider commerce bridge",
-      "titleLine1": "Every marketplace in one place.",
-      "titleLine2": "Orders in the chat.",
+      "titleLine1": "Orders in one panel.",
+      "titleLine2": "Stock and notices automated.",
       "lead": "Run Trendyol, Hepsiburada, Amazon, and N11 orders from one panel;\nsync stock and send order updates automatically.",
       "statPlatformsValue": "13+",
       "statPlatformsLabel": "Marketplaces and storefronts",
@@ -6592,6 +6596,7 @@
       "statSyncLabel": "Stock and order notices",
       "previewTitle": "Live order flow",
       "previewLabel": "Orders from several marketplaces and a chatbot reply",
+      "live": "Live",
       "botLabel": "Chatbot",
       "botReply": "Your order has shipped",
       "pause": "Pause",
@@ -6614,8 +6619,8 @@
         }
       },
       "leadPhone": "Trendyol, Hepsiburada, Amazon, and N11 together;\nsync stock and automate order updates.",
-      "titleLinePhone1": "Marketplaces in one place.",
-      "titleLinePhone2": "Orders in the chat."
+      "titleLinePhone1": "Orders in one panel.",
+      "titleLinePhone2": "Stock automated."
     },
     "platforms": {
       "eyebrow": "13+ connected platforms",
@@ -6640,16 +6645,35 @@
         "woocommerce": "WooCommerce",
         "shopify": "Shopify",
         "opencart": "OpenCart",
-        "ticimax": "Ticimax"
+        "ticimax": "Ticimax",
+        "etsy": "Etsy",
+        "ikas": "ikas"
       }
     },
     "stock": {
       "eyebrow": "Stock and price sync",
       "title": "Stock and price sync",
       "subtitle": "A central catalog, variants and per-channel price rules keep you from overselling. Product and stock changes publish to every store in seconds.",
+      "points": {
+        "catalog": {
+          "title": "One central catalog",
+          "blurb": "Products, variants and stock live in one place; every channel reads the same source."
+        },
+        "publish": {
+          "title": "Instant multi-channel publish",
+          "blurb": "Stock drops or price changes hit Trendyol, Hepsiburada and Shopify at once."
+        },
+        "pricing": {
+          "title": "Per-channel price rules",
+          "blurb": "Set commission and margin by channel; selling price calculates itself."
+        }
+      },
       "cardLabel": "Stock and price update for Klasik Deri Çanta",
-      "skuLabel": "SKU",
+      "skuLabel": "Product",
       "sku": "Klasik Deri Çanta",
+      "hubLabel": "Central catalog",
+      "synced": "Synced",
+      "published": "Published to channels",
       "masterLabel": "Master stock",
       "master": "18 → 17",
       "delta": "−1",
@@ -6669,10 +6693,20 @@
       "eyebrow": "Automatic order notices",
       "title": "Order status notifications",
       "subtitle": "In PazarConnect, pick a ready or custom template for each status (New, Preparing, Invoiced, Shipped) and send it on WhatsApp Business, email, SMS or an AI call.",
+      "cardLabel": "Automatic WhatsApp notice for the Shipped status",
+      "orderLabel": "Order",
       "statusLabel": "Order status",
-      "channelLabel": "Notice channel",
+      "channelLabel": "Notice channels",
       "previewLabel": "Message preview",
       "tokensLabel": "Template variables",
+      "bridge": "Template filled · channel selected",
+      "toLabel": "To {name}",
+      "sent": "Sent",
+      "sentAt": "2:02 PM",
+      "active": "Active",
+      "channelActive": "Sending on this status",
+      "channelReady": "Ready in settings",
+      "templateNote": "Example: Shipped status → WhatsApp Business template. Other channels can run in parallel or map to other statuses.",
       "statuses": {
         "new": "New",
         "preparing": "Preparing",
@@ -6722,16 +6756,35 @@
       "title": "Order lookup in chat",
       "subtitle": "The AI assistant and Flow Builder nodes read PazarConnect directly. The customer checks order status in chat, sees products still in stock, and gets an answer without waiting for an agent.",
       "cardLabel": "Order and product lookup on WhatsApp and webchat",
+      "threadLabel": "Sample conversation",
+      "orderCardLabel": "Order detail card",
+      "productCardLabel": "Product stock card",
       "channels": "WhatsApp · Webchat",
       "question": "What is the status of order #TY-4920?",
       "node": "OrderDetailNode",
-      "orderTitle": "Trendyol · #TY-4920",
-      "orderBody": "Status read from the PazarConnect record.",
+      "toolHint": "PazarConnect · order loaded",
+      "reply": "Your order has shipped. Details are below.",
+      "sentAt": "2:03 PM",
+      "orderKicker": "Trendyol",
+      "orderNumber": "#TY-4920",
+      "orderBody": "Status read live from the PazarConnect record — no agent needed.",
       "orderStatus": "Shipped",
-      "reply": "Your order has shipped",
+      "fields": {
+        "cargo": {
+          "label": "Shipping",
+          "value": "Yurtiçi · YK782194"
+        },
+        "total": {
+          "label": "Total",
+          "value": "₺1,490"
+        },
+        "source": {
+          "label": "Source",
+          "value": "OmniderCatalogMirror"
+        }
+      },
       "productTitle": "Klasik Deri Çanta",
-      "productBody": "A product still in stock.",
-      "catalog": "OmniderCatalogMirror",
+      "productBody": "Stock suggestion from the same catalog",
       "stock": "17 in stock"
     },
     "orders": {
@@ -6739,8 +6792,13 @@
       "title": "Orders by sales channel",
       "subtitle": "Watch status, amount and notice history without switching seller panels. Open PazarConnect from Omnider with passwordless SSO.",
       "listLabel": "Unified order list",
+      "live": "Live",
       "ssoBadge": "SSO",
       "sso": "Omnider ↔ PazarConnect SSO",
+      "ssoKicker": "Passwordless jump",
+      "ssoFrom": "Omnider",
+      "ssoTo": "PazarConnect",
+      "ssoNote": "From the panel, open PazarConnect with SSO and drop into the channel detail without juggling seller logins.",
       "rows": {
         "ty": {
           "platformId": "trendyol",

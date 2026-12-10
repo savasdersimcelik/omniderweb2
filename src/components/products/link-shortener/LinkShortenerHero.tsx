@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ctaActionMarkers } from "@/components/cta";
-import { useDemoModal } from "@/components/demo";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
+import { useProductHeroActions } from "@/components/products/shared/useProductHeroActions";
 import FluxPay, { type FluxPayStat } from "@/components/ui/fluxpay";
 import { cn } from "@/lib/utils";
 
@@ -133,7 +132,10 @@ function LiveShorten() {
 
 export function LinkShortenerHero() {
   const t = useTranslations("LinkShortenerProductPage");
-  const { openDemo } = useDemoModal();
+  const { primaryAction, secondaryAction } = useProductHeroActions({
+    placement: "hero-link-shortener",
+    demoSource: "link-shortener-hero",
+  });
 
   const stats: FluxPayStat[] = [
     { text: t("hero.domainValue"), label: t("hero.domainLabel") },
@@ -150,20 +152,8 @@ export function LinkShortenerHero() {
         titleLinesPhone={[t("hero.titleLinePhone1"), t("hero.titleLinePhone2")]}
         lead={t("hero.lead")}
         leadPhone={t("hero.leadPhone")}
-        primaryAction={{
-          label: t("ctaPrimary"),
-          href: "#demo",
-          ...ctaActionMarkers("demo", "hero-link-shortener"),
-          onClick: (event) => {
-            event.preventDefault();
-            openDemo("link-shortener-hero");
-          },
-        }}
-        secondaryAction={{
-          label: t("ctaSecondary"),
-          href: "/register",
-          ...ctaActionMarkers("register", "hero-link-shortener"),
-        }}
+        primaryAction={primaryAction}
+        secondaryAction={secondaryAction}
         aside={<LiveShorten />}
         stats={stats}
         height="calc(100svh - var(--header-height, 3.5rem) - 1px)"

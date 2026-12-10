@@ -1,17 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { BotIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { ctaActionMarkers } from "@/components/cta";
-import { useDemoModal } from "@/components/demo";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ProductHeroFrame } from "@/components/products/shared/ProductHeroFrame";
+import { useProductHeroActions } from "@/components/products/shared/useProductHeroActions";
+import { Badge } from "@/components/reui/badge";
 import FluxPay, { type FluxPayStat } from "@/components/ui/fluxpay";
 import { cn } from "@/lib/utils";
+import { marketplaceLogoSrc } from "./marketplaceLogos";
 
 import "./marketplace-hero.css";
 
 const ORDERS = ["trendyol", "hepsiburada", "shopify"] as const;
+
+const ORDER_META = {
+  trendyol: { statusVariant: "warning-light" },
+  hepsiburada: { statusVariant: "info-light" },
+  shopify: { statusVariant: "success-light" },
+} as const;
 
 type OrderId = (typeof ORDERS)[number];
 
@@ -27,19 +36,6 @@ function usePrefersReducedMotion() {
   }, []);
 
   return reduce;
-}
-
-function OrderLine({ id }: { id: OrderId }) {
-  const t = useTranslations("MarketplaceProductPage.hero.orders");
-
-  return (
-    <>
-      <strong>
-        {t(`${id}.platform`)} · {t(`${id}.number`)}
-      </strong>
-      <span>{t(`${id}.status`)}</span>
-    </>
-  );
 }
 
 function LiveOrders() {
@@ -74,54 +70,79 @@ function LiveOrders() {
       }}
     >
       <header className="mp-live__head">
-        <strong>{t("previewTitle")}</strong>
-        <span className="mp-live__dot" aria-hidden="true" />
+        <div className="mp-live__head-copy min-w-0">
+          <strong>{t("previewTitle")}</strong>
+          <Badge variant="success-light" radius="full" className="mp-live__live">
+            <span className="mp-live__dot" aria-hidden="true" />
+            {t("live")}
+          </Badge>
+        </div>
       </header>
+
       <ul className="mp-live__orders">
         {ORDERS.map((id) => {
-          const line = (
+          const meta = ORDER_META[id];
+          const highlight = id === active;
+          const body = (
             <div className="mp-live__line">
-              <OrderLine id={id} />
+              <span className="mp-live__logo" aria-hidden="true">
+                <Image
+                  src={marketplaceLogoSrc(id)}
+                  alt=""
+                  width={32}
+                  height={32}
+                />
+              </span>
+              <div className="mp-live__copy min-w-0">
+                <div className="mp-live__title">
+                  <strong>{t(`orders.${id}.platform`)}</strong>
+                  <code>{t(`orders.${id}.number`)}</code>
+                </div>
+                <Badge variant={meta.statusVariant} radius="full" size="sm">
+                  {t(`orders.${id}.status`)}
+                </Badge>
+              </div>
             </div>
           );
-          const highlight = id === active;
+
           return (
             <li key={id} className={cn("mp-live__order", highlight && "is-on")}>
               {highlight && seen && !reduce ? (
                 <BlurFade key={orderIndex} duration={0.3} offset={6} blur="4px" direction="up">
-                  {line}
+                  {body}
                 </BlurFade>
               ) : (
-                line
+                body
               )}
             </li>
           );
         })}
       </ul>
-      <p className="mp-live__bot">
-        <span>{t("botLabel")}</span>
-        <strong>{t("botReply")}</strong>
-      </p>
-      <div className="mp-live__foot">
-        <p className="sr-only" aria-live="polite">
-          {t(`orders.${active}.platform`)} {t(`orders.${active}.number`)} {t(`orders.${active}.status`)}
-        </p>
-        <button
-          type="button"
-          className="mp-live__pause"
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? t("resume") : t("pause")}
-        </button>
+
+      <div className="mp-live__bot">
+        <span className="mp-live__bot-avatar" aria-hidden="true">
+          <BotIcon />
+        </span>
+        <div className="mp-live__bot-bubble">
+          <span>{t("botLabel")}</span>
+          <strong>{t("botReply")}</strong>
+        </div>
       </div>
+
+      <p className="sr-only" aria-live="polite">
+        {t(`orders.${active}.platform`)} {t(`orders.${active}.number`)}{" "}
+        {t(`orders.${active}.status`)}
+      </p>
     </article>
   );
 }
 
 export function MarketplaceHero() {
   const t = useTranslations("MarketplaceProductPage");
-  const { openDemo } = useDemoModal();
+  const { primaryAction, secondaryAction } = useProductHeroActions({
+    placement: "hero-marketplace",
+    demoSource: "marketplace-hero",
+  });
 
   const stats: FluxPayStat[] = [
     { text: t("hero.statPlatformsValue"), label: t("hero.statPlatformsLabel") },
@@ -133,37 +154,25 @@ export function MarketplaceHero() {
       <FluxPay
         artwork={false}
         className="marketplace-flux-hero"
-      badge={t("hero.badge")}
-      titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
-      titleLinesPhone={[t("hero.titleLinePhone1"), t("hero.titleLinePhone2")]}
-      lead={t("hero.lead")}
+        badge={t("hero.badge")}
+        titleLines={[t("hero.titleLine1"), t("hero.titleLine2")]}
+        titleLinesPhone={[t("hero.titleLinePhone1"), t("hero.titleLinePhone2")]}
+        lead={t("hero.lead")}
         leadPhone={t("hero.leadPhone")}
-      primaryAction={{
-        label: t("ctaPrimary"),
-        href: "#demo",
-        ...ctaActionMarkers("demo", "hero-marketplace"),
-        onClick: (event) => {
-          event.preventDefault();
-          openDemo("marketplace-hero");
-        },
-      }}
-      secondaryAction={{
-        label: t("ctaSecondary"),
-        href: "/register",
-        ...ctaActionMarkers("register", "hero-marketplace"),
-      }}
-      aside={<LiveOrders />}
-      stats={stats}
-      height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
-      fonts={{
-        sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
-        serif: "var(--font-heading, ui-serif, Georgia, serif)",
-        mono: "var(--font-mono, ui-monospace, monospace)",
-      }}
-      palette={{
-        night: "#ffffff",
-        ink: "var(--color-foreground)",
-      }}
+        primaryAction={primaryAction}
+        secondaryAction={secondaryAction}
+        aside={<LiveOrders />}
+        stats={stats}
+        height="calc(100svh - var(--header-height, 3.5rem) - 1px)"
+        fonts={{
+          sans: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
+          serif: "var(--font-heading, ui-serif, Georgia, serif)",
+          mono: "var(--font-mono, ui-monospace, monospace)",
+        }}
+        palette={{
+          night: "#ffffff",
+          ink: "#0f172a",
+        }}
       />
     </ProductHeroFrame>
   );

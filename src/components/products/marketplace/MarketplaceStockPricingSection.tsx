@@ -1,12 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import { PackageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
+import { Badge } from "@/components/reui/badge";
+import {
+  marketplaceLogoSrc,
+  type MarketplaceLogoId,
+} from "./marketplaceLogos";
 
 import "./marketplace-sections.css";
+import "./marketplace-stock.css";
 
-const CHANNELS = ["trendyol", "hepsiburada", "shopify"] as const;
+const CHANNELS = ["trendyol", "hepsiburada", "shopify"] as const satisfies ReadonlyArray<
+  MarketplaceLogoId
+>;
+
+const POINTS = ["catalog", "publish", "pricing"] as const;
 
 export function MarketplaceStockPricingSection() {
   const t = useTranslations("MarketplaceProductPage.stock");
@@ -28,43 +39,81 @@ export function MarketplaceStockPricingSection() {
               {t("title")}
             </h2>
             <p className="text-body text-pretty">{t("subtitle")}</p>
-          </header>
-
-          <article className="mp-widget mp-board" aria-label={t("cardLabel")}>
-            <p className="mp-sku">
-              <span>{t("skuLabel")}</span>
-              <strong>{t("sku")}</strong>
-            </p>
-            <p className="mp-row">
-              <span className="mp-mark" data-platform="trendyol" aria-hidden="true">
-                ST
-              </span>
-              <span>
-                <span>{t("masterLabel")}</span>
-                <strong>{t("master")}</strong>
-              </span>
-              <span className="mp-delta">{t("delta")}</span>
-            </p>
-            <ul className="mp-rows" aria-label={t("channelsLabel")}>
-              {CHANNELS.map((id) => (
-                <li key={id} className="mp-row">
-                  <span className="mp-mark" data-platform={id} aria-hidden="true">
-                    {id === "trendyol" ? "TY" : id === "hepsiburada" ? "HB" : "SH"}
-                  </span>
+            <ul className="mp-stock-points">
+              {POINTS.map((id) => (
+                <li key={id}>
+                  <span className="mp-stock-points__dot" aria-hidden="true" />
                   <span>
-                    <span>{t(`channels.${id}`)}</span>
-                    <strong>{t("channelStock")}</strong>
+                    <strong>{t(`points.${id}.title`)}</strong>
+                    <span>{t(`points.${id}.blurb`)}</span>
                   </span>
-                  <span className="mp-delta">{t("delta")}</span>
                 </li>
               ))}
             </ul>
-            <p className="mp-rule">{t("rule")}</p>
-            <p className="mp-row">
-              <span className="mp-pill">{t("priceLabel")}</span>
-              <strong>{t("price")}</strong>
-              <span className="mp-delta">{t("priceDelta")}</span>
-            </p>
+          </header>
+
+          <article className="mp-widget mp-stock-card" aria-label={t("cardLabel")}>
+            <header className="mp-stock-card__head">
+              <div className="mp-stock-card__product min-w-0">
+                <span>{t("skuLabel")}</span>
+                <strong>{t("sku")}</strong>
+              </div>
+              <Badge variant="success-light" radius="full">
+                {t("synced")}
+              </Badge>
+            </header>
+
+            <div className="mp-stock-card__hub">
+              <p className="mp-stock-card__hub-label">{t("hubLabel")}</p>
+              <div className="mp-stock-card__metric">
+                <span>{t("masterLabel")}</span>
+                <p className="mp-stock-card__values">
+                  <strong>{t("master")}</strong>
+                  <Badge variant="warning-light" radius="full" size="sm">
+                    {t("delta")}
+                  </Badge>
+                </p>
+              </div>
+            </div>
+
+            <p className="mp-stock-card__bridge">{t("published")}</p>
+
+            <ul className="mp-stock-card__channels" aria-label={t("channelsLabel")}>
+              {CHANNELS.map((id) => (
+                <li key={id} className="mp-stock-card__channel">
+                  <span className="mp-stock-card__logo" aria-hidden="true">
+                    <Image
+                      src={marketplaceLogoSrc(id)}
+                      alt=""
+                      width={32}
+                      height={32}
+                    />
+                  </span>
+                  <div className="mp-stock-card__channel-copy min-w-0">
+                    <strong>{t(`channels.${id}`)}</strong>
+                    <span>{t("channelStock")}</span>
+                  </div>
+                  <Badge variant="success-light" radius="full" size="sm">
+                    {t("synced")}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mp-stock-card__price">
+              <Badge variant="primary-light" radius="full">
+                {t("rule")}
+              </Badge>
+              <div className="mp-stock-card__price-row">
+                <span>{t("priceLabel")}</span>
+                <p className="mp-stock-card__values">
+                  <strong>{t("price")}</strong>
+                  <Badge variant="info-light" radius="full" size="sm">
+                    {t("priceDelta")}
+                  </Badge>
+                </p>
+              </div>
+            </div>
           </article>
         </div>
       </Container>

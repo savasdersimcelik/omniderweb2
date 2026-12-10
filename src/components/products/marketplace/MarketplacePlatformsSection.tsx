@@ -1,84 +1,87 @@
 "use client";
 
-import { StoreIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
+import {
+  MarqueeLogoScroller,
+  type MarqueeLogo,
+} from "@/components/ui/marquee-logo-scroller";
+import {
+  MARKETPLACE_LOGOS,
+  type MarketplaceLogoId,
+} from "./marketplaceLogos";
 
-import "./marketplace-sections.css";
+import "./marketplace-platforms-marquee.css";
 
-const GROUPS = {
-  marketplaces: [
-    "trendyol",
-    "hepsiburada",
-    "n11",
-    "amazon",
-    "ciceksepeti",
-    "pazarama",
-    "pttavm",
-    "idefix",
-  ],
-  stores: ["woocommerce", "shopify", "opencart", "ticimax"],
-} as const;
-
-const MARKS: Record<string, string> = {
-  trendyol: "TY",
-  hepsiburada: "HB",
-  n11: "N11",
-  amazon: "AZ",
-  ciceksepeti: "ÇS",
-  pazarama: "PZ",
-  pttavm: "PTT",
-  idefix: "ID",
-  woocommerce: "WC",
-  shopify: "SH",
-  opencart: "OC",
-  ticimax: "TX",
-};
+const MARKETPLACE_MARQUEE: {
+  id: MarketplaceLogoId;
+  gradient: { from: string; via: string; to: string };
+}[] = [
+  {
+    id: "trendyol",
+    gradient: { from: "#FDBA74", via: "#F27A1A", to: "#C2410C" },
+  },
+  {
+    id: "hepsiburada",
+    gradient: { from: "#FDBA74", via: "#FF6000", to: "#C2410C" },
+  },
+  {
+    id: "n11",
+    gradient: { from: "#C4B5FD", via: "#5D3EBC", to: "#4C1D95" },
+  },
+  {
+    id: "amazon",
+    gradient: { from: "#FCD34D", via: "#F59E0B", to: "#232F3E" },
+  },
+  {
+    id: "pazarama",
+    gradient: { from: "#5EEAD4", via: "#0F766E", to: "#134E4A" },
+  },
+  {
+    id: "pttavm",
+    gradient: { from: "#FDA4AF", via: "#E11D48", to: "#9F1239" },
+  },
+  {
+    id: "shopify",
+    gradient: { from: "#6EE7B7", via: "#008060", to: "#065F46" },
+  },
+  {
+    id: "ticimax",
+    gradient: { from: "#FCD34D", via: "#B45309", to: "#78350F" },
+  },
+  {
+    id: "etsy",
+    gradient: { from: "#F9A8D4", via: "#F1641E", to: "#9A3412" },
+  },
+  {
+    id: "ikas",
+    gradient: { from: "#A5B4FC", via: "#4F46E5", to: "#312E81" },
+  },
+];
 
 export function MarketplacePlatformsSection() {
   const t = useTranslations("MarketplaceProductPage.platforms");
 
+  const logos: MarqueeLogo[] = MARKETPLACE_MARQUEE.map((item) => ({
+    src: MARKETPLACE_LOGOS[item.id],
+    alt: t(`names.${item.id}`),
+    gradient: item.gradient,
+  }));
+
   return (
     <section
       id="marketplace-platforms"
-      className="mp-section border-t border-line"
+      className="marketplace-platforms-marquee border-t border-line"
       aria-labelledby="marketplace-platforms-title"
     >
       <Container className="section">
-        <div className="mp-stack">
-          <header className="section-intro mp-copy">
-            <p className="wa-section-label">
-              <StoreIcon aria-hidden="true" />
-              {t("eyebrow")}
-            </p>
-            <h2 id="marketplace-platforms-title" className="heading-section">
-              {t("title")}
-            </h2>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
-          </header>
-
-          <div className="mp-widget mp-board" aria-label={t("boardLabel")}>
-            {(Object.keys(GROUPS) as Array<keyof typeof GROUPS>).map((group) => (
-              <div key={group} className="mp-group">
-                <h3>{t(`groups.${group}`)}</h3>
-                <ul className="mp-grid">
-                  {GROUPS[group].map((id) => (
-                    <li key={id} className="mp-platform">
-                      <span className="mp-mark" data-platform={id} aria-hidden="true">
-                        {MARKS[id]}
-                      </span>
-                      <p className="mp-platform__name">{t(`names.${id}`)}</p>
-                      <p className="mp-platform__badges">
-                        <span className="mp-pill">{t("connected")}</span>
-                        <span className="mp-pill is-quiet">{t("sync")}</span>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
+        <MarqueeLogoScroller
+          headingId="marketplace-platforms-title"
+          title={t("title")}
+          description={t("subtitle")}
+          logos={logos}
+          speed="normal"
+        />
       </Container>
     </section>
   );

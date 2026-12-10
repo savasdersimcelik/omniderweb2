@@ -1,0 +1,47 @@
+/**
+ * Title and description each stay on one centered line.
+ * section-intro clamps headings to 2 lines and copy to 3; override that here.
+ */
+.marketplace-platforms-marquee .marquee-logo-scroller__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.marketplace-platforms-marquee .marquee-logo-scroller__intro h2,
+.marketplace-platforms-marquee .marquee-logo-scroller__intro .text-body {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0;
+  text-align: center;
+  white-space: normal;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: unset;
+}
+
+.marketplace-platforms-marquee .marquee-logo-scroller__intro h2 {
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.marketplace-platforms-marquee .marquee-logo-scroller__intro .text-body {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (min-width: 75rem) {
+  .marketplace-platforms-marquee .marquee-logo-scroller__intro .text-body {
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

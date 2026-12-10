@@ -81,6 +81,10 @@
       "description": "Trendyol, Hepsiburada ve diğer pazaryeri mesajlarını Omnider’da yönetin."
     }
   },
+  "ProductHero": {
+    "ctaPrimary": "Sizi arayalım",
+    "ctaSecondary": "Ücretsiz Başla"
+  },
   "DemoModal": {
     "eyebrow": "Demo talebi",
     "title": "Sizi arayalım",
@@ -569,11 +573,7 @@
         {
           "kind": "product_list",
           "text": "Evet, öne çıkanlar burada:",
-          "productIds": [
-            "aura",
-            "pulse",
-            "nova"
-          ]
+          "productIds": ["aura", "pulse", "nova"]
         },
         {
           "kind": "customer",
@@ -587,11 +587,7 @@
         {
           "kind": "buttons",
           "text": "Nasıl devam edelim?",
-          "buttons": [
-            "Sepete ekle",
-            "Başka renk",
-            "Fiyat sor"
-          ]
+          "buttons": ["Sepete ekle", "Başka renk", "Fiyat sor"]
         }
       ]
     },
@@ -770,15 +766,7 @@
       "selectedWeekday": "Perşembe",
       "selectedDate": "16 Temmuz 2026",
       "bookLabel": "Ayır",
-      "weekdays": [
-        "Pz",
-        "Pt",
-        "Sa",
-        "Ça",
-        "Pe",
-        "Cu",
-        "Ct"
-      ],
+      "weekdays": ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"],
       "slots": [
         {
           "time": "10:00",
@@ -870,11 +858,7 @@
       "channelLabel": "WhatsApp",
       "aiLabel": "Omnider AI",
       "knowledgeLabel": "Bilgi bankası",
-      "knowledgeItems": [
-        "SSS",
-        "Ürünler",
-        "Şablonlar"
-      ],
+      "knowledgeItems": ["SSS", "Ürünler", "Şablonlar"],
       "customerMessage": "Paketleriniz neler ve randevu alabilir miyim?",
       "aiReply": "Standart ve Pro paketlerimiz var. Uygun bir slot için sizi yönlendirebilirim — yoksa ekibimize bağlayayım.",
       "handoffLabel": "Temsilciye aktarıldı",
@@ -1886,11 +1870,7 @@
         }
       }
     },
-    "heroPills": [
-      "12 Entegre Kanal",
-      "Tek Gelen Kutusu",
-      "7/24 AI Asistan"
-    ],
+    "heroPills": ["12 Entegre Kanal", "Tek Gelen Kutusu", "7/24 AI Asistan"],
     "heroDescriptionPhone": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun.",
     "heroLinePhone1": "Tüm kanallarınız",
     "heroLinePhone2": "tek panelde"
@@ -6349,7 +6329,7 @@
     "pixel": {
       "eyebrow": "Açılma pikseli ve tıklama hunisi",
       "title": "E-posta açılma takibi",
-      "subtitle": "Gönderilen HTML’e 1×1 görünmez piksel eklenir (/track/open). Açılma, omndr.link tıklamasıyla aynı hunide kişiye yazılır.",
+      "subtitle": "Gönderilen HTML’e 1×1 görünmez piksel eklenir. Açılma, omndr.link tıklamasıyla aynı hunide kişiye yazılır.",
       "widgetLabel": "Açılma pikseli önizlemesi",
       "funnelLabel": "Gönderim hunisi",
       "runTitle": "Tur #14 · e-posta gönderimi",
@@ -6583,8 +6563,8 @@
     "ctaSecondary": "Ücretsiz Başla",
     "hero": {
       "badge": "Çoklu Pazaryeri & Omnider Ticaret Köprüsü",
-      "titleLine1": "Tüm Pazaryerleri Tek Yerde.",
-      "titleLine2": "Siparişler Sohbette.",
+      "titleLine1": "Siparişler tek panelde.",
+      "titleLine2": "Stok ve bildirim otomatik.",
       "lead": "Trendyol, Hepsiburada, Amazon ve N11 siparişlerini tek panelde yönetin;\nstok eşitleyin, sipariş bildirimini otomatik gönderin.",
       "statPlatformsValue": "13+",
       "statPlatformsLabel": "Pazaryeri & Altyapı",
@@ -6592,6 +6572,7 @@
       "statSyncLabel": "Stok & Sipariş Bildirimi",
       "previewTitle": "Canlı sipariş akışı",
       "previewLabel": "Çoklu pazaryeri siparişleri ve chatbot yanıtı",
+      "live": "Canlı",
       "botLabel": "Chatbot",
       "botReply": "Siparişiniz kargoya verildi",
       "pause": "Duraklat",
@@ -6614,8 +6595,8 @@
         }
       },
       "leadPhone": "Trendyol, Hepsiburada, Amazon ve N11;\nstok ve sipariş bildirimi tek panelde.",
-      "titleLinePhone1": "Pazaryerleri tek yerde.",
-      "titleLinePhone2": "Siparişler sohbette."
+      "titleLinePhone1": "Siparişler tek panelde.",
+      "titleLinePhone2": "Stok otomatik."
     },
     "platforms": {
       "eyebrow": "13+ entegre platform",
@@ -6640,22 +6621,41 @@
         "woocommerce": "WooCommerce",
         "shopify": "Shopify",
         "opencart": "OpenCart",
-        "ticimax": "Ticimax"
+        "ticimax": "Ticimax",
+        "etsy": "Etsy",
+        "ikas": "ikas"
       }
     },
     "stock": {
       "eyebrow": "Stok & fiyat senkronizasyonu",
       "title": "Stok ve fiyat eşitlemesi",
       "subtitle": "Merkezi ürün kataloğu, varyant yönetimi ve kanal bazlı fiyat kuralları ile fazla satış riskini sıfıra indirin; ürün ve stok güncellemelerini tüm mağazalara saniyeler içinde yayınlayın.",
+      "points": {
+        "catalog": {
+          "title": "Tek merkez katalog",
+          "blurb": "Ürün, varyant ve stok tek yerde; her kanal aynı kaynağı okur."
+        },
+        "publish": {
+          "title": "Anında çoklu yayın",
+          "blurb": "Stok düşüşü veya fiyat değişimi Trendyol, Hepsiburada ve Shopify’a aynı anda yansır."
+        },
+        "pricing": {
+          "title": "Kanal fiyat kuralları",
+          "blurb": "Komisyon ve marj kurallarını kanala göre tanımlayın; satış fiyatı otomatik hesaplanır."
+        }
+      },
       "cardLabel": "Klasik Deri Çanta stok ve fiyat güncellemesi",
-      "skuLabel": "SKU",
+      "skuLabel": "Ürün",
       "sku": "Klasik Deri Çanta",
+      "hubLabel": "Merkez katalog",
+      "synced": "Senkron",
+      "published": "Kanallara yayınlandı",
       "masterLabel": "Ana stok",
       "master": "18 → 17",
       "delta": "−1",
       "channelsLabel": "Kanal stokları",
       "channelStock": "18 → 17",
-      "rule": "+%10 Pazaryeri Komisyon Kuralı",
+      "rule": "+%10 pazaryeri komisyon kuralı",
       "priceLabel": "Satış fiyatı",
       "price": "1.490 TL → 1.639 TL",
       "priceDelta": "+%10",
@@ -6669,10 +6669,20 @@
       "eyebrow": "Otomatik sipariş bildirimleri",
       "title": "Sipariş durumu bildirimleri",
       "subtitle": "PazarConnect ayarlarından her sipariş statüsü (Yeni, Hazırlanıyor, Faturalandı, Kargolandı) için hazır veya özel şablonlar seçin; WhatsApp Business, Email, SMS veya AI Arama kanalıyla otomatik gönderim yapın.",
+      "cardLabel": "Kargolandı durumu için otomatik WhatsApp bildirimi",
+      "orderLabel": "Sipariş",
       "statusLabel": "Sipariş durumu",
-      "channelLabel": "Bildirim kanalı",
+      "channelLabel": "Bildirim kanalları",
       "previewLabel": "Mesaj önizlemesi",
       "tokensLabel": "Şablon değişkenleri",
+      "bridge": "Şablon dolduruldu · kanal seçildi",
+      "toLabel": "{name} için",
+      "sent": "Gönderildi",
+      "sentAt": "14:02",
+      "active": "Aktif",
+      "channelActive": "Bu durumda gönderiliyor",
+      "channelReady": "Ayarlarda hazır",
+      "templateNote": "Örnek: Kargolandı durumu → WhatsApp Business şablonu. Diğer kanallar aynı sipariş için paralel veya ayrı durumlara bağlanabilir.",
       "statuses": {
         "new": "Yeni",
         "preparing": "Hazırlanıyor",
@@ -6722,16 +6732,35 @@
       "title": "Sohbette sipariş sorgulama",
       "subtitle": "AI asistan ve Flow Builder node''ları doğrudan PazarConnect verisine bağlanır. Müşteri sohbetten sipariş durumunu sorgular, güncel stoktaki ürün kartlarını görür ve temsilciye gerek kalmadan yanıt alır.",
       "cardLabel": "WhatsApp ve webchat üzerinde sipariş ve ürün sorgusu",
+      "threadLabel": "Sohbet örneği",
+      "orderCardLabel": "Sipariş detay kartı",
+      "productCardLabel": "Ürün stok kartı",
       "channels": "WhatsApp · Webchat",
       "question": "#TY-4920 siparişim ne durumda?",
       "node": "OrderDetailNode",
-      "orderTitle": "Trendyol · #TY-4920",
-      "orderBody": "Sipariş durumu PazarConnect kaydından okundu.",
+      "toolHint": "PazarConnect · sipariş okundu",
+      "reply": "Siparişiniz kargoya verildi. Detaylar aşağıda.",
+      "sentAt": "14:03",
+      "orderKicker": "Trendyol",
+      "orderNumber": "#TY-4920",
+      "orderBody": "Durum PazarConnect kaydından canlı okundu; temsilci gerekmedi.",
       "orderStatus": "Kargolandı",
-      "reply": "Siparişiniz kargoya verildi",
+      "fields": {
+        "cargo": {
+          "label": "Kargo",
+          "value": "Yurtiçi · YK782194"
+        },
+        "total": {
+          "label": "Tutar",
+          "value": "1.490 TL"
+        },
+        "source": {
+          "label": "Kaynak",
+          "value": "OmniderCatalogMirror"
+        }
+      },
       "productTitle": "Klasik Deri Çanta",
-      "productBody": "Güncel stoktaki ürün önerisi.",
-      "catalog": "OmniderCatalogMirror",
+      "productBody": "Aynı katalogdan stok önerisi",
       "stock": "Stokta 17"
     },
     "orders": {
@@ -6739,8 +6768,13 @@
       "title": "Kanallara göre siparişler",
       "subtitle": "Farklı satıcı panelleri arasında sekme değiştirmeden sipariş durumlarını, tutarları ve müşteri bildirim geçmişini izleyin; Omnider panelinden şifresiz SSO ile PazarConnect''e anında geçiş yapın.",
       "listLabel": "Birleşik sipariş listesi",
+      "live": "Canlı",
       "ssoBadge": "SSO",
       "sso": "Omnider ↔ PazarConnect SSO",
+      "ssoKicker": "Şifresiz geçiş",
+      "ssoFrom": "Omnider",
+      "ssoTo": "PazarConnect",
+      "ssoNote": "Omnider panelinden şifresiz SSO ile PazarConnect’e geçip kanal sipariş detayına inebilirsiniz.",
       "rows": {
         "ty": {
           "platformId": "trendyol",
@@ -7424,11 +7458,7 @@
           },
           {
             "kind": "buttons",
-            "buttons": [
-              "Kargo ile",
-              "Mağazadan al",
-              "Temsilciye bağlan"
-            ]
+            "buttons": ["Kargo ile", "Mağazadan al", "Temsilciye bağlan"]
           },
           {
             "kind": "customer",
@@ -7531,11 +7561,7 @@
       },
       "buttons": {
         "body": "Bu ürünü nasıl almak istersiniz?",
-        "options": [
-          "Kargo ile",
-          "Mağazadan al",
-          "Temsilciye bağlan"
-        ],
+        "options": ["Kargo ile", "Mağazadan al", "Temsilciye bağlan"],
         "follow": "Adresinizi yazın, hazırlayıp gönderelim."
       },
       "list": {
@@ -7564,11 +7590,7 @@
       },
       "form": {
         "body": "Bir saat seçin, randevuyu burada onaylayalım.",
-        "slots": [
-          "Perşembe 14:00",
-          "Perşembe 15:30",
-          "Cuma 10:00"
-        ],
+        "slots": ["Perşembe 14:00", "Perşembe 15:30", "Cuma 10:00"],
         "picked": "Perşembe 14:00",
         "follow": "Perşembe 14:00 için randevunuz alındı."
       },
@@ -7932,10 +7954,7 @@
           "tab": "Tek seferlik kampanya",
           "cardTitle": "Bir kez gönderin",
           "cardBody": "VIP müşteriler gibi etiketler seçin. Kaç kişiye gideceğini görürsünüz ve listedeki kimse mesajı iki kez almaz.",
-          "chips": [
-            "vip-musteriler",
-            "bulten"
-          ],
+          "chips": ["vip-musteriler", "bulten"],
           "selected": "4.820 kişi seçildi",
           "title": "Kasım VIP Erken Erişim",
           "status": "Tamamlandı",
@@ -8650,11 +8669,7 @@
       },
       "button": {
         "body": "Nasıl devam edelim?",
-        "options": [
-          "Randevu al",
-          "Bizi arayın",
-          "Menüyü gör"
-        ],
+        "options": ["Randevu al", "Bizi arayın", "Menüyü gör"],
         "follow": "Uygun saati seçin, hemen ayarlayalım."
       },
       "document": {
@@ -9398,11 +9413,7 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": [
-              "aura",
-              "pulse",
-              "nova"
-            ]
+            "productIds": ["aura", "pulse", "nova"]
           },
           {
             "kind": "customer",
@@ -9416,11 +9427,7 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": [
-              "DM’den al",
-              "Başka renk",
-              "Fiyat sor"
-            ]
+            "buttons": ["DM’den al", "Başka renk", "Fiyat sor"]
           }
         ]
       }
@@ -9486,11 +9493,7 @@
       },
       "quick": {
         "prompt": "Elbette. Neyi öğrenmek istersiniz?",
-        "options": [
-          "Fiyat",
-          "Stok",
-          "Mağaza"
-        ]
+        "options": ["Fiyat", "Stok", "Mağaza"]
       },
       "ice": {
         "question": "Kulaklık hakkında bilgi alabilir miyim?"
@@ -9565,15 +9568,7 @@
       },
       "widget": {
         "month": "Kasım 2026",
-        "weekdays": [
-          "Pzt",
-          "Sal",
-          "Çar",
-          "Per",
-          "Cum",
-          "Cmt",
-          "Paz"
-        ],
+        "weekdays": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
         "scheduled": "Planlandı",
         "draft": "Taslak",
         "caption": "Yeni sezon · vitrin"
@@ -10102,11 +10097,7 @@
         ],
         "inboxTitle": "Aynı kutuda",
         "inboxDetail": "Tüm konuşmalar tek yerde",
-        "tags": [
-          "Reklam",
-          "Yorum",
-          "Mesaj"
-        ],
+        "tags": ["Reklam", "Yorum", "Mesaj"],
         "assistTitle": "AI Destekli",
         "assistDetail": "Akıllı. Hızlı. Etkili."
       },
@@ -10222,11 +10213,7 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": [
-              "aura",
-              "pulse",
-              "nova"
-            ]
+            "productIds": ["aura", "pulse", "nova"]
           },
           {
             "kind": "customer",
@@ -10240,11 +10227,7 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": [
-              "Mesajdan al",
-              "Başka renk",
-              "Fiyat sor"
-            ]
+            "buttons": ["Mesajdan al", "Başka renk", "Fiyat sor"]
           }
         ]
       }
@@ -10284,11 +10267,7 @@
       },
       "quick": {
         "prompt": "Hangi gün uğramak istersiniz?",
-        "options": [
-          "Pazartesi",
-          "Salı",
-          "Çarşamba"
-        ],
+        "options": ["Pazartesi", "Salı", "Çarşamba"],
         "follow": "Salı seçildi · randevu onaylandı."
       },
       "actions": {
@@ -10391,15 +10370,7 @@
       },
       "widget": {
         "month": "Kasım 2026",
-        "weekdays": [
-          "Pzt",
-          "Sal",
-          "Çar",
-          "Per",
-          "Cum",
-          "Cmt",
-          "Paz"
-        ],
+        "weekdays": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
         "scheduled": "Planlandı",
         "draft": "Taslak",
         "caption": "Yeni sezon · vitrin"
@@ -11008,11 +10979,7 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": [
-              "aura",
-              "pulse",
-              "nova"
-            ]
+            "productIds": ["aura", "pulse", "nova"]
           },
           {
             "kind": "customer",
@@ -11026,11 +10993,7 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": [
-              "Telegram’dan al",
-              "Başka renk",
-              "Fiyat sor"
-            ]
+            "buttons": ["Telegram’dan al", "Başka renk", "Fiyat sor"]
           }
         ]
       }
@@ -11051,20 +11014,12 @@
       },
       "menus": {
         "prompt": "Size nasıl yardımcı olalım?",
-        "options": [
-          "Fiyat",
-          "Stok",
-          "Randevu"
-        ],
+        "options": ["Fiyat", "Stok", "Randevu"],
         "follow": "Sarı kulaklık 1.249 TL · stokta."
       },
       "polls": {
         "intro": "Hangi gün uğramak istersiniz?",
-        "days": [
-          "Salı",
-          "Perşembe",
-          "Cumartesi"
-        ]
+        "days": ["Salı", "Perşembe", "Cumartesi"]
       },
       "albums": {
         "title": "Yaz kataloğu",
@@ -11763,11 +11718,7 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar:",
-            "productIds": [
-              "coat",
-              "pulse",
-              "nova"
-            ]
+            "productIds": ["coat", "pulse", "nova"]
           },
           {
             "kind": "customer",
@@ -11848,11 +11799,7 @@
       },
       "quick": {
         "prompt": "Size nasıl yardımcı olalım?",
-        "options": [
-          "Fiyat",
-          "Stok",
-          "Kargo"
-        ],
+        "options": ["Fiyat", "Stok", "Kargo"],
         "follow": "Kapüşonlu mont 1.499 ₺ · stokta. Detay için yazabilirsiniz."
       },
       "template": {
@@ -11876,10 +11823,7 @@
       "card": {
         "title": "Kapüşonlu Mont",
         "subtitle": "1.499 ₺ · stokta · %25 indirim",
-        "buttons": [
-          "Ürünü incele",
-          "Sepete ekle"
-        ],
+        "buttons": ["Ürünü incele", "Sepete ekle"],
         "previewTitle": "Ürün sayfası",
         "previewUrl": "omnider.app/shop/coat"
       }
@@ -12636,11 +12580,7 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": [
-              "aura",
-              "pulse",
-              "nova"
-            ]
+            "productIds": ["aura", "pulse", "nova"]
           },
           {
             "kind": "customer",
@@ -12654,11 +12594,7 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": [
-              "Telegram’dan al",
-              "Başka renk",
-              "Fiyat sor"
-            ]
+            "buttons": ["Telegram’dan al", "Başka renk", "Fiyat sor"]
           }
         ]
       }
@@ -12680,11 +12616,7 @@
       },
       "buttons": {
         "prompt": "Size nasıl yardımcı olalım?",
-        "options": [
-          "Fiyat",
-          "Stok",
-          "Kargo"
-        ],
+        "options": ["Fiyat", "Stok", "Kargo"],
         "follow": "Sarı kulaklık 1.249 TL · stokta."
       },
       "polls": {
@@ -17037,11 +16969,7 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": [
-              "aura",
-              "pulse",
-              "nova"
-            ]
+            "productIds": ["aura", "pulse", "nova"]
           },
           {
             "kind": "customer",
@@ -17055,11 +16983,7 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": [
-              "Telegram’dan al",
-              "Başka renk",
-              "Fiyat sor"
-            ]
+            "buttons": ["Telegram’dan al", "Başka renk", "Fiyat sor"]
           }
         ]
       }

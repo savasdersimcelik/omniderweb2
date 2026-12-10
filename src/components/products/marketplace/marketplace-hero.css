@@ -1,6 +1,6 @@
 /* Full-bleed under the site header. Specificity uses `.marketplace-flux-hero.fxp`
    so these overrides beat FluxPay's runtime `.fxp …` stylesheet.
-   One centered column: badge, title, lead, widget, actions. */
+   Mobile: stacked copy → widget. Desktop: title/lead/actions left, widget right. */
 
 .marketplace-flux-hero.fxp {
   position: relative;
@@ -35,7 +35,7 @@
 }
 
 .marketplace-flux-hero.fxp .fxp-title {
-  color: #0f172a;
+  color: var(--color-foreground);
   filter: none;
 }
 
@@ -50,50 +50,6 @@
   text-wrap: nowrap;
 }
 
-.marketplace-flux-hero.fxp .fxp-btn-primary {
-  background-color: var(--color-primary);
-  background-image: none;
-  color: var(--color-primary-foreground);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
-    0 10px 28px -12px color-mix(in oklab, var(--color-primary) 45%, transparent);
-}
-
-.marketplace-flux-hero.fxp .fxp-btn-primary:is(:hover, :focus-visible) {
-  background-color: var(--color-primary);
-  color: var(--color-primary-foreground);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
-    0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent),
-    0 14px 34px -12px color-mix(in oklab, var(--color-primary) 55%, transparent);
-}
-
-.marketplace-flux-hero.fxp .fxp-btn-primary::before {
-  background-image: linear-gradient(
-    105deg,
-    color-mix(in oklab, white 0%, transparent) 22%,
-    color-mix(in oklab, white 28%, transparent) 44%,
-    color-mix(in oklab, white 38%, transparent) 50%,
-    color-mix(in oklab, white 28%, transparent) 56%,
-    color-mix(in oklab, white 0%, transparent) 78%
-  );
-}
-
-.marketplace-flux-hero.fxp .fxp-btn-secondary {
-  background-color: #fff;
-  background-image: none;
-  color: #0f172a;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-}
-
-.marketplace-flux-hero.fxp .fxp-btn-secondary:is(:hover, :focus-visible) {
-  background-color: #f8fafc;
-  color: #0f172a;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, #e2e8f0),
-    0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
-}
-
 .marketplace-flux-hero.fxp .fxp-aside {
   width: min(100%, var(--fxp-tab-w));
   margin: clamp(16px, 3.4dvh, 32px) auto 0;
@@ -103,24 +59,118 @@
   justify-content: center;
 }
 
+@media (min-width: 960px) {
+  /* Beat FluxPay runtime <style> and product-hero-frame center defaults. */
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-stage,
+  .marketplace-flux-hero.fxp .fxp-stage {
+    place-items: stretch !important;
+    align-content: center;
+  }
+
+  /* Badge → title/lead → CTAs as a left column; widget floats on the right
+     so actions sit directly under the description (aside is out of flow). */
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-copy,
+  .marketplace-flux-hero.fxp .fxp-copy {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center;
+    width: min(100%, 72rem);
+    min-height: 22rem;
+    margin-inline: auto;
+    padding-right: clamp(18rem, 38%, 26rem);
+    text-align: left !important;
+  }
+
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-badge,
+  .marketplace-flux-hero.fxp .fxp-badge {
+    align-self: flex-start !important;
+  }
+
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-heading-block,
+  .marketplace-flux-hero.fxp .fxp-heading-block {
+    align-self: flex-start !important;
+    width: max-content !important;
+    max-width: min(100%, 42rem);
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Split column is narrower than centered heroes — keep line 1 from wrapping */
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-title,
+  .marketplace-flux-hero.fxp .fxp-title {
+    width: max-content !important;
+    max-width: min(100%, 42rem);
+    margin-inline: 0 !important;
+    font-size: clamp(2.25rem, 3.4vw, 3.75rem);
+    text-align: left !important;
+  }
+
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-title-set,
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-title-line,
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-lead,
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-lead-line,
+  .marketplace-flux-hero.fxp .fxp-title-set,
+  .marketplace-flux-hero.fxp .fxp-title-line,
+  .marketplace-flux-hero.fxp .fxp-lead,
+  .marketplace-flux-hero.fxp .fxp-lead-line {
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-aside,
+  .marketplace-flux-hero.fxp .fxp-aside {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 26rem);
+    max-width: 26rem;
+    height: fit-content;
+    margin: auto 0;
+  }
+
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-actions-row,
+  .marketplace-flux-hero.fxp .fxp-actions-row {
+    align-self: flex-start !important;
+    width: auto !important;
+    margin-top: clamp(16px, 3.4dvh, 32px);
+  }
+
+  .product-hero-frame.product-hero-frame .marketplace-flux-hero.fxp .fxp-actions,
+  .marketplace-flux-hero.fxp .fxp-actions {
+    justify-content: flex-start !important;
+  }
+}
+
 .mp-live {
   display: grid;
-  gap: 0.75rem;
-  padding: 0.9rem;
-  border-radius: 1.25rem;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 1rem;
   background: #fff;
   color: #0f172a;
   text-align: left;
   box-shadow:
-    inset 0 0 0 1px #e2e8f0,
-    0 24px 48px -28px color-mix(in oklab, #4f46e5 35%, transparent);
+    0 1px 0 color-mix(in oklab, #0f172a 4%, transparent),
+    0 18px 40px -24px color-mix(in oklab, #0f172a 28%, transparent),
+    inset 0 0 0 1px #e2e8f0;
 }
 
-.mp-live__head,
-.mp-live__foot {
+.mp-live__head {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+}
+
+.mp-live__head-copy {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
   min-width: 0;
 }
 
@@ -128,20 +178,25 @@
   min-width: 0;
   font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mp-live__live {
+  gap: 0.35rem;
 }
 
 .mp-live__dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-left: auto;
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 999px;
-  background: #4f46e5;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #4f46e5 18%, transparent);
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+  animation: mp-live-pulse 2.4s linear infinite;
 }
 
 .mp-live__orders {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -149,90 +204,150 @@
 
 .mp-live__order {
   min-width: 0;
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.85rem;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-}
-
-.mp-live__line {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-}
-
-.mp-live__order.is-on {
-  background: color-mix(in srgb, #6366f1 12%, white);
-  box-shadow: inset 0 0 0 1px #4f46e5;
-}
-
-.mp-live__order strong {
-  overflow: hidden;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mp-live__order span {
-  color: #64748b;
-  font-size: 0.75rem;
-}
-
-.mp-live__bot {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0;
-  padding: 0.65rem 0.75rem;
-  border-radius: 1rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.75rem;
   background: #f8fafc;
   box-shadow: inset 0 0 0 1px #e2e8f0;
-}
-
-.mp-live__bot span {
-  color: #64748b;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.mp-live__bot strong {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.mp-live__pause {
-  min-height: 2.75rem;
-  margin-left: auto;
-  padding-inline: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  background: #fff;
-  color: #0f172a;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition-property: color, background-color, border-color;
+  transition-property: background-color;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mp-live__pause:focus-visible {
-  outline: 2px solid #4f46e5;
-  outline-offset: 2px;
+.mp-live__order.is-on {
+  background: color-mix(in oklab, var(--color-primary) 8%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, #e2e8f0);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .mp-live__pause:hover {
-    border-color: #6366f1;
-    background: #f8fafc;
+.mp-live__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.mp-live__logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+
+.mp-live__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mp-live__copy {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  min-width: 0;
+}
+
+.mp-live__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+}
+
+.mp-live__title strong {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-live__title code {
+  overflow: hidden;
+  color: #64748b;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-live__bot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.mp-live__bot-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-primary) 12%, #fff);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 22%, transparent);
+}
+
+.mp-live__bot-avatar svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.mp-live__bot-bubble {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.85rem 0.85rem 0.85rem 0.35rem;
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+
+.mp-live__bot-bubble span {
+  color: #64748b;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mp-live__bot-bubble strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@keyframes mp-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 8%, transparent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mp-live__pause {
+  .mp-live__order {
     transition: none;
+  }
+
+  .mp-live__dot {
+    animation: none;
   }
 }

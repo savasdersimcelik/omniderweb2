@@ -1,0 +1,288 @@
+/* Chatbot lookup — wide thread + order/product cards under copy. */
+
+.mp-chat-card {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--mp-surface, #fff);
+  color: var(--mp-ink, #0f172a);
+  text-align: left;
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--mp-ink, #0f172a) 4%, transparent),
+    0 18px 40px -24px color-mix(in oklab, var(--mp-ink, #0f172a) 28%, transparent),
+    inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.mp-chat-card__channels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--mp-muted, #64748b);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mp-chat-card__body {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .mp-chat-card__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    gap: 1rem;
+  }
+}
+
+.mp-chat-thread {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  background: var(--mp-soft, #f8fafc);
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-thread__row {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mp-chat-thread__row.is-user {
+  justify-content: flex-end;
+}
+
+.mp-chat-thread__row.is-bot {
+  align-items: flex-end;
+}
+
+.mp-chat-thread__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-primary) 14%, var(--mp-surface, #fff));
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 22%, var(--mp-line, #e2e8f0));
+}
+
+.mp-chat-thread__stack {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.mp-chat-thread__bubble {
+  margin: 0;
+  max-width: 22rem;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.mp-chat-thread__bubble.is-user {
+  border-radius: 0.85rem 0.85rem 0.35rem 0.85rem;
+  background: color-mix(in oklab, var(--color-primary) 14%, var(--mp-surface, #fff));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 24%, var(--mp-line, #e2e8f0));
+}
+
+.mp-chat-thread__bubble.is-bot {
+  border-radius: 0.85rem 0.85rem 0.85rem 0.35rem;
+  background: var(--mp-surface, #fff);
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-thread__time {
+  color: var(--mp-muted, #64748b);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-chat-thread__tool {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: var(--mp-surface, #fff);
+  color: var(--mp-muted, #64748b);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-result {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.mp-chat-order {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  background: color-mix(in oklab, var(--color-primary) 6%, var(--mp-soft, #f8fafc));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, var(--mp-line, #e2e8f0));
+}
+
+.mp-chat-order__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.mp-chat-order__logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-order__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mp-chat-order__kicker {
+  margin: 0;
+  color: var(--mp-muted, #64748b);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mp-chat-order__title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-chat-order__fields {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.mp-chat-order__fields > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.65rem;
+  background: var(--mp-surface, #fff);
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-order__fields dt {
+  color: var(--mp-muted, #64748b);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mp-chat-order__fields dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-chat-order__note {
+  margin: 0;
+  color: var(--mp-muted, #64748b);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.mp-chat-product {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.85rem;
+  background: var(--mp-soft, #f8fafc);
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-product__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: var(--mp-ink, #0f172a);
+  box-shadow: inset 0 0 0 1px var(--mp-line, #e2e8f0);
+}
+
+.mp-chat-product__title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-chat-product__meta {
+  margin: 0.1rem 0 0;
+  overflow: hidden;
+  color: var(--mp-muted, #64748b);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

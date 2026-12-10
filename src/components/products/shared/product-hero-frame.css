@@ -254,6 +254,51 @@
   display: block;
 }
 
+/* Shared product-hero FluxPay CTAs (Link Shortener / Marketplace / …). */
+.product-hero-frame.product-hero-frame .fxp .fxp-btn-primary {
+  background-color: var(--color-primary);
+  background-image: none;
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 10px 28px -12px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+.product-hero-frame.product-hero-frame .fxp .fxp-btn-primary:is(:hover, :focus-visible) {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent),
+    0 14px 34px -12px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+.product-hero-frame.product-hero-frame .fxp .fxp-btn-primary::before {
+  background-image: linear-gradient(
+    105deg,
+    color-mix(in oklab, white 0%, transparent) 22%,
+    color-mix(in oklab, white 28%, transparent) 44%,
+    color-mix(in oklab, white 38%, transparent) 50%,
+    color-mix(in oklab, white 28%, transparent) 56%,
+    color-mix(in oklab, white 0%, transparent) 78%
+  );
+}
+
+.product-hero-frame.product-hero-frame .fxp .fxp-btn-secondary {
+  background-color: var(--color-background);
+  background-image: none;
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.product-hero-frame.product-hero-frame .fxp .fxp-btn-secondary:is(:hover, :focus-visible) {
+  background-color: var(--color-muted);
+  color: var(--color-foreground);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 28%, var(--color-border)),
+    0 10px 28px -14px color-mix(in oklab, var(--color-primary) 25%, transparent);
+}
+
 .analytics-product-hero .heading-page {
   font-family: var(--font-brand);
   font-size: 2.25rem;

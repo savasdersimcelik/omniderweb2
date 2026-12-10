@@ -1,12 +1,44 @@
 "use client";
 
-import { ClipboardListIcon } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowRightIcon,
+  ClipboardListIcon,
+  KeyRoundIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
+import { Badge } from "@/components/reui/badge";
+import {
+  marketplaceLogoSrc,
+  type MarketplaceLogoId,
+} from "./marketplaceLogos";
 
 import "./marketplace-sections.css";
+import "./marketplace-orders.css";
 
-const ROWS = ["ty", "amz", "woo", "hb"] as const;
+const ROWS = [
+  {
+    id: "ty",
+    logo: "trendyol" as const satisfies MarketplaceLogoId,
+    statusVariant: "warning-light" as const,
+  },
+  {
+    id: "amz",
+    logo: "amazon" as const satisfies MarketplaceLogoId,
+    statusVariant: "info-light" as const,
+  },
+  {
+    id: "woo",
+    logo: null,
+    statusVariant: "primary-light" as const,
+  },
+  {
+    id: "hb",
+    logo: "hepsiburada" as const satisfies MarketplaceLogoId,
+    statusVariant: "success-light" as const,
+  },
+] as const;
 
 export function MarketplaceUnifiedOrdersSection() {
   const t = useTranslations("MarketplaceProductPage.orders");
@@ -30,31 +62,70 @@ export function MarketplaceUnifiedOrdersSection() {
             <p className="text-body text-pretty">{t("subtitle")}</p>
           </header>
 
-          <div className="mp-widget mp-board">
-            <ul className="mp-orders" aria-label={t("listLabel")}>
-              {ROWS.map((id) => (
-                <li key={id} className="mp-order">
-                  <span className="mp-mark" data-platform={t(`rows.${id}.platformId`)} aria-hidden="true">
-                    {t(`rows.${id}.mark`)}
+          <article className="mp-widget mp-orders-card" aria-label={t("listLabel")}>
+            <div className="mp-orders-sso" aria-label={t("sso")}>
+              <span className="mp-orders-sso__mark" aria-hidden="true">
+                <KeyRoundIcon className="size-4" />
+              </span>
+              <div className="mp-orders-sso__copy min-w-0">
+                <p className="mp-orders-sso__kicker">{t("ssoKicker")}</p>
+                <p className="mp-orders-sso__path">
+                  <strong>{t("ssoFrom")}</strong>
+                  <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+                  <strong>{t("ssoTo")}</strong>
+                </p>
+              </div>
+              <Badge variant="primary-light" radius="full">
+                {t("ssoBadge")}
+              </Badge>
+            </div>
+
+            <header className="mp-orders-card__bar">
+              <p className="mp-orders-card__kicker">{t("listLabel")}</p>
+              <Badge variant="success-light" radius="full" size="sm">
+                {t("live")}
+              </Badge>
+            </header>
+
+            <ul className="mp-orders-list">
+              {ROWS.map(({ id, logo, statusVariant }) => (
+                <li key={id} className="mp-orders-row">
+                  <span className="mp-orders-row__logo" aria-hidden="true">
+                    {logo ? (
+                      <Image
+                        src={marketplaceLogoSrc(logo)}
+                        alt=""
+                        width={32}
+                        height={32}
+                      />
+                    ) : (
+                      <span className="mp-orders-row__mark">
+                        {t(`rows.${id}.mark`)}
+                      </span>
+                    )}
                   </span>
-                  <span>
-                    <strong>
-                      {t(`rows.${id}.platform`)} · {t(`rows.${id}.number`)}
-                    </strong>
-                    <span className="mp-rule">{t(`rows.${id}.amount`)}</span>
-                  </span>
-                  <span className="mp-card__foot">
-                    <span className="mp-pill">{t(`rows.${id}.status`)}</span>
-                    <span className="mp-pill is-quiet">{t(`rows.${id}.notice`)}</span>
-                  </span>
+
+                  <div className="mp-orders-row__main min-w-0">
+                    <p className="mp-orders-row__title">
+                      <strong>{t(`rows.${id}.platform`)}</strong>
+                      <span>{t(`rows.${id}.number`)}</span>
+                    </p>
+                    <p className="mp-orders-row__meta">
+                      <span>{t(`rows.${id}.amount`)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{t(`rows.${id}.notice`)}</span>
+                    </p>
+                  </div>
+
+                  <Badge variant={statusVariant} radius="full">
+                    {t(`rows.${id}.status`)}
+                  </Badge>
                 </li>
               ))}
             </ul>
-            <p className="mp-sso">
-              <span className="mp-pill">{t("ssoBadge")}</span>
-              <strong>{t("sso")}</strong>
-            </p>
-          </div>
+
+            <p className="mp-orders-card__note">{t("ssoNote")}</p>
+          </article>
         </div>
       </Container>
     </section>
