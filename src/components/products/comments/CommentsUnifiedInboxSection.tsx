@@ -118,7 +118,8 @@ export function CommentsUnifiedInboxSection() {
   );
 
   const active = ITEMS.find((item) => item.id === activeId) ?? null;
-  const activeVisible = active && rows.some((row) => row.id === active.id);
+  const activeVisible = Boolean(active && rows.some((row) => row.id === active.id));
+  const desktopItem = activeVisible ? active! : rows[0] ?? null;
 
   const openRow = (item: Item) => {
     setActiveId(item.id);
@@ -140,15 +141,16 @@ export function CommentsUnifiedInboxSection() {
     setPlatform(null);
   };
 
-  const thread = activeVisible ? (
+  const threadItem = wide ? desktopItem : activeVisible ? active! : null;
+  const thread = threadItem ? (
     <ThreadPanel
-      item={active!}
+      item={threadItem}
       draft={draft}
       setDraft={setDraft}
-      reply={replyText(active!)}
-      replyIsAgent={Boolean(sent[active!.id]) || active!.reply === "agent"}
+      reply={replyText(threadItem) ?? ""}
+      replyIsAgent={Boolean(sent[threadItem.id]) || threadItem.reply === "agent"}
       onSend={(message) => {
-        setSent((current) => ({ ...current, [active!.id]: message }));
+        setSent((current) => ({ ...current, [threadItem.id]: message }));
         setDraft("");
       }}
     />
@@ -159,7 +161,7 @@ export function CommentsUnifiedInboxSection() {
   return (
     <section
       id="comments-inbox"
-      className="cm-section border-t border-line"
+      className="cm-section cm-section--inbox border-t border-line"
       aria-labelledby="comments-inbox-title"
     >
       <Container className="section">
@@ -259,7 +261,9 @@ export function CommentsUnifiedInboxSection() {
               ) : (
                 <ul className="cm-inbox__list" aria-label={t("listLabel")}>
                   {rows.map((item) => {
-                    const selected = activeId === item.id;
+                    const selected =
+                      activeId === item.id ||
+                      (wide && activeId === null && desktopItem?.id === item.id);
                     return (
                       <li key={item.id}>
                         <button

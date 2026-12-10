@@ -78,23 +78,18 @@
 }
 
 .ls-section--sso {
-  --ls-primary: #818cf8;
+  --ls-primary: #4f46e5;
   --ls-indigo: #6366f1;
+  --ls-line: color-mix(in srgb, #6366f1 22%, #e2e8f0);
   background:
-    radial-gradient(50% 50% at 80% 20%, color-mix(in srgb, #6366f1 22%, transparent), transparent 70%),
-    linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+    radial-gradient(50% 50% at 80% 20%, color-mix(in srgb, #6366f1 10%, transparent), transparent 70%),
+    linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
 }
 
-.ls-section--sso .ls-copy .heading-section {
-  color: #ffffff;
-}
-
-.ls-section--sso .ls-copy .text-body {
-  color: #cbd5e1;
-}
-
-.ls-section--sso .wa-section-label {
-  color: #a5b4fc;
+.dark .ls-section--sso {
+  --ls-primary: #818cf8;
+  --ls-line: color-mix(in srgb, #6366f1 26%, #1e293b);
+  background: color-mix(in srgb, #6366f1 8%, #0f172a);
 }
 
 /* Editorial visual showcase frame */
@@ -110,9 +105,8 @@
 }
 
 .ls-section--sso .ls-visual-frame {
-  border-color: color-mix(in srgb, #818cf8 28%, rgba(255, 255, 255, 0.14));
-  background: #0f172a;
-  box-shadow: 0 32px 64px -24px rgba(2, 6, 23, 0.7);
+  border-color: var(--ls-line);
+  background: var(--ls-surface);
 }
 
 .ls-visual-frame > img,
@@ -143,9 +137,9 @@
 }
 
 .ls-section--sso .ls-visual-overlay {
-  border-top-color: rgba(129, 140, 248, 0.22);
-  background: rgba(15, 23, 42, 0.92);
-  color: #f8fafc;
+  border-top-color: var(--ls-line);
+  background: color-mix(in oklab, var(--ls-surface) 92%, var(--ls-soft));
+  color: var(--ls-ink);
 }
 
 .ls-section .wa-section-label {

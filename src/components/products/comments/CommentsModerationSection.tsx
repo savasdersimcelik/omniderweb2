@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Image from "next/image";
 import {
   EyeOffIcon,
   FlagIcon,
@@ -19,12 +18,6 @@ import { cn } from "@/lib/utils";
 
 import "./comments-section.css";
 import "./comments-moderation.css";
-
-const MEDIA = {
-  instagram: "/images/products/comments/context-reels.jpg",
-  facebook: "/images/products/comments/context-ad.jpg",
-  google: "/images/products/comments/context-place.jpg",
-} as const;
 
 export function CommentsModerationSection() {
   const t = useTranslations("CommentsProductPage.moderation");
@@ -51,7 +44,7 @@ export function CommentsModerationSection() {
   return (
     <section
       id="comments-moderation"
-      className="cm-section border-t border-line"
+      className="cm-section cm-section--moderation border-t border-line"
       aria-labelledby="comments-moderation-title"
     >
       <Container className="section">
@@ -87,13 +80,6 @@ export function CommentsModerationSection() {
                   deletedLabel={t("states.deleted")}
                 />
               }
-            />
-            <PostMedia
-              src={MEDIA.instagram}
-              alt={t("cards.instagram.imageAlt")}
-              title={t("cards.instagram.postTitle")}
-              meta={t("cards.instagram.postMeta")}
-              muted={igHidden || igDeleted}
             />
             <div className="cm-mod__main">
               <p
@@ -161,13 +147,6 @@ export function CommentsModerationSection() {
                   deletedLabel={t("states.deleted")}
                 />
               }
-            />
-            <PostMedia
-              src={MEDIA.facebook}
-              alt={t("cards.facebook.imageAlt")}
-              title={t("cards.facebook.postTitle")}
-              meta={t("cards.facebook.postMeta")}
-              muted={fbHidden || fbDeleted}
             />
             <div className="cm-mod__main">
               <p
@@ -240,12 +219,6 @@ export function CommentsModerationSection() {
                   </span>
                 ) : null
               }
-            />
-            <PostMedia
-              src={MEDIA.google}
-              alt={t("cards.google.imageAlt")}
-              title={t("cards.google.postTitle")}
-              meta={t("cards.google.postMeta")}
             />
             <div className="cm-mod__main">
               <p className="cm-mod__quote">
@@ -358,37 +331,6 @@ function CardHead({
       <PlatformIcon name={icon} alt="" size={22} frameClassName="h-9 w-9" />
       <h3 className="text-sm font-semibold">{title}</h3>
       {badge ? <div className="cm-mod__status">{badge}</div> : null}
-    </div>
-  );
-}
-
-function PostMedia({
-  src,
-  alt,
-  title,
-  meta,
-  muted = false,
-}: {
-  src: string;
-  alt: string;
-  title: string;
-  meta: string;
-  muted?: boolean;
-}) {
-  return (
-    <div className={cn("cm-mod__media", muted && "is-muted")}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        className="cm-mod__image"
-        sizes="(min-width: 900px) 22vw, (min-width: 640px) 45vw, 90vw"
-        priority={false}
-      />
-      <div className="cm-mod__media-copy">
-        <p className="cm-mod__media-title">{title}</p>
-        <p className="cm-mod__media-meta">{meta}</p>
-      </div>
     </div>
   );
 }

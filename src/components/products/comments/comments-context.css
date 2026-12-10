@@ -1,3 +1,41 @@
+.cm-context__tabs {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.cm-context__tab {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  border: 1px solid var(--cm-line);
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--cm-surface) 90%, var(--cm-muted-bg));
+  padding: 0.65rem 0.8rem;
+  cursor: pointer;
+  transition-property: border-color, background-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-context__tab:hover {
+  border-color: color-mix(in srgb, var(--cm-primary) 40%, var(--cm-line));
+}
+
+.cm-context__tab.is-on {
+  border-color: color-mix(in srgb, var(--cm-primary) 55%, var(--cm-line));
+  background: var(--cm-surface);
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--cm-primary) 30%, transparent);
+}
+
+.cm-context__detail {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
 .cm-context {
   display: grid;
   gap: 1rem;

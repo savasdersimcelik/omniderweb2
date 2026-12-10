@@ -7,7 +7,9 @@
   z-index: 1;
   margin: 0;
   padding: 0;
-  background: transparent;
+  background:
+    radial-gradient(52% 55% at 82% 24%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 18% 78%, color-mix(in oklab, #e11d48 5%, transparent), transparent 72%);
 }
 
 .comments-flux-hero.fxp .fxp-panel {

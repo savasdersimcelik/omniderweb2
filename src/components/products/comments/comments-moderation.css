@@ -15,7 +15,11 @@
   border-radius: 1.15rem;
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--cm-accent) 10%, white), var(--cm-surface) 42%);
-  padding: 0.95rem 0.95rem 0.8rem;
+  padding: 1.05rem 1.05rem 0.9rem;
+  box-shadow:
+    0 4px 12px -4px color-mix(in srgb, var(--cm-ink) 5%, transparent),
+    0 18px 36px -22px color-mix(in srgb, var(--cm-accent) 24%, transparent);
+  transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
 }
 
 .dark .cm-mod__card {
@@ -116,6 +120,18 @@
   padding-left: 0.7rem;
   font-size: 0.875rem;
   line-height: 1.55;
+  transition: opacity 200ms ease, filter 200ms ease, color 200ms ease;
+}
+
+.cm-mod__card.is-hidden .cm-mod__quote.is-muted {
+  filter: blur(2.5px);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.cm-mod__card.is-deleted .cm-mod__quote.is-muted {
+  text-decoration: line-through;
+  opacity: 0.5;
 }
 
 .cm-mod__quote.is-muted {

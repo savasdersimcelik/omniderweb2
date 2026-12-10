@@ -1,10 +1,49 @@
-.cm-connect__flow {
-  position: relative;
+.cm-connect__points {
   display: grid;
   gap: 0.75rem;
-  min-width: 0;
-  overflow: hidden;
-  background: var(--cm-muted-bg);
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.cm-connect__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid var(--cm-line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--cm-surface) 92%, var(--cm-muted-bg));
+  padding: 0.75rem 0.9rem;
+}
+
+.cm-connect__point strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cm-ink);
+}
+
+.cm-connect__point p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--cm-muted);
+}
+
+.cm-connect__mark {
+  display: grid;
+  height: 2.35rem;
+  width: 2.35rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--cm-indigo) 12%, var(--cm-surface));
+  color: var(--cm-primary);
+}
+
+.cm-connect__mark svg {
+  height: 1.1rem;
+  width: 1.1rem;
 }
 
 .cm-connect__col {

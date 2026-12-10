@@ -91,23 +91,18 @@
 }
 
 .ac-section--transcript {
-  --ac-primary: #818cf8;
+  --ac-primary: #4f46e5;
   --ac-indigo: #6366f1;
+  --ac-line: color-mix(in srgb, #6366f1 22%, #e2e8f0);
   background:
-    radial-gradient(50% 50% at 80% 20%, color-mix(in srgb, #6366f1 22%, transparent), transparent 70%),
-    linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+    radial-gradient(50% 50% at 80% 20%, color-mix(in srgb, #6366f1 10%, transparent), transparent 70%),
+    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 100%);
 }
 
-.ac-section--transcript .ac-copy .heading-section {
-  color: #ffffff;
-}
-
-.ac-section--transcript .ac-copy .text-body {
-  color: #cbd5e1;
-}
-
-.ac-section--transcript .wa-section-label {
-  color: #a5b4fc;
+.dark .ac-section--transcript {
+  --ac-primary: #818cf8;
+  --ac-line: color-mix(in srgb, #6366f1 26%, #1e293b);
+  background: color-mix(in srgb, #6366f1 8%, #0f172a);
 }
 
 .ac-section--quota {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   BotIcon,
   CheckIcon,
@@ -79,7 +80,7 @@ export function CommentsAiAutoReplySection() {
   return (
     <section
       id="comments-ai"
-      className="cm-section border-t border-line"
+      className="cm-section cm-section--ai border-t border-line"
       aria-labelledby="comments-ai-title"
     >
       <Container className="section">
@@ -163,16 +164,17 @@ export function CommentsAiAutoReplySection() {
                       showScan && "is-scanning",
                       stage === "reply" && "is-done",
                     )}
-                    aria-hidden="true"
                   >
-                    <div className="cm-ai__product">
-                      <span className="cm-ai__product-sole" />
-                      <span className="cm-ai__product-body" />
-                      <span className="cm-ai__product-laces" />
-                    </div>
+                    <Image
+                      src="/images/products/comments/ai-vision-product.jpg"
+                      alt={t("preview.captionTitle")}
+                      fill
+                      className="object-cover"
+                      sizes="(min-width: 900px) 240px, 85vw"
+                    />
                     {showScan ? (
                       <>
-                        <span className="cm-ai__scan-line" />
+                        <span className="cm-ai__scan-line" aria-hidden="true" />
                         <span className="cm-ai__scan-chip">{t("preview.scan")}</span>
                       </>
                     ) : null}
