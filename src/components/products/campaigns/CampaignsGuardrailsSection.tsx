@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import {
   GaugeIcon,
   PauseCircleIcon,
@@ -33,83 +34,18 @@ const STATUS_BADGE = {
   resume: "success-light",
 } as const;
 
-const TIMELINE = ["send", "halt", "recover", "continue"] as const;
-type TimelineId = (typeof TIMELINE)[number];
-
-/** Which timeline nodes are done / live / pending per scenario */
-const TIMELINE_STATE: Record<
-  ScenarioId,
-  Record<TimelineId, "done" | "live" | "todo">
-> = {
-  ceiling: {
-    send: "done",
-    halt: "live",
-    recover: "todo",
-    continue: "todo",
-  },
-  inactive: {
-    send: "done",
-    halt: "live",
-    recover: "todo",
-    continue: "todo",
-  },
-  quota: {
-    send: "done",
-    halt: "live",
-    recover: "todo",
-    continue: "todo",
-  },
-  resume: {
-    send: "done",
-    halt: "done",
-    recover: "done",
-    continue: "live",
-  },
-};
-
 const METRICS: Record<
   ScenarioId,
   {
     channelUsed: number;
     channelMax: number;
-    bulkUsed: number;
-    bulkMax: number;
     channelTone: "ok" | "warn" | "crit";
-    bulkTone: "ok" | "warn" | "crit";
   }
 > = {
-  ceiling: {
-    channelUsed: 1840,
-    channelMax: 2000,
-    bulkUsed: 4200,
-    bulkMax: 10000,
-    channelTone: "warn",
-    bulkTone: "ok",
-  },
-  inactive: {
-    channelUsed: 360,
-    channelMax: 2000,
-    bulkUsed: 1800,
-    bulkMax: 10000,
-    channelTone: "ok",
-    bulkTone: "ok",
-  },
-  quota: {
-    channelUsed: 920,
-    channelMax: 2000,
-    bulkUsed: 10000,
-    bulkMax: 10000,
-    channelTone: "ok",
-    bulkTone: "crit",
-  },
-  resume: {
-    channelUsed: 640,
-    channelMax: 2000,
-    bulkUsed: 5100,
-    bulkMax: 10000,
-    channelTone: "ok",
-    bulkTone: "ok",
-  },
+  ceiling: { channelUsed: 1840, channelMax: 2000, channelTone: "warn" },
+  inactive: { channelUsed: 360, channelMax: 2000, channelTone: "ok" },
+  quota: { channelUsed: 2000, channelMax: 2000, channelTone: "crit" },
+  resume: { channelUsed: 640, channelMax: 2000, channelTone: "ok" },
 };
 
 function formatCount(n: number, locale: string) {
@@ -120,31 +56,23 @@ export function CampaignsGuardrailsSection() {
   const t = useTranslations("CampaignsProductPage.guard");
   const [scenario, setScenario] = useState<ScenarioId>("resume");
   const metrics = METRICS[scenario];
-  const states = TIMELINE_STATE[scenario];
   const locale = t("localeTag");
 
   const channelRatio = metrics.channelUsed / metrics.channelMax;
-  const bulkRatio = metrics.bulkUsed / metrics.bulkMax;
-
   const channelLabel = useMemo(
     () =>
       `${formatCount(metrics.channelUsed, locale)} / ${formatCount(metrics.channelMax, locale)}`,
     [locale, metrics.channelMax, metrics.channelUsed],
   );
-  const bulkLabel = useMemo(
-    () =>
-      `${formatCount(metrics.bulkUsed, locale)} / ${formatCount(metrics.bulkMax, locale)}`,
-    [locale, metrics.bulkMax, metrics.bulkUsed],
-  );
 
   return (
     <section
       id="campaigns-guard"
-      className="cp-section border-t border-line"
+      className="cp-section cp-section--guardrails border-t border-line"
       aria-labelledby="campaigns-guard-title"
     >
       <Container className="section">
-        <div className="cp-stack">
+        <div className="cp-split cp-split--widget-lead">
           <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <ShieldCheckIcon aria-hidden="true" />
@@ -154,11 +82,9 @@ export function CampaignsGuardrailsSection() {
               {t("title")}
             </h2>
             <p className="text-body text-pretty">{t("subtitle")}</p>
-          </header>
 
-          <div className="cp-widget cp-guard" aria-label={t("widgetLabel")}>
             <div
-              className="cp-guard-scenarios"
+              className="cp-guard-scenarios w-full pt-1"
               role="radiogroup"
               aria-label={t("scenariosLabel")}
             >
@@ -184,113 +110,65 @@ export function CampaignsGuardrailsSection() {
               })}
             </div>
 
-            <div
-              key={scenario}
-              className="cp-guard-board motion-reduce:animate-none"
-            >
-              <div className="cp-guard-board__head">
-                <div>
-                  <strong>{t(`scenarios.${scenario}.panelTitle`)}</strong>
-                  <p>{t(`scenarios.${scenario}.panelHint`)}</p>
+            <div className="cp-guard-footer w-full">
+              <p className="cp-guard-quality">
+                <i aria-hidden="true" />
+                {t("quality")}
+              </p>
+              <p className="cp-guard-detail">{t(`scenarios.${scenario}.detail`)}</p>
+            </div>
+          </header>
+
+          <article
+            className="cp-widget cp-visual-frame"
+            aria-label={t("widgetLabel")}
+          >
+            <Image
+              src="/images/products/campaigns/guardrails-protection.jpg"
+              alt={t("widgetLabel")}
+              width={1200}
+              height={900}
+              className="w-full object-cover"
+            />
+            <div className="cp-visual-overlay">
+              <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <strong className="block text-sm font-semibold">
+                    {t(`scenarios.${scenario}.panelTitle`)}
+                  </strong>
+                  <span className="block text-xs text-(--cp-muted)">
+                    {t(`scenarios.${scenario}.queue`)}
+                  </span>
                 </div>
                 <Badge variant={STATUS_BADGE[scenario]} radius="full">
                   {t(`scenarios.${scenario}.status`)}
                 </Badge>
               </div>
 
-              <div className="cp-guard-meters">
-                <div className="cp-guard-meter">
-                  <div className="cp-guard-meter__top">
-                    <span>{t("channelLimit")}</span>
-                    <b>{channelLabel}</b>
-                  </div>
-                  <div
-                    className={cn(
-                      "cp-guard-meter__track",
-                      `is-${metrics.channelTone}`,
-                    )}
-                    role="meter"
-                    aria-valuemin={0}
-                    aria-valuemax={metrics.channelMax}
-                    aria-valuenow={metrics.channelUsed}
-                    aria-label={t("channelLimit")}
-                  >
-                    <span
-                      className="cp-guard-meter__fill"
-                      style={{ "--p": channelRatio } as CSSProperties}
-                    />
-                  </div>
+              <div className="cp-guard-meter w-full">
+                <div className="cp-guard-meter__top">
+                  <span>{t("channelLimit")}</span>
+                  <b>{channelLabel}</b>
                 </div>
-                <div className="cp-guard-meter">
-                  <div className="cp-guard-meter__top">
-                    <span>{t("bulkQuota")}</span>
-                    <b>{bulkLabel}</b>
-                  </div>
-                  <div
-                    className={cn(
-                      "cp-guard-meter__track",
-                      `is-${metrics.bulkTone}`,
-                    )}
-                    role="meter"
-                    aria-valuemin={0}
-                    aria-valuemax={metrics.bulkMax}
-                    aria-valuenow={metrics.bulkUsed}
-                    aria-label={t("bulkQuota")}
-                  >
-                    <span
-                      className="cp-guard-meter__fill"
-                      style={{ "--p": bulkRatio } as CSSProperties}
-                    />
-                  </div>
+                <div
+                  className={cn(
+                    "cp-guard-meter__track",
+                    `is-${metrics.channelTone}`,
+                  )}
+                  role="meter"
+                  aria-valuemin={0}
+                  aria-valuemax={metrics.channelMax}
+                  aria-valuenow={metrics.channelUsed}
+                  aria-label={t("channelLimit")}
+                >
+                  <span
+                    className="cp-guard-meter__fill"
+                    style={{ "--p": channelRatio } as CSSProperties}
+                  />
                 </div>
-              </div>
-
-              <ol className="cp-guard-timeline" aria-label={t("timelineLabel")}>
-                {TIMELINE.map((id, index) => {
-                  const state = states[id];
-                  return (
-                    <li
-                      key={id}
-                      className={cn(
-                        "cp-guard-timeline__step",
-                        `is-${state}`,
-                      )}
-                    >
-                      {index > 0 ? (
-                        <span
-                          className="cp-guard-timeline__rail"
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                      <span
-                        className="cp-guard-timeline__dot"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <strong>{t(`timeline.${id}.title`)}</strong>
-                        <em>{t(`scenarios.${scenario}.timeline.${id}`)}</em>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-
-              <div className="cp-guard-queue">
-                <span>{t("queueLabel")}</span>
-                <strong>{t(`scenarios.${scenario}.queue`)}</strong>
-              </div>
-
-              <div className="cp-guard-footer">
-                <p className="cp-guard-quality">
-                  <i aria-hidden="true" />
-                  {t("quality")}
-                </p>
-                <p className="cp-guard-detail">
-                  {t(`scenarios.${scenario}.detail`)}
-                </p>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </Container>
     </section>

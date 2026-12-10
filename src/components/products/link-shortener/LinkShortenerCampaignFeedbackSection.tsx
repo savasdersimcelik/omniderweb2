@@ -15,7 +15,7 @@ import { Badge } from "@/components/reui/badge";
 import "./link-shortener-sections.css";
 import "./link-shortener-feedback.css";
 
-const POINTS = ["signal", "hot", "quiet"] as const;
+const POINTS = ["signal", "hot"] as const;
 
 export function LinkShortenerCampaignFeedbackSection() {
   const t = useTranslations("LinkShortenerProductPage.feedback");

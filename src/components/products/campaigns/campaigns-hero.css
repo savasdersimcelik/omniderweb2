@@ -7,7 +7,11 @@
   z-index: 1;
   margin: 0;
   padding: 0;
-  background: transparent;
+  background:
+    radial-gradient(52% 48% at 18% 18%, color-mix(in oklab, #4f46e5 10%, transparent), transparent 72%),
+    radial-gradient(48% 52% at 84% 22%, color-mix(in oklab, #10b981 9%, transparent), transparent 72%),
+    radial-gradient(45% 45% at 50% 92%, color-mix(in oklab, #0ea5e9 7%, transparent), transparent 72%),
+    transparent;
 }
 
 .campaigns-flux-hero.fxp .fxp-panel {

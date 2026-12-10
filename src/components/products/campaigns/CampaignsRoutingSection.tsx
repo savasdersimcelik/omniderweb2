@@ -55,7 +55,7 @@ export function CampaignsRoutingSection() {
   return (
     <section
       id="campaigns-routing"
-      className="cp-section border-t border-line"
+      className="cp-section cp-section--routing border-t border-line"
       aria-labelledby="campaigns-routing-title"
     >
       <Container className="section">

@@ -70,7 +70,7 @@ export function CampaignsRunAnalyticsSection() {
   return (
     <section
       id="campaigns-runs"
-      className="cp-section border-t border-line"
+      className="cp-section cp-section--runs border-t border-line"
       aria-labelledby="campaigns-runs-title"
     >
       <Container className="section">

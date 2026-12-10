@@ -6414,10 +6414,6 @@
         "hot": {
           "title": "İlgili kişiyi satışa aktarın",
           "blurb": "Linke birden fazla tıklayanlar temsilci kuyruğuna veya canlı sohbete yönlendirilir."
-        },
-        "quiet": {
-          "title": "Sessiz kalanlar için yeni tur",
-          "blurb": "48 saattir tıklamayanlara nazik hatırlatma turu veya alternatif teklif planlayın."
         }
       },
       "widgetLabel": "Tıklamadan kampanya aksiyonuna geri bildirim döngüsü",

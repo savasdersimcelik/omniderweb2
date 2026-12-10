@@ -6414,10 +6414,6 @@
         "hot": {
           "title": "Route interest to sales",
           "blurb": "People who click more than once can move into an agent queue or live chat handoff."
-        },
-        "quiet": {
-          "title": "New run for the quiet ones",
-          "blurb": "Plan a gentle reminder run or alternate offer for contacts with no click after 48 hours."
         }
       },
       "widgetLabel": "Click feedback loop into campaign actions",

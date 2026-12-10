@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import {
   CalendarClockIcon,
   CalendarDaysIcon,
   CalendarRangeIcon,
-  ClockIcon,
   LayoutListIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -23,16 +23,6 @@ const MODES = [
   "scheduled_templates",
 ] as const;
 
-const WEEKDAYS = [
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-  "sunday",
-] as const;
-
 const MODE_ICON = {
   monthly_days: CalendarDaysIcon,
   weekly_days: CalendarRangeIcon,
@@ -40,59 +30,34 @@ const MODE_ICON = {
   scheduled_templates: LayoutListIcon,
 } as const;
 
-const MONTH_DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
-
 type ModeId = (typeof MODES)[number];
-type WeekdayId = (typeof WEEKDAYS)[number];
-
-function toggleInList<T>(list: T[], item: T) {
-  return list.includes(item)
-    ? list.filter((value) => value !== item)
-    : [...list, item];
-}
 
 export function CampaignsRecurrenceSection() {
   const t = useTranslations("CampaignsProductPage.recurrence");
   const [mode, setMode] = useState<ModeId>("weekly_days");
-  const [monthDays, setMonthDays] = useState<number[]>([1, 15]);
-  const [weekDays, setWeekDays] = useState<WeekdayId[]>(["tuesday", "thursday"]);
-  const [intervalDays, setIntervalDays] = useState(14);
-  const [time, setTime] = useState("10:00");
 
   const summary = useMemo(() => {
     if (mode === "monthly_days") {
-      const days =
-        monthDays.length === 0
-          ? t("summary.emptyDays")
-          : monthDays
-              .slice()
-              .sort((a, b) => a - b)
-              .join(", ");
-      return t("summary.monthly", { days, time });
+      return t("summary.monthly", { days: "1, 15", time: "10:00" });
     }
     if (mode === "weekly_days") {
-      const days =
-        weekDays.length === 0
-          ? t("summary.emptyDays")
-          : weekDays.map((day) => t(`weekdaysShort.${day}`)).join(", ");
-      return t("summary.weekly", { days, time });
+      const days = `${t("weekdaysShort.tuesday")}, ${t("weekdaysShort.thursday")}`;
+      return t("summary.weekly", { days, time: "10:00" });
     }
     if (mode === "every_x_days") {
-      return t("summary.interval", { count: intervalDays, time });
+      return t("summary.interval", { count: 14, time: "10:00" });
     }
     return t("summary.scheduled");
-  }, [intervalDays, mode, monthDays, t, time, weekDays]);
-
-  const runIds = ["r1", "r2", "r3"] as const;
+  }, [mode, t]);
 
   return (
     <section
       id="campaigns-recurrence"
-      className="cp-section border-t border-line"
+      className="cp-section cp-section--recurrence border-t border-line"
       aria-labelledby="campaigns-recurrence-title"
     >
       <Container className="section">
-        <div className="cp-stack">
+        <div className="cp-split">
           <header className="section-intro cp-copy">
             <p className="wa-section-label">
               <CalendarClockIcon aria-hidden="true" />
@@ -102,11 +67,9 @@ export function CampaignsRecurrenceSection() {
               {t("title")}
             </h2>
             <p className="text-body text-pretty">{t("subtitle")}</p>
-          </header>
 
-          <div className="cp-widget cp-rec" aria-label={t("widgetLabel")}>
             <div
-              className="cp-rec-modes"
+              className="cp-rec-modes w-full pt-1"
               role="tablist"
               aria-label={t("modesLabel")}
             >
@@ -132,201 +95,37 @@ export function CampaignsRecurrenceSection() {
               })}
             </div>
 
-            <div className="cp-rec-body">
-              <div
-                key={mode}
-                role="tabpanel"
-                className="cp-rec-panel motion-reduce:animate-none"
-              >
-                <div className="cp-rec-panel__head">
-                  <div>
-                    <strong>{t(`modes.${mode}.panelTitle`)}</strong>
-                    <p>{t(`modes.${mode}.panelHint`)}</p>
-                  </div>
-                  <Badge variant="primary-light" radius="full">
-                    {t(`modes.${mode}.badge`)}
-                  </Badge>
-                </div>
+            <p className="cp-rec-summary w-full">{summary}</p>
+          </header>
 
-                {mode === "monthly_days" ? (
-                  <div className="cp-rec-field">
-                    <span>{t("monthDaysLabel")}</span>
-                    <div
-                      className="cp-rec-month"
-                      role="group"
-                      aria-label={t("monthDaysLabel")}
-                    >
-                      {MONTH_DAYS.map((day) => {
-                        const on = monthDays.includes(day);
-                        return (
-                          <button
-                            key={day}
-                            type="button"
-                            className={cn("cp-rec-day", on && "is-on")}
-                            aria-pressed={on}
-                            onClick={() =>
-                              setMonthDays((current) =>
-                                toggleInList(current, day),
-                              )
-                            }
-                          >
-                            {day}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : null}
-
-                {mode === "weekly_days" ? (
-                  <div className="cp-rec-field">
-                    <span>{t("weekDaysLabel")}</span>
-                    <div
-                      className="cp-rec-week"
-                      role="group"
-                      aria-label={t("weekDaysLabel")}
-                    >
-                      {WEEKDAYS.map((day) => {
-                        const on = weekDays.includes(day);
-                        return (
-                          <button
-                            key={day}
-                            type="button"
-                            className={cn(
-                              "cp-rec-day cp-rec-day--week",
-                              on && "is-on",
-                            )}
-                            aria-pressed={on}
-                            onClick={() =>
-                              setWeekDays((current) =>
-                                toggleInList(current, day),
-                              )
-                            }
-                          >
-                            <span className="cp-rec-day__short">
-                              {t(`weekdaysShort.${day}`)}
-                            </span>
-                            <span className="cp-rec-day__full">
-                              {t(`weekdays.${day}`)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : null}
-
-                {mode === "every_x_days" ? (
-                  <div className="cp-rec-interval">
-                    <label
-                      className="cp-rec-field"
-                      htmlFor="campaigns-rec-interval"
-                    >
-                      <span>{t("intervalLabel")}</span>
-                      <div className="cp-rec-stepper">
-                        <button
-                          type="button"
-                          aria-label={t("intervalDec")}
-                          onClick={() =>
-                            setIntervalDays((value) => Math.max(1, value - 1))
-                          }
-                        >
-                          −
-                        </button>
-                        <input
-                          id="campaigns-rec-interval"
-                          type="number"
-                          min={1}
-                          value={intervalDays}
-                          onChange={(event) =>
-                            setIntervalDays(
-                              Math.max(1, Number(event.target.value) || 1),
-                            )
-                          }
-                        />
-                        <button
-                          type="button"
-                          aria-label={t("intervalInc")}
-                          onClick={() =>
-                            setIntervalDays((value) => value + 1)
-                          }
-                        >
-                          +
-                        </button>
-                      </div>
-                    </label>
-                    <div className="cp-rec-field">
-                      <span>{t("startLabel")}</span>
-                      <p className="cp-rec-static">{t("startValue")}</p>
-                    </div>
-                  </div>
-                ) : null}
-
-                {mode === "scheduled_templates" ? (
-                  <ul className="cp-rec-items">
-                    {(["i1", "i2", "i3"] as const).map((id) => (
-                      <li key={id}>
-                        <span>{t(`scheduled.${id}.label`)}</span>
-                        <strong>{t(`scheduled.${id}.template`)}</strong>
-                        <em>{t(`scheduled.${id}.when`)}</em>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                {mode !== "scheduled_templates" ? (
-                  <div className="cp-rec-time">
-                    <label
-                      className="cp-rec-field"
-                      htmlFor="campaigns-rec-time"
-                    >
-                      <span>
-                        <ClockIcon aria-hidden="true" />
-                        {t("timeLabel")}
-                      </span>
-                      <input
-                        id="campaigns-rec-time"
-                        type="time"
-                        value={time}
-                        onChange={(event) => setTime(event.target.value)}
-                      />
-                    </label>
-                    <div className="cp-rec-meta">
-                      <span className="cp-rec-pill">{t("timezone")}</span>
-                      <span className="cp-rec-pill">{t("endDate")}</span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="cp-rec-meta">
-                    <span className="cp-rec-pill">{t("timezone")}</span>
-                    <span className="cp-rec-pill">{t("endDate")}</span>
-                  </div>
-                )}
-
-                <p className="cp-rec-summary">{summary}</p>
+          <article
+            className="cp-widget cp-visual-frame"
+            aria-label={t("widgetLabel")}
+          >
+            <Image
+              src="/images/products/campaigns/recurrence-schedule.jpg"
+              alt={t("widgetLabel")}
+              width={1200}
+              height={900}
+              className="w-full object-cover"
+            />
+            <div className="cp-visual-overlay">
+              <div className="min-w-0">
+                <span className="block text-xs font-medium text-(--cp-muted)">
+                  {t(`runs.${mode}.r1.when`)} · {t(`runs.${mode}.r1.channel`)}
+                </span>
+                <strong className="block truncate text-sm font-semibold">
+                  {t(`runs.${mode}.r1.name`)}
+                </strong>
               </div>
-
-              <div className="cp-rec-runs">
-                <div className="cp-rec-runs__head">
-                  <strong>{t("upcoming")}</strong>
-                  <Badge variant="info-light" radius="full">
-                    {t("runBadge")}
-                  </Badge>
-                </div>
-                <ol className="cp-rec-timeline">
-                  {runIds.map((id) => (
-                    <li key={`${mode}-${id}`}>
-                      <time dateTime={t(`runs.${mode}.${id}.iso`)}>
-                        {t(`runs.${mode}.${id}.when`)}
-                      </time>
-                      <strong>{t(`runs.${mode}.${id}.name`)}</strong>
-                      <span>{t(`runs.${mode}.${id}.channel`)}</span>
-                    </li>
-                  ))}
-                </ol>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="cp-rec-pill">{t("timezone")}</span>
+                <Badge variant="primary-light" radius="full">
+                  {t(`modes.${mode}.badge`)}
+                </Badge>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </Container>
     </section>

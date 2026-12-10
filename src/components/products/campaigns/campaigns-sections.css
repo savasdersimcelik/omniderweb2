@@ -20,6 +20,131 @@
   --cp-soft: #1e293b;
 }
 
+/* Section-level color rhythm (Chatwoot/Brevo style) */
+.cp-section--audience {
+  --cp-primary: #0284c7;
+  --cp-indigo: #0ea5e9;
+  --cp-line: color-mix(in srgb, #0ea5e9 22%, #e2e8f0);
+  background:
+    radial-gradient(48% 55% at 88% 25%, color-mix(in srgb, #0ea5e9 9%, transparent), transparent 72%),
+    radial-gradient(45% 50% at 12% 80%, color-mix(in srgb, #4f46e5 6%, transparent), transparent 70%),
+    #ffffff;
+}
+
+.dark .cp-section--audience {
+  --cp-primary: #38bdf8;
+  --cp-indigo: #0ea5e9;
+  --cp-line: color-mix(in srgb, #0ea5e9 26%, #1e293b);
+  background:
+    radial-gradient(48% 55% at 88% 25%, color-mix(in srgb, #0ea5e9 12%, transparent), transparent 72%),
+    #0f172a;
+}
+
+.cp-section--templates {
+  --cp-primary: #059669;
+  --cp-indigo: #10b981;
+  --cp-line: color-mix(in srgb, #10b981 24%, #e2e8f0);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+}
+
+.dark .cp-section--templates {
+  --cp-primary: #34d399;
+  --cp-indigo: #10b981;
+  --cp-line: color-mix(in srgb, #10b981 26%, #1e293b);
+  background: color-mix(in srgb, #10b981 8%, #0f172a);
+}
+
+.cp-section--recurrence {
+  --cp-primary: #7c3aed;
+  --cp-indigo: #8b5cf6;
+  --cp-line: color-mix(in srgb, #8b5cf6 22%, #e2e8f0);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+}
+
+.dark .cp-section--recurrence {
+  --cp-primary: #a78bfa;
+  --cp-indigo: #8b5cf6;
+  --cp-line: color-mix(in srgb, #8b5cf6 26%, #1e293b);
+  background: color-mix(in srgb, #7c3aed 8%, #0f172a);
+}
+
+.cp-section--routing {
+  --cp-primary: #4f46e5;
+  --cp-indigo: #6366f1;
+  --cp-line: color-mix(in srgb, #6366f1 22%, #e2e8f0);
+  background:
+    radial-gradient(50% 55% at 18% 20%, color-mix(in srgb, #6366f1 8%, transparent), transparent 70%),
+    radial-gradient(45% 50% at 85% 80%, color-mix(in srgb, #0ea5e9 6%, transparent), transparent 72%),
+    #ffffff;
+}
+
+.dark .cp-section--routing {
+  --cp-primary: #818cf8;
+  --cp-indigo: #6366f1;
+  --cp-line: color-mix(in srgb, #6366f1 28%, #1e293b);
+  background:
+    radial-gradient(50% 55% at 18% 20%, color-mix(in srgb, #6366f1 12%, transparent), transparent 70%),
+    #0f172a;
+}
+
+.cp-section--guardrails {
+  --cp-primary: #d97706;
+  --cp-indigo: #f59e0b;
+  --cp-line: color-mix(in srgb, #f59e0b 26%, #e2e8f0);
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.dark .cp-section--guardrails {
+  --cp-primary: #fbbf24;
+  --cp-indigo: #f59e0b;
+  --cp-line: color-mix(in srgb, #f59e0b 28%, #1e293b);
+  background: color-mix(in srgb, #d97706 9%, #0f172a);
+}
+
+.cp-section--runs {
+  --cp-primary: #4338ca;
+  --cp-indigo: #6366f1;
+  --cp-line: color-mix(in srgb, #6366f1 24%, #e2e8f0);
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.dark .cp-section--runs {
+  --cp-primary: #818cf8;
+  --cp-indigo: #6366f1;
+  --cp-line: color-mix(in srgb, #6366f1 28%, #1e293b);
+  background: color-mix(in srgb, #4f46e5 9%, #0f172a);
+}
+
+/* Editorial visual showcase frame for generated artwork & hybrid overlays */
+.cp-visual-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface);
+  box-shadow:
+    0 4px 12px -4px color-mix(in oklab, var(--cp-ink) 6%, transparent),
+    0 24px 48px -20px color-mix(in oklab, var(--cp-primary) 20%, transparent);
+}
+
+.cp-visual-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.cp-visual-overlay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 1.05rem;
+  border-top: 1px solid var(--cp-line);
+  background: color-mix(in oklab, var(--cp-surface) 92%, var(--cp-soft));
+}
+
 .cp-section .wa-section-label {
   color: var(--cp-primary);
 }

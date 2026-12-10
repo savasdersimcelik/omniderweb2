@@ -10,6 +10,8 @@ import {
   SendIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 import { cn } from "@/lib/utils";
@@ -51,6 +53,7 @@ function usePrefersReducedMotion() {
 
 export function LinkShortenerEmailOpenPixelSection() {
   const t = useTranslations("LinkShortenerProductPage.pixel");
+  const tHero = useTranslations("ProductHero");
   const reduce = usePrefersReducedMotion();
   const [step, setStep] = useState<StepId>("opened");
   const [opened, setOpened] = useState(true);
@@ -226,6 +229,22 @@ export function LinkShortenerEmailOpenPixelSection() {
                 >
                   {t(`steps.${step}.detail`)}
                 </p>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <DemoRequestButton
+                    placement="link-shortener-pixel"
+                    source="link-shortener-pixel"
+                    className="btn-primary"
+                  >
+                    {tHero("ctaPrimary")}
+                  </DemoRequestButton>
+                  <RegisterCtaLink
+                    placement="link-shortener-pixel"
+                    className="btn-secondary"
+                  >
+                    {tHero("ctaSecondary")}
+                  </RegisterCtaLink>
+                </div>
               </div>
             </div>
           </div>

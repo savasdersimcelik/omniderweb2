@@ -61,9 +61,14 @@
 }
 
 .cp-route-journey__rail {
-  width: 1.25rem;
-  height: 1px;
-  background: color-mix(in srgb, var(--cp-primary) 35%, var(--cp-line));
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cp-primary) 20%, var(--cp-line)),
+    var(--cp-primary)
+  );
   align-self: center;
 }
 

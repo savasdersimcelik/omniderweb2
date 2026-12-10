@@ -118,7 +118,7 @@ export function CampaignsTemplatesSection() {
   return (
     <section
       id="campaigns-templates"
-      className="cp-section border-t border-line"
+      className="cp-section cp-section--templates border-t border-line"
       aria-labelledby="campaigns-templates-title"
     >
       <Container className="section">
