@@ -79,42 +79,44 @@ export function AppointmentsSlotEngineSection() {
   return (
     <section
       id="appointments-slots"
-      className="ap-section border-t border-line"
+      className="ap-section ap-section--slots border-t border-line"
       aria-labelledby="appointments-slots-title"
     >
       <Container className="section">
-        <div className="ap-slots motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
-          <header className="section-intro ap-slots__intro">
-            <p className="wa-section-label">
-              <ClockIcon aria-hidden="true" />
-              {t("eyebrow")}
-            </p>
-            <h2 id="appointments-slots-title" className="heading-section">
-              {t("title")}
-            </h2>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
-          </header>
+        <div className="ap-split motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none">
+          <div className="ap-copy">
+            <header className="section-intro">
+              <p className="wa-section-label">
+                <ClockIcon aria-hidden="true" />
+                {t("eyebrow")}
+              </p>
+              <h2 id="appointments-slots-title" className="heading-section">
+                {t("title")}
+              </h2>
+              <p className="text-body text-pretty">{t("subtitle")}</p>
+            </header>
 
-          <ul className="ap-slots__points">
-            {POINTS.map(({ id, Icon, tone }) => (
-              <li key={id} className="ap-slots__point">
-                <IconTile
-                  variant="soft"
-                  size="default"
-                  aria-hidden="true"
-                  className={cn("ap-slots__tile", `is-${tone}`)}
-                >
-                  <Icon />
-                </IconTile>
-                <div className="min-w-0">
-                  <h3 className="ap-slots__point-title">{t(`points.${id}.title`)}</h3>
-                  <p className="ap-slots__point-body text-pretty">{t(`points.${id}.body`)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+            <ul className="ap-slots__points w-full !grid-cols-1">
+              {POINTS.map(({ id, Icon, tone }) => (
+                <li key={id} className="ap-slots__point">
+                  <IconTile
+                    variant="soft"
+                    size="default"
+                    aria-hidden="true"
+                    className={cn("ap-slots__tile", `is-${tone}`)}
+                  >
+                    <Icon />
+                  </IconTile>
+                  <div className="min-w-0">
+                    <h3 className="ap-slots__point-title">{t(`points.${id}.title`)}</h3>
+                    <p className="ap-slots__point-body text-pretty">{t(`points.${id}.body`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <div className="ap-slots__engine" aria-label={t("engineLabel")}>
+          <div className="ap-widget ap-slots__engine shadow-lg" aria-label={t("engineLabel")}>
             <div className="ap-slots__toolbar">
               <div className="ap-slots__brand">
                 <IconTile

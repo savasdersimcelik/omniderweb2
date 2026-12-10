@@ -49,7 +49,7 @@ export function AppointmentsFlowSection() {
   return (
     <section
       id="appointments-flow"
-      className="ap-section border-t border-line"
+      className="ap-section ap-section--flow border-t border-line"
       aria-labelledby="appointments-flow-title"
     >
       <Container className="section">

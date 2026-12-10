@@ -103,7 +103,7 @@ export function AppointmentsCalendarOpsSection() {
   return (
     <section
       id="appointments-ops"
-      className="ap-section border-t border-line"
+      className="ap-section ap-section--ops border-t border-line"
       aria-labelledby="appointments-ops-title"
     >
       <Container className="section">
@@ -138,7 +138,19 @@ export function AppointmentsCalendarOpsSection() {
             ))}
           </ul>
 
-          <div className={cn("ap-ops__board", `is-${view}`)} aria-label={t("boardLabel")}>
+          <div className={cn("ap-ops__board ap-visual-frame", `is-${view}`)} aria-label={t("boardLabel")}>
+            <div className="flex items-center justify-between border-b border-line/70 pb-3" aria-hidden="true">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+              </div>
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                {t("boardTitle")}
+              </span>
+              <span className="w-10" />
+            </div>
+
             <div className="ap-ops__toolbar">
               <div className="ap-ops__brand">
                 <IconTile

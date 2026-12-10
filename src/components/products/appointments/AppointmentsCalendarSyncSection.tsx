@@ -46,7 +46,7 @@ export function AppointmentsCalendarSyncSection() {
   return (
     <section
       id="appointments-sync"
-      className="ap-section border-t border-line"
+      className="ap-section ap-section--sync border-t border-line"
       aria-labelledby="appointments-sync-title"
     >
       <Container className="section">
@@ -85,7 +85,7 @@ export function AppointmentsCalendarSyncSection() {
             </div>
 
             <div
-              className={cn("ap-csync__hub", active ? "is-live" : "is-paused")}
+              className={cn("ap-csync__hub ap-visual-frame", active ? "is-live" : "is-paused")}
               aria-label={t("hubLabel")}
               aria-live="polite"
             >

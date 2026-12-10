@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   CalendarCheckIcon,
   CalendarClockIcon,
@@ -24,45 +25,26 @@ const STEPS = [
   { id: "booked", Icon: CalendarCheckIcon },
 ] as const;
 
-const SLOTS = ["15:00", "16:00", "17:00"] as const;
-
 export function AppointmentsAiBookingSection() {
   const t = useTranslations("AppointmentsProductPage.ai");
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [duplicate, setDuplicate] = useState(false);
-  const [slot, setSlot] = useState<(typeof SLOTS)[number]>("15:00");
-  const feedRef = useRef<HTMLDivElement>(null);
 
   const active = STEPS[step]?.id ?? "ask";
-  const offerShown = step >= 1;
-  const bookedShown = step >= 3;
-  const visibleSteps = STEPS.slice(0, step + 1);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches || paused) return;
     const timer = window.setInterval(() => {
       setStep((current) => (current + 1) % STEPS.length);
-    }, 2800);
+    }, 3000);
     return () => window.clearInterval(timer);
   }, [paused]);
-
-  useEffect(() => {
-    const feed = feedRef.current;
-    if (!feed) return;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) {
-      feed.scrollTop = feed.scrollHeight;
-      return;
-    }
-    feed.scrollTo({ top: feed.scrollHeight, behavior: "smooth" });
-  }, [step, slot, offerShown, bookedShown]);
 
   return (
     <section
       id="appointments-ai"
-      className="ap-section border-t border-line"
+      className="ap-section ap-section--ai border-t border-line"
       aria-labelledby="appointments-ai-title"
     >
       <Container className="section">
@@ -129,136 +111,57 @@ export function AppointmentsAiBookingSection() {
             </div>
           </div>
 
-          <div
+          <article
             id="appointments-ai-panel"
             role="tabpanel"
             aria-labelledby={`appointments-ai-${active}`}
-            className="ap-ai__panel"
+            className="ap-visual-frame flex flex-col justify-between"
             aria-label={t("previewLabel")}
           >
-            <header className="ap-ai__panel-head">
-              <IconTile
-                variant="soft"
-                size="default"
-                aria-hidden="true"
-                className="ap-ai__panel-tile"
-              >
-                <SparklesIcon />
-              </IconTile>
-              <div className="min-w-0">
-                <p className="ap-ai__panel-kicker">{t("assistant")}</p>
-                <p className="ap-ai__panel-title">{t("previewTitle")}</p>
+            <div className="relative flex-1">
+              <Image
+                src="/images/products/appointments/ai-booking-scene.jpg"
+                alt={t("previewTitle")}
+                width={1200}
+                height={900}
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
+                <div className="w-fit max-w-xs rounded-2xl border border-white/60 bg-white/92 px-3.5 py-2.5 shadow-lg backdrop-blur-md dark:border-slate-700/60 dark:bg-slate-900/90">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-400">
+                    {active === "ask" ? t("customer") : t("assistant")}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-800 dark:text-slate-100">
+                    {t(`lines.${active}`)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="ap-visual-overlay">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <IconTile
+                  variant="soft"
+                  size="sm"
+                  aria-hidden="true"
+                  className="ap-ai__summary-tile shrink-0"
+                >
+                  <CalendarCheckIcon />
+                </IconTile>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-foreground">
+                    {t("summaryTitle", { time: "15:00" })}
+                  </p>
+                  <p className="truncate text-[11px] text-muted-foreground">
+                    {t("summaryMeta")}
+                  </p>
+                </div>
               </div>
               <Badge variant="success-light" radius="full">
-                {t("live")}
+                {t("summaryBadge")}
               </Badge>
-            </header>
-
-            <div
-              ref={feedRef}
-              className="ap-ai__feed"
-              aria-live="polite"
-            >
-              <div className="ap-ai__log">
-                {visibleSteps.map(({ id }) => {
-                  const isUser = id === "ask";
-                  return (
-                    <article
-                      key={id}
-                      className={cn(
-                        "ap-ai__bubble",
-                        isUser ? "is-user" : "is-ai",
-                      )}
-                    >
-                      <span className="ap-ai__bubble-who">
-                        {isUser ? t("customer") : t("assistant")}
-                      </span>
-                      <p>{t(`lines.${id}`)}</p>
-                    </article>
-                  );
-                })}
-              </div>
-
-              {offerShown ? (
-                <div
-                  className="ap-ai__slots"
-                  role="group"
-                  aria-label={t("slotsLabel")}
-                >
-                  <p className="ap-ai__slots-label">{t("slotsHint")}</p>
-                  <div className="ap-ai__slot-row">
-                    {SLOTS.map((value) => {
-                      const on = slot === value;
-                      return (
-                        <button
-                          key={value}
-                          type="button"
-                          className={cn("ap-ai__slot", on && "is-on")}
-                          aria-pressed={on}
-                          onClick={() => {
-                            setSlot(value);
-                            setPaused(true);
-                            if (step < 3) setStep(3);
-                          }}
-                        >
-                          {value}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-
-              {bookedShown ? (
-                <div className="ap-ai__summary">
-                  <IconTile
-                    variant="soft"
-                    size="sm"
-                    aria-hidden="true"
-                    className="ap-ai__summary-tile"
-                  >
-                    <CalendarCheckIcon />
-                  </IconTile>
-                  <div className="min-w-0">
-                    <p className="ap-ai__summary-title">
-                      {t("summaryTitle", { time: slot })}
-                    </p>
-                    <p className="ap-ai__summary-meta">{t("summaryMeta")}</p>
-                  </div>
-                  <Badge variant="success-light" radius="full">
-                    {t("summaryBadge")}
-                  </Badge>
-                </div>
-              ) : null}
-
             </div>
-
-            <div className="ap-ai__guard">
-              <button
-                type="button"
-                className="ap-ai__switch"
-                role="switch"
-                aria-checked={duplicate}
-                onClick={() => {
-                  setDuplicate((value) => !value);
-                  setPaused(true);
-                }}
-              >
-                <span className="ap-ai__switch-copy">
-                  <strong>{t("duplicateLabel")}</strong>
-                  <span>
-                    {duplicate ? t("duplicateOn") : t("duplicateOff")}
-                  </span>
-                </span>
-                <i aria-hidden="true" />
-              </button>
-              {duplicate ? (
-                <p className="ap-ai__note" role="status">
-                  {t("duplicateWarning")}
-                </p>
-              ) : null}
-            </div>
-          </div>
+          </article>
         </div>
       </Container>
     </section>
