@@ -61,7 +61,7 @@
       "description": "Randevu alma, hatırlatma ve takvim yönetimini Omnider’da birleştirin."
     },
     "aiCalls": {
-      "title": "AI Aramalar — Omnider",
+      "title": "Yapay Zeka Aramalar — Omnider",
       "description": "Yapay zekâ destekli aramalarla müşteri iletişiminizi otomatikleştirin."
     },
     "comments": {
@@ -184,8 +184,8 @@
       "campaignsDesc": "E-posta, SMS ve otomasyon kampanyaları.",
       "appointments": "Randevu",
       "appointmentsDesc": "Zamanlama, rezervasyon ve hatırlatmalar.",
-      "aiCalls": "AI aramalar",
-      "aiCallsDesc": "Gelen ve giden aramaları AI ile yönetin.",
+      "aiCalls": "Yapay Zeka Aramalar",
+      "aiCallsDesc": "Gelen ve giden aramaları yapay zeka ile yönetin.",
       "comments": "Yorumlar",
       "commentsDesc": "Sosyal medya yorumları ve Google değerlendirmeleri.",
       "linkShortener": "Link kısaltma",
@@ -353,10 +353,10 @@
       "resources": "Kaynaklar"
     },
     "links": {
-      "aiAssistant": "AI asistan",
+      "aiAssistant": "Yapay Zeka asistan",
       "campaigns": "Kampanyalar",
       "appointments": "Randevu",
-      "aiCalls": "AI aramalar",
+      "aiCalls": "Yapay Zeka Aramalar",
       "email": "E-posta",
       "whatsapp": "WhatsApp Business",
       "instagram": "Instagram",
@@ -385,7 +385,7 @@
         "says": "Tüm kanallar burada!"
       },
       "ai": {
-        "name": "Pip AI",
+        "name": "Pip Yapay Zeka",
         "says": "7/24 yanıt hazırım."
       },
       "chat": {
@@ -454,7 +454,7 @@
     "heroChat": {
       "browserUrl": "app.omnider.com/inbox",
       "inboxTitle": "Gelen kutusu",
-      "aiLabel": "Omnider AI",
+      "aiLabel": "Omnider Yapay Zeka",
       "agentLabel": "Ayşe · Satış",
       "customerName": "Selin Kaya",
       "deptName": "Satış",
@@ -573,7 +573,11 @@
         {
           "kind": "product_list",
           "text": "Evet, öne çıkanlar burada:",
-          "productIds": ["aura", "pulse", "nova"]
+          "productIds": [
+            "aura",
+            "pulse",
+            "nova"
+          ]
         },
         {
           "kind": "customer",
@@ -587,7 +591,11 @@
         {
           "kind": "buttons",
           "text": "Nasıl devam edelim?",
-          "buttons": ["Sepete ekle", "Başka renk", "Fiyat sor"]
+          "buttons": [
+            "Sepete ekle",
+            "Başka renk",
+            "Fiyat sor"
+          ]
         }
       ]
     },
@@ -636,7 +644,7 @@
       },
       {
         "title": "Yanıtlamaya başlayın",
-        "description": "Tek gelen kutusundan konuşmaları yönetin; AI ile hız kazanın."
+        "description": "Tek gelen kutusundan konuşmaları yönetin; yapay zeka ile hız kazanın."
       }
     ],
     "languages": {
@@ -660,7 +668,7 @@
       "eyebrow": "Yorum yanıtları",
       "title": "Yorumlara yapay zeka,",
       "titleAccent": "anında yanıt verir.",
-      "description": "Instagram gönderi yorumları, Google Business değerlendirmeleri ve pazaryeri soruları tek panelde. Omnider AI tonunuza uygun cevap üretir; gerekirse ekibinize aktarır.",
+      "description": "Instagram gönderi yorumları, Google Business değerlendirmeleri ve pazaryeri soruları tek panelde. Omnider Yapay Zeka tonunuza uygun cevap üretir; gerekirse ekibinize aktarır.",
       "bullets": [
         "Instagram, Google Business ve pazaryeri yorumlarını tek akışta toplar",
         "Marka dilinize uygun otomatik yanıt — 7/24",
@@ -668,7 +676,7 @@
       ],
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Yorum yanıtını konuş",
-      "aiLabel": "Omnider AI",
+      "aiLabel": "Omnider Yapay Zeka",
       "replyLabel": "Önerilen yanıt",
       "replyText": "Teşekkürler! Stokta mevcut — kargo yarın çıkıyor. Başka bir sorunuz olursa buradayız.",
       "statusLabel": "Otomatik yanıt · canlı",
@@ -697,18 +705,18 @@
       ]
     },
     "aiCalls": {
-      "eyebrow": "AI aramalar",
+      "eyebrow": "Yapay Zeka Aramalar",
       "title": "Gelen ve giden aramalar,",
       "titleAccent": "yapay zeka ile yönetilir.",
-      "description": "Omnider AI Voice Engine müşteri aramalarını karşılar, konuşmayı anlar ve gerektiğinde sizin adınıza giden arama başlatır — 7/24, tek panelden.",
+      "description": "Omnider Yapay Zeka Voice Engine müşteri aramalarını karşılar, konuşmayı anlar ve gerektiğinde sizin adınıza giden arama başlatır — 7/24, tek panelden.",
       "bullets": [
-        "Gelen aramaları anında karşılayan AI ajan",
+        "Gelen aramaları anında karşılayan yapay zeka ajan",
         "Hatırlatma, takip ve satış için giden aramalar",
         "Transkript, özet ve gelen kutusuna otomatik düşen kayıt"
       ],
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Arama özelliğini konuş",
-      "engineTitle": "AI Voice Engine",
+      "engineTitle": "Yapay Zeka Ses Motoru",
       "engineStatus": "Canlı görüşme",
       "inboundLabel": "Gelen",
       "outboundLabel": "Giden",
@@ -766,7 +774,15 @@
       "selectedWeekday": "Perşembe",
       "selectedDate": "16 Temmuz 2026",
       "bookLabel": "Ayır",
-      "weekdays": ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"],
+      "weekdays": [
+        "Pz",
+        "Pt",
+        "Sa",
+        "Ça",
+        "Pe",
+        "Cu",
+        "Ct"
+      ],
       "slots": [
         {
           "time": "10:00",
@@ -797,15 +813,15 @@
     "emailSystem": {
       "eyebrow": "E-posta sistemi",
       "title": "Gelen kutusu,",
-      "titleAccent": "AI ile düzenli.",
-      "description": "Omnider AI e-postaları doğru klasöre taşır; uygun olanlara marka tonunda yanıt taslağı yazar veya gönderir.",
+      "titleAccent": "Yapay Zeka ile düzenli.",
+      "description": "Omnider Yapay Zeka e-postaları doğru klasöre taşır; uygun olanlara marka tonunda yanıt taslağı yazar veya gönderir.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "E-postayı konuş",
       "inboxLabel": "Kurumsal gelen kutusu",
-      "foldersLabel": "AI klasör dağıtımı aktif",
+      "foldersLabel": "Yapay Zeka klasör dağıtımı aktif",
       "sortedLabel": "Klasöre alındı",
-      "aiLabel": "Omnider AI",
-      "replyPanelTitle": "AI yanıt",
+      "aiLabel": "Omnider Yapay Zeka",
+      "replyPanelTitle": "Yapay Zeka yanıt",
       "fromLabel": "Kimden",
       "subjectLabel": "Konu",
       "replyFrom": "mehmet@ornek.com",
@@ -849,16 +865,20 @@
       ]
     },
     "aiAssistant": {
-      "eyebrow": "AI asistan",
+      "eyebrow": "Yapay Zeka asistan",
       "title": "Bilgi bankasından yanıt,",
       "titleAccent": "gerektiğinde ekibe devret.",
-      "description": "Omnider AI FAQ ve ürün bilginizle 7/24 yanıt verir; chatbot akışı ilerler, hassas konuda temsilciye veya departmana aktarır.",
+      "description": "Omnider Yapay Zeka FAQ ve ürün bilginizle 7/24 yanıt verir; chatbot akışı ilerler, hassas konuda temsilciye veya departmana aktarır.",
       "ctaPrimary": "Sizi arayalım",
-      "ctaSecondary": "AI asistanı konuş",
+      "ctaSecondary": "Yapay Zeka asistanı konuş",
       "channelLabel": "WhatsApp",
-      "aiLabel": "Omnider AI",
+      "aiLabel": "Omnider Yapay Zeka",
       "knowledgeLabel": "Bilgi bankası",
-      "knowledgeItems": ["SSS", "Ürünler", "Şablonlar"],
+      "knowledgeItems": [
+        "SSS",
+        "Ürünler",
+        "Şablonlar"
+      ],
       "customerMessage": "Paketleriniz neler ve randevu alabilir miyim?",
       "aiReply": "Standart ve Pro paketlerimiz var. Uygun bir slot için sizi yönlendirebilirim — yoksa ekibimize bağlayayım.",
       "handoffLabel": "Temsilciye aktarıldı",
@@ -1870,7 +1890,11 @@
         }
       }
     },
-    "heroPills": ["12 Entegre Kanal", "Tek Gelen Kutusu", "7/24 AI Asistan"],
+    "heroPills": [
+      "12 Entegre Kanal",
+      "Tek Gelen Kutusu",
+      "7/24 Yapay Zeka Asistan"
+    ],
     "heroDescriptionPhone": "WhatsApp, Instagram, Telegram ve SMS’i bağlayın;\nher kanaldan tek panelde müşteriyle konuşun.",
     "heroLinePhone1": "Tüm kanallarınız",
     "heroLinePhone2": "tek panelde"
@@ -1878,7 +1902,7 @@
   "MessagingProductPage": {
     "eyebrow": "Ürünler",
     "title": "Mesajlaşma",
-    "subtitle": "WhatsApp’tan SMS’e tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve AI yanıtları aynı yerde çalışır.",
+    "subtitle": "WhatsApp’tan SMS’e tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve yapay zeka yanıtları aynı yerde çalışır.",
     "ctaPrimary": "Sizi Arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "comingSoon": "Ürün sayfası içeriği yakında.",
@@ -1946,8 +1970,8 @@
           "time": "2 dk önce"
         }
       },
-      "lead": "WhatsApp’tan SMS’e tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve AI yanıtları aynı yerde çalışır.",
-      "leadPhone": "Tüm mesaj kanallarını tek kutuda toplayın;\nortak inbox, atama ve AI aynı yerde."
+      "lead": "WhatsApp’tan SMS’e tüm mesaj kanallarını tek gelen kutusunda toplayın;\nortak inbox, atama ve yapay zeka yanıtları aynı yerde çalışır.",
+      "leadPhone": "Tüm mesaj kanallarını tek kutuda toplayın;\nortak inbox, atama ve yapay zeka aynı yerde."
     },
     "platformsMarquee": {
       "eyebrow": "Kanallar",
@@ -1967,7 +1991,7 @@
     "flowSystem": {
       "eyebrow": "Görsel Akış Oluşturucu",
       "title": "Sohbet akışı tasarımı",
-      "subtitle": "Karşılama adımından koşul dallanmalarına kadar tüm sohbet senaryolarını görsel olarak tasarlayın; AI veya bilgi tabanıyla yanıtlayın, ürün önerin ya da doğru ekibe aktarın.",
+      "subtitle": "Karşılama adımından koşul dallanmalarına kadar tüm sohbet senaryolarını görsel olarak tasarlayın; yapay zeka veya bilgi tabanıyla yanıtlayın, ürün önerin ya da doğru ekibe aktarın.",
       "canvasLabel": "Örnek chatflow hattı",
       "liveLabel": "Akış grafiği",
       "canvasMeta": "start → condition → dal yolu",
@@ -1977,7 +2001,7 @@
           "title": "FAQ cevabı"
         },
         "ai": {
-          "kind": "AI",
+          "kind": "Yapay Zeka",
           "title": "Yanıtı rafine et"
         },
         "product": {
@@ -2025,12 +2049,12 @@
     "ads": {
       "eyebrow": "Reklamdan sohbete",
       "title": "Sohbetin reklam kaynağı",
-      "subtitle": "Instagram, Facebook veya WhatsApp reklamlarındaki “Mesaj Gönder” tıklamaları kampanya ve reklam kaynağı bilgisiyle birlikte gelen kutusuna düşer — AI ilk yanıtı saniyeler içinde verir, satış kaynağı kaybolmaz.",
+      "subtitle": "Instagram, Facebook veya WhatsApp reklamlarındaki “Mesaj Gönder” tıklamaları kampanya ve reklam kaynağı bilgisiyle birlikte gelen kutusuna düşer — yapay zeka ilk yanıtı saniyeler içinde verir, satış kaynağı kaybolmaz.",
       "tiles": {
         "feedTitle": "Canlı reklam → gelen kutusu",
         "feedDesc": "Reklamdan gelen her potansiyel müşteri, kampanya ve reklam etiketiyle kaydedilir.",
         "beamTitle": "Reklamlar tek gelen kutuda",
-        "beamDesc": "WhatsApp, Instagram, Messenger ve Webchat reklamları birleşir; AI ilk yanıtı alır.",
+        "beamDesc": "WhatsApp, Instagram, Messenger ve Webchat reklamları birleşir; yapay zeka ilk yanıtı alır.",
         "referralTitle": "Reklam kaynağı sohbetle taşınır",
         "referralDesc": "Sponsorlu kart sohbetle birlikte taşınır — kaynak kaybolmaz."
       },
@@ -2074,7 +2098,7 @@
       },
       "visual": {
         "hub": "Omnider Gelen Kutusu",
-        "aiNode": "AI yanıt",
+        "aiNode": "Yapay Zeka yanıt",
         "adId": "120384756",
         "referralBadge": "Reklam yönlendirmesi",
         "campaign": "Yaz Kampanyası · Espresso",
@@ -2082,17 +2106,17 @@
       }
     },
     "mediaAi": {
-      "eyebrow": "Çoklu ortam AI",
+      "eyebrow": "Çoklu ortam yapay zeka",
       "title": "Ses ve görsel analizi",
-      "subtitle": "Müşteri görsel, ses kaydı, doküman veya video gönderdiğinde Omnider AI medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
+      "subtitle": "Müşteri görsel, ses kaydı, doküman veya video gönderdiğinde Omnider Yapay Zeka medyayı analiz eder, talebi anlar ve temsilci beklemeden doğru sonraki adımla cevap verir.",
       "customerRole": "Müşteri",
-      "aiRole": "Omnider AI",
+      "aiRole": "Omnider Yapay Zeka",
       "panels": {
         "sendTitle": "Müşteri medya gönderir",
         "sendDesc": "Görsel, ses, doküman veya video aynı sohbet thread’ine düşer.",
-        "analyzeTitle": "AI analiz eder",
+        "analyzeTitle": "Yapay Zeka analiz eder",
         "analyzeDesc": "Görüntü, konuşma ve belge anlayışı önemli noktaları çıkarır.",
-        "replyTitle": "AI bağlama göre yanıtlar",
+        "replyTitle": "Yapay Zeka bağlama göre yanıtlar",
         "replyDesc": "Yanıt hem gönderilen medya içeriğini hem de müşterinin talebini dikkate alır."
       },
       "media": {
@@ -2147,7 +2171,7 @@
       "capabilities": {
         "conversations": {
           "title": "Konuşmalar",
-          "desc": "Kanal, etiket ve AI özetiyle tam thread’i fırsat veya ticket’a aktarın."
+          "desc": "Kanal, etiket ve yapay zeka özetiyle tam thread’i fırsat veya ticket’a aktarın."
         },
         "contacts": {
           "title": "Kişiler",
@@ -2198,7 +2222,7 @@
       }
     },
     "aiHandoff": {
-      "eyebrow": "AI yönlendirme",
+      "eyebrow": "Yapay Zeka yönlendirme",
       "title": "Sohbetin ekibe devri",
       "subtitle": "WhatsApp, Instagram, Messenger, Telegram, Webchat, LINE ve SMS’ten gelen mesajlara yapay zeka anında yanıt verir; konu uzmanlık gerektiriyorsa doğru departmana veya canlı temsilciye aktarır.",
       "preview": {
@@ -2257,7 +2281,7 @@
           },
           "three": {
             "title": "Gerekirse temsilciye aktarır",
-            "body": "Müşteri insan istediğinde veya AI takıldığında sohbeti canlı temsilciye yükseltir."
+            "body": "Müşteri insan istediğinde veya yapay zeka takıldığında sohbeti canlı temsilciye yükseltir."
           },
           "sim": {
             "user": "Perşembe randevumu 16:00’a alabilir miyiz?",
@@ -2303,7 +2327,7 @@
           "telegram": "vip_fatura"
         },
         "metrics": {
-          "ai": "AI yanıt",
+          "ai": "Yapay Zeka yanıt",
           "dept": "Departman",
           "agent": "Temsilci",
           "channels": "Kanal"
@@ -2337,9 +2361,9 @@
     "languages": {
       "eyebrow": "Her dil",
       "title": "Çok dilli sohbet yanıtları",
-      "subtitle": "Müşteri Türkçe, İngilizce, Arapça, Almanca veya başka bir dilde yazsa da Omnider AI dili algılar ve aynı dilde yanıtlar — dil menüsü veya temsilciye geçiş gerekmez.",
-      "canvasLabel": "Çok dilli AI yanıt önizlemesi",
-      "aiRole": "Omnider AI",
+      "subtitle": "Müşteri Türkçe, İngilizce, Arapça, Almanca veya başka bir dilde yazsa da Omnider Yapay Zeka dili algılar ve aynı dilde yanıtlar — dil menüsü veya temsilciye geçiş gerekmez.",
+      "canvasLabel": "Çok dilli yapay zeka yanıt önizlemesi",
+      "aiRole": "Omnider Yapay Zeka",
       "pointsLabel": "Nasıl çalışır",
       "points": {
         "detect": {
@@ -2348,7 +2372,7 @@
         },
         "match": {
           "title": "Aynı dilde yanıt",
-          "desc": "AI, yazılan dilde cevaplar; kanallar karışık olsa da."
+          "desc": "Yapay Zeka, yazılan dilde cevaplar; kanallar karışık olsa da."
         },
         "noSwitch": {
           "title": "Dil için aktarım yok",
@@ -2494,7 +2518,7 @@
           "ai": "Claro — tu pedido ya se envió. Te paso el número de seguimiento."
         }
       },
-      "hub": "Omnider AI",
+      "hub": "Omnider Yapay Zeka",
       "labels": {
         "previous": "Önceki dil",
         "next": "Sonraki dil",
@@ -2717,7 +2741,7 @@
           },
           "inbox": {
             "title": "Aynı gelen kutu",
-            "body": "Yorumlar ve mesajlar WhatsApp’ın yanında düşer; AI veya temsilci devralır."
+            "body": "Yorumlar ve mesajlar WhatsApp’ın yanında düşer; yapay zeka veya temsilci devralır."
           }
         },
         "site": {
@@ -3175,7 +3199,7 @@
         },
         "classify": {
           "kind": "Sınıflandır",
-          "title": "Kural + AI",
+          "title": "Kural + yapay zeka",
           "meta": "Katalogla eşleştir"
         }
       },
@@ -3437,7 +3461,7 @@
       }
     },
     "aiHandoff": {
-      "eyebrow": "AI otomasyon ve insan devri",
+      "eyebrow": "Yapay Zeka otomasyon ve insan devri",
       "title": "E-postanın ekibe devri",
       "subtitle": "Gelen her e-postayı niyetine göre otomatik etiketleyin, bilgi tabanınızla taslak veya anlık yanıt üretin. Onay ya da uzmanlık gerektiren konuşmayı ilgili temsilciye aktarın.",
       "stepsLabel": "Canlı senaryo",
@@ -3446,7 +3470,7 @@
         "title": "Niyet → taslak → devir",
         "live": "Çalışıyor",
         "allow": "Ata",
-        "deny": "AI’da kalsın",
+        "deny": "Yapay Zekada kalsın",
         "state": {
           "done": "Bitti",
           "active": "Şimdi",
@@ -3474,7 +3498,7 @@
         },
         "draft": {
           "hint": "Bilgi tabanından yanıt",
-          "label": "AI taslağı",
+          "label": "Yapay Zeka taslağı",
           "body": "Merhaba, INV-2041 için düzeltilmiş faturayı bugün içinde ileteceğiz. Ödeme tarihi değişmez."
         },
         "handoff": {
@@ -3482,13 +3506,13 @@
           "label": "Atama",
           "assignee": "Finans · Elif",
           "summary": "KDV düzeltmesi. Müşteri bugün düzeltilmiş PDF bekliyor. Thread özeti devirle birlikte gider.",
-          "stopped": "AI yanıtı durdu"
+          "stopped": "Yapay Zeka yanıtı durdu"
         }
       },
       "points": {
         "folders": {
           "badge": "Klasörleme",
-          "title": "Kural ve AI klasörleme",
+          "title": "Kural ve yapay zeka klasörleme",
           "body": "Yazışma niyete göre ortak klasöre kendiliğinden düşer.",
           "footer": "Ortak klasör kataloğu"
         },
@@ -3500,14 +3524,14 @@
         },
         "stop": {
           "badge": "Kontrol",
-          "title": "Devirde AI durur",
+          "title": "Devirde yapay zeka durur",
           "body": "İnsan devralınca otomatik yanıt aynı anda kesilir.",
           "footer": "İnsan döngüde"
         }
       },
       "status": {
         "intent": "Niyet algılama adımı",
-        "draft": "AI taslağı adımı",
+        "draft": "Yapay Zeka taslağı adımı",
         "handoff": "İnsan devri adımı"
       }
     },
@@ -3712,7 +3736,7 @@
         "label": "Yanıt bekleyen",
         "value": "14",
         "hint": "Gelen posta dağılımı",
-        "barLabel": "14 bekleyen, 41 yanıtlanan, 24 AI yanıtlı, 7 temsilcide",
+        "barLabel": "14 bekleyen, 41 yanıtlanan, 24 yapay zeka yanıtlı, 7 temsilcide",
         "segments": {
           "waiting": {
             "label": "Bekleyen",
@@ -3723,7 +3747,7 @@
             "count": "41"
           },
           "auto": {
-            "label": "AI yanıtlı",
+            "label": "Yapay Zeka yanıtlı",
             "count": "24"
           },
           "agent": {
@@ -3758,9 +3782,9 @@
       "badge": "Çok Kanallı Toplu Kampanya Motoru",
       "titleLine1": "Doğru Kitleye,",
       "titleLine2": "Tam Zamanında Ulaşın.",
-      "lead": "WhatsApp, Email, SMS ve AI Araması ile kitleye tek seferde ulaşın;\ntekrarlı veya planlı gönderim, canlı alıcı sayısı panelde hazır.",
+      "lead": "WhatsApp, Email, SMS ve Yapay Zeka Araması ile kitleye tek seferde ulaşın;\ntekrarlı veya planlı gönderim, canlı alıcı sayısı panelde hazır.",
       "channelsTitle": "WhatsApp Business",
-      "channelsLabel": "Email, SMS, AI Araması",
+      "channelsLabel": "Email, SMS, Yapay Zeka Araması",
       "modesValue": "3 tür",
       "modesLabel": "Tek seferlik, tekrarlı, planlı",
       "guardValue": "Otomatik",
@@ -3774,13 +3798,13 @@
         "whatsapp": "WhatsApp",
         "email": "Email",
         "sms": "SMS",
-        "voice": "AI Araması"
+        "voice": "Yapay Zeka Araması"
       },
       "messages": {
         "whatsapp": "Merhaba Ayşe, YAZ20 koduyla %20 indirim seni bekliyor.",
         "email": "Konu: Ayşe, YAZ20 ile %20 indirim. Görsel ve katalog ektedir.",
         "sms": "Ayşe, YAZ20 kodun hazır. İndirim bugün bitiyor.",
-        "voiceWave": "AI sesli kampanya mesajı",
+        "voiceWave": "Yapay Zeka sesli kampanya mesajı",
         "voiceDuration": "0:12"
       },
       "modes": {
@@ -3803,7 +3827,7 @@
           "detail": "Yarın 14:00 · Europe/Istanbul · saate kadar bekler"
         }
       },
-      "leadPhone": "WhatsApp, Email, SMS ve AI Araması;\ntekrarlı veya planlı gönderin.",
+      "leadPhone": "WhatsApp, Email, SMS ve Yapay Zeka Araması;\ntekrarlı veya planlı gönderin.",
       "titleLinePhone1": "Doğru kitleye,",
       "titleLinePhone2": "tam zamanında."
     },
@@ -3911,7 +3935,7 @@
     "templates": {
       "eyebrow": "Kişiselleştirilmiş içerik",
       "title": "Her kişiye kendi mesajı",
-      "subtitle": "WhatsApp, Email, SMS ve AI Araması kampanyalarını kişi değişkenleriyle doldurun; her kanalda aynı panel önizlemesi.",
+      "subtitle": "WhatsApp, Email, SMS ve Yapay Zeka Araması kampanyalarını kişi değişkenleriyle doldurun; her kanalda aynı panel önizlemesi.",
       "tabsLabel": "Kanal",
       "previewLabel": "Şablon önizlemesi",
       "widgetLabel": "Kampanya şablon önizleyicisi",
@@ -3925,12 +3949,12 @@
         "whatsapp": "WhatsApp",
         "email": "Email",
         "sms": "SMS",
-        "voice": "AI Araması"
+        "voice": "Yapay Zeka Araması"
       },
       "points": {
         "channels": {
           "title": "Dört kanal, tek içerik",
-          "blurb": "WhatsApp, Email, SMS ve AI Araması aynı kampanya dilinde."
+          "blurb": "WhatsApp, Email, SMS ve Yapay Zeka Araması aynı kampanya dilinde."
         },
         "variables": {
           "title": "Kişiye özel alanlar",
@@ -3985,13 +4009,13 @@
         "limit": "Tek SMS · yaklaşık 120 karakter"
       },
       "voice": {
-        "panelTitle": "AI Araması script’i",
+        "panelTitle": "Yapay Zeka Araması script’i",
         "panelHint": "Doğal sesle okunan kişiye özel konuşma.",
         "badge": "Sesli",
         "callTitle": "Yaz indirimi araması",
-        "callMeta": "Giden AI araması · TR",
+        "callMeta": "Giden yapay zeka araması · TR",
         "duration": "0:12",
-        "waveLabel": "AI ses dalgası",
+        "waveLabel": "Yapay Zeka ses dalgası",
         "body": "Merhaba <name></name>, <code></code> kodunuzla yüzde yirmi indiriminiz hazır."
       }
     },
@@ -4157,7 +4181,7 @@
             "iso": "2027-01-06T07:00:00.000Z",
             "when": "6 Oca · 10:00",
             "name": "+14 gün",
-            "channel": "AI Araması"
+            "channel": "Yapay Zeka Araması"
           }
         },
         "scheduled_templates": {
@@ -4185,7 +4209,7 @@
     "routing": {
       "eyebrow": "Akıllı yanıt yönlendirme",
       "title": "Yanıt nereye düşsün?",
-      "subtitle": "Kampanya mesajına gelen yanıtı kanal varsayılanına, AI/Flow botuna, departman kuyruğuna, tek temsilciye veya ortak havuza yönlendirin.",
+      "subtitle": "Kampanya mesajına gelen yanıtı kanal varsayılanına, Yapay zeka/Flow botuna, departman kuyruğuna, tek temsilciye veya ortak havuza yönlendirin.",
       "widgetLabel": "Yanıt yönlendirme önizlemesi",
       "optionsLabel": "Yanıt hedefi",
       "journeyLabel": "Yanıt yolculuğu",
@@ -4199,7 +4223,7 @@
       },
       "options": {
         "channel": "Kanal varsayılanı",
-        "bot": "AI / Flow bot",
+        "bot": "Yapay zeka / Flow bot",
         "department": "Departman",
         "agent": "Temsilci",
         "public": "Ortak havuz"
@@ -4213,7 +4237,7 @@
       },
       "details": {
         "channel": "Konuşma, kanalda kayıtlı varsayılan atamaya düşer. Kampanya ekstra hedef yazmaz.",
-        "bot": "Yanıt, kampanyaya bağlı AI veya Flow botunun akışında açılır.",
+        "bot": "Yanıt, kampanyaya bağlı yapay zeka veya Flow botunun akışında açılır.",
         "department": "Yanıt Satış kuyruğuna düşer. Temsilci oradan alır.",
         "agent": "Yanıt doğrudan seçilen temsilcinin gelen kutusuna yazılır.",
         "public": "Yanıt ortak havuzda kalır. Müsait ilk temsilci üstlenir."
@@ -4241,7 +4265,7 @@
           }
         },
         "bot": {
-          "title": "AI / Flow bot",
+          "title": "Yapay zeka / Flow bot",
           "subtitle": "İlk yanıt bot akışında açılır; gerekirse temsilciye geçer.",
           "badge": "Bot",
           "typing": "Omni Assist yazıyor…",
@@ -4782,12 +4806,12 @@
     "ctaPrimary": "Sizi Arayalım",
     "ctaSecondary": "Ücretsiz Başla",
     "hero": {
-      "badge": "7/24 AI & Flow Randevu Sistemi",
+      "badge": "7/24 yapay zeka & Flow Randevu Sistemi",
       "titleLine1": "Sohbetten Takvime.",
       "titleLine2": "Otomatik Randevu.",
-      "lead": "WhatsApp, Instagram, Webchat ve AI sesten randevu alın;\nmüsait saatleri Google Takvim’e yazın, çakışmayı önleyin.",
+      "lead": "WhatsApp, Instagram, Webchat ve yapay zeka sesten randevu alın;\nmüsait saatleri Google Takvim’e yazın, çakışmayı önleyin.",
       "channelsTitle": "Tüm kanallar",
-      "channelsLabel": "WhatsApp, Instagram, Webchat, AI Ses",
+      "channelsLabel": "WhatsApp, Instagram, Webchat, Yapay Zeka Ses",
       "syncValue": "Çift yön",
       "syncLabel": "Google Takvim",
       "alwaysValue": "7/24",
@@ -4814,26 +4838,26 @@
           "message": "Yarın öğleden sonra online görüşme ayarlayabilir miyiz?"
         },
         "voice": {
-          "platform": "AI Ses",
+          "platform": "Yapay Zeka Ses",
           "customer": "Arayan",
-          "assistant": "Flowless AI",
+          "assistant": "Flowless Yapay Zeka",
           "duration": "0:08",
           "replyDuration": "0:06",
           "waveLabel": "Müşteri sesli talebi",
-          "replyWaveLabel": "AI sesli onayı"
+          "replyWaveLabel": "Yapay Zeka sesli onayı"
         }
       },
-      "leadPhone": "WhatsApp, Instagram, Webchat ve AI ses;\nmüsait saatleri Takvim’e yazın.",
+      "leadPhone": "WhatsApp, Instagram, Webchat ve yapay zeka ses;\nmüsait saatleri Takvim’e yazın.",
       "titleLinePhone1": "Sohbetten takvime.",
       "titleLinePhone2": "Otomatik randevu."
     },
     "ai": {
-      "eyebrow": "Flowless AI asistanı",
+      "eyebrow": "Flowless Yapay Zeka asistanı",
       "title": "Sohbette randevu alma",
       "subtitle": "Sabit kalıplara bağlı kalmadan \"haftaya salı öğleden sonra\" gibi ifadeleri çok dilli olarak anlar; saat doluysa o günkü alternatif boş slotları otomatik önerir.",
       "stepsLabel": "Randevu adımları",
       "customer": "Müşteri",
-      "assistant": "Flowless AI",
+      "assistant": "Flowless Yapay Zeka",
       "steps": {
         "ask": "İstek",
         "offer": "Alternatif",
@@ -4850,7 +4874,7 @@
       "duplicateOn": "Koruma açık",
       "duplicateOff": "Korumayı göster",
       "duplicateWarning": "Bu kişi için aynı gün kayıt var. İkinci randevu açılmadı.",
-      "previewLabel": "Flowless AI ile sohbetten randevu önizlemesi",
+      "previewLabel": "Flowless Yapay Zeka ile sohbetten randevu önizlemesi",
       "previewTitle": "Sohbetten randevu",
       "live": "Canlı",
       "slotsLabel": "Açık saatler",
@@ -5202,14 +5226,14 @@
   },
   "AiCallsProductPage": {
     "eyebrow": "Ürünler",
-    "title": "AI Aramalar",
+    "title": "Yapay Zeka Aramalar",
     "comingSoon": "İçerik yakında.",
     "ctaPrimary": "Demo Talep Et",
     "ctaSecondary": "Ücretsiz Başla",
     "hero": {
-      "badge": "7/24 AI Sesli Telefon & Web Asistanı",
+      "badge": "7/24 Yapay Zeka Sesli Telefon & Web Asistanı",
       "titleLine1": "Hiçbir Çağrıyı Kaçırmayın.",
-      "titleLine2": "AI Sesle Yanıtlasın.",
+      "titleLine2": "Yapay Zeka Sesle Yanıtlasın.",
       "lead": "Telefon ve web aramalarını doğal sesle 7/24 karşılayın;\nsoru yanıtlayın, randevu alın, gerektiğinde ekibe aktarın.",
       "alwaysValue": "7/24",
       "alwaysLabel": "Kesintisiz Karşılama",
@@ -5229,7 +5253,7 @@
       "waveLabel": "Kayıt ses dalgası",
       "leadPhone": "Telefon ve web aramalarını doğal sesle;\nsoru yanıtlayın, ekibe aktarın.",
       "titleLinePhone1": "Çağrı kaçırmayın.",
-      "titleLinePhone2": "AI sesle yanıtlasın."
+      "titleLinePhone2": "Yapay Zeka sesle yanıtlasın."
     },
     "inbox": {
       "eyebrow": "Ortak gelen kutu",
@@ -5374,7 +5398,7 @@
       "minutes": "{count} dk",
       "capacity": "{count} slot",
       "caller": "Arayan",
-      "assistant": "AI",
+      "assistant": "Yapay Zeka",
       "question": "Yarın öğleden sonra yeriniz var mı?",
       "slotJoin": "{a} ve {b}",
       "offer": "Yarın {slots} müsait.",
@@ -5388,20 +5412,20 @@
     "keypad": {
       "eyebrow": "IVR TUŞLAMA & AKILLI AKTARIM",
       "title": "Tuşlama ve çağrı aktarımı",
-      "subtitle": "Karşılama sonrası DTMF tuşlamalarıyla ilgili birime yönlendirin, diğer tüm tuşları AI asistana bırakın; canlı temsilciye aktarımda yanıt gelmezse görüşme güvenle asistana dönsün.",
+      "subtitle": "Karşılama sonrası DTMF tuşlamalarıyla ilgili birime yönlendirin, diğer tüm tuşları yapay zeka asistana bırakın; canlı temsilciye aktarımda yanıt gelmezse görüşme güvenle asistana dönsün.",
       "padLabel": "Tuş takımı",
       "otherDigit": "∗",
       "keys": {
         "1": "Satış",
         "2": "Destek",
-        "other": "AI Asistan"
+        "other": "Yapay Zeka Asistan"
       },
       "ringTitle": "Aktarım çalıyor",
       "ringBody": "{target} hattı {seconds} saniye çalıyor. Ulaşılamazsa asistan devralır.",
       "noAnswer": "Yanıt gelmedi",
       "fallbackTitle": "Ulaşılamazsa",
-      "fallbackBody": "Temsilci yanıtlamadı. Görüşme AI asistana döndü.",
-      "assistantTitle": "AI asistan",
+      "fallbackBody": "Temsilci yanıtlamadı. Görüşme yapay zeka asistana döndü.",
+      "assistantTitle": "Yapay Zeka asistan",
       "assistantBody": "Bu tuş birime gitmez. Karşılama ve randevu asistanda kalır.",
       "steps": {
         "call": "Gelen çağrı",
@@ -5482,7 +5506,7 @@
       },
       "lines": {
         "booked1": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "Merhaba, size nasıl yardımcı olabilirim?"
         },
         "booked2": {
@@ -5490,7 +5514,7 @@
           "text": "Yarın öğleden sonra yeriniz var mı?"
         },
         "booked3": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "16:00 açık. Randevuyu takvime işliyorum."
         },
         "booked4": {
@@ -5502,15 +5526,15 @@
           "text": "Muhasebe ile görüşmem lazım."
         },
         "transfer2": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "Sizi satış hattına aktarıyorum."
         },
         "transfer3": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "Temsilci bağlandı, ben hatta kalıyorum."
         },
         "callback1": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "Merhaba, dünkü talebiniz için arıyorum."
         },
         "callback2": {
@@ -5518,7 +5542,7 @@
           "text": "Şimdi uygun değilim, akşam arayın."
         },
         "callback3": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "Yarın 18:00 için geri aramayı kuruyorum."
         },
         "info1": {
@@ -5526,7 +5550,7 @@
           "text": "Kargom nerede?"
         },
         "info2": {
-          "role": "AI",
+          "role": "Yapay Zeka",
           "text": "Siparişiniz yola çıktı, bugün teslim."
         },
         "info3": {
@@ -5597,7 +5621,7 @@
       "response": {
         "label": "İlk karşılama",
         "value": "< 3 sn",
-        "hint": "Çağrı açıldıktan sonra ilk AI sesi."
+        "hint": "Çağrı açıldıktan sonra ilk yapay zeka sesi."
       },
       "rate": {
         "label": "Randevu oranı",
@@ -5675,7 +5699,7 @@
     "comingSoon": "İçerik yakında.",
     "hero": {
       "badge": "Omnider Yorum Yanıtları",
-      "lead": "Instagram, Google ve pazar yeri yorumlarını tek kuyrukta toplayın;\nAI yanıtlar, ekibiniz aynı panelden onaylar veya düzeltir.",
+      "lead": "Instagram, Google ve pazar yeri yorumlarını tek kuyrukta toplayın;\nYapay Zeka yanıtlar, ekibiniz aynı panelden onaylar veya düzeltir.",
       "titleLine1": "Her açık yorum için,",
       "titleLine2": "*tek yanıt kuyruğu*",
       "titleLinePhone1": "Her açık yorum için,",
@@ -5730,12 +5754,12 @@
           "time": "2 dk önce"
         }
       },
-      "leadPhone": "Instagram, Google ve pazar yeri yorumları;\nAI yanıtlar, ekibiniz yönetir."
+      "leadPhone": "Instagram, Google ve pazar yeri yorumları;\nYapay Zeka yanıtlar, ekibiniz yönetir."
     },
     "inbox": {
       "eyebrow": "Birleşik Gelen Kutusu",
       "title": "Ortak yorum kutusu",
-      "subtitle": "Instagram gönderi yorumlarını, Facebook sayfa etkileşimlerini ve Google İşletme Profili değerlendirmelerini tek kuyrukta toplayın. Yanıt bekleyenleri, AI ile yanıtlananları ve gizlenenleri anında ayırın.",
+      "subtitle": "Instagram gönderi yorumlarını, Facebook sayfa etkileşimlerini ve Google İşletme Profili değerlendirmelerini tek kuyrukta toplayın. Yanıt bekleyenleri, yapay zeka ile yanıtlananları ve gizlenenleri anında ayırın.",
       "tabsLabel": "Yanıt durumu",
       "platformsLabel": "Platform",
       "listLabel": "Örnek yorum akışı",
@@ -5747,7 +5771,7 @@
         "all": "Tümü",
         "awaiting": "Yanıt bekleyen",
         "replied": "Yanıtlanan",
-        "auto_replied": "AI yanıtlı",
+        "auto_replied": "Yapay Zeka yanıtlı",
         "hidden": "Gizlenen"
       },
       "summary": {
@@ -5766,7 +5790,7 @@
         "close": "Kapat",
         "hint": "Gönderi, yorum ve kayıtlı yanıt",
         "postLabel": "İlgili gönderi",
-        "bot": "AI yanıtı",
+        "bot": "Yapay Zeka yanıtı",
         "agent": "Temsilci yanıtı",
         "placeholder": "Hızlı yanıt yazın",
         "send": "Yanıtı gönder",
@@ -5859,11 +5883,11 @@
       "flowLead": "Her yorum aynı akıştan geçer: kuyruğa düşer, gerekirse görsel okunur, seçtiğiniz modda yanıt yazılır.",
       "previewLabel": "Canlı önizleme",
       "modeLabel": "Yanıt modu",
-      "modeAi": "AI yanıt",
+      "modeAi": "Yapay Zeka yanıt",
       "modeStatic": "Sabit şablon",
-      "modeBody": "AI ile bağlama uygun cevap üretin veya sabit şablonla her yorumda aynı metni gönderin.",
-      "modelLabel": "AI modeli",
-      "modelTenant": "Kendi AI modeliniz",
+      "modeBody": "Yapay Zeka ile bağlama uygun cevap üretin veya sabit şablonla her yorumda aynı metni gönderin.",
+      "modelLabel": "Yapay Zeka modeli",
+      "modelTenant": "Kendi yapay zeka modeliniz",
       "modelSystem": "Sistem modeli",
       "modelBody": "Kendi modelinizi bağlayın veya sistem modeliyle başlayın; yönergeler ve ton sizde kalır.",
       "analyzeLabel": "Gönderi görselini analiz et",
@@ -5887,7 +5911,7 @@
       "steps": {
         "comment": "Instagram, Facebook veya Google yorumu kanal ayrımı olmadan tek kuyruğa düşer.",
         "vision": "Görsel analizi açıksa ürün fotoğrafındaki renk, beden ve model yanıta dahil edilir.",
-        "reply": "Seçilen AI modeli veya sabit şablonla yanıt yazılır; ana yorum veya seçilen derinliğe kadar."
+        "reply": "Seçilen yapay zeka modeli veya sabit şablonla yanıt yazılır; ana yorum veya seçilen derinliğe kadar."
       },
       "preview": {
         "handle": "your.brand",
@@ -5905,7 +5929,7 @@
         "visualReply": "Evet — gönderideki lacivert model 42 numarada stokta. Fotoğraftaki tonla aynı renk.",
         "visualReplyRich": "Evet — gönderideki lacivert model <highlight>42 numarada</highlight> stokta. Fotoğraftaki tonla aynı renk.",
         "textReply": "Merhaba, lacivert model için stok durumunu kontrol edip hemen yazıyoruz.",
-        "badge": "AI yanıtlı",
+        "badge": "Yapay Zeka yanıtlı",
         "staticBadge": "Sabit şablon",
         "scan": "Görsel okundu · lacivert, 42 numara"
       }
@@ -5974,9 +5998,9 @@
     "context": {
       "eyebrow": "İçerik Bağlamı",
       "title": "Yorumun kaynak gönderisi",
-      "subtitle": "Yorumun hangi Reels, reklam gönderisi veya Google mağaza lokasyonu altına yazıldığını tek bakışta görün. Gönderi bazlı özel otomatik yanıt kurallarıyla kampanya ve ürün gönderilerinize farklı AI davranışları tanımlayın.",
+      "subtitle": "Yorumun hangi Reels, reklam gönderisi veya Google mağaza lokasyonu altına yazıldığını tek bakışta görün. Gönderi bazlı özel otomatik yanıt kurallarıyla kampanya ve ürün gönderilerinize farklı yapay zeka davranışları tanımlayın.",
       "tabsLabel": "Gönderi veya konum",
-      "ruleLabel": "Bu gönderi için özel AI kuralı",
+      "ruleLabel": "Bu gönderi için özel yapay zeka kuralı",
       "ruleOn": "Özel kural açık",
       "ruleOff": "Kanalın genel otomatik yanıtı kullanılır.",
       "ruleOffShort": "Genel kural",
@@ -6031,7 +6055,7 @@
         "hint": "Açık yorumlara ilk yanıt."
       },
       "rate": {
-        "label": "AI otomatik yanıt oranı",
+        "label": "Yapay Zeka otomatik yanıt oranı",
         "value": "%78",
         "hint": "Bot tarafından kapanan yorumlar."
       },
@@ -6039,7 +6063,7 @@
         "label": "Yanıt bekleyen kuyruk",
         "value": "6",
         "hint": "Durum dağılımı",
-        "barLabel": "6 yanıt bekleyen, 11 yanıtlanan, 5 AI yanıtlı, 2 gizlenen",
+        "barLabel": "6 yanıt bekleyen, 11 yanıtlanan, 5 yapay zeka yanıtlı, 2 gizlenen",
         "segments": {
           "awaiting": {
             "label": "Yanıt bekleyen",
@@ -6050,7 +6074,7 @@
             "count": "11"
           },
           "auto_replied": {
-            "label": "AI yanıtlı",
+            "label": "Yapay Zeka yanıtlı",
             "count": "5"
           },
           "hidden": {
@@ -6087,7 +6111,7 @@
         },
         "match": {
           "title": "Aynı dilde yanıt",
-          "desc": "AI veya şablon akışı, yorumun dilinde cevap üretir."
+          "desc": "Yapay Zeka veya şablon akışı, yorumun dilinde cevap üretir."
         },
         "noSwitch": {
           "title": "Dil için aktarım yok",
@@ -6668,7 +6692,7 @@
     "notify": {
       "eyebrow": "Otomatik sipariş bildirimleri",
       "title": "Sipariş durumu bildirimleri",
-      "subtitle": "PazarConnect ayarlarından her sipariş statüsü (Yeni, Hazırlanıyor, Faturalandı, Kargolandı) için hazır veya özel şablonlar seçin; WhatsApp Business, Email, SMS veya AI Arama kanalıyla otomatik gönderim yapın.",
+      "subtitle": "PazarConnect ayarlarından her sipariş statüsü (Yeni, Hazırlanıyor, Faturalandı, Kargolandı) için hazır veya özel şablonlar seçin; WhatsApp Business, Email, SMS veya Yapay Zeka Arama kanalıyla otomatik gönderim yapın.",
       "cardLabel": "Kargolandı durumu için otomatik WhatsApp bildirimi",
       "orderLabel": "Sipariş",
       "statusLabel": "Sipariş durumu",
@@ -6693,7 +6717,7 @@
         "whatsapp": "WhatsApp Business",
         "email": "Email",
         "sms": "SMS",
-        "call": "AI Arama"
+        "call": "Yapay Zeka Arama"
       },
       "sample": {
         "customer": "Ayşe Demir",
@@ -6730,7 +6754,7 @@
     "chat": {
       "eyebrow": "Omnider chatbot & flow bağı",
       "title": "Sohbette sipariş sorgulama",
-      "subtitle": "AI asistan ve Flow Builder node''ları doğrudan PazarConnect verisine bağlanır. Müşteri sohbetten sipariş durumunu sorgular, güncel stoktaki ürün kartlarını görür ve temsilciye gerek kalmadan yanıt alır.",
+      "subtitle": "Yapay Zeka asistan ve Flow Builder node''ları doğrudan PazarConnect verisine bağlanır. Müşteri sohbetten sipariş durumunu sorgular, güncel stoktaki ürün kartlarını görür ve temsilciye gerek kalmadan yanıt alır.",
       "cardLabel": "WhatsApp ve webchat üzerinde sipariş ve ürün sorgusu",
       "threadLabel": "Sohbet örneği",
       "orderCardLabel": "Sipariş detay kartı",
@@ -6817,7 +6841,7 @@
     "languages": {
       "eyebrow": "Her dil",
       "title": "Çok dilli sipariş bildirimleri",
-      "subtitle": "WhatsApp, e-posta, SMS ve AI arama metni kişinin dilinde yazılır. Sipariş numarası ve stok kartı dilden bağımsız kalır.",
+      "subtitle": "WhatsApp, e-posta, SMS ve yapay zeka arama metni kişinin dilinde yazılır. Sipariş numarası ve stok kartı dilden bağımsız kalır.",
       "pointsLabel": "Nasıl çalışır",
       "points": {
         "detect": {
@@ -7389,7 +7413,7 @@
     "question": "İlk kez seramik atölyesine geleceğim. Yanımda malzeme getirmem gerekiyor mu?",
     "brief": "Atölyenin verdiği bilgi",
     "context": "Kil ve araçlar ücrete dahil. Yeni başlayanlar katılabilir.",
-    "answer": "Omnider AI yanıtı",
+    "answer": "Omnider Yapay Zeka yanıtı",
     "reply": "İlk atölyeniz için sizi bekleriz! Kil ve tüm araçları biz hazırlıyoruz. Yanınızda bir şey getirmenize gerek yok, daha önce seramik yapmış olmanız da gerekmiyor.",
     "guide": "Hangi model hangi işe uygun?",
     "previous": "Önceki modeller",
@@ -7458,7 +7482,11 @@
           },
           {
             "kind": "buttons",
-            "buttons": ["Kargo ile", "Mağazadan al", "Temsilciye bağlan"]
+            "buttons": [
+              "Kargo ile",
+              "Mağazadan al",
+              "Temsilciye bağlan"
+            ]
           },
           {
             "kind": "customer",
@@ -7561,7 +7589,11 @@
       },
       "buttons": {
         "body": "Bu ürünü nasıl almak istersiniz?",
-        "options": ["Kargo ile", "Mağazadan al", "Temsilciye bağlan"],
+        "options": [
+          "Kargo ile",
+          "Mağazadan al",
+          "Temsilciye bağlan"
+        ],
         "follow": "Adresinizi yazın, hazırlayıp gönderelim."
       },
       "list": {
@@ -7590,7 +7622,11 @@
       },
       "form": {
         "body": "Bir saat seçin, randevuyu burada onaylayalım.",
-        "slots": ["Perşembe 14:00", "Perşembe 15:30", "Cuma 10:00"],
+        "slots": [
+          "Perşembe 14:00",
+          "Perşembe 15:30",
+          "Cuma 10:00"
+        ],
         "picked": "Perşembe 14:00",
         "follow": "Perşembe 14:00 için randevunuz alındı."
       },
@@ -7605,9 +7641,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Kanalınız için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -7615,7 +7651,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -7643,7 +7679,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -7740,7 +7776,7 @@
             "body": "Instagram veya Facebook reklamından yazan müşterinin hangi ilandan geldiğini tanır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Müşterinin ekip büyüklüğünü ve bütçesini sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -7954,7 +7990,10 @@
           "tab": "Tek seferlik kampanya",
           "cardTitle": "Bir kez gönderin",
           "cardBody": "VIP müşteriler gibi etiketler seçin. Kaç kişiye gideceğini görürsünüz ve listedeki kimse mesajı iki kez almaz.",
-          "chips": ["vip-musteriler", "bulten"],
+          "chips": [
+            "vip-musteriler",
+            "bulten"
+          ],
           "selected": "4.820 kişi seçildi",
           "title": "Kasım VIP Erken Erişim",
           "status": "Tamamlandı",
@@ -7964,7 +8003,7 @@
           "audienceDesc": "30 günlük aktif WhatsApp doğrulamasından geçen 4.820 kişi.",
           "timingTitle": "Kademeli gönderim (10K kota)",
           "timingDesc": "Europe/Istanbul 10:30 • Günlük benzersiz alıcı sınırına uyumlu.",
-          "routingLabel": "Yanıtlar → Omnider AI + Satış",
+          "routingLabel": "Yanıtlar → Omnider Yapay Zeka + Satış",
           "target": "4.820",
           "delivered": "4.791",
           "read": "4.120",
@@ -8135,7 +8174,7 @@
         "campaign": "Ofis Espresso Kampanyası",
         "source": "Instagram Reels",
         "bubble": "Merhaba, bu ilan üzerinden yazıyorum. 20 kişilik ofis için teklif alabilir miyim?",
-        "replyRole": "Omnider AI",
+        "replyRole": "Omnider Yapay Zeka",
         "reply": "Tabii! Kaç makine düşünüyorsunuz ve günlük yaklaşık kaç fincan tüketiminiz var?",
         "followUp": "2 makine, günde ~80 fincan. Yarın öğleden sonra demo ayarlayabilir miyiz?"
       }
@@ -8148,7 +8187,7 @@
         "speed": {
           "label": "Ort. İlk Yanıt Süresi",
           "value": "14 sn",
-          "badge": "Anlık AI",
+          "badge": "Anlık yapay zeka",
           "sub": "Sektör ort. 12 dk yerine 14 sn"
         },
         "lead": {
@@ -8334,7 +8373,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -8471,7 +8510,7 @@
       "badge": "WhatsApp Personal",
       "titleLine1": "QR ile okutun,",
       "titleLine2": "ekipçe yönetin",
-      "description": "Mevcut kişisel WhatsApp numaranızı bozmadan Omnider’a bağlayın;\nAI yanıtlar, sohbet geçmişi ve ekip devri yerinde kalır.",
+      "description": "Mevcut kişisel WhatsApp numaranızı bozmadan Omnider’a bağlayın;\nYapay Zeka yanıtlar, sohbet geçmişi ve ekip devri yerinde kalır.",
       "disclaimer": {
         "title": "Resmi bağlantı değildir",
         "body": "Oturum tabanlı bir bağlantıdır"
@@ -8540,7 +8579,7 @@
           }
         ]
       },
-      "descriptionPhone": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nAI yanıtlar, geçmiş yerinde kalır.",
+      "descriptionPhone": "Mevcut WhatsApp numaranızı bozmadan bağlayın;\nYapay Zeka yanıtlar, geçmiş yerinde kalır.",
       "titleLinePhone1": "QR ile okutun,",
       "titleLinePhone2": "ekipçe yönetin"
     },
@@ -8669,7 +8708,11 @@
       },
       "button": {
         "body": "Nasıl devam edelim?",
-        "options": ["Randevu al", "Bizi arayın", "Menüyü gör"],
+        "options": [
+          "Randevu al",
+          "Bizi arayın",
+          "Menüyü gör"
+        ],
         "follow": "Uygun saati seçin, hemen ayarlayalım."
       },
       "document": {
@@ -8755,9 +8798,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Personal hattınız için <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 Omnider AI modelinden birini birincil yanıt motoru yapın. Persona, medya ve etiketlerle kişisel WhatsApp oturumunuzda marka dilinize uygun yanıtlar üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Personal hattınız için <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 Omnider Yapay Zeka modelinden birini birincil yanıt motoru yapın. Persona, medya ve etiketlerle kişisel WhatsApp oturumunuzda marka dilinize uygun yanıtlar üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -8765,7 +8808,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -8793,7 +8836,7 @@
           "description": "Zorlu çok adımlı konuşmalar, premium deneyim ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -8890,7 +8933,7 @@
             "body": "Instagram veya Facebook reklamından yazan müşterinin hangi ilandan geldiğini tanır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Müşterinin ekip büyüklüğünü ve bütçesini sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -9014,7 +9057,7 @@
     "analytics": {
       "eyebrow": "Oturum & Dönüşüm Oranları",
       "title": "WhatsApp Personal dönüşüm raporu",
-      "subtitle": "İlk yanıt oranından AI çözüm payına, katalog tıklamasından randevu/sipariş dönüşümüne kadar kişisel WhatsApp performansını yüzdelerle izleyin.",
+      "subtitle": "İlk yanıt oranından yapay zeka çözüm payına, katalog tıklamasından randevu/sipariş dönüşümüne kadar kişisel WhatsApp performansını yüzdelerle izleyin.",
       "kpis": {
         "reply": {
           "label": "İlk Yanıt Oranı",
@@ -9023,7 +9066,7 @@
           "sub": "30 sn içinde yanıtlanan sohbet payı"
         },
         "resolve": {
-          "label": "AI Çözüm Oranı",
+          "label": "Yapay Zeka Çözüm Oranı",
           "value": "%71,8",
           "badge": "Otonom",
           "sub": "Ekibe düşmeden kapanan konuşmalar"
@@ -9205,7 +9248,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -9255,8 +9298,8 @@
     "hero": {
       "badge": "Instagram",
       "titleLine1": "DM veya Yorum gelsin,",
-      "titleLine2": "yapay zeka yanıtlasın",
-      "description": "Instagram DM ve gönderi yorumlarını tek gelen kutusunda toplayın;\nAI ilk yanıtı verir, ekibiniz kontrolü elinde tutar.",
+      "titleLine2": "Yapay Zeka yanıtlasın",
+      "description": "Instagram DM ve gönderi yorumlarını tek gelen kutusunda toplayın;\nYapay Zeka ilk yanıtı verir, ekibiniz kontrolü elinde tutar.",
       "bubbles": [
         {
           "name": "Ayşe Yılmaz",
@@ -9301,9 +9344,9 @@
           "tone": "c"
         }
       ],
-      "descriptionPhone": "DM ve gönderi yorumlarını tek kutuda toplayın;\nAI yanıtlar, ekibiniz kontrolde kalır.",
+      "descriptionPhone": "DM ve gönderi yorumlarını tek kutuda toplayın;\nYapay Zeka yanıtlar, ekibiniz kontrolde kalır.",
       "titleLinePhone1": "DM veya yorum gelsin,",
-      "titleLinePhone2": "AI yanıtlasın"
+      "titleLinePhone2": "Yapay Zeka yanıtlasın"
     },
     "inbox": {
       "titleLine1": "Instagram",
@@ -9313,7 +9356,7 @@
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gelen kutusu",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Ayşe · Satış",
         "customerName": "Ayşe Yılmaz",
         "deptName": "Satış",
@@ -9413,7 +9456,11 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": ["aura", "pulse", "nova"]
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
           },
           {
             "kind": "customer",
@@ -9427,7 +9474,11 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": ["DM’den al", "Başka renk", "Fiyat sor"]
+            "buttons": [
+              "DM’den al",
+              "Başka renk",
+              "Fiyat sor"
+            ]
           }
         ]
       }
@@ -9493,7 +9544,11 @@
       },
       "quick": {
         "prompt": "Elbette. Neyi öğrenmek istersiniz?",
-        "options": ["Fiyat", "Stok", "Mağaza"]
+        "options": [
+          "Fiyat",
+          "Stok",
+          "Mağaza"
+        ]
       },
       "ice": {
         "question": "Kulaklık hakkında bilgi alabilir miyim?"
@@ -9568,7 +9623,15 @@
       },
       "widget": {
         "month": "Kasım 2026",
-        "weekdays": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+        "weekdays": [
+          "Pzt",
+          "Sal",
+          "Çar",
+          "Per",
+          "Cum",
+          "Cmt",
+          "Paz"
+        ],
         "scheduled": "Planlandı",
         "draft": "Taslak",
         "caption": "Yeni sezon · vitrin"
@@ -9594,16 +9657,16 @@
         "campaign": "Yaz Kampanyası",
         "source": "Instagram Feed",
         "bubble": "Merhaba, bu ilan üzerinden yazıyorum. Kampanya hâlâ geçerli mi?",
-        "replyRole": "Omnider AI",
+        "replyRole": "Omnider Yapay Zeka",
         "reply": "Evet! Bu hafta geçerli. Hangi ürünle ilgileniyorsunuz?",
         "followUp": "Kulaklık seti. Yarın teslim mümkün mü?"
       }
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Kanalınız için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -9611,7 +9674,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -9639,7 +9702,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -9736,7 +9799,7 @@
             "body": "Instagram veya Facebook reklamından yazan müşterinin hangi ilandan geldiğini tanır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Müşterinin ekip büyüklüğünü ve bütçesini sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -9865,7 +9928,7 @@
         "speed": {
           "label": "Ort. İlk Yanıt Süresi",
           "value": "11 sn",
-          "badge": "Anlık AI",
+          "badge": "Anlık yapay zeka",
           "sub": "Sektör ort. 18 dk yerine 11 sn"
         },
         "lead": {
@@ -10023,7 +10086,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -10059,7 +10122,7 @@
       "title": "<line>Reklam, yorum ve mesaj</line><line><accent>tek kutuda</accent> cevaplanır</line>",
       "titleLine1": "Reklam, yorum ve mesaj,",
       "titleLine2": "tek kutuda cevaplanır",
-      "description": "Reklam sohbeti, yorum ve Messenger DM aynı gelen kutusunda;\nAI ilk yanıtı verir, ekibiniz dilerseniz sohbeti alır.",
+      "description": "Reklam sohbeti, yorum ve Messenger DM aynı gelen kutusunda;\nYapay Zeka ilk yanıtı verir, ekibiniz dilerseniz sohbeti alır.",
       "cta": "Sizi arayalım",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
@@ -10084,7 +10147,7 @@
       ],
       "details": {
         "aiValue": "7/24",
-        "aiLabel": "yapay zeka yanıtı",
+        "aiLabel": "Yapay Zeka yanıtı",
         "chats": [
           {
             "title": "Reklam sohbeti",
@@ -10097,11 +10160,15 @@
         ],
         "inboxTitle": "Aynı kutuda",
         "inboxDetail": "Tüm konuşmalar tek yerde",
-        "tags": ["Reklam", "Yorum", "Mesaj"],
-        "assistTitle": "AI Destekli",
+        "tags": [
+          "Reklam",
+          "Yorum",
+          "Mesaj"
+        ],
+        "assistTitle": "Yapay Zeka Destekli",
         "assistDetail": "Akıllı. Hızlı. Etkili."
       },
-      "descriptionPhone": "Reklam sohbeti, yorum ve DM aynı kutuda;\nAI yanıtlar, ekibiniz dilerseniz alır.",
+      "descriptionPhone": "Reklam sohbeti, yorum ve DM aynı kutuda;\nYapay Zeka yanıtlar, ekibiniz dilerseniz alır.",
       "titleLinePhone1": "Reklam ve mesaj,",
       "titleLinePhone2": "tek kutuda cevap"
     },
@@ -10113,7 +10180,7 @@
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gelen kutusu",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Ayşe · Satış",
         "customerName": "Ayşe Yılmaz",
         "deptName": "Satış",
@@ -10213,7 +10280,11 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": ["aura", "pulse", "nova"]
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
           },
           {
             "kind": "customer",
@@ -10227,7 +10298,11 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": ["Mesajdan al", "Başka renk", "Fiyat sor"]
+            "buttons": [
+              "Mesajdan al",
+              "Başka renk",
+              "Fiyat sor"
+            ]
           }
         ]
       }
@@ -10267,7 +10342,11 @@
       },
       "quick": {
         "prompt": "Hangi gün uğramak istersiniz?",
-        "options": ["Pazartesi", "Salı", "Çarşamba"],
+        "options": [
+          "Pazartesi",
+          "Salı",
+          "Çarşamba"
+        ],
         "follow": "Salı seçildi · randevu onaylandı."
       },
       "actions": {
@@ -10370,7 +10449,15 @@
       },
       "widget": {
         "month": "Kasım 2026",
-        "weekdays": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+        "weekdays": [
+          "Pzt",
+          "Sal",
+          "Çar",
+          "Per",
+          "Cum",
+          "Cmt",
+          "Paz"
+        ],
         "scheduled": "Planlandı",
         "draft": "Taslak",
         "caption": "Yeni sezon · vitrin"
@@ -10396,16 +10483,16 @@
         "campaign": "Yaz Kampanyası",
         "source": "Facebook Feed",
         "bubble": "Merhaba, bu ilan üzerinden yazıyorum. Kampanya hâlâ geçerli mi?",
-        "replyRole": "Omnider AI",
+        "replyRole": "Omnider Yapay Zeka",
         "reply": "Evet! Bu hafta geçerli. Hangi ürünle ilgileniyorsunuz?",
         "followUp": "Kulaklık seti. Yarın teslim mümkün mü?"
       }
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Kanalınız için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -10413,7 +10500,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -10441,7 +10528,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -10538,7 +10625,7 @@
             "body": "Instagram veya Facebook reklamından yazan müşterinin hangi ilandan geldiğini tanır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Müşterinin ekip büyüklüğünü ve bütçesini sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -10667,7 +10754,7 @@
         "speed": {
           "label": "Ort. İlk Yanıt Süresi",
           "value": "13 sn",
-          "badge": "Anlık AI",
+          "badge": "Anlık yapay zeka",
           "sub": "Sektör ort. 15 dk yerine 13 sn"
         },
         "lead": {
@@ -10825,7 +10912,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -10860,14 +10947,14 @@
       "badge": "Telegram",
       "titleLine1": "Telegram’dan yazanı",
       "titleLine2": "satışa dönüştürün",
-      "description": "Bot veya kişisel Telegram hesabınızı ortak gelen kutusuna bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette satışa devam etsin.",
+      "description": "Bot veya kişisel Telegram hesabınızı ortak gelen kutusuna bağlayın;\nYapay Zeka yanıtlasın, ekibiniz aynı sohbette satışa devam etsin.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
         "title": "Telegram",
         "body": "Resmi Bağlantıdır"
       },
-      "descriptionPhone": "Bot veya kişisel Telegram’ınızı bağlayın;\nAI yanıtlasın, ekibiniz aynı sohbette kalsın.",
+      "descriptionPhone": "Bot veya kişisel Telegram’ınızı bağlayın;\nYapay Zeka yanıtlasın, ekibiniz aynı sohbette kalsın.",
       "titleLinePhone1": "Telegram’dan yazanı",
       "titleLinePhone2": "satışa dönüştürün"
     },
@@ -10879,7 +10966,7 @@
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gelen kutusu",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Ayşe · Satış",
         "customerName": "Ayşe Yılmaz",
         "deptName": "Satış",
@@ -10979,7 +11066,11 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": ["aura", "pulse", "nova"]
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
           },
           {
             "kind": "customer",
@@ -10993,7 +11084,11 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": ["Telegram’dan al", "Başka renk", "Fiyat sor"]
+            "buttons": [
+              "Telegram’dan al",
+              "Başka renk",
+              "Fiyat sor"
+            ]
           }
         ]
       }
@@ -11014,12 +11109,20 @@
       },
       "menus": {
         "prompt": "Size nasıl yardımcı olalım?",
-        "options": ["Fiyat", "Stok", "Randevu"],
+        "options": [
+          "Fiyat",
+          "Stok",
+          "Randevu"
+        ],
         "follow": "Sarı kulaklık 1.249 TL · stokta."
       },
       "polls": {
         "intro": "Hangi gün uğramak istersiniz?",
-        "days": ["Salı", "Perşembe", "Cumartesi"]
+        "days": [
+          "Salı",
+          "Perşembe",
+          "Cumartesi"
+        ]
       },
       "albums": {
         "title": "Yaz kataloğu",
@@ -11121,7 +11224,7 @@
           "body": "İki bağlantı türü aynı inbox’ta birleşir."
         },
         {
-          "title": "Saniyeler içinde AI yanıt",
+          "title": "Saniyeler içinde yapay zeka yanıt",
           "body": "Fiyat, stok, randevu sorularına anında cevap."
         },
         {
@@ -11132,9 +11235,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Kanalınız için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -11142,7 +11245,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -11170,7 +11273,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -11267,7 +11370,7 @@
             "body": "Instagram veya Facebook reklamından yazan müşterinin hangi ilandan geldiğini tanır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Müşterinin ekip büyüklüğünü ve bütçesini sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -11396,7 +11499,7 @@
         "speed": {
           "label": "Ort. İlk Yanıt Süresi",
           "value": "9 sn",
-          "badge": "Anlık AI",
+          "badge": "Anlık yapay zeka",
           "sub": "Sektör ort. 10 dk yerine 9 sn"
         },
         "lead": {
@@ -11555,7 +11658,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -11599,14 +11702,14 @@
       "badge": "LINE",
       "titleLine1": "LINE’dan yazana",
       "titleLine2": "kartlarla yanıt verin",
-      "description": "LINE Official Account botunuzu Omnider ortak kutusuna bağlayın;\nFlex kart, hızlı buton ve 7/24 AI ile satış yapın.",
+      "description": "LINE Official Account botunuzu Omnider ortak kutusuna bağlayın;\nFlex kart, hızlı buton ve 7/24 yapay zeka ile satış yapın.",
       "ctaPrimary": "Sizi arayalım",
       "ctaSecondary": "Ücretsiz Başla",
       "provider": {
         "title": "LINE",
         "body": "Resmi Bağlantıdır"
       },
-      "descriptionPhone": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 AI ile satın.",
+      "descriptionPhone": "Official Account botunuzu Omnider’a bağlayın;\nFlex kart, buton ve 7/24 yapay zeka ile satın.",
       "titleLinePhone1": "LINE’dan yazana",
       "titleLinePhone2": "kartlarla yanıt"
     },
@@ -11618,7 +11721,7 @@
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gelen kutusu",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Emma · Satış",
         "customerName": "Maya Chen",
         "deptName": "Satış",
@@ -11718,7 +11821,11 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar:",
-            "productIds": ["coat", "pulse", "nova"]
+            "productIds": [
+              "coat",
+              "pulse",
+              "nova"
+            ]
           },
           {
             "kind": "customer",
@@ -11799,7 +11906,11 @@
       },
       "quick": {
         "prompt": "Size nasıl yardımcı olalım?",
-        "options": ["Fiyat", "Stok", "Kargo"],
+        "options": [
+          "Fiyat",
+          "Stok",
+          "Kargo"
+        ],
         "follow": "Kapüşonlu mont 1.499 ₺ · stokta. Detay için yazabilirsiniz."
       },
       "template": {
@@ -11823,16 +11934,19 @@
       "card": {
         "title": "Kapüşonlu Mont",
         "subtitle": "1.499 ₺ · stokta · %25 indirim",
-        "buttons": ["Ürünü incele", "Sepete ekle"],
+        "buttons": [
+          "Ürünü incele",
+          "Sepete ekle"
+        ],
         "previewTitle": "Ürün sayfası",
         "previewUrl": "omnider.app/shop/coat"
       }
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Kanalınız için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Kanalınız için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun yanıtlar üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -11840,7 +11954,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -11868,7 +11982,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -11965,7 +12079,7 @@
             "body": "Instagram veya Facebook reklamından yazan müşterinin hangi ilandan geldiğini tanır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Müşterinin ekip büyüklüğünü ve bütçesini sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -12135,7 +12249,7 @@
           "body": "Satış, destek ve operasyon aynı inbox’ta."
         },
         {
-          "title": "Saniyeler içinde AI yanıt",
+          "title": "Saniyeler içinde yapay zeka yanıt",
           "body": "Fiyat, stok ve kargo sorularına anında cevap."
         },
         {
@@ -12152,7 +12266,7 @@
         "speed": {
           "label": "Ort. İlk Yanıt Süresi",
           "value": "10 sn",
-          "badge": "Anlık AI",
+          "badge": "Anlık yapay zeka",
           "sub": "Sektör ort. 12 dk yerine 10 sn"
         },
         "lead": {
@@ -12310,7 +12424,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -12345,12 +12459,12 @@
       "badge": "Webchat",
       "titleLine1": "Web siteniz artık",
       "titleLine2": "müşterilerinizle konuşuyor",
-      "description": "Tek satır kodla web sitenize canlı sohbet widget’ı ekleyin;\nAI ziyaretçiyi karşılar, ekibiniz istediğinde sohbeti devralır.",
+      "description": "Tek satır kodla web sitenize canlı sohbet widget’ı ekleyin;\nYapay Zeka ziyaretçiyi karşılar, ekibiniz istediğinde sohbeti devralır.",
       "provider": {
         "title": "Omnider Webchat",
         "body": "Kendi widget’ınız"
       },
-      "descriptionPhone": "Tek satır kodla sitenize canlı sohbet ekleyin;\nAI karşılar, ekibiniz istediğinde alır.",
+      "descriptionPhone": "Tek satır kodla sitenize canlı sohbet ekleyin;\nYapay Zeka karşılar, ekibiniz istediğinde alır.",
       "titleLinePhone1": "Web siteniz artık",
       "titleLinePhone2": "müşteriyle konuşuyor"
     },
@@ -12448,7 +12562,7 @@
         "Tıklayınca UTM’li sayfa açılır — ek kod gerekmez"
       ],
       "sendMessage": "Sohbeti aç",
-      "replyRole": "Omnider AI"
+      "replyRole": "Omnider Yapay Zeka"
     },
     "install": {
       "title": "Webchat kurulumu",
@@ -12480,7 +12594,7 @@
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gelen kutusu",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Ayşe · Satış",
         "customerName": "Ayşe Yılmaz",
         "deptName": "Satış",
@@ -12580,7 +12694,11 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": ["aura", "pulse", "nova"]
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
           },
           {
             "kind": "customer",
@@ -12594,7 +12712,11 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": ["Telegram’dan al", "Başka renk", "Fiyat sor"]
+            "buttons": [
+              "Telegram’dan al",
+              "Başka renk",
+              "Fiyat sor"
+            ]
           }
         ]
       }
@@ -12616,7 +12738,11 @@
       },
       "buttons": {
         "prompt": "Size nasıl yardımcı olalım?",
-        "options": ["Fiyat", "Stok", "Kargo"],
+        "options": [
+          "Fiyat",
+          "Stok",
+          "Kargo"
+        ],
         "follow": "Sarı kulaklık 1.249 TL · stokta."
       },
       "polls": {
@@ -12646,9 +12772,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Webchat için hazır <highlight>Omnider AI</highlight> modelini seçin",
+      "title": "Webchat için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
       "subtitle": "Fiyat, stok, kurulum sorularına anında yanıt verir; zorlanınca ekibinize bırakır. 6 modelden birini birincil yanıt motoru yapın.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -12656,7 +12782,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük müşteri desteği, otomatik AI yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük müşteri desteği, otomatik yapay zeka yanıtları ve chatflow adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -12684,7 +12810,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -12781,7 +12907,7 @@
             "body": "Ziyaretçi fiyatlandırma veya kampanya sayfasından yazınca kaynak sayfa ve niyet otomatik tanınır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Ekip büyüklüğü ve bütçeyi sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -12910,7 +13036,7 @@
         "speed": {
           "label": "Ort. İlk Yanıt Süresi",
           "value": "8 sn",
-          "badge": "Anlık AI",
+          "badge": "Anlık yapay zeka",
           "sub": "Sektör ort. 10 dk yerine 8 sn"
         },
         "lead": {
@@ -13079,7 +13205,7 @@
         "campaign": "Aura Kulaklık",
         "source": "shop.example.com/products/aura",
         "bubble": "Bu kulaklığın başka rengi var mı?",
-        "replyRole": "Omnider AI",
+        "replyRole": "Omnider Yapay Zeka",
         "reply": "Evet, siyah modeli de mevcut.",
         "followUp": "Siyah modeli sepete ekleyebilir miyim?"
       }
@@ -13098,15 +13224,15 @@
       },
       "titleLine1": "Kendi domaininizle",
       "titleLine2": "güvenle yönetin",
-      "description": "DKIM’li gönderim ve AI klasörleme tek ortak posta kutusunda;\nitibar koruması ile ekip yanıtı aynı panelde yürür.",
-      "descriptionPhone": "DKIM’li gönderim ve AI klasörleme tek kutuda;\nitibar koruması ve ekip yanıtı bir arada.",
+      "description": "DKIM’li gönderim ve yapay zeka klasörleme tek ortak posta kutusunda;\nitibar koruması ile ekip yanıtı aynı panelde yürür.",
+      "descriptionPhone": "DKIM’li gönderim ve yapay zeka klasörleme tek kutuda;\nitibar koruması ve ekip yanıtı bir arada.",
       "titleLinePhone1": "Kendi domaininizle",
       "titleLinePhone2": "güvenle yönetin"
     },
     "folderRouting": {
-      "eyebrow": "AI klasör dağıtımı",
+      "eyebrow": "Yapay Zeka klasör dağıtımı",
       "title": "Otomatik e-posta sınıflandırma",
-      "subtitle": "Omnider AI konu ve konuşmayı okuyup her konuşmayı sistem veya özel klasöre yerleştirir — gelen kutusu gürültü değil, iş kalır.",
+      "subtitle": "Omnider Yapay Zeka konu ve konuşmayı okuyup her konuşmayı sistem veya özel klasöre yerleştirir — gelen kutusu gürültü değil, iş kalır.",
       "points": {
         "auto": {
           "title": "Gelir gelmez sınıflandırır",
@@ -13118,7 +13244,7 @@
         },
         "custom": {
           "title": "Açıklamayla özel klasörler",
-          "body": "Net açıklamalı klasör ekleyin; AI isimden çok anlama göre eşleştirir."
+          "body": "Net açıklamalı klasör ekleyin; yapay zeka isimden çok anlama göre eşleştirir."
         },
         "safe": {
           "title": "Güvenli varsayılanlar",
@@ -13128,7 +13254,7 @@
       "board": {
         "kicker": "Klasör sınıflandırıcı",
         "live": "Dağıtım açık",
-        "ai": "Omnider AI",
+        "ai": "Omnider Yapay Zeka",
         "then": "Şuraya taşır",
         "caption": "Sınıflandırma tek mesaja değil, tüm konuşmaya uygulanır."
       },
@@ -13364,7 +13490,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -13490,9 +13616,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "E-posta için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun E-posta yanıtları üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "E-posta için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun E-posta yanıtları üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -13500,7 +13626,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük e-posta desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük e-posta desteği, otomatik yapay zeka yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -13528,7 +13654,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -13625,7 +13751,7 @@
             "body": "Ziyaretçi fiyatlandırma veya kampanya sayfasından yazınca kaynak sayfa ve niyet otomatik tanınır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Ekip büyüklüğü ve bütçeyi sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -13749,16 +13875,16 @@
     "inbox": {
       "titleLine1": "E-posta",
       "titleLine2": "ortak gelen kutusu",
-      "description": "IMAP ve SMTP mailleri Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
+      "description": "IMAP ve SMTP mailleri Omnider gelen kutusuna düşer. İlk yanıtı yapay zeka taslaklar, kritik yerde ekibiniz devralır.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Mail gelen kutusu",
         "searchPlaceholder": "Mail ara",
         "backLabel": "Tüm mailler",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Lina · Destek",
         "toLabel": "Kime",
-        "draftLabel": "AI taslağı",
+        "draftLabel": "Yapay Zeka taslağı",
         "replyCta": "Yanıtı gönder",
         "assignCta": "Bana ata",
         "messages": [
@@ -13853,7 +13979,7 @@
           "step1Label": "1. Müşteri e-postası",
           "step1Value": "musteri@firma.com → destek@sirketiniz.com",
           "step2Label": "2. Omnider Gelen Kutusu",
-          "step2Value": "Konuşma açılır, AI etiketler ve ekibe atar",
+          "step2Value": "Konuşma açılır, yapay zeka etiketler ve ekibe atar",
           "step3Label": "3. İsteğe bağlı yönlendirme",
           "step3Value": "ekip@sirketiniz.com (Reply-To: müşteri)"
         }
@@ -14161,9 +14287,9 @@
       "titleLinePhone2": "ekibe açın"
     },
     "folderRouting": {
-      "eyebrow": "AI klasör dağıtımı",
+      "eyebrow": "Yapay Zeka klasör dağıtımı",
       "title": "Otomatik e-posta sınıflandırma",
-      "subtitle": "Omnider AI her Gmail konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
+      "subtitle": "Omnider Yapay Zeka her Gmail konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
       "points": {
         "auto": {
           "title": "Gelir gelmez sınıflandırır",
@@ -14175,7 +14301,7 @@
         },
         "custom": {
           "title": "Açıklamayla özel klasörler",
-          "body": "Net açıklamalı klasör ekleyin; AI isimden çok anlama göre eşleştirir."
+          "body": "Net açıklamalı klasör ekleyin; yapay zeka isimden çok anlama göre eşleştirir."
         },
         "safe": {
           "title": "Güvenli varsayılanlar",
@@ -14185,7 +14311,7 @@
       "board": {
         "kicker": "Klasör sınıflandırıcı",
         "live": "Dağıtım açık",
-        "ai": "Omnider AI",
+        "ai": "Omnider Yapay Zeka",
         "then": "Şuraya taşır",
         "caption": "Sınıflandırma tek mesaja değil, tüm konuşmaya uygulanır."
       },
@@ -14336,7 +14462,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -14462,9 +14588,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Gmail için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Gmail yanıtları üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Gmail için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Gmail yanıtları üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -14472,7 +14598,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük Gmail desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük Gmail desteği, otomatik yapay zeka yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -14500,7 +14626,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -14597,7 +14723,7 @@
             "body": "Ziyaretçi fiyatlandırma veya kampanya sayfasından yazınca kaynak sayfa ve niyet otomatik tanınır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Ekip büyüklüğü ve bütçeyi sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -14721,16 +14847,16 @@
     "inbox": {
       "titleLine1": "Gmail",
       "titleLine2": "ortak gelen kutusu",
-      "description": "Gmail konuşmaları Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
+      "description": "Gmail konuşmaları Omnider gelen kutusuna düşer. İlk yanıtı yapay zeka taslaklar, kritik yerde ekibiniz devralır.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Gmail gelen kutusu",
         "searchPlaceholder": "Mail ara",
         "backLabel": "Tüm mailler",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Lina · Destek",
         "toLabel": "Kime",
-        "draftLabel": "AI taslağı",
+        "draftLabel": "Yapay Zeka taslağı",
         "replyCta": "Yanıtı gönder",
         "assignCta": "Bana ata",
         "messages": [
@@ -15087,9 +15213,9 @@
       "titleLinePhone2": "tek yerden yönetin"
     },
     "folderRouting": {
-      "eyebrow": "AI klasör dağıtımı",
+      "eyebrow": "Yapay Zeka klasör dağıtımı",
       "title": "Otomatik e-posta sınıflandırma",
-      "subtitle": "Omnider AI her Outlook konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
+      "subtitle": "Omnider Yapay Zeka her Outlook konuşmasını okuyup sistem veya özel klasöre taşır — ortak gelen kutusu elle sıralamadan düzenli kalır.",
       "points": {
         "auto": {
           "title": "Gelir gelmez sınıflandırır",
@@ -15101,7 +15227,7 @@
         },
         "custom": {
           "title": "Açıklamayla özel klasörler",
-          "body": "Net açıklamalı klasör ekleyin; AI isimden çok anlama göre eşleştirir."
+          "body": "Net açıklamalı klasör ekleyin; yapay zeka isimden çok anlama göre eşleştirir."
         },
         "safe": {
           "title": "Güvenli varsayılanlar",
@@ -15111,7 +15237,7 @@
       "board": {
         "kicker": "Klasör sınıflandırıcı",
         "live": "Dağıtım açık",
-        "ai": "Omnider AI",
+        "ai": "Omnider Yapay Zeka",
         "then": "Şuraya taşır",
         "caption": "Sınıflandırma tek mesaja değil, tüm konuşmaya uygulanır."
       },
@@ -15262,7 +15388,7 @@
       "prefillLabel": "Hazır Test Mesajı",
       "online": "Çevrimiçi",
       "trust": {
-        "ai": "Anında AI yanıtı (1 sn altı)",
+        "ai": "Anında yapay zeka yanıtı (1 sn altı)",
         "handoff": "Tek tıkla canlı ekip devri"
       },
       "prompts": {
@@ -15388,9 +15514,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Outlook için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Outlook yanıtları üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Outlook için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Outlook yanıtları üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -15398,7 +15524,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük Outlook desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük Outlook desteği, otomatik yapay zeka yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -15426,7 +15552,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -15523,7 +15649,7 @@
             "body": "Ziyaretçi fiyatlandırma veya kampanya sayfasından yazınca kaynak sayfa ve niyet otomatik tanınır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Ekip büyüklüğü ve bütçeyi sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -15647,16 +15773,16 @@
     "inbox": {
       "titleLine1": "Outlook",
       "titleLine2": "ortak gelen kutusu",
-      "description": "Outlook mesajları Omnider gelen kutusuna düşer. İlk yanıtı AI taslaklar, kritik yerde ekibiniz devralır.",
+      "description": "Outlook mesajları Omnider gelen kutusuna düşer. İlk yanıtı yapay zeka taslaklar, kritik yerde ekibiniz devralır.",
       "demo": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "Outlook gelen kutusu",
         "searchPlaceholder": "Mail ara",
         "backLabel": "Tüm mailler",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Lina · Destek",
         "toLabel": "Kime",
-        "draftLabel": "AI taslağı",
+        "draftLabel": "Yapay Zeka taslağı",
         "replyCta": "Yanıtı gönder",
         "assignCta": "Bana ata",
         "messages": [
@@ -16007,8 +16133,8 @@
       },
       "titleLine1": "Google Haritalar’dan",
       "titleLine2": "müşteri kaçırmayın",
-      "description": "Google Arama ve Haritalar mesajlarını tek gelen kutusunda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır veya satışa çevirir.",
-      "descriptionPhone": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nAI yanıtlar, ekibiniz görüşmeyi kapatır.",
+      "description": "Google Arama ve Haritalar mesajlarını tek gelen kutusunda yakalayın;\nYapay Zeka yanıtlar, ekibiniz görüşmeyi kapatır veya satışa çevirir.",
+      "descriptionPhone": "Arama ve Haritalar sorularını tek kutuda yakalayın;\nYapay Zeka yanıtlar, ekibiniz görüşmeyi kapatır.",
       "titleLinePhone1": "Haritalar’dan yazanı",
       "titleLinePhone2": "kaçırmayın"
     },
@@ -16144,9 +16270,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "Google Business için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Google Business yanıtları üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "Google Business için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun Google Business yanıtları üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -16154,7 +16280,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük profil mesajları, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük profil mesajları, otomatik yapay zeka yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -16182,7 +16308,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -16279,7 +16405,7 @@
             "body": "Ziyaretçi fiyatlandırma veya kampanya sayfasından yazınca kaynak sayfa ve niyet otomatik tanınır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Ekip büyüklüğü ve bütçeyi sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -16605,9 +16731,9 @@
     },
     "aiAutomation": {
       "eyebrow": "Yapay Zeka",
-      "title": "SMS için hazır <highlight>Omnider AI</highlight> modelini seçin",
-      "subtitle": "6 farklı Omnider AI modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun SMS yanıtları üretir.",
-      "catalogTitle": "Omnider AI Model Kataloğu",
+      "title": "SMS için hazır <highlight>Omnider Yapay Zeka</highlight> modelini seçin",
+      "subtitle": "6 farklı Omnider Yapay Zeka modelinden birini birincil yanıt motoru olarak aktif edin. Persona, medya ve etiketlerle marka dilinize uygun SMS yanıtları üretir.",
+      "catalogTitle": "Omnider Yapay Zeka Model Kataloğu",
       "catalogBadge": "Persona • Medya • Etiket",
       "detailTitle": "Omnider {name}",
       "langDetect": "Otomatik Dil Algılama",
@@ -16615,7 +16741,7 @@
         "assist": {
           "short": "Assist",
           "tag": "Varsayılan",
-          "description": "Günlük SMS desteği, otomatik AI yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
+          "description": "Günlük SMS desteği, otomatik yapay zeka yanıtları ve iş akışı adımları için güçlü, hızlı ve güvenilir varsayılan model."
         },
         "standard": {
           "short": "Standard",
@@ -16643,7 +16769,7 @@
           "description": "Zorlu ve çok adımlı konuşmalar, premium müşteri deneyimi ve en yüksek yanıt doğruluğu için amiral gemisi model."
         }
       },
-      "badge": "Omnider AI",
+      "badge": "Omnider Yapay Zeka",
       "recommended": "Önerilen",
       "selectModel": "Bu Modeli Seç",
       "features": {
@@ -16740,7 +16866,7 @@
             "body": "Ziyaretçi fiyatlandırma veya kampanya sayfasından yazınca kaynak sayfa ve niyet otomatik tanınır."
           },
           "two": {
-            "title": "AI ile ihtiyacına uygun ürünü önerir",
+            "title": "Yapay Zeka ile ihtiyacına uygun ürünü önerir",
             "body": "Ekip büyüklüğü ve bütçeyi sorar, katalogdan en doğru paketi eşleştirir."
           },
           "three": {
@@ -16869,7 +16995,7 @@
       "chat": {
         "browserUrl": "app.omnider.com/inbox",
         "inboxTitle": "SMS gelen kutusu",
-        "aiLabel": "Omnider AI",
+        "aiLabel": "Omnider Yapay Zeka",
         "agentLabel": "Ayşe · Satış",
         "customerName": "Ayşe Yılmaz",
         "deptName": "Satış",
@@ -16969,7 +17095,11 @@
           {
             "kind": "product_list",
             "text": "Evet, öne çıkanlar burada:",
-            "productIds": ["aura", "pulse", "nova"]
+            "productIds": [
+              "aura",
+              "pulse",
+              "nova"
+            ]
           },
           {
             "kind": "customer",
@@ -16983,7 +17113,11 @@
           {
             "kind": "buttons",
             "text": "Nasıl devam edelim?",
-            "buttons": ["Telegram’dan al", "Başka renk", "Fiyat sor"]
+            "buttons": [
+              "Telegram’dan al",
+              "Başka renk",
+              "Fiyat sor"
+            ]
           }
         ]
       }
