@@ -115,7 +115,8 @@
   box-shadow: 0 32px 64px -24px rgba(2, 6, 23, 0.7);
 }
 
-.ls-visual-frame img {
+.ls-visual-frame > img,
+.ls-visual-frame > picture img {
   display: block;
   width: 100%;
   height: auto;
@@ -131,6 +132,14 @@
   padding: 0.9rem 1.15rem;
   border-top: 1px solid var(--ls-line);
   background: color-mix(in oklab, var(--ls-surface) 92%, var(--ls-soft));
+}
+
+.ls-visual-overlay__icon {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .ls-section--sso .ls-visual-overlay {

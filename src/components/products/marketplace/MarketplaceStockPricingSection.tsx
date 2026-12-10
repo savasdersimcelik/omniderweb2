@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { PackageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 import {
@@ -21,6 +23,7 @@ const POINTS = ["catalog", "publish", "pricing"] as const;
 
 export function MarketplaceStockPricingSection() {
   const t = useTranslations("MarketplaceProductPage.stock");
+  const tHero = useTranslations("ProductHero");
 
   return (
     <section
@@ -50,6 +53,21 @@ export function MarketplaceStockPricingSection() {
                 </li>
               ))}
             </ul>
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoRequestButton
+                placement="marketplace-stock"
+                source="marketplace-stock"
+                className="btn-primary"
+              >
+                {tHero("ctaPrimary")}
+              </DemoRequestButton>
+              <RegisterCtaLink
+                placement="marketplace-stock"
+                className="btn-secondary"
+              >
+                {tHero("ctaSecondary")}
+              </RegisterCtaLink>
+            </div>
           </header>
 
           <article className="mp-widget mp-visual-frame" aria-label={t("cardLabel")}>

@@ -1,13 +1,24 @@
 /**
+ * Soft wash + white chips (marketplace tokens). Inner marquee stays transparent
+ * so bg-background / bg-secondary do not fight the section.
  * Title and description each stay on one centered line.
- * section-intro clamps headings to 2 lines and copy to 3; override that here.
  */
 .marketplace-platforms-marquee {
-  background: #f8fafc;
+  background: var(--mp-soft);
 }
 
-.dark .marketplace-platforms-marquee {
-  background: color-mix(in srgb, #6366f1 5%, #0f172a);
+.marketplace-platforms-marquee .marquee-logo-scroller {
+  background: transparent;
+}
+
+.marketplace-platforms-marquee .marquee-logo-scroller__track > *,
+.marketplace-platforms-marquee .marquee-logo-scroller .flex-wrap > * {
+  background: var(--mp-surface);
+}
+
+.marketplace-platforms-marquee .marquee-logo-scroller__track > *:hover,
+.marketplace-platforms-marquee .marquee-logo-scroller .flex-wrap > *:hover {
+  background: color-mix(in oklab, var(--mp-soft) 55%, var(--mp-surface));
 }
 
 .marketplace-platforms-marquee .marquee-logo-scroller__intro {

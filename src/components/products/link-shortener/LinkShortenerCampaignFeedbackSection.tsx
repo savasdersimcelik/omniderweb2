@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import {
   HeadsetIcon,
@@ -5,14 +7,19 @@ import {
   RefreshCwIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
 
 import "./link-shortener-sections.css";
 import "./link-shortener-feedback.css";
 
+const POINTS = ["signal", "hot", "quiet"] as const;
+
 export function LinkShortenerCampaignFeedbackSection() {
   const t = useTranslations("LinkShortenerProductPage.feedback");
+  const tHero = useTranslations("ProductHero");
 
   return (
     <section
@@ -31,6 +38,33 @@ export function LinkShortenerCampaignFeedbackSection() {
               {t("title")}
             </h2>
             <p className="text-body text-pretty">{t("subtitle")}</p>
+            <p className="text-body text-pretty text-ink-muted">{t("body")}</p>
+            <ul className="ls-feedback-points">
+              {POINTS.map((id) => (
+                <li key={id}>
+                  <span className="ls-feedback-points__dot" aria-hidden="true" />
+                  <span>
+                    <strong>{t(`points.${id}.title`)}</strong>
+                    <span>{t(`points.${id}.blurb`)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoRequestButton
+                placement="link-shortener-feedback"
+                source="link-shortener-feedback"
+                className="btn-primary"
+              >
+                {tHero("ctaPrimary")}
+              </DemoRequestButton>
+              <RegisterCtaLink
+                placement="link-shortener-feedback"
+                className="btn-secondary"
+              >
+                {tHero("ctaSecondary")}
+              </RegisterCtaLink>
+            </div>
           </header>
 
           <article className="ls-widget ls-visual-frame" aria-label={t("widgetLabel")}>

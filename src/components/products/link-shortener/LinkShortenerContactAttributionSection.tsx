@@ -8,12 +8,16 @@ import {
   MousePointerClickIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RegisterCtaLink } from "@/components/cta";
+import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
+import { ButtonGroup } from "@/components/ui/button-group";
 import { getPlatformIconSrc, type PlatformIconId } from "@/config/platforms";
 import { cn } from "@/lib/utils";
 
 import "./link-shortener-sections.css";
+import "./link-shortener-contacts.css";
 
 const CONTACTS = [
   { id: "ahmet", bucket: "clicked", channel: "whatsapp" },
@@ -32,6 +36,7 @@ const BUCKET_BADGE: Record<BucketId, "success-light" | "warning-light" | "outlin
 
 export function LinkShortenerContactAttributionSection() {
   const t = useTranslations("LinkShortenerProductPage.contacts");
+  const tHero = useTranslations("ProductHero");
   const [selected, setSelected] = useState<ContactId>("ahmet");
 
   const active = CONTACTS.find((c) => c.id === selected) ?? CONTACTS[0];
@@ -57,9 +62,8 @@ export function LinkShortenerContactAttributionSection() {
               <p className="text-body text-pretty">{t("subtitle")}</p>
             </header>
 
-            {/* Compact 3-contact pill switcher */}
-            <div
-              className="flex flex-wrap gap-2.5"
+            <ButtonGroup
+              className="ls-attr__people-group"
               role="tablist"
               aria-label={t("listLabel")}
             >
@@ -74,9 +78,9 @@ export function LinkShortenerContactAttributionSection() {
                     aria-selected={on}
                     onClick={() => setSelected(person.id)}
                     className={cn(
-                      "inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-left text-xs font-semibold transition-all cursor-pointer",
+                      "ls-attr__person-btn inline-flex min-w-0 items-center justify-center gap-1.5 border px-2.5 py-2 text-left text-xs font-semibold transition-colors cursor-pointer",
                       on
-                        ? "border-violet-500/60 bg-violet-50 text-violet-950 shadow-sm dark:border-violet-400/50 dark:bg-violet-950/50 dark:text-violet-100"
+                        ? "border-violet-500/60 bg-violet-50 text-violet-950 z-10 dark:border-violet-400/50 dark:bg-violet-950/50 dark:text-violet-100"
                         : "border-line bg-surface text-foreground hover:border-violet-300 dark:hover:border-violet-700",
                     )}
                   >
@@ -84,20 +88,25 @@ export function LinkShortenerContactAttributionSection() {
                       <Image
                         src={icon}
                         alt=""
-                        width={16}
-                        height={16}
+                        width={14}
+                        height={14}
                         unoptimized
-                        className="shrink-0"
+                        className="size-3.5 shrink-0"
                       />
                     ) : null}
-                    <span>{t(`rows.${person.id}.name`)}</span>
-                    <Badge variant={BUCKET_BADGE[person.bucket]} radius="full" size="sm">
+                    <span className="truncate">{t(`rows.${person.id}.name`)}</span>
+                    <Badge
+                      variant={BUCKET_BADGE[person.bucket]}
+                      radius="full"
+                      size="sm"
+                      className="shrink-0"
+                    >
                       {t(`filters.${person.bucket}`)}
                     </Badge>
                   </button>
                 );
               })}
-            </div>
+            </ButtonGroup>
 
             {/* Clean single-card attribution summary */}
             <div className="rounded-2xl border border-line bg-surface/90 p-5 shadow-sm backdrop-blur-sm">
@@ -142,6 +151,22 @@ export function LinkShortenerContactAttributionSection() {
                 </div>
               </div>
             </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoRequestButton
+                placement="link-shortener-contacts"
+                source="link-shortener-contacts"
+                className="btn-primary"
+              >
+                {tHero("ctaPrimary")}
+              </DemoRequestButton>
+              <RegisterCtaLink
+                placement="link-shortener-contacts"
+                className="btn-secondary"
+              >
+                {tHero("ctaSecondary")}
+              </RegisterCtaLink>
+            </div>
           </div>
 
           {/* Right column: Editorial visual showcase */}
@@ -159,7 +184,14 @@ export function LinkShortenerContactAttributionSection() {
                 <ArrowRightIcon className="size-3 text-muted-foreground" aria-hidden="true" />
                 <span className="inline-flex items-center gap-1.5 font-semibold">
                   {activeIcon ? (
-                    <Image src={activeIcon} alt="" width={14} height={14} unoptimized />
+                    <Image
+                      src={activeIcon}
+                      alt=""
+                      width={14}
+                      height={14}
+                      unoptimized
+                      className="ls-visual-overlay__icon"
+                    />
                   ) : null}
                   {t(`rows.${active.id}.channel`)}
                 </span>

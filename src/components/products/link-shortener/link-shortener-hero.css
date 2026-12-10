@@ -73,14 +73,16 @@
 }
 
 @media (min-width: 960px) {
+  /* Beat FluxPay runtime <style> and product-hero-frame center defaults. */
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-stage,
   .link-shortener-flux-hero.fxp .fxp-stage {
     place-items: stretch !important;
     align-content: center;
   }
 
   /* Badge → title/lead → CTAs as a left column; widget floats on the right
-     so actions sit directly under the description (aside is out of flow).
-     !important beats FluxPay's runtime <style> (same props, later in DOM). */
+     so actions sit directly under the description (aside is out of flow). */
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-copy,
   .link-shortener-flux-hero.fxp .fxp-copy {
     position: relative;
     display: flex !important;
@@ -94,10 +96,12 @@
     text-align: left !important;
   }
 
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-badge,
   .link-shortener-flux-hero.fxp .fxp-badge {
     align-self: flex-start !important;
   }
 
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-heading-block,
   .link-shortener-flux-hero.fxp .fxp-heading-block {
     align-self: flex-start !important;
     width: max-content !important;
@@ -107,18 +111,28 @@
   }
 
   /* Split column is narrower than centered heroes — keep line 1 from wrapping */
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-title,
   .link-shortener-flux-hero.fxp .fxp-title {
+    width: max-content !important;
+    max-width: min(100%, 42rem);
+    margin-inline: 0 !important;
     font-size: clamp(2.25rem, 3.4vw, 3.75rem);
+    text-align: left !important;
   }
 
-  .link-shortener-flux-hero.fxp .fxp-heading-block .fxp-title,
-  .link-shortener-flux-hero.fxp .fxp-title,
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-title-set,
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-title-line,
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-lead,
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-lead-line,
+  .link-shortener-flux-hero.fxp .fxp-title-set,
+  .link-shortener-flux-hero.fxp .fxp-title-line,
   .link-shortener-flux-hero.fxp .fxp-lead,
   .link-shortener-flux-hero.fxp .fxp-lead-line {
     margin-inline: 0 !important;
     text-align: left !important;
   }
 
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-aside,
   .link-shortener-flux-hero.fxp .fxp-aside {
     position: absolute;
     top: 0;
@@ -130,11 +144,14 @@
     margin: auto 0;
   }
 
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-actions-row,
   .link-shortener-flux-hero.fxp .fxp-actions-row {
     align-self: flex-start !important;
+    width: auto !important;
     margin-top: clamp(16px, 3.4dvh, 32px);
   }
 
+  .product-hero-frame.product-hero-frame .link-shortener-flux-hero.fxp .fxp-actions,
   .link-shortener-flux-hero.fxp .fxp-actions {
     justify-content: flex-start !important;
   }

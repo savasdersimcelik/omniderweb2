@@ -347,3 +347,26 @@
     transition: none;
   }
 }
+
+/* 3-contact switcher — stay one row on desktop */
+.ls-attr__people-group {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.ls-attr__person-btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 29.99rem) {
+  .ls-attr__people-group {
+    flex-wrap: wrap;
+  }
+
+  .ls-attr__person-btn {
+    flex: 1 1 calc(50% - 1px);
+  }
+}

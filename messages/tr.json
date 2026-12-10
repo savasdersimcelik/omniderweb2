@@ -6403,8 +6403,23 @@
     },
     "feedback": {
       "eyebrow": "Kampanya geri bildirim döngüsü",
-      "title": "Tıklamaya göre takip mesajları",
-      "subtitle": "omndr.link tıklama verileri doğrudan Omnider kampanya raporlarına ve kişi etkileşim geçmişine akar; ilgi gösterenleri satış ekibine yönlendirin, açmayanlara yeni tur planlayın.",
+      "title": "Tıklamaya göre otomatik takip mesajları",
+      "subtitle": "omndr.link tıklama verileri doğrudan Omnider kampanya raporlarına ve kişi etkileşim geçmişine akar. İlgi gösterenleri satış ekibine yönlendirin; açmayan veya tıklamayanlara yeni bir tur planlayın — hepsi aynı panelden.",
+      "body": "Her kısa link açılışı, giden WhatsApp, e-posta veya SMS ile aynı kişi kaydına yazılır. Tur raporu anlık güncellenir; sıcak ve soğuk sinyaller için ayrı takip yolları tanımlayabilirsiniz. Böylece kampanya bittikten sonra da kişiler otomatik olarak doğru kuyruğa veya hatırlatma turuna düşer.",
+      "points": {
+        "signal": {
+          "title": "Tıklama sinyali aynı kişiye bağlanır",
+          "blurb": "omndr.link açılışı, giden mesajla aynı kişi kaydına ve tur raporuna düşer."
+        },
+        "hot": {
+          "title": "İlgili kişiyi satışa aktarın",
+          "blurb": "Linke birden fazla tıklayanlar temsilci kuyruğuna veya canlı sohbete yönlendirilir."
+        },
+        "quiet": {
+          "title": "Sessiz kalanlar için yeni tur",
+          "blurb": "48 saattir tıklamayanlara nazik hatırlatma turu veya alternatif teklif planlayın."
+        }
+      },
       "widgetLabel": "Tıklamadan kampanya aksiyonuna geri bildirim döngüsü",
       "runTitle": "Tur #14 · Bahar teklifi",
       "runMeta": "Kısa link tıklamaları kampanya raporunu ve kişi etkileşim geçmişini günceller.",

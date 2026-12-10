@@ -11,6 +11,7 @@ import {
   type MarketplaceLogoId,
 } from "./marketplaceLogos";
 
+import "./marketplace-sections.css";
 import "./marketplace-platforms-marquee.css";
 
 const MARKETPLACE_MARQUEE: {
@@ -71,7 +72,7 @@ export function MarketplacePlatformsSection() {
   return (
     <section
       id="marketplace-platforms"
-      className="marketplace-platforms-marquee border-t border-line"
+      className="mp-section marketplace-platforms-marquee border-t border-line"
       aria-labelledby="marketplace-platforms-title"
     >
       <Container className="section">
