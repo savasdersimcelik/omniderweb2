@@ -124,26 +124,10 @@ export const navigation: NavEntry[] = [
             href: "/link-shortener",
           },
           {
-            key: "analytics",
-            descriptionKey: "analyticsDesc",
-            icon: "bar-chart-3",
-            href: "/analytics",
-          },
-          {
             key: "marketplace",
             descriptionKey: "marketplaceDesc",
             icon: "marketplace",
             href: "/marketplace",
-          },
-          {
-            key: "seo",
-            descriptionKey: "seoDesc",
-            icon: "search",
-          },
-          {
-            key: "insights",
-            descriptionKey: "insightsDesc",
-            icon: "layout-dashboard",
           },
           {
             key: "socialPublishing",
