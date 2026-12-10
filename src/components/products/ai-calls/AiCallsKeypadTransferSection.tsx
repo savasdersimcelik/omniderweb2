@@ -40,7 +40,7 @@ export function AiCallsKeypadTransferSection() {
   }
 
   return (
-    <section id="ai-calls-keypad" className="ac-section border-t border-line" aria-labelledby="ai-calls-keypad-title">
+    <section id="ai-calls-keypad" className="ac-section ac-section--keypad border-t border-line" aria-labelledby="ai-calls-keypad-title">
       <Container className="section">
         <div className="ac-stack">
           <header className="section-intro ac-copy">

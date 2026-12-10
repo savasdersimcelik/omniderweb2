@@ -25,7 +25,7 @@ export function MarketplaceStockPricingSection() {
   return (
     <section
       id="marketplace-stock"
-      className="mp-section border-t border-line"
+      className="mp-section mp-section--stock border-t border-line"
       aria-labelledby="marketplace-stock-title"
     >
       <Container className="section">
@@ -52,66 +52,47 @@ export function MarketplaceStockPricingSection() {
             </ul>
           </header>
 
-          <article className="mp-widget mp-stock-card" aria-label={t("cardLabel")}>
-            <header className="mp-stock-card__head">
-              <div className="mp-stock-card__product min-w-0">
-                <span>{t("skuLabel")}</span>
-                <strong>{t("sku")}</strong>
+          <article className="mp-widget mp-visual-frame" aria-label={t("cardLabel")}>
+            <Image
+              src="/images/products/marketplace/stock-sync-hub.jpg"
+              alt={t("cardLabel")}
+              width={1200}
+              height={900}
+              className="w-full object-cover"
+            />
+            <div className="mp-visual-overlay">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="flex -space-x-1.5" aria-hidden="true">
+                  {CHANNELS.map((id) => (
+                    <span
+                      key={id}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line bg-surface shadow-xs"
+                    >
+                      <Image
+                        src={marketplaceLogoSrc(id)}
+                        alt=""
+                        width={18}
+                        height={18}
+                      />
+                    </span>
+                  ))}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-foreground">
+                    {t("sku")}
+                  </p>
+                  <p className="truncate text-[11px] text-muted-foreground">
+                    {t("master")} · {t("price")}
+                  </p>
+                </div>
               </div>
-              <Badge variant="success-light" radius="full">
-                {t("synced")}
-              </Badge>
-            </header>
-
-            <div className="mp-stock-card__hub">
-              <p className="mp-stock-card__hub-label">{t("hubLabel")}</p>
-              <div className="mp-stock-card__metric">
-                <span>{t("masterLabel")}</span>
-                <p className="mp-stock-card__values">
-                  <strong>{t("master")}</strong>
-                  <Badge variant="warning-light" radius="full" size="sm">
-                    {t("delta")}
-                  </Badge>
-                </p>
-              </div>
-            </div>
-
-            <p className="mp-stock-card__bridge">{t("published")}</p>
-
-            <ul className="mp-stock-card__channels" aria-label={t("channelsLabel")}>
-              {CHANNELS.map((id) => (
-                <li key={id} className="mp-stock-card__channel">
-                  <span className="mp-stock-card__logo" aria-hidden="true">
-                    <Image
-                      src={marketplaceLogoSrc(id)}
-                      alt=""
-                      width={32}
-                      height={32}
-                    />
-                  </span>
-                  <div className="mp-stock-card__channel-copy min-w-0">
-                    <strong>{t(`channels.${id}`)}</strong>
-                    <span>{t("channelStock")}</span>
-                  </div>
-                  <Badge variant="success-light" radius="full" size="sm">
-                    {t("synced")}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mp-stock-card__price">
-              <Badge variant="primary-light" radius="full">
-                {t("rule")}
-              </Badge>
-              <div className="mp-stock-card__price-row">
-                <span>{t("priceLabel")}</span>
-                <p className="mp-stock-card__values">
-                  <strong>{t("price")}</strong>
-                  <Badge variant="info-light" radius="full" size="sm">
-                    {t("priceDelta")}
-                  </Badge>
-                </p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="primary-light" radius="full" size="sm">
+                  {t("rule")}
+                </Badge>
+                <Badge variant="success-light" radius="full" size="sm">
+                  {t("synced")}
+                </Badge>
               </div>
             </div>
           </article>

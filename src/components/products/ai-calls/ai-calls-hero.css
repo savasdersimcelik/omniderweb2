@@ -7,7 +7,19 @@
   z-index: 1;
   margin: 0;
   padding: 0;
-  background: transparent;
+  background:
+    radial-gradient(58% 52% at 80% 18%, color-mix(in srgb, #6366f1 18%, transparent), transparent 70%),
+    radial-gradient(50% 48% at 20% 82%, color-mix(in srgb, #06b6d4 15%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, #4f46e5 11%, transparent) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+.dark .ai-calls-flux-hero.fxp {
+  background:
+    radial-gradient(58% 52% at 80% 18%, color-mix(in srgb, #6366f1 24%, transparent), transparent 70%),
+    radial-gradient(50% 48% at 20% 82%, color-mix(in srgb, #06b6d4 18%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, #818cf8 14%, transparent) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
 }
 
 .ai-calls-flux-hero.fxp .fxp-panel {

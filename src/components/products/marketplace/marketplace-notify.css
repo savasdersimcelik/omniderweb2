@@ -4,15 +4,15 @@
   display: grid;
   gap: 1rem;
   min-width: 0;
-  padding: 1rem;
-  border-radius: 1rem;
+  padding: 1.15rem;
+  border-radius: 1.25rem;
   background: var(--mp-surface, #fff);
   color: var(--mp-ink, #0f172a);
   text-align: left;
   box-shadow:
-    0 1px 0 color-mix(in oklab, var(--mp-ink, #0f172a) 4%, transparent),
-    0 18px 40px -24px color-mix(in oklab, var(--mp-ink, #0f172a) 28%, transparent),
-    inset 0 0 0 1px var(--mp-line, #e2e8f0);
+    0 2px 6px -2px color-mix(in oklab, var(--mp-primary, #059669) 10%, transparent),
+    0 24px 48px -20px color-mix(in oklab, var(--mp-primary, #059669) 22%, transparent),
+    inset 0 0 0 1px var(--mp-line, #a7f3d0);
 }
 
 .mp-notify-card__head {
@@ -67,8 +67,8 @@
   padding: 0.75rem 0.65rem;
   list-style: none;
   border-radius: 0.85rem;
-  background: color-mix(in oklab, var(--color-primary) 6%, var(--mp-soft, #f8fafc));
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 16%, var(--mp-line, #e2e8f0));
+  background: color-mix(in oklab, var(--mp-primary, #059669) 7%, var(--mp-soft, #f8fafc));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mp-primary, #059669) 18%, var(--mp-line, #e2e8f0));
 }
 
 .mp-notify-rail li {
@@ -92,7 +92,7 @@
 
 .mp-notify-rail li.is-done:not(:last-child)::after,
 .mp-notify-rail li.is-current:not(:last-child)::after {
-  background: color-mix(in oklab, var(--color-primary) 55%, var(--mp-line, #e2e8f0));
+  background: color-mix(in oklab, var(--mp-primary, #059669) 55%, var(--mp-line, #e2e8f0));
 }
 
 .mp-notify-rail__node {
@@ -115,7 +115,7 @@
 
 .mp-notify-rail li.is-done .mp-notify-rail__node,
 .mp-notify-rail li.is-current .mp-notify-rail__node {
-  background: var(--color-primary);
+  background: var(--mp-primary, #059669);
   color: #fff;
   box-shadow: none;
 }

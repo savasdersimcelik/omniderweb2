@@ -2,6 +2,14 @@
  * Title and description each stay on one centered line.
  * section-intro clamps headings to 2 lines and copy to 3; override that here.
  */
+.marketplace-platforms-marquee {
+  background: #f8fafc;
+}
+
+.dark .marketplace-platforms-marquee {
+  background: color-mix(in srgb, #6366f1 5%, #0f172a);
+}
+
 .marketplace-platforms-marquee .marquee-logo-scroller__intro {
   display: flex;
   flex-direction: column;

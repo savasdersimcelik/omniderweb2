@@ -79,7 +79,7 @@ export function AiCallsTranscriptPlayerSection() {
   return (
     <section
       id="ai-calls-transcript"
-      className="ac-section border-t border-line"
+      className="ac-section ac-section--transcript border-t border-line"
       aria-labelledby="ai-calls-transcript-title"
     >
       <Container className="section">

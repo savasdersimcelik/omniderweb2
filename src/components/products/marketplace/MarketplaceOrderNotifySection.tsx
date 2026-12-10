@@ -39,7 +39,7 @@ export function MarketplaceOrderNotifySection() {
   return (
     <section
       id="marketplace-notify"
-      className="mp-section border-t border-line"
+      className="mp-section mp-section--notify border-t border-line"
       aria-labelledby="marketplace-notify-title"
     >
       <Container className="section">

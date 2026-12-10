@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { BotIcon, PackageIcon } from "lucide-react";
+import { BotIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
@@ -11,15 +11,13 @@ import { marketplaceLogoSrc } from "./marketplaceLogos";
 import "./marketplace-sections.css";
 import "./marketplace-chat.css";
 
-const FIELDS = ["cargo", "total", "source"] as const;
-
 export function MarketplaceChatbotLookupSection() {
   const t = useTranslations("MarketplaceProductPage.chat");
 
   return (
     <section
       id="marketplace-chat"
-      className="mp-section border-t border-line"
+      className="mp-section mp-section--chat border-t border-line"
       aria-labelledby="marketplace-chat-title"
     >
       <Container className="section">
@@ -75,48 +73,31 @@ export function MarketplaceChatbotLookupSection() {
                 </div>
               </div>
 
-              <div className="mp-chat-result">
-                <div className="mp-chat-order" aria-label={t("orderCardLabel")}>
-                  <header className="mp-chat-order__head">
+              <div className="mp-visual-frame flex flex-col justify-between">
+                <Image
+                  src="/images/products/marketplace/chatbot-support-scene.jpg"
+                  alt={t("orderCardLabel")}
+                  width={1200}
+                  height={900}
+                  className="w-full flex-1 object-cover"
+                />
+                <div className="mp-visual-overlay">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span className="mp-chat-order__logo" aria-hidden="true">
                       <Image
                         src={marketplaceLogoSrc("trendyol")}
                         alt=""
-                        width={32}
-                        height={32}
+                        width={28}
+                        height={28}
                       />
                     </span>
                     <div className="min-w-0">
-                      <p className="mp-chat-order__kicker">{t("orderKicker")}</p>
-                      <p className="mp-chat-order__title">{t("orderNumber")}</p>
+                      <p className="mp-chat-order__kicker truncate">{t("orderKicker")}</p>
+                      <p className="mp-chat-order__title truncate">{t("orderNumber")}</p>
                     </div>
-                    <Badge variant="success-light" radius="full">
-                      {t("orderStatus")}
-                    </Badge>
-                  </header>
-
-                  <dl className="mp-chat-order__fields">
-                    {FIELDS.map((id) => (
-                      <div key={id}>
-                        <dt>{t(`fields.${id}.label`)}</dt>
-                        <dd>{t(`fields.${id}.value`)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <p className="mp-chat-order__note">{t("orderBody")}</p>
-                </div>
-
-                <div className="mp-chat-product" aria-label={t("productCardLabel")}>
-                  <span className="mp-chat-product__icon" aria-hidden="true">
-                    <PackageIcon className="size-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="mp-chat-product__title">{t("productTitle")}</p>
-                    <p className="mp-chat-product__meta">{t("productBody")}</p>
                   </div>
-                  <Badge variant="info-light" radius="full" size="sm">
-                    {t("stock")}
+                  <Badge variant="success-light" radius="full">
+                    {t("orderStatus")}
                   </Badge>
                 </div>
               </div>

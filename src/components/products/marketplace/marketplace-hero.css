@@ -7,7 +7,19 @@
   z-index: 1;
   margin: 0;
   padding: 0;
-  background: transparent;
+  background:
+    radial-gradient(60% 55% at 82% 18%, color-mix(in srgb, #6366f1 18%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 18% 82%, color-mix(in srgb, #0ea5e9 14%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, #4f46e5 12%, transparent) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+.dark .marketplace-flux-hero.fxp {
+  background:
+    radial-gradient(60% 55% at 82% 18%, color-mix(in srgb, #6366f1 24%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 18% 82%, color-mix(in srgb, #0ea5e9 18%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, #818cf8 14%, transparent) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
 }
 
 .marketplace-flux-hero.fxp .fxp-panel {
@@ -145,17 +157,20 @@
 }
 
 .mp-live {
+  position: relative;
   display: grid;
   gap: 0.85rem;
-  padding: 1rem;
-  border-radius: 1rem;
-  background: #fff;
+  padding: 1.05rem;
+  border-radius: 1.15rem;
+  background: color-mix(in oklab, #ffffff 94%, #eef2ff);
   color: #0f172a;
   text-align: left;
   box-shadow:
-    0 1px 0 color-mix(in oklab, #0f172a 4%, transparent),
-    0 18px 40px -24px color-mix(in oklab, #0f172a 28%, transparent),
-    inset 0 0 0 1px #e2e8f0;
+    0 1px 0 color-mix(in oklab, #4f46e5 8%, transparent),
+    0 24px 50px -20px color-mix(in oklab, #4f46e5 26%, transparent),
+    0 10px 25px -15px color-mix(in oklab, #0f172a 14%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, #4f46e5 16%, #e2e8f0);
+  backdrop-filter: blur(12px);
 }
 
 .mp-live__head {

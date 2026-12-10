@@ -45,7 +45,7 @@ export function AiCallsQuotaHealthSection() {
   return (
     <section
       id="ai-calls-quota"
-      className="ac-section border-t border-line"
+      className="ac-section ac-section--quota border-t border-line"
       aria-labelledby="ai-calls-quota-title"
     >
       <Container className="section">

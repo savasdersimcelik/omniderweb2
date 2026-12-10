@@ -58,7 +58,7 @@ export function AiCallsInboxSection() {
   }
 
   return (
-    <section id="ai-calls-inbox" className="ac-section border-t border-line" aria-labelledby="ai-calls-inbox-title">
+    <section id="ai-calls-inbox" className="ac-section ac-section--inbox border-t border-line" aria-labelledby="ai-calls-inbox-title">
       <Container className="section">
         <header className="section-intro ac-copy">
           <p className="wa-section-label">

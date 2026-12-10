@@ -62,7 +62,7 @@ export function AiCallsToolsWebhookSection() {
   }
 
   return (
-    <section id="ai-calls-tools" className="ac-section border-t border-line" aria-labelledby="ai-calls-tools-title">
+    <section id="ai-calls-tools" className="ac-section ac-section--tools border-t border-line" aria-labelledby="ai-calls-tools-title">
       <Container className="section">
         <div className="ac-split ac-split--widget-lead">
           <div className="ac-widget ac-stage" id="ai-calls-tool-stage" role="tabpanel" aria-labelledby={`ai-calls-tool-${tool}`}>
