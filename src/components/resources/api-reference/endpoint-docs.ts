@@ -249,17 +249,37 @@ Authorization: Bearer <access_token>`,
   "conversations-find": {
     auth: "bearer",
     description: copy(
-      "Bir kişinin sohbet konuşmalarını döner. E-posta konuşmaları bu uçta yoktur. contact_id zorunludur. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner.",
-      "Returns a contact’s chat conversations. Email conversations are not included. contact_id is required. channel_id limits the result to that channel. No rows returns an empty array.",
+      "Sohbet konuşmalarını kişi kimliği veya telefon ile bulur. E-posta konuşmaları bu uçta yoktur; onlar GET /emails/find ile aranır. contact_id veya phone zorunludur. Öncelik contact_id, sonra phone. contact_id doluysa telefon yok sayılır. Telefon birden fazla kişiye denk gelirse hepsinin sohbet konuşmaları döner. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner. Kimlik yoksa 400 IDENTITY_FILTER_REQUIRED. Geçersiz contact_id 400 INVALID_ID. Geçersiz telefon 400 PHONE_INVALID.",
+      "Finds chat conversations by contact id or phone. Email conversations are not included; look those up with GET /emails/find. contact_id or phone is required. Priority is contact_id, then phone. A contact_id ignores phone. When a phone matches several contacts, every matching chat conversation is returned. channel_id limits the result to that channel. No rows returns an empty array. A missing identity is 400 IDENTITY_FILTER_REQUIRED. An invalid contact_id is 400 INVALID_ID. An invalid phone is 400 PHONE_INVALID.",
     ),
     params: [
-      param("contact_id", "query", "string", true, "Kişi kimliği. 24 karakterlik ObjectId.", "Contact id. A 24-character ObjectId."),
+      param("contact_id", "query", "string", false, "Kişi kimliği. Doluysa telefon yok sayılır.", "Contact id. When set, phone is ignored."),
+      param("phone", "query", "string", false, "Telefon. contact_id yoksa kullanılır. Aynı numaradaki sohbet konuşmaları döner.", "Phone number. Used when contact_id is absent. Returns chat conversations for that number."),
       param("channel_id", "query", "string", false, "Verilirse yalnızca bu kanaldaki konuşmalar döner.", "When set, only conversations on this channel are returned."),
     ],
     samples: [
       {
-        title: copy("Kişinin konuşmaları", "A contact’s conversations"),
+        title: copy("Kişi kimliğiyle", "By contact id"),
         request: `GET /conversations/find?contact_id=${CONTACT}
+Authorization: Bearer <access_token>`,
+        response: envelope(`[
+    {
+      "id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "platform": "whatsappbusiness",
+      "status": "open",
+      "subject": null,
+      "last_message": "Merhaba, siparişiniz hazır.",
+      "last_message_direction": "outgoing",
+      "last_time": "2026-12-12T08:00:00.000Z",
+      "unread_count": 0
+    }
+  ]`),
+      },
+      {
+        title: copy("Telefonla", "By phone"),
+        request: `GET /conversations/find?phone=905551112233
 Authorization: Bearer <access_token>`,
         response: envelope(`[
     {
@@ -1325,17 +1345,37 @@ Authorization: Bearer <access_token>`,
   "emails-find": {
     auth: "bearer",
     description: copy(
-      "Bir kişinin e-posta konuşmalarını döner. Sohbet konuşmaları bu uçta yoktur. contact_id zorunludur. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner. Çöp kutusundaki konuşmalar dönmez. emails:find gerekir.",
-      "Returns a contact’s email conversations. Chat conversations are not included. contact_id is required. channel_id limits the result to that channel. No rows returns an empty array. Trashed conversations are omitted. Requires emails:find.",
+      "E-posta konuşmalarını kişi kimliği veya e-posta adresi ile bulur. Sohbet konuşmaları bu uçta yoktur. contact_id veya email zorunludur. Öncelik contact_id, sonra email. contact_id doluysa adres yok sayılır. Adres birden fazla kişiye denk gelirse hepsinin e-posta konuşmaları döner. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner. Çöp kutusundaki konuşmalar dönmez. Kimlik yoksa 400 IDENTITY_FILTER_REQUIRED. Geçersiz contact_id 400 INVALID_ID. Geçersiz e-posta 400 EMAIL_INVALID. emails:find gerekir.",
+      "Finds email conversations by contact id or email address. Chat conversations are not included. contact_id or email is required. Priority is contact_id, then email. A contact_id ignores the address. When an address matches several contacts, every matching email conversation is returned. channel_id limits the result to that channel. No rows returns an empty array. Trashed conversations are omitted. A missing identity is 400 IDENTITY_FILTER_REQUIRED. An invalid contact_id is 400 INVALID_ID. An invalid email is 400 EMAIL_INVALID. Requires emails:find.",
     ),
     params: [
-      param("contact_id", "query", "string", true, "Kişi kimliği. 24 karakterlik ObjectId.", "Contact id. A 24-character ObjectId."),
+      param("contact_id", "query", "string", false, "Kişi kimliği. Doluysa e-posta yok sayılır.", "Contact id. When set, email is ignored."),
+      param("email", "query", "string", false, "E-posta adresi. contact_id yoksa kullanılır.", "Email address. Used when contact_id is absent."),
       param("channel_id", "query", "string", false, "Verilirse yalnızca bu kanaldaki e-posta konuşmaları döner.", "When set, only email conversations on this channel are returned."),
     ],
     samples: [
       {
-        title: copy("Kişinin e-postaları", "A contact’s emails"),
+        title: copy("Kişi kimliğiyle", "By contact id"),
         request: `GET /emails/find?contact_id=${CONTACT}
+Authorization: Bearer <access_token>`,
+        response: envelope(`[
+    {
+      "id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "platform": "email",
+      "status": "open",
+      "subject": "Siparişiniz hazır",
+      "last_message": "Merhaba, siparişiniz hazır.",
+      "last_message_direction": "outgoing",
+      "last_time": "2026-12-12T08:00:00.000Z",
+      "unread_count": 1
+    }
+  ]`),
+      },
+      {
+        title: copy("E-posta ile", "By email"),
+        request: `GET /emails/find?email=ayse@example.com
 Authorization: Bearer <access_token>`,
         response: envelope(`[
     {

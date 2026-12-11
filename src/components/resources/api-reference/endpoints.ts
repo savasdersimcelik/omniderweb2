@@ -89,8 +89,8 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         scope: "conversations:find",
         name: { tr: "Konuşma bul", en: "Find conversation" },
         summary: {
-          tr: "contact_id zorunlu. Kişinin sohbet konuşmalarını döner. E-posta konuşmaları dönmez.",
-          en: "contact_id is required. Returns that contact’s chat conversations. Email conversations are not included.",
+          tr: "contact_id veya telefon ile sohbet konuşmalarını döner. Öncelik bu sıradır. E-posta konuşmaları dönmez.",
+          en: "Returns chat conversations by contact_id or phone, in that priority. Email conversations are not included.",
         },
       },
       {
@@ -254,8 +254,8 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         scope: "emails:find",
         name: { tr: "E-posta bul", en: "Find email" },
         summary: {
-          tr: "contact_id zorunlu. Kişinin e-posta konuşmalarını döner. Sohbet konuşmaları dönmez.",
-          en: "contact_id is required. Returns that contact’s email conversations. Chat conversations are not included.",
+          tr: "contact_id veya e-posta ile e-posta konuşmalarını döner. Öncelik bu sıradır. Sohbet konuşmaları dönmez.",
+          en: "Returns email conversations by contact_id or email, in that priority. Chat conversations are not included.",
         },
       },
       {
