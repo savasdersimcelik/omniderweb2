@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/reui/badge";
+import { MonitorRow } from "./MonitorRow";
 import { HeartbeatBars } from "@/components/status/HeartbeatBars";
 import { StatusOverallBanner } from "@/components/status/StatusOverallBanner";
 import { Button } from "@/components/ui/button";
@@ -145,6 +146,16 @@ export async function StatusPageView({ data, error }: Props) {
     unknown: t("monitor.unknown"),
   };
 
+  const serviceName = (name: string) => {
+    const key = serviceLabelKey(name);
+    return key ? t(`services.${key}`) : name;
+  };
+  const affected = data.groups.flatMap((group) =>
+    group.monitors.filter((monitor) => monitor.current === 0 || monitor.current === 3)
+      .map((monitor) => serviceName(monitor.name)),
+  );
+  const columns = ["service", "status", "checks", "availability", "latency"] as const;
+
   return (
     <>
       <section className="status-hero" aria-labelledby="status-hero-title">
@@ -166,6 +177,7 @@ export async function StatusPageView({ data, error }: Props) {
               overall={data.overall}
               label={overallLabel}
               detail={overallDetail}
+              affected={affected.length ? t("affected", { services: affected.join(", ") }) : undefined}
             />
 
             {data.groups.length === 0 ? (
@@ -183,74 +195,40 @@ export async function StatusPageView({ data, error }: Props) {
               data.groups.map((group) => (
                 <div key={group.id} className="status-group">
                   <h2 className="status-group__title">{group.name}</h2>
-                  <div className="flex flex-col gap-3">
-                    {group.monitors.map((monitor) => {
-                      const key = serviceLabelKey(monitor.name);
-                      const label = key ? t(`services.${key}`) : monitor.name;
-
-                      return (
-                        <Card
-                          key={monitor.id}
-                          className="gap-0 py-0 ring-border/15"
-                        >
-                          <CardContent className="status-monitor px-5 py-5">
-                            <div className="status-monitor__top">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="status-monitor__name">
-                                  {label}
-                                </h3>
-                                <Badge
-                                  variant={monitorBadgeVariant(monitor.current)}
-                                >
-                                  {monitor.current == null
-                                    ? t("monitor.unknown")
-                                    : t(
-                                        `monitor.${
-                                          monitor.current === 1
-                                            ? "up"
-                                            : monitor.current === 0
-                                              ? "down"
-                                              : monitor.current === 3
-                                                ? "maintenance"
-                                                : "pending"
-                                        }`,
-                                      )}
-                                </Badge>
-                              </div>
-                              <div className="status-monitor__meta">
-                                <span>
-                                  {t("uptime24", {
-                                    value: formatUptimePercent(
-                                      monitor.uptime24,
-                                    ),
-                                  })}
-                                </span>
-                                <span
-                                  aria-hidden
-                                  className="bg-muted-foreground/40 size-1 shrink-0 rounded-full"
-                                />
-                                <span>
-                                  {t("ping", {
-                                    value:
-                                      monitor.ping == null
-                                        ? "—"
-                                        : `${monitor.ping} ms`,
-                                  })}
-                                </span>
-                              </div>
-                            </div>
+                  <Card className="gap-0 py-0">
+                    <div className="monitor-columns monitor-columns--header" aria-hidden>
+                      {columns.map((key) => <span key={key}>{t(`columns.${key}`)}</span>)}
+                    </div>
+                    <ul>
+                      {group.monitors.map((monitor) => {
+                        const state = monitor.current == null
+                          ? "unknown"
+                          : (["down", "up", "pending", "maintenance"] as const)[monitor.current];
+                        return (
+                          <MonitorRow
+                            key={monitor.id}
+                            name={serviceName(monitor.name)}
+                            badge={<Badge radius="full" variant={monitorBadgeVariant(monitor.current)}>
+                              <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                              {statusLabels[state]}
+                            </Badge>}
+                            uptime={formatUptimePercent(monitor.uptime24)}
+                            uptimeLabel={t("columns.availability")}
+                            ping={monitor.ping == null ? "—" : `${monitor.ping} ms`}
+                            pingLabel={t("columns.latency")}
+                            latestLabel={t("lastCheck")}
+                            latest={monitor.heartbeats.at(-1)?.time}
+                          >
                             <HeartbeatBars
                               heartbeats={monitor.heartbeats}
-                              olderLabel={t("barOlder")}
-                              nowLabel={t("barNow")}
-                              hintLabel={t("barHint")}
+                              hintLabel={t("columns.checks")}
                               statusLabels={statusLabels}
                             />
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
-                  </div>
+                          </MonitorRow>
+                        );
+                      })}
+                    </ul>
+                  </Card>
                 </div>
               ))
             )}

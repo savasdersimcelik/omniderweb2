@@ -192,70 +192,52 @@
   color: var(--color-brand-700, #4338ca);
 }
 
-.status-monitor {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
 
-.status-monitor__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
+.monitor-columns--header { display: none; }
+.monitor-row {
+  padding: .5rem 1rem .8rem;
+  border-top: 1px solid var(--color-line);
 }
-
-.status-monitor__name {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--color-ink, #0f172a);
+.monitor-row:first-child { border-top: 0; }
+.monitor-name { font-weight: 600; overflow-wrap: anywhere; }
+.monitor-value, .monitor-details { font-variant-numeric: tabular-nums; }
+.monitor-details {
+  margin-top: .65rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: .5rem;
+  font-size: .8125rem;
 }
-
-.status-monitor__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  font-size: 0.75rem;
-  color: var(--color-ink-subtle, #64748b);
-  font-variant-numeric: tabular-nums;
+.monitor-details > div { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; }
+.monitor-details dt { color: var(--color-ink-subtle); }
+@media (min-width: 48rem) {
+  .monitor-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(6rem, .85fr) minmax(0, 1.7fr) minmax(7rem, 1fr) minmax(5rem, .7fr);
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem 1.25rem;
+  }
+  .monitor-columns--header {
+    background: var(--muted);
+    color: var(--color-ink-subtle);
+    font-size: .75rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .monitor-columns--header span:nth-last-child(-n+2), .monitor-value { text-align: end; }
 }
-
-.status-bars__summary {
-  min-height: 1.15rem;
-  font-size: 0.75rem;
-  color: var(--color-ink-subtle, #64748b);
-  font-variant-numeric: tabular-nums;
+.status-history { position: relative; min-width: 0; }
+.status-bars { display: flex; gap: 1px; align-items: center; height: 24px; }
+.status-bars__tick { flex: 1 1 0; height: 14px; border-radius: 2px; background: var(--muted); }
+.status-bars__tick[data-active] { height: 21px; }
+.history-selector { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: crosshair; }
+.status-history:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.history-readout {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  z-index: 1; pointer-events: none; white-space: nowrap;
+  padding: .25rem .55rem; border-radius: .35rem; background: var(--foreground); color: var(--background);
+  font-size: .75rem; font-variant-numeric: tabular-nums;
 }
-
-.status-bars {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  height: 1.85rem;
-  width: 100%;
-}
-
-.status-bars__tick {
-  flex: 1 1 0;
-  min-width: 2px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  background: color-mix(in oklab, var(--color-muted, #e2e8f0) 80%, white);
-  transition:
-    opacity 200ms var(--status-ease),
-    transform 200ms var(--status-ease);
-}
-
-.status-bars__tick:focus-visible {
-  outline: 2px solid var(--color-brand-600, #4f46e5);
-  outline-offset: 1px;
-}
-
 .status-bars__tick--up {
   background: color-mix(in oklab, var(--success, #16a34a) 78%, white);
 }
@@ -272,36 +254,10 @@
   background: color-mix(in oklab, var(--info, #2563eb) 72%, white);
 }
 
-.status-bars__tick--dim {
-  opacity: 0.45;
-}
-
-.status-bars__tick--active {
-  transform: scaleY(1.18);
-  opacity: 1;
-}
-
-.status-bars__labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--color-ink-subtle, #64748b);
-}
-
 .status-footer {
   padding-top: 0.5rem;
   border-top: 1px solid
     color-mix(in oklab, var(--color-line, #e2e8f0) 85%, transparent);
   font-size: 0.75rem;
   color: var(--color-ink-subtle, #64748b);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .status-bars__tick {
-    transition: none;
-  }
-
-  .status-bars__tick--active {
-    transform: none;
-  }
 }

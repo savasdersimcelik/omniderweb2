@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { KumaHeartbeat } from "@/lib/status/uptime-kuma";
-import { cn } from "@/lib/utils";
+import { useLocale } from "next-intl";
+import { formatCheckTime } from "@/lib/status/format-check-time";
 
 type Props = {
   heartbeats: KumaHeartbeat[];
-  olderLabel: string;
-  nowLabel: string;
   hintLabel: string;
   statusLabels: {
     up: string;
@@ -51,94 +50,39 @@ function statusLabel(
   }
 }
 
-function formatBeatTime(raw: string) {
-  const normalized = raw.includes("T") ? raw : raw.replace(" ", "T");
-  const withZone = /Z$|[+-]\d{2}:?\d{2}$/.test(normalized)
-    ? normalized
-    : `${normalized}Z`;
-  const date = new Date(withZone);
-  if (Number.isNaN(date.getTime())) return raw;
-  return new Intl.DateTimeFormat(undefined, {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
-}
-
-export function HeartbeatBars({
-  heartbeats,
-  olderLabel,
-  nowLabel,
-  hintLabel,
-  statusLabels,
-}: Props) {
+export function HeartbeatBars({ heartbeats, hintLabel, statusLabels }: Props) {
+  const locale = useLocale();
   const [active, setActive] = useState<number | null>(null);
-  const ticks = useMemo(
-    () =>
-      heartbeats.length > 0
-        ? heartbeats
-        : (Array.from({ length: 40 }, () => null) as (KumaHeartbeat | null)[]),
-    [heartbeats],
-  );
+  const beat = active == null ? undefined : heartbeats[active];
+  const summary = beat && [
+    formatCheckTime(beat.time, locale), statusLabel(beat.status, statusLabels),
+    beat.ping == null ? null : `${beat.ping} ms`,
+  ].filter(Boolean).join(" · ");
 
-  const activeBeat = active != null ? ticks[active] : null;
-  const summary =
-    activeBeat != null
-      ? [
-          formatBeatTime(activeBeat.time),
-          statusLabel(activeBeat.status, statusLabels),
-          activeBeat.ping != null ? `${activeBeat.ping} ms` : null,
-        ]
-          .filter(Boolean)
-          .join(" · ")
-      : hintLabel;
+  if (!heartbeats.length) return <span className="text-xs text-muted-foreground">{statusLabels.unknown}</span>;
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <p
-        className="status-bars__summary"
-        aria-live="polite"
-      >
-        {summary}
-      </p>
-      <div
-        className="status-bars"
-        role="img"
-        aria-label={summary}
-        onMouseLeave={() => setActive(null)}
-      >
-        {ticks.map((beat, index) => (
-          <button
-            key={beat ? `${beat.time}-${index}` : `empty-${index}`}
-            type="button"
-            className={cn(
-              "status-bars__tick",
-              beat ? tickClass(beat.status) : "",
-              active != null && active !== index && "status-bars__tick--dim",
-              active === index && "status-bars__tick--active",
-            )}
-            aria-label={
-              beat
-                ? [
-                    formatBeatTime(beat.time),
-                    statusLabel(beat.status, statusLabels),
-                    beat.ping != null ? `${beat.ping} ms` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")
-                : statusLabels.unknown
-            }
-            onMouseEnter={() => setActive(index)}
-            onFocus={() => setActive(index)}
-            onBlur={() => setActive(null)}
-          />
+    <div className="status-history" onPointerLeave={() => setActive(null)}>
+      <div className="status-bars" aria-hidden>
+        {heartbeats.map((item, index) => (
+          <span key={index} className={`status-bars__tick ${tickClass(item.status)}`}
+            data-active={active === index || undefined} />
         ))}
       </div>
-      <div className="status-bars__labels">
-        <span>{olderLabel}</span>
-        <span>{nowLabel}</span>
-      </div>
+      <input type="range" className="history-selector" min={0} max={heartbeats.length - 1}
+        aria-label={hintLabel} aria-valuetext={summary || statusLabel(heartbeats.at(-1)?.status, statusLabels)}
+        value={active ?? heartbeats.length - 1}
+        onChange={(event) => setActive(event.currentTarget.valueAsNumber)}
+        onFocus={() => setActive(heartbeats.length - 1)}
+        onBlur={() => setActive(null)}
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          const index = Math.floor((event.clientX - rect.left) * heartbeats.length / rect.width);
+          setActive(Math.max(0, Math.min(heartbeats.length - 1, index)));
+        }}
+      />
+      {summary && <span className="history-readout">{summary}</span>}
     </div>
   );
 }

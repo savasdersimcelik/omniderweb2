@@ -17505,6 +17505,15 @@
     "errorTitle": "Durum alınamadı",
     "errorDescription": "İzleme kaynağına ulaşılamadı. Biraz sonra yeniden dene.",
     "retry": "Yeniden dene",
+    "columns": {
+      "service": "Servis",
+      "status": "Durum",
+      "checks": "Son kontroller",
+      "availability": "Erişilebilirlik · 24 sa",
+      "latency": "Yanıt süresi"
+    },
+    "lastCheck": "Son kontrol",
+    "affected": "Etkilenen servisler: {services}",
     "uptime24": "24s {value}",
     "ping": "Ping {value}",
     "barOlder": "Daha eski",

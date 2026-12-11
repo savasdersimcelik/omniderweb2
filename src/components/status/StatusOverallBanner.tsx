@@ -6,6 +6,7 @@ type Props = {
   overall: OverallStatus;
   label: string;
   detail: string;
+  affected?: string;
 };
 
 const ICONS = {
@@ -16,7 +17,7 @@ const ICONS = {
   unknown: HelpCircle,
 } as const;
 
-export function StatusOverallBanner({ overall, label, detail }: Props) {
+export function StatusOverallBanner({ overall, label, detail, affected }: Props) {
   const Icon = ICONS[overall];
 
   return (
@@ -29,6 +30,7 @@ export function StatusOverallBanner({ overall, label, detail }: Props) {
       <div className="status-overall__copy">
         <p className="status-overall__label">{label}</p>
         <p className="status-overall__detail">{detail}</p>
+        {affected && <p className="text-sm font-medium">{affected}</p>}
       </div>
     </div>
   );

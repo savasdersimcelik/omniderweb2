@@ -17505,6 +17505,15 @@
     "errorTitle": "Couldn’t load status",
     "errorDescription": "We couldn’t reach the monitoring source. Try again in a moment.",
     "retry": "Retry",
+    "columns": {
+      "service": "Service",
+      "status": "Status",
+      "checks": "Recent checks",
+      "availability": "Uptime · 24h",
+      "latency": "Response time"
+    },
+    "lastCheck": "Last check",
+    "affected": "Affected services: {services}",
     "uptime24": "24h {value}",
     "ping": "Ping {value}",
     "barOlder": "Older",
