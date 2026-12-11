@@ -81,8 +81,6 @@ export async function AiAutomationSection({
 
         <ModelCarousel
           guide={t("guide")}
-          previousLabel={t("previous")}
-          nextLabel={t("next")}
           models={MODELS.map((model) => ({
             id: model,
             name: platform(`models.${model}.short`),

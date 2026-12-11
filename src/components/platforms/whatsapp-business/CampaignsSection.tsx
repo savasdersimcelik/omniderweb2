@@ -61,24 +61,37 @@ export async function CampaignsSection() {
         <div className="wa-campaigns__types">
           {MODES.map(({ id, Icon }) => (
             <article key={id} className="wa-campaigns__card" data-mode={id}>
-              <div className="wa-campaigns__field">
-                <p className="wa-campaigns__caption">
+              <div className="wa-campaigns__mesh" aria-hidden="true" />
+              <header className="wa-campaigns__header">
+                <div className="wa-campaigns__heading">
                   <Icon aria-hidden="true" />
-                  {t(`modes.${id}.scheduleTag`)}
-                </p>
-                <p className="wa-campaigns__quote">{t(`modes.${id}.cardTitle`)}</p>
-                <div className="wa-campaigns__art">
-                  <CampaignFlowArt id={id} />
+                  <h3>{t(`modes.${id}.cardTitle`)}</h3>
                 </div>
-              </div>
-              <div className="wa-campaigns__sheet">
                 <p>{t(`modes.${id}.cardBody`)}</p>
-                {id === "onetime" ? (
-                  <p className="wa-campaigns__meta">{t(`modes.${id}.selected`)}</p>
-                ) : null}
-                {id === "recurring" ? (
-                  <p className="wa-campaigns__meta">{t(`modes.${id}.when`)}</p>
-                ) : null}
+              </header>
+
+              <div className="wa-campaigns__preview">
+                <div className="wa-campaigns__frame">
+                  <div className="wa-campaigns__sheet">
+                    <p className="wa-campaigns__caption">
+                      <Icon aria-hidden="true" />
+                      {t(`modes.${id}.scheduleTag`)}
+                    </p>
+                    <p className="wa-campaigns__quote">{t(`modes.${id}.title`)}</p>
+                    <div className="wa-campaigns__art">
+                      <CampaignFlowArt id={id} />
+                    </div>
+                    {id === "onetime" ? (
+                      <p className="wa-campaigns__meta">{t(`modes.${id}.selected`)}</p>
+                    ) : null}
+                    {id === "recurring" ? (
+                      <p className="wa-campaigns__meta">{t(`modes.${id}.when`)}</p>
+                    ) : null}
+                    {id === "series" ? (
+                      <p className="wa-campaigns__meta">{t(`modes.${id}.timingTitle`)}</p>
+                    ) : null}
+                  </div>
+                </div>
               </div>
             </article>
           ))}

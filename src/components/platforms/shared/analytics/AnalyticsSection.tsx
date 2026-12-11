@@ -19,7 +19,6 @@ import {
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
-import { IconTile } from "@/components/reui/icon-tile";
 import { cn } from "@/lib/utils";
 
 import "./analytics-theme.css";
@@ -345,36 +344,41 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
       <Container className="section">
         <div className="wa-an__shell">
           <header className="section-intro wa-an__intro">
-            <p className="wa-section-label">
-              <ActivityIcon aria-hidden="true" />
-              {t("eyebrow")}
-            </p>
-            <h2 id={config.titleId} className="heading-section">
-              {t("title")}
-            </h2>
-            <p className="text-body text-pretty">{t("subtitle")}</p>
-            <Badge variant="primary-light" radius="full">
-              <ChartColumnIcon aria-hidden="true" />
-              {report("sample")}
-            </Badge>
+            <div>
+              <p className="wa-section-label">
+                <ActivityIcon aria-hidden="true" />
+                {t("eyebrow")}
+              </p>
+              <h2 id={config.titleId} className="heading-section mt-3">
+                {t("title")}
+              </h2>
+            </div>
+            <div className="wa-an__intro-side">
+              <p className="text-body text-pretty">{t("subtitle")}</p>
+              <Badge variant="primary-light" radius="full">
+                <ChartColumnIcon aria-hidden="true" />
+                {report("sample")}
+              </Badge>
+            </div>
           </header>
 
-          <div className="wa-an__kpis">
-            {config.kpis.map(({ key, Icon, accent }) => (
-              <article
-                key={key}
-                className={cn("wa-an__kpi", accent && "is-accent")}
-              >
-                <IconTile
-                  variant="soft"
-                  size="default"
-                  aria-hidden="true"
-                  className="wa-an__kpi-tile"
+          {/* Unified report frame */}
+          <div className="wa-an__frame">
+            {/* Hairline-divided 4-KPI strip */}
+            <div className="wa-an__kpis">
+              {config.kpis.map(({ key, Icon, accent }) => (
+                <article
+                  key={key}
+                  className={cn("wa-an__kpi", accent && "is-accent")}
                 >
-                  <Icon />
-                </IconTile>
-                <div className="min-w-0">
-                  <div className="wa-an__kpi-top">
+                  <div className="wa-an__kpi-head">
+                    <h3 className="wa-an__kpi-label">{t(`kpis.${key}.label`)}</h3>
+                    <span className="wa-an__kpi-icon" aria-hidden="true">
+                      <Icon className="size-4" />
+                    </span>
+                  </div>
+
+                  <div className="wa-an__kpi-metric">
                     <p className="wa-an__kpi-value tabular-nums">
                       {t(`kpis.${key}.value`)}
                     </p>
@@ -385,119 +389,130 @@ export async function AnalyticsSection({ namespace }: AnalyticsSectionProps) {
                       {t(`kpis.${key}.badge`)}
                     </Badge>
                   </div>
-                  <h3 className="wa-an__kpi-label">{t(`kpis.${key}.label`)}</h3>
+
                   <p className="wa-an__kpi-hint text-pretty">
                     {t(`kpis.${key}.sub`)}
                   </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="wa-an__board">
-            <div className="wa-an__panel is-funnel">
-              <div className="wa-an__panel-head">
-                <div className="wa-an__brand">
-                  <IconTile
-                    variant="soft"
-                    size="lg"
-                    aria-hidden="true"
-                    className="wa-an__brand-tile"
-                  >
-                    <ChartColumnIcon />
-                  </IconTile>
-                  <div className="min-w-0">
-                    <p className="wa-an__panel-kicker">{t("funnel.subtitle")}</p>
-                    <h3 className="wa-an__panel-title">{t("funnel.title")}</h3>
-                  </div>
-                </div>
-                <Badge variant="info-light" radius="full">
-                  {t("funnel.badge")}
-                </Badge>
-              </div>
-
-              <ol className="wa-an__bars" aria-label={t("funnel.title")}>
-                {config.funnel.map(({ key, width, tone }) => (
-                  <li
-                    key={key}
-                    className={cn("wa-an__bar", `is-${tone}`)}
-                    style={barStyle(width)}
-                  >
-                    <strong className="tabular-nums">
-                      {t(`funnel.steps.${key}.value`)}
-                    </strong>
-                    <div className="wa-an__bar-track" aria-hidden="true">
-                      <i />
-                    </div>
-                    <span>{t(`funnel.steps.${key}.label`)}</span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="wa-an__outcome">
-                <span>{t("funnel.aovLabel")}</span>
-                <strong className="tabular-nums">{t("funnel.aovValue")}</strong>
-              </div>
+                </article>
+              ))}
             </div>
 
-            <div className="wa-an__panel is-sources">
-              <div className="wa-an__panel-head">
-                <div className="wa-an__brand">
-                  <IconTile
-                    variant="soft"
-                    size="lg"
-                    aria-hidden="true"
-                    className="wa-an__brand-tile is-sources"
-                  >
-                    <ShoppingBagIcon />
-                  </IconTile>
-                  <div className="min-w-0">
-                    <p className="wa-an__panel-kicker">{t("sources.subtitle")}</p>
-                    <h3
-                      id={`${config.titleId}-sources`}
-                      className="wa-an__panel-title"
-                    >
-                      {t("sources.title")}
-                    </h3>
+            {/* 2-column dashboard board */}
+            <div className="wa-an__board">
+              {/* Conversion funnel */}
+              <div className="wa-an__panel is-funnel">
+                <div className="wa-an__panel-head">
+                  <div className="wa-an__panel-title-group">
+                    <span className="wa-an__panel-icon" aria-hidden="true">
+                      <ChartColumnIcon className="size-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="wa-an__panel-title">{t("funnel.title")}</h3>
+                      <p className="wa-an__panel-kicker">
+                        {t("funnel.subtitle")}
+                      </p>
+                    </div>
                   </div>
+                  <Badge variant="info-light" radius="full">
+                    {t("funnel.badge")}
+                  </Badge>
+                </div>
+
+                <div className="wa-an__chart">
+                  <div className="wa-an__gridlines" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <ol className="wa-an__bars" aria-label={t("funnel.title")}>
+                    {config.funnel.map(({ key, width, tone }) => (
+                      <li
+                        key={key}
+                        className={cn("wa-an__bar", `is-${tone}`)}
+                        style={barStyle(width)}
+                      >
+                        <strong className="wa-an__bar-val tabular-nums">
+                          {t(`funnel.steps.${key}.value`)}
+                        </strong>
+                        <div className="wa-an__bar-track" aria-hidden="true">
+                          <i />
+                        </div>
+                        <span className="wa-an__bar-label">
+                          {t(`funnel.steps.${key}.label`)}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="wa-an__outcome">
+                  <span>{t("funnel.aovLabel")}</span>
+                  <strong className="tabular-nums">
+                    {t("funnel.aovValue")}
+                  </strong>
                 </div>
               </div>
 
-              <div className="wa-an__table-wrap">
-                <table aria-labelledby={`${config.titleId}-sources`}>
-                  <thead>
-                    <tr>
-                      {sourceColumns.map((key) => (
-                        <th key={key} scope="col">
-                          {t(`sources.columns.${key}`)}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {config.sources.map(({ key, orderTone }) => (
-                      <tr key={key}>
-                        <th scope="row">
-                          <span>{t(`sources.rows.${key}.name`)}</span>
-                          <small>{t(`sources.rows.${key}.desc`)}</small>
-                        </th>
-                        <td className="tabular-nums">
-                          {t(`sources.rows.${key}.${replyKey}`)}
-                        </td>
-                        <td className="tabular-nums">
-                          {t(`sources.rows.${key}.${midKey}`)}
-                        </td>
-                        <td>
-                          <Badge variant={orderBadge(orderTone)} radius="full">
-                            <span className="tabular-nums">
-                              {t(`sources.rows.${key}.${endKey}`)}
-                            </span>
-                          </Badge>
-                        </td>
+              {/* Source breakdown table */}
+              <div className="wa-an__panel is-sources">
+                <div className="wa-an__panel-head">
+                  <div className="wa-an__panel-title-group">
+                    <span
+                      className="wa-an__panel-icon is-sources"
+                      aria-hidden="true"
+                    >
+                      <ShoppingBagIcon className="size-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3
+                        id={`${config.titleId}-sources`}
+                        className="wa-an__panel-title"
+                      >
+                        {t("sources.title")}
+                      </h3>
+                      <p className="wa-an__panel-kicker">
+                        {t("sources.subtitle")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="wa-an__table-wrap">
+                  <table aria-labelledby={`${config.titleId}-sources`}>
+                    <thead>
+                      <tr>
+                        {sourceColumns.map((key) => (
+                          <th key={key} scope="col">
+                            {t(`sources.columns.${key}`)}
+                          </th>
+                        ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {config.sources.map(({ key, orderTone }) => (
+                        <tr key={key}>
+                          <th scope="row">
+                            <span>{t(`sources.rows.${key}.name`)}</span>
+                            <small>{t(`sources.rows.${key}.desc`)}</small>
+                          </th>
+                          <td className="tabular-nums">
+                            {t(`sources.rows.${key}.${replyKey}`)}
+                          </td>
+                          <td className="tabular-nums">
+                            {t(`sources.rows.${key}.${midKey}`)}
+                          </td>
+                          <td>
+                            <Badge variant={orderBadge(orderTone)} radius="full">
+                              <span className="tabular-nums">
+                                {t(`sources.rows.${key}.${endKey}`)}
+                              </span>
+                            </Badge>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
