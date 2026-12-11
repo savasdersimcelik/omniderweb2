@@ -96,6 +96,10 @@
       "title": "API referansı — Omnider",
       "description": "REST API, webhook ve SDK notları çok yakında."
     },
+    "restApi": {
+      "title": "REST API — Omnider",
+      "description": "Omnider REST uçları, yetki kapsamları ve ne işe yaradıkları."
+    },
     "developers": {
       "title": "Geliştiriciler — Omnider",
       "description": "Sandbox, örnekler ve entegrasyon notları çok yakında."
@@ -17524,6 +17528,110 @@
     "help": {
       "title": "Yardım merkezi",
       "description": "Sık sorulan sorular ve destek makaleleri bu adreste toplanacak. İçeriği derliyoruz."
+    }
+  },
+  "ApiReferencePage": {
+    "eyebrow": "SDK",
+    "title": "API referansı",
+    "description": "REST uçlarını ya da dilinin SDK’sını aç.",
+    "restTitle": "REST API",
+    "restEyebrow": "REST",
+    "restDescription": "Uçlar, yetki kapsamları ve her birinin ne işe yaradığı.",
+    "back": "API referansına dön",
+    "baseLabel": "Adres",
+    "authLabel": "Kimlik",
+    "pathLabel": "Uç",
+    "categoriesLabel": "Kategori",
+    "scopeLabel": "Yetki",
+    "contentTypeLabel": "İçerik türü",
+    "authNone": "Gerekmez",
+    "paramsTitle": "Parametreler",
+    "paramName": "Ad",
+    "paramWhere": "Yer",
+    "paramType": "Tip",
+    "paramNeed": "Zorunluluk",
+    "paramDescription": "Açıklama",
+    "noParams": "Bu uç parametre almaz.",
+    "samplesTitle": "Örnekler",
+    "snippetsTitle": "İstek örnekleri",
+    "requestLabel": "İstek",
+    "responseLabel": "Yanıt",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "showMore": "Devamını göster",
+    "showLess": "Daha az göster",
+    "required": "Zorunlu",
+    "optional": "Opsiyonel",
+    "where": {
+      "path": "Yol",
+      "query": "Sorgu",
+      "body": "Gövde",
+      "header": "Başlık"
+    },
+    "restCard": {
+      "title": "REST API",
+      "description": "Kimlik, konuşma, kişi, kanal, şablon, e-posta ve arama uçları.",
+      "open": "Uçları gör"
+    },
+    "sdksLabel": "SDK’lar",
+    "open": "Dokümantasyonu aç",
+    "sdks": {
+      "node": {
+        "name": "Node.js",
+        "description": "Sunucu ve worker tarafında REST çağrıları için resmi SDK."
+      },
+      "laravel": {
+        "name": "Laravel",
+        "description": "Laravel uygulamasına servis sağlayıcı ile bağlan."
+      },
+      "php": {
+        "name": "PHP",
+        "description": "Framework’süz PHP projeleri için resmi istemci."
+      },
+      "flutter": {
+        "name": "Flutter",
+        "description": "Mobil ve masaüstü uygulamadan Omnider API’sine bağlan."
+      }
+    }
+  },
+  "DevelopersPage": {
+    "eyebrow": "Başlangıç",
+    "title": "İlk entegrasyonu kur",
+    "description": "Anahtarı al, SDK’yı seç, ilk isteği at. Uçların tam listesi API referansında.",
+    "referenceCta": "API referansına git",
+    "stepsTitle": "Üç adım",
+    "sdksTitle": "Paketi indir",
+    "steps": {
+      "token": {
+        "title": "API anahtarını al",
+        "body": "Müşteri panelinden bir token üret. İsteklerde Authorization: Bearer olarak gider."
+      },
+      "sdk": {
+        "title": "Diline uygun SDK’yı kur",
+        "body": "Node.js, Laravel, PHP veya Flutter. Ham HTTP yerine paketin istemcisini kullan."
+      },
+      "request": {
+        "title": "İlk çağrıyı yap",
+        "body": "Kişi veya konuşma ucuyla dene. Ayrıntılı uç listesi ve örnekler referans sayfasında."
+      }
+    },
+    "sdks": {
+      "node": {
+        "name": "Node.js SDK",
+        "hint": "npm paketi"
+      },
+      "laravel": {
+        "name": "Laravel SDK",
+        "hint": "Composer paketi"
+      },
+      "php": {
+        "name": "PHP SDK",
+        "hint": "Composer paketi"
+      },
+      "flutter": {
+        "name": "Flutter SDK",
+        "hint": "pub.dev paketi"
+      }
     }
   },
   "StatusPage": {

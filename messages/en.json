@@ -96,6 +96,10 @@
       "title": "API reference — Omnider",
       "description": "REST API, webhook, and SDK notes are on the way."
     },
+    "restApi": {
+      "title": "REST API — Omnider",
+      "description": "Omnider REST endpoints, scopes, and what each one does."
+    },
     "developers": {
       "title": "Developers — Omnider",
       "description": "Sandbox, examples, and integration notes are on the way."
@@ -17524,6 +17528,110 @@
     "help": {
       "title": "Help center",
       "description": "FAQs and support articles will collect at this address. We’re gathering them now."
+    }
+  },
+  "ApiReferencePage": {
+    "eyebrow": "SDK",
+    "title": "API reference",
+    "description": "Open the REST endpoints or the SDK for your language.",
+    "restTitle": "REST API",
+    "restEyebrow": "REST",
+    "restDescription": "Endpoints, scopes, and what each one does.",
+    "back": "Back to API reference",
+    "baseLabel": "Base URL",
+    "authLabel": "Auth",
+    "pathLabel": "Endpoint",
+    "categoriesLabel": "Category",
+    "scopeLabel": "Scope",
+    "contentTypeLabel": "Content type",
+    "authNone": "None",
+    "paramsTitle": "Parameters",
+    "paramName": "Name",
+    "paramWhere": "In",
+    "paramType": "Type",
+    "paramNeed": "Required",
+    "paramDescription": "Description",
+    "noParams": "This endpoint takes no parameters.",
+    "samplesTitle": "Examples",
+    "snippetsTitle": "Request examples",
+    "requestLabel": "Request",
+    "responseLabel": "Response",
+    "copy": "Copy",
+    "copied": "Copied",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "required": "Required",
+    "optional": "Optional",
+    "where": {
+      "path": "Path",
+      "query": "Query",
+      "body": "Body",
+      "header": "Header"
+    },
+    "restCard": {
+      "title": "REST API",
+      "description": "Auth, conversations, contacts, channels, templates, email, and calls.",
+      "open": "View endpoints"
+    },
+    "sdksLabel": "SDKs",
+    "open": "Open the docs",
+    "sdks": {
+      "node": {
+        "name": "Node.js",
+        "description": "Official SDK for REST calls from servers and workers."
+      },
+      "laravel": {
+        "name": "Laravel",
+        "description": "Connect a Laravel app through a service provider."
+      },
+      "php": {
+        "name": "PHP",
+        "description": "Official client for plain PHP projects."
+      },
+      "flutter": {
+        "name": "Flutter",
+        "description": "Call the Omnider API from mobile and desktop apps."
+      }
+    }
+  },
+  "DevelopersPage": {
+    "eyebrow": "Start here",
+    "title": "Ship the first integration",
+    "description": "Get a key, install an SDK, send the first request. The full endpoint list lives in the API reference.",
+    "referenceCta": "Open the API reference",
+    "stepsTitle": "Three steps",
+    "sdksTitle": "Install a package",
+    "steps": {
+      "token": {
+        "title": "Create an API key",
+        "body": "Issue a token in the customer dashboard. Send it as Authorization: Bearer."
+      },
+      "sdk": {
+        "title": "Install the SDK for your stack",
+        "body": "Node.js, Laravel, PHP, or Flutter. Use the client instead of raw HTTP."
+      },
+      "request": {
+        "title": "Make the first call",
+        "body": "Try a contact or conversation endpoint. The reference page has the full list and examples."
+      }
+    },
+    "sdks": {
+      "node": {
+        "name": "Node.js SDK",
+        "hint": "npm package"
+      },
+      "laravel": {
+        "name": "Laravel SDK",
+        "hint": "Composer package"
+      },
+      "php": {
+        "name": "PHP SDK",
+        "hint": "Composer package"
+      },
+      "flutter": {
+        "name": "Flutter SDK",
+        "hint": "pub.dev package"
+      }
     }
   },
   "StatusPage": {

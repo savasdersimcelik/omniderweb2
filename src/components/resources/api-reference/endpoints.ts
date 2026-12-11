@@ -1,0 +1,384 @@
+export type HttpMethod = "GET" | "POST" | "PUT";
+
+export type ApiEndpoint = {
+  id: string;
+  method: HttpMethod;
+  path: string;
+  scope?: string;
+  name: { tr: string; en: string };
+  summary: { tr: string; en: string };
+};
+
+export type ApiEndpointGroup = {
+  id: string;
+  title: { tr: string; en: string };
+  endpoints: ApiEndpoint[];
+};
+
+export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
+  {
+    id: "oauth",
+    title: { tr: "Kimlik", en: "Auth" },
+    endpoints: [
+      {
+        id: "oauth-meta",
+        method: "GET",
+        path: "/.well-known/oauth-authorization-server",
+        name: { tr: "Sunucu metadatası", en: "Server metadata" },
+        summary: {
+          tr: "Yetkilendirme sunucusunun metadatasını döner. Token gerekmez.",
+          en: "Returns authorization-server metadata. No token required.",
+        },
+      },
+      {
+        id: "oauth-authorize",
+        method: "GET",
+        path: "/oauth/authorize",
+        name: { tr: "Yetkilendirme", en: "Authorize" },
+        summary: {
+          tr: "Giriş ve onay ekranı. PKCE (S256) ile authorization code ister.",
+          en: "Login and consent screen. Requests an authorization code with PKCE (S256).",
+        },
+      },
+      {
+        id: "oauth-token",
+        method: "POST",
+        path: "/oauth/token",
+        name: { tr: "Token al", en: "Token" },
+        summary: {
+          tr: "authorization_code veya refresh_token ile access token alır.",
+          en: "Exchanges an authorization code or refresh token for an access token.",
+        },
+      },
+    ],
+  },
+  {
+    id: "conversations",
+    title: { tr: "Konuşmalar", en: "Conversations" },
+    endpoints: [
+      {
+        id: "conversations-find",
+        method: "GET",
+        path: "/conversations/find",
+        scope: "conversations:find",
+        name: { tr: "Konuşma bul", en: "Find conversation" },
+        summary: {
+          tr: "contact_id zorunlu. Kişinin konuşmalarını döner; channel_id ile tek kanala iner.",
+          en: "contact_id is required. Returns that contact’s conversations, optionally limited by channel_id.",
+        },
+      },
+      {
+        id: "conversation-messages",
+        method: "GET",
+        path: "/conversations/:id/messages",
+        scope: "messages:list",
+        name: { tr: "Mesajları listele", en: "List messages" },
+        summary: {
+          tr: "Konuşmadaki mesajları sayfalar. E-posta kanalında e-posta kayıtları gelir.",
+          en: "Pages messages in a conversation. Email channels return email records.",
+        },
+      },
+    ],
+  },
+  {
+    id: "send",
+    title: { tr: "Mesaj gönder", en: "Send a message" },
+    endpoints: [
+      {
+        id: "conversations-send-sms",
+        method: "POST",
+        path: "/conversations/send",
+        scope: "messages:send",
+        name: { tr: "SMS", en: "SMS" },
+        summary: {
+          tr: "SMS gönderir. Metin veya tenant şablonu. WhatsApp şablonu ve medya kullanılmaz.",
+          en: "Sends an SMS. Text or a tenant template. WhatsApp templates and media are not used.",
+        },
+      },
+      {
+        id: "conversations-send-personal",
+        method: "POST",
+        path: "/conversations/send",
+        scope: "messages:send",
+        name: { tr: "WhatsApp Personal", en: "WhatsApp Personal" },
+        summary: {
+          tr: "Personal kanaldan metin, tenant şablonu veya medya gönderir. Meta şablonu ve 24 saat oturumu yoktur.",
+          en: "Sends text, a tenant template, or media on a Personal channel. There is no Meta template and no 24-hour session.",
+        },
+      },
+      {
+        id: "conversations-send",
+        method: "POST",
+        path: "/conversations/send",
+        scope: "messages:send",
+        name: { tr: "WhatsApp Business açık oturum", en: "WhatsApp Business open session" },
+        summary: {
+          tr: "24 saatlik oturum açıkken metin veya medya gönderir. Meta şablonu gerekmez.",
+          en: "Sends text or media while the 24-hour session is open. A Meta template is not required.",
+        },
+      },
+      {
+        id: "conversations-send-closed",
+        method: "POST",
+        path: "/conversations/send",
+        scope: "messages:send",
+        name: { tr: "WhatsApp Business kapalı oturum", en: "WhatsApp Business closed session" },
+        summary: {
+          tr: "Oturum kapalıyken veya konuşma yokken Meta şablonuyla gönderir.",
+          en: "Sends a Meta template when the session is closed or there is no conversation.",
+        },
+      },
+    ],
+  },
+  {
+    id: "contacts",
+    title: { tr: "Kişiler", en: "Contacts" },
+    endpoints: [
+      {
+        id: "contacts-list",
+        method: "GET",
+        path: "/contacts",
+        scope: "contacts:list",
+        name: { tr: "Kişileri listele", en: "List contacts" },
+        summary: {
+          tr: "Sayfa başı 100 kayıt. search, channel_id ve platform ile süzülür.",
+          en: "100 records per page. Filter with search, channel_id, and platform.",
+        },
+      },
+      {
+        id: "contacts-match",
+        method: "GET",
+        path: "/contacts/match",
+        scope: "contacts:list",
+        name: { tr: "Kişileri eşle", en: "Match contacts" },
+        summary: {
+          tr: "phone, whatsapp veya email ile eşleşen kişileri döner. Kayıt açmaz.",
+          en: "Returns contacts matching phone, whatsapp, or email. Does not create a record.",
+        },
+      },
+      {
+        id: "contacts-detail",
+        method: "GET",
+        path: "/contacts/:id",
+        scope: "contacts:detail",
+        name: { tr: "Kişi detayı", en: "Contact detail" },
+        summary: {
+          tr: "Tek kişi. Yanıtta sağlayıcı kimliği yoktur.",
+          en: "One contact. The provider id is omitted.",
+        },
+      },
+      {
+        id: "contacts-create",
+        method: "POST",
+        path: "/contacts",
+        scope: "contacts:write",
+        name: { tr: "Kişi oluştur", en: "Create contact" },
+        summary: {
+          tr: "Telefon, e-posta veya platform_id ile kişi açar. Kanal türü kimliği belirler.",
+          en: "Creates a contact from a phone, email, or platform id. The channel type decides which identity is required.",
+        },
+      },
+      {
+        id: "contacts-capture",
+        method: "POST",
+        path: "/contacts/capture",
+        scope: "contacts:write",
+        name: { tr: "Kişileri yakala", en: "Capture contacts" },
+        summary: {
+          tr: "phones, whatsapp veya emails ile kişiyi günceller ya da oluşturur. Yanıt created ve updated dizileridir.",
+          en: "Updates or creates contacts from phones, whatsapp, or emails. The response is created and updated arrays.",
+        },
+      },
+      {
+        id: "contacts-update",
+        method: "PUT",
+        path: "/contacts/:id",
+        scope: "contacts:update",
+        name: { tr: "Kişi güncelle", en: "Update contact" },
+        summary: {
+          tr: "Gönderilen profil alanlarını günceller. Aynı kimlik başka kişideyse 409 döner.",
+          en: "Updates the profile fields you send. Returns 409 if that identity already belongs to someone else.",
+        },
+      },
+      {
+        id: "contacts-upsert",
+        method: "PUT",
+        path: "/contacts/update",
+        scope: "contacts:update",
+        name: { tr: "Kişi yaz veya aç", en: "Upsert contact" },
+        summary: {
+          tr: "filter içinde contact_id, phone veya email arar; varsa günceller, yoksa oluşturur.",
+          en: "Matches filter.contact_id, phone, or email, then updates every hit or creates one.",
+        },
+      },
+    ],
+  },
+  {
+    id: "labels",
+    title: { tr: "Etiketler", en: "Labels" },
+    endpoints: [
+      {
+        id: "labels-list",
+        method: "GET",
+        path: "/labels",
+        scope: "labels:list",
+        name: { tr: "Etiketleri listele", en: "List labels" },
+        summary: {
+          tr: "Sayfa başı 500 kayıt. Yalnızca id ve name. İsim sırası.",
+          en: "500 records per page. Only id and name, sorted by name.",
+        },
+      },
+    ],
+  },
+  {
+    id: "channels",
+    title: { tr: "Kanallar", en: "Channels" },
+    endpoints: [
+      {
+        id: "channels-list",
+        method: "GET",
+        path: "/channels",
+        scope: "channels:list",
+        name: { tr: "Kanalları listele", en: "List channels" },
+        summary: {
+          tr: "Kanalları listeler. platform ve is_active ile süzülür.",
+          en: "Lists channels. Filter by platform and is_active.",
+        },
+      },
+      {
+        id: "channels-connection",
+        method: "GET",
+        path: "/channels/:id/connection",
+        scope: "channels:check",
+        name: { tr: "Bağlantı durumu", en: "Connection" },
+        summary: {
+          tr: "Kanalın bağlı ve aktif olup olmadığını döner.",
+          en: "Returns whether the channel is connected and active.",
+        },
+      },
+    ],
+  },
+  {
+    id: "templates",
+    title: { tr: "Şablonlar", en: "Templates" },
+    endpoints: [
+      {
+        id: "templates-list",
+        method: "GET",
+        path: "/templates",
+        scope: "template:list",
+        name: { tr: "Şablonları listele", en: "List templates" },
+        summary: {
+          tr: "Tenant şablonları. search, message_type, is_active ve tag ile süzülür.",
+          en: "Tenant templates. Filter by search, message_type, is_active, and tag.",
+        },
+      },
+      {
+        id: "templates-detail",
+        method: "GET",
+        path: "/templates/:id",
+        scope: "template:detail",
+        name: { tr: "Şablon detayı", en: "Template detail" },
+        summary: {
+          tr: "Tek tenant şablonu.",
+          en: "One tenant template.",
+        },
+      },
+      {
+        id: "waba-list",
+        method: "GET",
+        path: "/whatsapp-templates",
+        scope: "whatsapp_templates:list",
+        name: { tr: "WhatsApp şablonları", en: "WhatsApp templates" },
+        summary: {
+          tr: "WhatsApp Business kanalının Meta şablonları. channel_id zorunlu.",
+          en: "Meta templates for a WhatsApp Business channel. channel_id is required.",
+        },
+      },
+      {
+        id: "waba-detail",
+        method: "GET",
+        path: "/whatsapp-templates/:id",
+        scope: "whatsapp_templates:detail",
+        name: { tr: "WhatsApp şablon detayı", en: "WhatsApp template" },
+        summary: {
+          tr: "Tek WhatsApp şablonu.",
+          en: "One WhatsApp template.",
+        },
+      },
+    ],
+  },
+  {
+    id: "emails",
+    title: { tr: "E-posta", en: "Email" },
+    endpoints: [
+      {
+        id: "emails-send",
+        method: "POST",
+        path: "/emails/send",
+        scope: "emails:send",
+        name: { tr: "E-posta gönder", en: "Send email" },
+        summary: {
+          tr: "Yeni bir e-posta başlatır. to veya contact_id, subject ve HTML message zorunlu. Aynı request_id ikinci kez gelirse mevcut kayıt döner.",
+          en: "Starts an email. to or contact_id, subject, and an HTML message are required. A repeated request_id returns the existing record.",
+        },
+      },
+      {
+        id: "emails-reply",
+        method: "POST",
+        path: "/emails/:conversationId/reply",
+        scope: "emails:reply",
+        name: { tr: "E-posta yanıtla", en: "Reply to email" },
+        summary: {
+          tr: "Konuşmaya HTML yanıt yazar. mode reply veya reply_all olabilir.",
+          en: "Replies in a thread with HTML. mode can be reply or reply_all.",
+        },
+      },
+      {
+        id: "emails-status",
+        method: "GET",
+        path: "/emails/:id/status",
+        scope: "emails:detail",
+        name: { tr: "E-posta durumu", en: "Email status" },
+        summary: {
+          tr: "Yalnızca gönderim durumu. İçerik dönmez.",
+          en: "Delivery status only. The body is not included.",
+        },
+      },
+    ],
+  },
+  {
+    id: "calls",
+    title: { tr: "Aramalar", en: "Calls" },
+    endpoints: [
+      {
+        id: "calls-dial",
+        method: "POST",
+        path: "/calls/dial",
+        scope: "calls:dial",
+        name: { tr: "Arama başlat", en: "Dial" },
+        summary: {
+          tr: "Tek giden arama. phone veya contact_id. Kişi yoksa telefon kanalında oluşturulur. Birden fazla hat varsa channel_id gerekir.",
+          en: "One outbound call. phone or contact_id. A missing contact is created on the phone channel. channel_id is required when several lines are active.",
+        },
+      },
+    ],
+  },
+  {
+    id: "messages",
+    title: { tr: "Mesaj durumu", en: "Message status" },
+    endpoints: [
+      {
+        id: "messages-status",
+        method: "GET",
+        path: "/messages/:id/status",
+        scope: "messages:detail",
+        name: { tr: "Mesaj durumu", en: "Message status" },
+        summary: {
+          tr: "Gönderilen mesajın durumunu döner.",
+          en: "Returns the status of a sent message.",
+        },
+      },
+    ],
+  },
+];

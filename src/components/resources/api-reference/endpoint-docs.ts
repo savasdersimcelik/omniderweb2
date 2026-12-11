@@ -1,0 +1,1154 @@
+export type ApiCopy = { tr: string; en: string };
+
+export type ApiParam = {
+  name: string;
+  where: "path" | "query" | "body" | "header";
+  type: string;
+  required: boolean;
+  description: ApiCopy;
+};
+
+export type ApiSample = {
+  title: ApiCopy;
+  request: string;
+  response: string;
+};
+
+export type ApiDoc = {
+  auth: "none" | "bearer";
+  contentType?: string;
+  description: ApiCopy;
+  params: ApiParam[];
+  samples: ApiSample[];
+};
+
+const copy = (tr: string, en: string): ApiCopy => ({ tr, en });
+
+const param = (
+  name: string,
+  where: ApiParam["where"],
+  type: string,
+  required: boolean,
+  tr: string,
+  en: string,
+): ApiParam => ({
+  name,
+  where,
+  type,
+  required,
+  description: copy(tr, en),
+});
+
+const ID = "65f1a2b3c4d5e6f7a8b9c0d1";
+const PERSONAL = "65f1a2b3c4d5e6f7a8b9c0d6";
+const SMS = "65f1a2b3c4d5e6f7a8b9c0d7";
+const CONTACT = "65f1a2b3c4d5e6f7a8b9c0d2";
+const CONVERSATION = "65f1a2b3c4d5e6f7a8b9c0d3";
+const TEMPLATE = "65f1a2b3c4d5e6f7a8b9c0d4";
+const WABA = "65f1a2b3c4d5e6f7a8b9c0d5";
+const MESSAGE = "65f1a2b3c4d5e6f7a8b9c0d9";
+const LABEL = "65f1a2b3c4d5e6f7a8b9c0dc";
+
+const envelope = (data: string, meta = "null", message = "null") =>
+  `{
+  "success": true,
+  "message": ${message},
+  "data": ${data},
+  "meta": ${meta}
+}`;
+
+export const API_DOCS: Record<string, ApiDoc> = {
+  "oauth-meta": {
+    auth: "none",
+    description: copy(
+      "Yetkilendirme sunucusunun RFC 8414 metadatası. Token gerekmez. issuer, authorize ve token adresleri ile desteklenen grant, PKCE yöntemi ve scope listesi döner.",
+      "RFC 8414 authorization-server metadata. No token. Returns the issuer, authorize and token URLs, supported grants, the PKCE method, and the scope list.",
+    ),
+    params: [],
+    samples: [
+      {
+        title: copy("Metadata", "Metadata"),
+        request: `GET https://rest.omnider.com/.well-known/oauth-authorization-server`,
+        response: `{
+  "issuer": "https://rest.omnider.com",
+  "authorization_endpoint": "https://rest.omnider.com/oauth/authorize",
+  "token_endpoint": "https://rest.omnider.com/oauth/token",
+  "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "code_challenge_methods_supported": ["S256"],
+  "token_endpoint_auth_methods_supported": ["none"],
+  "scopes_supported": ["messages:send", "contacts:list", "conversations:find"]
+}`,
+      },
+    ],
+  },
+  "oauth-authorize": {
+    auth: "none",
+    contentType: "text/html",
+    description: copy(
+      "Giriş ve onay ekranı. İstemci authorization code ister. code_challenge, istemcinin sakladığı code_verifier değerinin S256 özetidir. Onaydan sonra tarayıcı redirect_uri adresine code ile döner. Giriş ve onay formları aynı yola POST edilir: action=login e-posta ve şifre ister, action=consent decision=approve veya deny gönderir.",
+      "Login and consent screen. The client requests an authorization code. code_challenge is the S256 digest of the code_verifier the client keeps. After consent the browser returns to redirect_uri with a code. Login and consent POST to the same path: action=login sends email and password, action=consent sends decision=approve or deny.",
+    ),
+    params: [
+      param("response_type", "query", "string", true, "Sabit değer: code.", "Fixed value: code."),
+      param("client_id", "query", "string", true, "Kayıtlı OAuth istemci kimliği.", "Registered OAuth client id."),
+      param("redirect_uri", "query", "string", true, "İstemciye kayıtlı geri dönüş adresi. Birebir eşleşmelidir.", "Redirect URI registered for the client. It must match exactly."),
+      param("scope", "query", "string", true, "Boşlukla ayrılmış yetki listesi. Metadata’daki scopes_supported değerlerinden seçilir.", "Space-separated scopes, chosen from scopes_supported."),
+      param("state", "query", "string", true, "İstemcinin ürettiği değer. Geri dönüşte aynen döner.", "Client-generated value. It is returned unchanged."),
+      param("code_challenge", "query", "string", true, "code_verifier değerinin S256 özeti. Verifier kendisi gönderilmez.", "S256 digest of code_verifier. The verifier itself is not sent."),
+      param("code_challenge_method", "query", "string", true, "Sabit değer: S256.", "Fixed value: S256."),
+      param("action", "body", "string", false, "Form adımı. login veya consent. GET isteğinde yoktur.", "Form step: login or consent. Absent on GET."),
+      param("email", "body", "string", false, "action=login iken çalışan e-postası.", "Employee email when action=login."),
+      param("password", "body", "string", false, "action=login iken çalışan şifresi.", "Employee password when action=login."),
+      param("decision", "body", "string", false, "action=consent iken approve veya deny.", "approve or deny when action=consent."),
+    ],
+    samples: [
+      {
+        title: copy("Onay ekranı", "Consent screen"),
+        request: `GET /oauth/authorize?response_type=code&client_id=omnider-mcp&redirect_uri=https://app.example.com/oauth/callback&scope=messages:send%20contacts:list&state=demo-state&code_challenge=<s256>&code_challenge_method=S256`,
+        response: `HTTP/1.1 200
+Content-Type: text/html
+
+Giriş ve onay sayfası. Başarıda tarayıcı şu adrese gider:
+https://app.example.com/oauth/callback?code=<authorization_code>&state=demo-state`,
+      },
+    ],
+  },
+  "oauth-token": {
+    auth: "none",
+    contentType: "application/json",
+    description: copy(
+      "Authorization code veya refresh token ile access token alır. authorization_code için code, redirect_uri, client_id ve code_verifier zorunludur. refresh_token için refresh_token ve client_id zorunludur. Yanıt access_token, refresh_token, expires_in ve scope döner. Bu uç success zarfı kullanmaz.",
+      "Exchanges an authorization code or a refresh token for an access token. authorization_code requires code, redirect_uri, client_id, and code_verifier. refresh_token requires refresh_token and client_id. The response returns access_token, refresh_token, expires_in, and scope. This endpoint does not use the success envelope.",
+    ),
+    params: [
+      param("grant_type", "body", "string", true, "authorization_code veya refresh_token.", "authorization_code or refresh_token."),
+      param("code", "body", "string", false, "authorization_code grant’inde zorunlu. Onay ekranından dönen kod.", "Required for authorization_code. The code returned from consent."),
+      param("redirect_uri", "body", "string", false, "authorization_code grant’inde zorunlu. Authorize isteğindeki adresle aynı olmalıdır.", "Required for authorization_code. Must match the authorize request."),
+      param("client_id", "body", "string", true, "OAuth istemci kimliği.", "OAuth client id."),
+      param("code_verifier", "body", "string", false, "authorization_code grant’inde zorunlu. code_challenge’ı üreten gizli değer.", "Required for authorization_code. The secret that produced code_challenge."),
+      param("refresh_token", "body", "string", false, "refresh_token grant’inde zorunlu.", "Required for the refresh_token grant."),
+    ],
+    samples: [
+      {
+        title: copy("Kod ile token", "Token from a code"),
+        request: `POST /oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "authorization_code",
+  "code": "<authorization_code>",
+  "redirect_uri": "https://app.example.com/oauth/callback",
+  "client_id": "omnider-mcp",
+  "code_verifier": "<code_verifier>"
+}`,
+        response: `{
+  "access_token": "<access_token>",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "<refresh_token>",
+  "scope": "messages:send contacts:list"
+}`,
+      },
+      {
+        title: copy("Yenileme", "Refresh"),
+        request: `POST /oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "refresh_token",
+  "refresh_token": "<refresh_token>",
+  "client_id": "omnider-mcp"
+}`,
+        response: `{
+  "access_token": "<access_token>",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "<refresh_token>",
+  "scope": "messages:send contacts:list"
+}`,
+      },
+    ],
+  },
+  "conversations-find": {
+    auth: "bearer",
+    description: copy(
+      "Bir kişinin konuşmalarını döner. contact_id zorunludur. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner.",
+      "Returns a contact’s conversations. contact_id is required. channel_id limits the result to that channel. No rows returns an empty array.",
+    ),
+    params: [
+      param("contact_id", "query", "string", true, "Kişi kimliği. 24 karakterlik ObjectId.", "Contact id. A 24-character ObjectId."),
+      param("channel_id", "query", "string", false, "Verilirse yalnızca bu kanaldaki konuşmalar döner.", "When set, only conversations on this channel are returned."),
+    ],
+    samples: [
+      {
+        title: copy("Kişinin konuşmaları", "A contact’s conversations"),
+        request: `GET /conversations/find?contact_id=${CONTACT}
+Authorization: Bearer <access_token>`,
+        response: envelope(`[
+    {
+      "id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "platform": "whatsappbusiness",
+      "subject": null,
+      "last_message": "Merhaba, siparişiniz hazır.",
+      "last_message_direction": "outgoing",
+      "last_time": "2026-12-12T08:00:00.000Z"
+    }
+  ]`),
+      },
+    ],
+  },
+  "conversation-messages": {
+    auth: "bearer",
+    description: copy(
+      "Konuşmadaki iletileri sayfalar. Sayfa başı 100 kayıt. E-posta kanalında e-posta kayıtları, diğer kanallarda mesaj kayıtları döner. Sıra eskiden yeniye doğrudur.",
+      "Pages messages in a conversation, 100 per page. Email channels return email records; other channels return message records. Order is oldest first.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+    ],
+    samples: [
+      {
+        title: copy("İleti listesi", "Message list"),
+        request: `GET /conversations/${CONVERSATION}/messages?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${MESSAGE}",
+      "conversation_id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "direction": "outgoing",
+      "sender_type": "agent",
+      "message_type": "text",
+      "body": "Merhaba, siparişiniz hazır.",
+      "send_status": "sent",
+      "send_error": null,
+      "sent_at": "2026-12-12T08:00:00.000Z",
+      "is_delivered": true,
+      "delivered_at": "2026-12-12T08:00:02.000Z",
+      "is_read": false,
+      "read_at": null,
+      "images": [],
+      "videos": [],
+      "audios": [],
+      "documents": [],
+      "createdAt": "2026-12-12T08:00:00.000Z"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "conversations-send": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "WhatsApp Business kanalında 24 saatlik oturum açıkken gönderir. Son gelen mesaj 24 saatten yeniyse oturum açıktır. phone ile contact_id birlikte gitmez. Gövde serbest metin, tenant şablonu veya medyadır. Meta şablonu bu çağrıda kullanılmaz. name, email ve company_name doluysa kişi yazılır; boş alan mevcut değeri silmez. Yanıt kuyruğa alındığını bildirir, send_status pending döner.",
+      "Sends on a WhatsApp Business channel while the 24-hour session is open. The session is open when the last inbound message is newer than 24 hours. phone and contact_id are mutually exclusive. The body is free text, a tenant template, or media. A Meta template is not used on this call. name, email, and company_name are written when present; an empty field does not clear the stored value. The response means the message was queued and send_status is pending.",
+    ),
+    params: [
+      param("channel_id", "body", "string", true, "WhatsApp Business kanalı. ObjectId.", "WhatsApp Business channel. ObjectId."),
+      param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("message", "body", "string", false, "Serbest metin. Medyada açıklama olarak gider. Şablon varken gönderilirse şablon metnini ezer.", "Free text. With media it is a caption. When a template is set, message replaces the template text."),
+      param("template_id", "body", "string", false, "Tenant şablonu.", "Tenant template."),
+      param("template_variables", "body", "object", false, "Tenant şablonundaki değişkenler. Anahtar şablondaki ad, değer metindir.", "Variables for the tenant template. Keys are template names, values are strings."),
+      param("images", "body", "string[]", false, "Herkese açık resim URL’leri.", "Public image URLs."),
+      param("videos", "body", "string[]", false, "Herkese açık video URL’leri.", "Public video URLs."),
+      param("audios", "body", "string[]", false, "Herkese açık ses URL’leri.", "Public audio URLs."),
+      param("documents", "body", "string[]", false, "Herkese açık belge URL’leri.", "Public document URLs."),
+      param("name", "body", "string", false, "Kişi adı. Doluysa yazılır.", "Contact name. Written when present."),
+      param("email", "body", "string", false, "Kişi e-postası. Doluysa yazılır.", "Contact email. Written when present."),
+      param("company_name", "body", "string", false, "Şirket adı. Doluysa yazılır.", "Company name. Written when present."),
+    ],
+    samples: [
+      {
+        title: copy("Metin", "Text"),
+        request: `POST /conversations/send
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "channel_id": "${ID}",
+  "contact_id": "${CONTACT}",
+  "message": "Merhaba, siparişiniz hazır."
+}`,
+        response: envelope(
+          `{
+    "message_id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "channel_id": "${ID}",
+    "contact_id": "${CONTACT}",
+    "send_status": "pending"
+  }`,
+          "null",
+          '"Mesaj kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "conversations-send-closed": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "WhatsApp Business kanalında oturum kapalıyken Meta şablonuyla gönderir. Konuşma yoksa veya son gelen mesaj 24 saatten eskiyse oturum kapalıdır. phone ile contact_id birlikte gitmez. whatsapp_template_id zorunludur; yoksa 400 WHATSAPP_TEMPLATE_REQUIRED döner. message doluysa şablon metnini ezer. Medya bu çağrıda gönderilmez. name, email ve company_name doluysa kişi yazılır. Yanıt kuyruğa alındığını bildirir, send_status pending döner.",
+      "Sends a Meta template on a WhatsApp Business channel when the session is closed. The session is closed when there is no conversation or the last inbound message is older than 24 hours. phone and contact_id are mutually exclusive. whatsapp_template_id is required; without it the response is 400 WHATSAPP_TEMPLATE_REQUIRED. message replaces the template text when present. Media is not sent on this call. name, email, and company_name are written when present. The response means the message was queued and send_status is pending.",
+    ),
+    params: [
+      param("channel_id", "body", "string", true, "WhatsApp Business kanalı. ObjectId.", "WhatsApp Business channel. ObjectId."),
+      param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("whatsapp_template_id", "body", "string", true, "Meta WhatsApp şablonu.", "Meta WhatsApp template."),
+      param("whatsapp_template_parameters", "body", "object", false, "header, body ve buttons. Şablonda değişken yoksa boş nesne yeter.", "header, body, and buttons. An empty object is enough when the template has no variables."),
+      param("message", "body", "string", false, "Doluysa şablon metnini ezer.", "Replaces the template text when present."),
+      param("name", "body", "string", false, "Kişi adı. Doluysa yazılır.", "Contact name. Written when present."),
+      param("email", "body", "string", false, "Kişi e-postası. Doluysa yazılır.", "Contact email. Written when present."),
+      param("company_name", "body", "string", false, "Şirket adı. Doluysa yazılır.", "Company name. Written when present."),
+    ],
+    samples: [
+      {
+        title: copy("Meta şablonu", "Meta template"),
+        request: `POST /conversations/send
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "channel_id": "${ID}",
+  "phone": "905551112233",
+  "whatsapp_template_id": "${WABA}",
+  "whatsapp_template_parameters": {
+    "header": { "1": "Sipariş bildirimi" },
+    "body": { "1": "Ayşe", "2": "1042" },
+    "buttons": { "0": { "url_suffix": "1042" } }
+  },
+  "name": "Ayşe Yılmaz"
+}`,
+        response: envelope(
+          `{
+    "message_id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "channel_id": "${ID}",
+    "contact_id": "${CONTACT}",
+    "send_status": "pending"
+  }`,
+          "null",
+          '"Mesaj kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "conversations-send-sms": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "SMS kanalından gönderir. phone ile contact_id birlikte gitmez. Gövde serbest metin veya tenant şablonudur. WhatsApp şablonu ve medya bu kanalda kullanılmaz. name, email ve company_name doluysa kişi yazılır. Yanıt kuyruğa alındığını bildirir, send_status pending döner.",
+      "Sends on an SMS channel. phone and contact_id are mutually exclusive. The body is free text or a tenant template. WhatsApp templates and media are not used on this channel. name, email, and company_name are written when present. The response means the message was queued and send_status is pending.",
+    ),
+    params: [
+      param("channel_id", "body", "string", true, "SMS kanalı. ObjectId.", "SMS channel. ObjectId."),
+      param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("message", "body", "string", false, "SMS metni. Şablon varken gönderilirse şablon metnini ezer.", "SMS text. When a template is set, message replaces the template text."),
+      param("template_id", "body", "string", false, "Tenant şablonu.", "Tenant template."),
+      param("template_variables", "body", "object", false, "Tenant şablonundaki değişkenler. Anahtar şablondaki ad, değer metindir.", "Variables for the tenant template. Keys are template names, values are strings."),
+      param("name", "body", "string", false, "Kişi adı. Doluysa yazılır.", "Contact name. Written when present."),
+      param("email", "body", "string", false, "Kişi e-postası. Doluysa yazılır.", "Contact email. Written when present."),
+      param("company_name", "body", "string", false, "Şirket adı. Doluysa yazılır.", "Company name. Written when present."),
+    ],
+    samples: [
+      {
+        title: copy("Metin", "Text"),
+        request: `POST /conversations/send
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "channel_id": "${SMS}",
+  "phone": "905551112233",
+  "message": "Siparişiniz kargoya verildi.",
+  "name": "Ayşe Yılmaz"
+}`,
+        response: envelope(
+          `{
+    "message_id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "channel_id": "${SMS}",
+    "contact_id": "${CONTACT}",
+    "send_status": "pending"
+  }`,
+          "null",
+          '"Mesaj kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "conversations-send-personal": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "WhatsApp Personal kanalından gönderir. 24 saatlik oturum ve Meta şablonu yoktur; whatsapp_template_id kullanılmaz. phone ile contact_id birlikte gitmez. Gövde serbest metin, tenant şablonu veya medyadır. name, email ve company_name doluysa kişi yazılır; boş alan mevcut değeri silmez. Yanıt kuyruğa alındığını bildirir, send_status pending döner.",
+      "Sends on a WhatsApp Personal channel. There is no 24-hour session and no Meta template; whatsapp_template_id is not used. phone and contact_id are mutually exclusive. The body is free text, a tenant template, or media. name, email, and company_name are written when present; an empty field does not clear the stored value. The response means the message was queued and send_status is pending.",
+    ),
+    params: [
+      param("channel_id", "body", "string", true, "WhatsApp Personal kanalı. ObjectId.", "WhatsApp Personal channel. ObjectId."),
+      param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("message", "body", "string", false, "Serbest metin. Medyada açıklama olarak gider. Şablon varken gönderilirse şablon metnini ezer.", "Free text. With media it is a caption. When a template is set, message replaces the template text."),
+      param("template_id", "body", "string", false, "Tenant şablonu.", "Tenant template."),
+      param("template_variables", "body", "object", false, "Tenant şablonundaki değişkenler. Anahtar şablondaki ad, değer metindir.", "Variables for the tenant template. Keys are template names, values are strings."),
+      param("images", "body", "string[]", false, "Herkese açık resim URL’leri.", "Public image URLs."),
+      param("videos", "body", "string[]", false, "Herkese açık video URL’leri.", "Public video URLs."),
+      param("audios", "body", "string[]", false, "Herkese açık ses URL’leri.", "Public audio URLs."),
+      param("documents", "body", "string[]", false, "Herkese açık belge URL’leri.", "Public document URLs."),
+      param("name", "body", "string", false, "Kişi adı. Doluysa yazılır.", "Contact name. Written when present."),
+      param("email", "body", "string", false, "Kişi e-postası. Doluysa yazılır.", "Contact email. Written when present."),
+      param("company_name", "body", "string", false, "Şirket adı. Doluysa yazılır.", "Company name. Written when present."),
+    ],
+    samples: [
+      {
+        title: copy("Metin", "Text"),
+        request: `POST /conversations/send
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "channel_id": "${PERSONAL}",
+  "contact_id": "${CONTACT}",
+  "message": "Merhaba, siparişiniz hazır."
+}`,
+        response: envelope(
+          `{
+    "message_id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "channel_id": "${PERSONAL}",
+    "contact_id": "${CONTACT}",
+    "send_status": "pending"
+  }`,
+          "null",
+          '"Mesaj kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "contacts-list": {
+    auth: "bearer",
+    description: copy(
+      "Kişileri sayfalar. Sayfa başı 100 kayıt. search; ad, telefon, e-posta, şirket ve platform_id alanlarında arar. channel_id ve platform ile süzülür.",
+      "Pages contacts, 100 per page. search matches name, phone, email, company, and platform_id. Filter with channel_id and platform.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+      param("search", "query", "string", false, "Ad, telefon, e-posta, şirket veya platform_id içinde arar.", "Matches name, phone, email, company, or platform_id."),
+      param("channel_id", "query", "string", false, "Yalnızca bu kanaldaki kişiler.", "Only contacts on this channel."),
+      param("platform", "query", "string", false, "Kanal türü. Örnek: whatsappbusiness, whatsapp, sms, email.", "Channel type. Examples: whatsappbusiness, whatsapp, sms, email."),
+    ],
+    samples: [
+      {
+        title: copy("Aramalı liste", "Filtered list"),
+        request: `GET /contacts?page=1&search=Ayşe&platform=whatsappbusiness
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${CONTACT}",
+      "channel_id": "${ID}",
+      "platform": "whatsappbusiness",
+      "platform_id": "905551112233",
+      "name": "Ayşe Yılmaz",
+      "phone": "905551112233",
+      "email": "ayse@example.com",
+      "company_name": "Acme A.Ş.",
+      "is_active": true,
+      "lead_status": "interested"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "contacts-match": {
+    auth: "bearer",
+    description: copy(
+      "Telefon, WhatsApp veya e-posta ile eşleşen kişileri döner. phone, whatsapp ve email sorgu alanlarından en az biri zorunludur; alanlar tekrarlanabilir. Telefon kişi platformunda, WhatsApp hem business hem personal, e-posta email platformunda aranır. Kayıt oluşturulmaz. Yanıtta yalnızca id, name, company_name, phone, email ve platform vardır.",
+      "Returns contacts that match a phone, WhatsApp number, or email. At least one of phone, whatsapp, and email is required, and each may be repeated. A phone is matched on the phone platform, WhatsApp on both business and personal, and an email on the email platform. Nothing is created. The response includes only id, name, company_name, phone, email, and platform.",
+    ),
+    params: [
+      param("phone", "query", "string", false, "Kişi platformundaki numara. Ülke kodlu, 8–15 hane. Tekrarlanabilir.", "Number on the phone platform. Country code, 8–15 digits. Repeatable."),
+      param("whatsapp", "query", "string", false, "WhatsApp business ve personal kayıtlarında aranır. Tekrarlanabilir.", "Matched on WhatsApp business and personal. Repeatable."),
+      param("email", "query", "string", false, "E-posta platformunda aranır. Tekrarlanabilir.", "Matched on the email platform. Repeatable."),
+    ],
+    samples: [
+      {
+        title: copy("Eşleşme", "Match"),
+        request: `GET /contacts/match?phone=905551112233&whatsapp=905551112233&email=ayse@example.com
+Authorization: Bearer <access_token>`,
+        response: envelope(`[
+    {
+      "id": "${CONTACT}",
+      "name": "Ayşe Yılmaz",
+      "company_name": "Acme A.Ş.",
+      "phone": "905551112233",
+      "email": null,
+      "platform": "whatsappbusiness"
+    }
+  ]`),
+      },
+    ],
+  },
+  "contacts-detail": {
+    auth: "bearer",
+    description: copy(
+      "Tek kişi. Yanıtta sağlayıcı kimliği yoktur. Kayıt yoksa 404 CONTACT_NOT_FOUND döner.",
+      "One contact. The provider id is omitted. A missing record returns 404 CONTACT_NOT_FOUND.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Kişi kimliği.", "Contact id."),
+    ],
+    samples: [
+      {
+        title: copy("Kişi", "Contact"),
+        request: `GET /contacts/${CONTACT}
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "id": "${CONTACT}",
+    "channel_id": "${ID}",
+    "platform": "whatsappbusiness",
+    "platform_id": "905551112233",
+    "name": "Ayşe Yılmaz",
+    "company_name": "Acme A.Ş.",
+    "phone": "905551112233",
+    "email": "ayse@example.com",
+    "is_active": true,
+    "lead_status": "interested",
+    "language_code": "tr"
+  }`),
+      },
+    ],
+  },
+  "contacts-create": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Kişi açar. Kanal türü hangi kimliğin zorunlu olduğunu belirler. WhatsApp ve SMS’te phone veya platform_id yeter. E-posta kanalında email veya platform_id e-posta olmalıdır. Diğer kanallar platform_id ister. platform ve provider gövdeden alınmaz, kanaldan gelir. Başarı 201 döner.",
+      "Creates a contact. The channel type decides which identity is required. WhatsApp and SMS accept phone or platform_id. An email channel needs email, or platform_id as an email address. Other channels require platform_id. platform and provider are taken from the channel, not the body. Success is 201.",
+    ),
+    params: [
+      param("channel_id", "body", "string", true, "Kişinin bağlanacağı kanal.", "Channel the contact belongs to."),
+      param("phone", "body", "string", false, "Telefon kanallarında kimlik. platform_id yoksa yeterlidir.", "Identity on phone channels. Enough when platform_id is absent."),
+      param("email", "body", "string", false, "E-posta kanalında kimlik.", "Identity on an email channel."),
+      param("platform_id", "body", "string", false, "Kanalın kendi kimliği. Telefon kanalında numara olarak da kullanılır.", "The channel’s own identity. On a phone channel it can be the number."),
+      param("name", "body", "string", false, "Görünen ad.", "Display name."),
+      param("company_name", "body", "string", false, "Şirket adı.", "Company name."),
+    ],
+    samples: [
+      {
+        title: copy("Telefonla oluştur", "Create from a phone"),
+        request: `POST /contacts
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "channel_id": "${ID}",
+  "phone": "905551112233",
+  "name": "Ayşe Yılmaz",
+  "email": "ayse@example.com",
+  "company_name": "Acme A.Ş."
+}`,
+        response: envelope(
+          `{
+    "id": "${CONTACT}",
+    "channel_id": "${ID}",
+    "platform": "whatsappbusiness",
+    "platform_id": "905551112233",
+    "name": "Ayşe Yılmaz",
+    "phone": "905551112233",
+    "email": "ayse@example.com",
+    "company_name": "Acme A.Ş.",
+    "is_active": true
+  }`,
+          "null",
+          '"Kişi oluşturuldu"',
+        ),
+      },
+    ],
+  },
+  "contacts-capture": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "phones, whatsapp veya emails dizilerinden en az biriyle kişiyi günceller ya da oluşturur. Telefon kişi platformunda, WhatsApp hem business hem personal, e-posta email platformunda aranır. Var olan kişi profil alanlarıyla güncellenir; yoksa açılır. Başarı 201 döner. data.created yeni kayıtlar, data.updated güncellenenlerdir. Her öğede id, name, company_name, phone, email ve platform vardır. Kimlik yoksa 400 IDENTITY_REQUIRED. tag_id bu tenant’ın etiketi olmalıdır; değilse 400 TAG_INVALID.",
+      "Updates or creates contacts from at least one of phones, whatsapp, or emails. A phone is matched on the phone platform, WhatsApp on both business and personal, and an email on the email platform. An existing contact is updated with the profile fields; a missing one is created. Success is 201. data.created holds new records and data.updated holds the ones that changed. Each item has id, name, company_name, phone, email, and platform. Missing identity returns 400 IDENTITY_REQUIRED. tag_id must be a label of this tenant, or the response is 400 TAG_INVALID.",
+    ),
+    params: [
+      param("phones", "body", "string[]", false, "Kişi platformu. Ülke kodlu numaralar. En fazla 15. Üç kimlik alanından en az biri dolu olmalıdır.", "Phone platform. Numbers with a country code. At most 15. At least one of the three identity fields is required."),
+      param("whatsapp", "body", "string[]", false, "Her numara hem WhatsApp business hem personal olarak aranır. En fazla 15.", "Each number is matched on both WhatsApp business and personal. At most 15."),
+      param("emails", "body", "string[]", false, "E-posta platformu. En fazla 15.", "Email platform. At most 15."),
+      param("name", "body", "string", false, "Ad. En fazla 200 karakter. Boşsa şirket adı kullanılır.", "Name. At most 200 characters. The company name is used when this is empty."),
+      param("company_name", "body", "string", false, "Şirket adı. En fazla 200 karakter.", "Company name. At most 200 characters."),
+      param("website", "body", "string", false, "Web sitesi. http veya https.", "Website. http or https."),
+      param("source_url", "body", "string", false, "Kaydın alındığı sayfa. http veya https.", "Page the lead was taken from. http or https."),
+      param("description", "body", "string", false, "Kısa açıklama. En fazla 280 karakter.", "Short description. At most 280 characters."),
+      param("address", "body", "string", false, "Adres. En fazla 300 karakter.", "Address. At most 300 characters."),
+      param("city", "body", "string", false, "Şehir. En fazla 80 karakter.", "City. At most 80 characters."),
+      param("country", "body", "string", false, "Ülke. En fazla 80 karakter. Örnek: TR.", "Country. At most 80 characters. Example: TR."),
+      param("note", "body", "string", false, "Kişi notuna eklenir. En fazla 2000 karakter.", "Appended to the contact notes. At most 2000 characters."),
+      param("tag_id", "body", "string", false, "Tenant etiketi. GET /labels içindeki id. Geçersizse 400 TAG_INVALID.", "Tenant label. An id from GET /labels. Invalid values return 400 TAG_INVALID."),
+      param("socials", "body", "object[]", false, "platform ve url. platform: instagram, facebook, linkedin, x, youtube. En fazla 10.", "platform and url. platform is instagram, facebook, linkedin, x, or youtube. At most 10."),
+    ],
+    samples: [
+      {
+        title: copy("Yakala", "Capture"),
+        request: `POST /contacts/capture
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "phones": ["905551112233"],
+  "whatsapp": ["905551112233"],
+  "emails": ["ayse@example.com"],
+  "name": "Ayşe Yılmaz",
+  "company_name": "Acme A.Ş.",
+  "website": "https://acme.example",
+  "source_url": "https://example.com/listing",
+  "description": "Vitrin iletişim bilgisi",
+  "address": "Moda Cad. 1",
+  "city": "İstanbul",
+  "country": "TR",
+  "note": "Web sitesinden alındı",
+  "tag_id": "${LABEL}",
+  "socials": [
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/acme"
+    }
+  ]
+}`,
+        response: envelope(
+          `{
+    "created": [
+      {
+        "id": "${CONTACT}",
+        "name": "Ayşe Yılmaz",
+        "company_name": "Acme A.Ş.",
+        "phone": "905551112233",
+        "email": null,
+        "platform": "whatsappbusiness"
+      }
+    ],
+    "updated": []
+  }`,
+          "null",
+          '"Kişi oluşturuldu"',
+        ),
+      },
+    ],
+  },
+  "contacts-update": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Gönderilen profil alanlarını günceller. phone ve platform_id yoksa kimlik değişmez. Telefon kanalında phone, platform_id olarak yeniden hesaplanır. Aynı kimlik başka kişideyse 409 CONTACT_PLATFORM_EXISTS döner.",
+      "Updates the profile fields you send. Without phone and platform_id the identity stays. On a phone channel, phone is rewritten as platform_id. If that identity already belongs to someone else the response is 409 CONTACT_PLATFORM_EXISTS.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Güncellenecek kişi.", "Contact to update."),
+      param("name", "body", "string", false, "Yeni ad.", "New name."),
+      param("company_name", "body", "string", false, "Yeni şirket adı.", "New company name."),
+      param("email", "body", "string", false, "Yeni e-posta.", "New email."),
+      param("phone", "body", "string", false, "Yeni telefon. Kimliği de değiştirebilir.", "New phone. This can also change the identity."),
+      param("lead_status", "body", "string", false, "Satış durumu. Örnek: interested, contacted, customer.", "Sales status. Examples: interested, contacted, customer."),
+    ],
+    samples: [
+      {
+        title: copy("Profil", "Profile"),
+        request: `PUT /contacts/${CONTACT}
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "name": "Ayşe Yılmaz",
+  "company_name": "Acme A.Ş.",
+  "email": "ayse@example.com"
+}`,
+        response: envelope(`{
+    "id": "${CONTACT}",
+    "name": "Ayşe Yılmaz",
+    "company_name": "Acme A.Ş.",
+    "email": "ayse@example.com",
+    "phone": "905551112233"
+  }`),
+      },
+    ],
+  },
+  "contacts-upsert": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Kimlikle toplu günceller veya oluşturur. filter içinde contact_id, phone veya email alanlarından en az biri zorunludur. Eşleşen her kayıt payload ile güncellenir. Eşleşme yoksa phone veya email ile kişi açılır; payload’da o kimlik yoksa filter’daki değer kullanılır. payload yerine data da kabul edilir. referral gelen anahtarları mevcut kaynak bilgisiyle birleştirir.",
+      "Updates every match or creates one. filter needs at least one of contact_id, phone, or email. Every match is updated with payload. If nothing matches, a contact is created from phone or email; when payload omits that identity, the filter value is used. data is accepted in place of payload. referral merges the keys you send into the stored source object.",
+    ),
+    params: [
+      param("filter.contact_id", "body", "string | null", false, "Doğrudan kişi kimliği. phone ve email ile birlikte en az biri dolu olmalıdır.", "Contact id. At least one of contact_id, phone, or email must be set."),
+      param("filter.phone", "body", "string | null", false, "Bu numaraya sahip kişiler.", "Contacts with this phone number."),
+      param("filter.email", "body", "string | null", false, "Bu e-postaya sahip kişiler.", "Contacts with this email."),
+      param("filter.platform", "body", "string | null", false, "Verilirse eşleşme yalnızca o platformda aranır.", "When set, matches are limited to that platform."),
+      param("filter.channel_id", "body", "string | null", false, "Verilirse eşleşme o kanalla sınırlanır. Oluşturmada kanal olarak kullanılır.", "When set, matches are limited to that channel. Used as the channel on create."),
+      param("payload", "body", "object", true, "Yazılacak profil alanları. data anahtarı da aynı işi görür.", "Profile fields to write. The data key does the same job."),
+      param("payload.name", "body", "string", false, "Ad.", "Name."),
+      param("payload.company_name", "body", "string", false, "Şirket.", "Company."),
+      param("payload.lead_status", "body", "string", false, "Satış durumu.", "Sales status."),
+      param("payload.job_title", "body", "string", false, "Ünvan.", "Job title."),
+      param("payload.sector", "body", "string", false, "Sektör.", "Sector."),
+      param("payload.website", "body", "string", false, "Web sitesi.", "Website."),
+      param("payload.city", "body", "string", false, "Şehir.", "City."),
+      param("payload.district", "body", "string", false, "İlçe.", "District."),
+      param("payload.neighborhood", "body", "string", false, "Mahalle.", "Neighborhood."),
+      param("payload.country", "body", "string", false, "Ülke kodu. Örnek: TR.", "Country code. Example: TR."),
+      param("payload.language_code", "body", "string", false, "Dil kodu. Örnek: tr.", "Language code. Example: tr."),
+      param("payload.is_active", "body", "boolean", false, "Kişi aktif mi.", "Whether the contact is active."),
+      param("payload.referral", "body", "object", false, "utm_source, utm_medium, utm_campaign, utm_term, utm_content, source_url, referrer.", "utm_source, utm_medium, utm_campaign, utm_term, utm_content, source_url, referrer."),
+    ],
+    samples: [
+      {
+        title: copy("Telefonla yaz veya aç", "Upsert by phone"),
+        request: `PUT /contacts/update
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "filter": {
+    "contact_id": null,
+    "phone": "905551112233",
+    "email": null,
+    "platform": "whatsappbusiness",
+    "channel_id": "${ID}"
+  },
+  "payload": {
+    "name": "Ayşe Yılmaz",
+    "lead_status": "interested",
+    "city": "İstanbul",
+    "country": "TR",
+    "language_code": "tr",
+    "referral": {
+      "utm_source": "google",
+      "utm_medium": "cpc"
+    }
+  }
+}`,
+        response: envelope(
+          `{
+    "created": [],
+    "updated": [
+      {
+        "id": "${CONTACT}",
+        "phone": "905551112233",
+        "name": "Ayşe Yılmaz",
+        "lead_status": "interested"
+      }
+    ]
+  }`,
+          `{ "matched": 1, "created": 0, "updated": 1 }`,
+        ),
+      },
+    ],
+  },
+  "labels-list": {
+    auth: "bearer",
+    description: copy(
+      "Tenant etiketlerini isim sırasıyla sayfalar. Sayfa başı 500 kayıt. Her kayıtta yalnızca id ve name vardır.",
+      "Pages the tenant’s labels by name. 500 records per page. Each record has only id and name.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+    ],
+    samples: [
+      {
+        title: copy("Liste", "List"),
+        request: `GET /labels?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${LABEL}",
+      "name": "Web sitesi"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 500, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "channels-list": {
+    auth: "bearer",
+    description: copy(
+      "Kanalları listeler. Kimlik bilgisi, token ve webhook dönmez. is_connected kayıtlı bağlantı durumudur; canlı sağlayıcı sorgusu yapılmaz. platform ve is_active ile süzülür.",
+      "Lists channels. Credentials, tokens, and webhooks are omitted. is_connected is the stored connection state, not a live provider check. Filter with platform and is_active.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1. Sayfa başı 100.", "Page number. Defaults to 1. 100 per page."),
+      param("platform", "query", "string", false, "Kanal türü. Örnek: whatsappbusiness.", "Channel type. Example: whatsappbusiness."),
+      param("is_active", "query", "boolean", false, "true veya false. Sorgu metni olarak gider.", "true or false, sent as text."),
+    ],
+    samples: [
+      {
+        title: copy("Aktif WhatsApp kanalları", "Active WhatsApp channels"),
+        request: `GET /channels?page=1&platform=whatsappbusiness&is_active=true
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${ID}",
+      "name": "Satış hattı",
+      "platform": "whatsappbusiness",
+      "provider": "meta",
+      "category": "messaging",
+      "is_active": true,
+      "is_connected": true,
+      "disconnected_at": null
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "channels-connection": {
+    auth: "bearer",
+    description: copy(
+      "Kanalın bağlı ve aktif olup olmadığını döner. Kayıt yoksa 404 CHANNEL_NOT_FOUND.",
+      "Returns whether the channel is connected and active. A missing channel is 404 CHANNEL_NOT_FOUND.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Kanal kimliği.", "Channel id."),
+    ],
+    samples: [
+      {
+        title: copy("Bağlantı", "Connection"),
+        request: `GET /channels/${ID}/connection
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "channel_id": "${ID}",
+    "name": "Satış hattı",
+    "platform": "whatsappbusiness",
+    "provider": "meta",
+    "is_active": true,
+    "is_connected": true,
+    "disconnected_at": null
+  }`),
+      },
+    ],
+  },
+  "templates-list": {
+    auth: "bearer",
+    description: copy(
+      "Tenant’ın kendi mesaj şablonları. Gönderimde template_id olarak kullanılır. search başlık ve metinde arar. Sayfa başı 100.",
+      "The tenant’s own message templates, used as template_id when sending. search matches title and message. 100 per page.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+      param("search", "query", "string", false, "Başlık ve mesaj metninde arar.", "Matches title and message body."),
+      param("message_type", "query", "string", false, "Şablon türü. Örnek: text.", "Template type. Example: text."),
+      param("is_active", "query", "boolean", false, "true veya false.", "true or false."),
+      param("tag", "query", "string", false, "Etiket. Örnek: order.", "Tag. Example: order."),
+    ],
+    samples: [
+      {
+        title: copy("Aktif metin şablonları", "Active text templates"),
+        request: `GET /templates?page=1&search=siparis&message_type=text&is_active=true&tag=order
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${TEMPLATE}",
+      "title": "Sipariş hazır",
+      "message": "Merhaba {{name}}, sipariş {{order_no}} hazır.",
+      "message_type": "text",
+      "is_active": true,
+      "tags": ["order"]
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "templates-detail": {
+    auth: "bearer",
+    description: copy(
+      "Tek tenant şablonu. embedding alanı dönmez.",
+      "One tenant template. The embedding field is omitted.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Şablon kimliği.", "Template id."),
+    ],
+    samples: [
+      {
+        title: copy("Şablon", "Template"),
+        request: `GET /templates/${TEMPLATE}
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "id": "${TEMPLATE}",
+    "title": "Sipariş hazır",
+    "message": "Merhaba {{name}}, sipariş {{order_no}} hazır.",
+    "message_type": "text",
+    "is_active": true,
+    "tags": ["order"]
+  }`),
+      },
+    ],
+  },
+  "waba-list": {
+    auth: "bearer",
+    description: copy(
+      "Bir WhatsApp Business kanalının Meta şablonları. channel_id zorunludur ve kanalın platformu whatsappbusiness olmalıdır. search şablon adında arar.",
+      "Meta templates for one WhatsApp Business channel. channel_id is required and the channel platform must be whatsappbusiness. search matches the template name.",
+    ),
+    params: [
+      param("channel_id", "query", "string", true, "WhatsApp Business kanalı.", "WhatsApp Business channel."),
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1. Sayfa başı 100.", "Page number. Defaults to 1. 100 per page."),
+      param("search", "query", "string", false, "Şablon adında arar.", "Matches the template name."),
+      param("language", "query", "string", false, "Dil kodu. Örnek: tr.", "Language code. Example: tr."),
+      param("meta_status", "query", "string", false, "Meta durumu. Örnek: APPROVED.", "Meta status. Example: APPROVED."),
+      param("local_status", "query", "string", false, "Yerel durum. Örnek: SUBMITTED.", "Local status. Example: SUBMITTED."),
+    ],
+    samples: [
+      {
+        title: copy("Onaylı şablonlar", "Approved templates"),
+        request: `GET /whatsapp-templates?channel_id=${ID}&page=1&language=tr&meta_status=APPROVED
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${WABA}",
+      "channel_id": "${ID}",
+      "name": "siparis_hazir",
+      "language": "tr",
+      "meta_status": "APPROVED",
+      "local_status": "SUBMITTED"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "waba-detail": {
+    auth: "bearer",
+    description: copy(
+      "Tek WhatsApp şablonu.",
+      "One WhatsApp template.",
+    ),
+    params: [
+      param("id", "path", "string", true, "WhatsApp şablon kimliği.", "WhatsApp template id."),
+    ],
+    samples: [
+      {
+        title: copy("Şablon", "Template"),
+        request: `GET /whatsapp-templates/${WABA}
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "id": "${WABA}",
+    "channel_id": "${ID}",
+    "name": "siparis_hazir",
+    "language": "tr",
+    "meta_status": "APPROVED",
+    "local_status": "SUBMITTED"
+  }`),
+      },
+    ],
+  },
+  "emails-send": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "E-posta kanalından yeni bir ileti başlatır. to ile contact_id birlikte gitmez. subject ve HTML message zorunludur. from_email kanal mailbox’larından biri olmalıdır; boşsa kanalın varsayılan veya herkese açık adresi kullanılır. API token başka çalışana atanmış mailbox kullanamaz. Aynı request_id ikinci kez gelirse mevcut kayıt döner. Yanıt send_status pending olur.",
+      "Starts an email on an email channel. to and contact_id are mutually exclusive. subject and an HTML message are required. from_email must be one of the channel mailboxes; when empty, the channel default or a public mailbox is used. An API token cannot use a mailbox assigned to another employee. A repeated request_id returns the existing record. The response send_status is pending.",
+    ),
+    params: [
+      param("channel_id", "body", "string", true, "E-posta kanalı.", "Email channel."),
+      param("to", "body", "string", false, "Alıcı adresi. contact_id ile birlikte gitmez. Kişi yoksa oluşturulur.", "Recipient address. Mutually exclusive with contact_id. A missing contact is created."),
+      param("contact_id", "body", "string", false, "Var olan kişi. email veya platform_id adresi dolu olmalıdır.", "Existing contact. email or platform_id must already be an address."),
+      param("subject", "body", "string", true, "Konu.", "Subject."),
+      param("message", "body", "string", true, "HTML gövde.", "HTML body."),
+      param("from_email", "body", "string", false, "Kanal mailbox’ı. Boşsa varsayılan adres kullanılır.", "A channel mailbox. The default address is used when empty."),
+      param("cc_attendees", "body", "string[]", false, "Bilgi alıcıları.", "CC addresses."),
+      param("bcc_attendees", "body", "string[]", false, "Gizli alıcılar.", "BCC addresses."),
+      param("images", "body", "string[]", false, "Resim URL’leri.", "Image URLs."),
+      param("documents", "body", "string[]", false, "Belge URL’leri.", "Document URLs."),
+      param("request_id", "body", "string", false, "Tekrar koruması. Aynı değer ikinci kez gelirse mevcut kayıt döner.", "Idempotency key. The same value a second time returns the existing record."),
+    ],
+    samples: [
+      {
+        title: copy("Adrese gönder", "Send to an address"),
+        request: `POST /emails/send
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "channel_id": "${ID}",
+  "to": "ayse@example.com",
+  "subject": "Siparişiniz hazır",
+  "message": "<p>Merhaba, siparişiniz hazır.</p>",
+  "cc_attendees": ["muhasebe@example.com"],
+  "documents": ["https://cdn.example.com/file.pdf"],
+  "request_id": "email-demo-1"
+}`,
+        response: envelope(
+          `{
+    "message_id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "channel_id": "${ID}",
+    "send_status": "pending",
+    "subject": "Siparişiniz hazır"
+  }`,
+          "null",
+          '"Mesaj kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "emails-reply": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "E-posta konuşmasına HTML yanıt yazar. message zorunludur. mode reply veya reply_all olabilir. Konuşma e-posta kanalında değilse 404 döner.",
+      "Replies in an email thread with HTML. message is required. mode can be reply or reply_all. A conversation that is not email returns 404.",
+    ),
+    params: [
+      param("conversationId", "path", "string", true, "E-posta konuşması.", "Email conversation."),
+      param("message", "body", "string", true, "HTML yanıt.", "HTML reply."),
+      param("mode", "body", "string", false, "reply veya reply_all. Varsayılan reply.", "reply or reply_all. Defaults to reply."),
+      param("request_id", "body", "string", false, "Aynı değer ikinci kez gelirse mevcut kayıt döner.", "The same value a second time returns the existing record."),
+    ],
+    samples: [
+      {
+        title: copy("Yanıt", "Reply"),
+        request: `POST /emails/${CONVERSATION}/reply
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "message": "<p>Teşekkürler, notunuz ulaştı.</p>",
+  "mode": "reply"
+}`,
+        response: envelope(
+          `{
+    "message_id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "channel_id": "${ID}",
+    "send_status": "pending"
+  }`,
+          "null",
+          '"Mesaj kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "emails-status": {
+    auth: "bearer",
+    description: copy(
+      "Yalnızca e-postanın gönderim durumu. Gövde, alıcı ve ek dönmez.",
+      "Delivery status of an email only. Body, recipients, and attachments are omitted.",
+    ),
+    params: [
+      param("id", "path", "string", true, "E-posta kaydının kimliği. message_id ile aynıdır.", "Email record id. The same value as message_id."),
+    ],
+    samples: [
+      {
+        title: copy("Durum", "Status"),
+        request: `GET /emails/${MESSAGE}/status
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "send_status": "sent",
+    "send_error": null,
+    "sent_at": "2026-12-12T08:00:00.000Z",
+    "is_delivered": true,
+    "delivered_at": "2026-12-12T08:00:03.000Z",
+    "is_read": false,
+    "read_at": null
+  }`),
+      },
+    ],
+  },
+  "calls-dial": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Tek giden arama başlatır. phone ile contact_id birlikte gitmez. Numara sistemde kişi değilse telefon kanalında kişi oluşturulur. channel_id, tenant’ta tek aktif telefon kanalı varsa boş bırakılabilir; birden fazla hat varsa zorunludur. Kanal pasifse, çağrı merkezi bağlı değilse, giden hat yoksa veya arama dakikası yoksa sağlayıcı aranmaz. first_message en fazla 400 karakter olabilir. {{business_name}} için variables içinde değer istenmez.",
+      "Starts one outbound call. phone and contact_id are mutually exclusive. A number that is not a contact yet is created on the phone channel. channel_id can be omitted when the tenant has one active phone channel; it is required when several lines are active. If the channel is inactive, the call center is disconnected, there is no outbound line, or there are no call minutes, the provider is not called. first_message can be at most 400 characters. {{business_name}} does not need a value in variables.",
+    ),
+    params: [
+      param("phone", "body", "string", false, "Aranacak numara. contact_id ile birlikte gitmez.", "Number to call. Mutually exclusive with contact_id."),
+      param("contact_id", "body", "string", false, "Kayıtlı kişi. Numara kişinin phone veya phones alanından alınır.", "Saved contact. The number is taken from phone or phones."),
+      param("channel_id", "body", "string", false, "Telefon kanalı. Tek aktif kanal varsa opsiyoneldir.", "Phone channel. Optional when only one active channel exists."),
+      param("name", "body", "string", false, "Kişi yoksa oluşturulurken yazılacak ad.", "Name used when a missing contact is created."),
+      param("first_message", "body", "string", false, "Açılış cümlesi. En fazla 400 karakter.", "Opening line. 400 characters at most."),
+      param("extra_instructions", "body", "string", false, "Arama sırasında uyulacak ek yönerge.", "Extra instructions for the call."),
+      param("variables", "body", "object", false, "Açılıştaki yer tutucular. Örnek: { \"ad\": \"Ayşe\" }.", "Placeholders in the opening line. Example: { \"ad\": \"Ayşe\" }."),
+      param("trunk_id", "body", "string", false, "Birden fazla giden hat varsa seçilen hat.", "Outbound trunk when several lines exist."),
+    ],
+    samples: [
+      {
+        title: copy("Numara ile ara", "Dial a number"),
+        request: `POST /calls/dial
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "phone": "905551112233",
+  "first_message": "Merhaba, teslimatınız için arıyorum.",
+  "extra_instructions": "Teslimat için uygun olduğu günü sor."
+}`,
+        response: envelope(
+          `{
+    "call_id": "65f1a2b3c4d5e6f7a8b9c0dc",
+    "channel_id": "${ID}",
+    "contact_id": "${CONTACT}",
+    "contact_created": true,
+    "to": "+905551112233",
+    "status": "dialing"
+  }`,
+          "null",
+          '"Arama kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "messages-status": {
+    auth: "bearer",
+    description: copy(
+      "Gönderilen mesajın durumu. Gövde ve medya dönmez. Kayıt yoksa 404.",
+      "Status of a sent message. Body and media are omitted. A missing record is 404.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Mesaj kimliği. Gönderim yanıtındaki message_id.", "Message id. The message_id from the send response."),
+    ],
+    samples: [
+      {
+        title: copy("Durum", "Status"),
+        request: `GET /messages/${MESSAGE}/status
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "id": "${MESSAGE}",
+    "conversation_id": "${CONVERSATION}",
+    "send_status": "sent",
+    "send_error": null,
+    "sent_at": "2026-12-12T08:00:00.000Z",
+    "is_delivered": true,
+    "delivered_at": "2026-12-12T08:00:02.000Z",
+    "is_read": false,
+    "read_at": null
+  }`),
+      },
+    ],
+  },
+};
