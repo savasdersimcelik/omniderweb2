@@ -1,4 +1,11 @@
-import { ChartColumnIcon, CheckCircle2Icon, MegaphoneIcon, MessageSquareTextIcon, SmartphoneIcon } from "lucide-react";
+import {
+  CalendarClockIcon,
+  ChartColumnIcon,
+  CheckCircle2Icon,
+  MegaphoneIcon,
+  RepeatIcon,
+  SendIcon,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { MessagingCampaignArt } from "./MessagingCampaignArt";
@@ -6,8 +13,9 @@ import { MessagingCampaignArt } from "./MessagingCampaignArt";
 import "./messaging-panels.css";
 
 const MODES = [
-  { id: "template", Icon: MessageSquareTextIcon },
-  { id: "sms", Icon: SmartphoneIcon },
+  { id: "once", Icon: SendIcon },
+  { id: "recurring", Icon: RepeatIcon },
+  { id: "scheduled", Icon: CalendarClockIcon },
 ] as const;
 
 const METRICS = ["audience", "submitted", "delivered", "read", "failed", "skipped"] as const;
@@ -55,19 +63,29 @@ export async function MessagingCampaignSection() {
         <div className="mp-campaigns__types">
           {MODES.map(({ id, Icon }) => (
             <article key={id} className="mp-campaigns__card" data-mode={id}>
-              <div className="mp-campaigns__field">
-                <p className="mp-campaigns__caption">
+              <div className="mp-campaigns__mesh" aria-hidden="true" />
+              <header className="mp-campaigns__header">
+                <div className="mp-campaigns__heading">
                   <Icon aria-hidden="true" />
-                  {t(`modes.${id}.tag`)}
-                </p>
-                <p className="mp-campaigns__quote">{t(`modes.${id}.title`)}</p>
-                <div className="mp-campaigns__art">
-                  <MessagingCampaignArt id={id} />
+                  <h3>{t(`modes.${id}.title`)}</h3>
                 </div>
-              </div>
-              <div className="mp-campaigns__sheet">
                 <p>{t(`modes.${id}.body`)}</p>
-                <p className="mp-campaigns__meta">{t(`modes.${id}.meta`)}</p>
+              </header>
+
+              <div className="mp-campaigns__preview">
+                <div className="mp-campaigns__frame">
+                  <div className="mp-campaigns__sheet">
+                    <p className="mp-campaigns__caption">
+                      <Icon aria-hidden="true" />
+                      {t(`modes.${id}.tag`)}
+                    </p>
+                    <p className="mp-campaigns__quote">{t(`modes.${id}.quote`)}</p>
+                    <div className="mp-campaigns__art">
+                      <MessagingCampaignArt id={id} />
+                    </div>
+                    <p className="mp-campaigns__meta">{t(`modes.${id}.meta`)}</p>
+                  </div>
+                </div>
               </div>
             </article>
           ))}

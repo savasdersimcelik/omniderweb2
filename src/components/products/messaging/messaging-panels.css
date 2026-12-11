@@ -235,7 +235,7 @@
 
 .mp-health {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -244,131 +244,178 @@
 
 .mp-health__card {
   --health-accent: #6366f1;
-  --health-wash: color-mix(in srgb, var(--health-accent) 14%, #f7f8fc);
+  --health-accent-dark: #818cf8;
+  --health-shadow: color-mix(in srgb, #312e81 22%, transparent);
+  --health-from: color-mix(in srgb, var(--health-accent) 12%, white);
+  --health-via: color-mix(in srgb, var(--health-accent) 18%, white);
+  --health-to: color-mix(in srgb, var(--health-accent) 28%, white);
+  --health-mesh: color-mix(in srgb, var(--health-accent) 22%, transparent);
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 22rem;
+  height: 23rem;
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 1.4rem;
-  background: var(--health-wash);
+  border: 3px solid #fff;
+  border-radius: 1.25rem;
+  background-color: var(--health-from);
+  background-image: linear-gradient(
+    to bottom,
+    var(--health-from),
+    var(--health-via),
+    var(--health-to)
+  );
+  box-shadow: 0 10px 28px -10px var(--health-shadow);
+  color: var(--color-ink, #0f172a);
 }
 
 .mp-health__card[data-card="quality"] {
   --health-accent: #8b5cf6;
+  --health-accent-dark: #a78bfa;
+  --health-shadow: color-mix(in srgb, #4c1d95 22%, transparent);
 }
 
 .mp-health__card[data-card="delivery"] {
   --health-accent: #0284c7;
+  --health-accent-dark: #38bdf8;
+  --health-shadow: color-mix(in srgb, #0c4a6e 22%, transparent);
 }
 
-.dark .mp-health__card {
-  --health-wash: color-mix(in srgb, var(--health-accent) 22%, var(--mp-surface));
-}
-
-.mp-health__field {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-height: 11rem;
-  flex: 1;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.85rem;
-  padding: 4.4rem 1.25rem 0.85rem;
-}
-
-.mp-health__field::before {
-  content: "";
+.mp-health__mesh {
   position: absolute;
-  z-index: 0;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--health-accent) 28%, transparent), transparent 58%),
-    repeating-radial-gradient(
-      circle at 102% 120%,
-      transparent 0 14px,
-      color-mix(in srgb, var(--health-accent) 22%, transparent) 15px 16px,
-      transparent 17px 24px
-    );
-  mask-image: linear-gradient(160deg, black, transparent 78%);
+  z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 8%, var(--health-mesh), transparent 62%),
+    radial-gradient(
+      ellipse 55% 45% at 88% 92%,
+      color-mix(in srgb, var(--health-accent) 14%, transparent),
+      transparent 58%
+    );
+  opacity: 0.9;
 }
 
-.mp-health__caption,
-.mp-health__value {
+.mp-health__header {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 0;
 }
 
-.mp-health__caption {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
+.mp-health__heading {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin: 0;
-  color: var(--health-accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.055em;
-  line-height: 1.2;
-  text-transform: uppercase;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.mp-health__caption svg {
-  width: 1.05rem;
-  height: 1.05rem;
+.mp-health__heading svg {
+  width: 1.1rem;
+  height: 1.1rem;
   flex-shrink: 0;
+  color: color-mix(in srgb, var(--health-accent) 72%, #1e1b4b);
 }
 
-.mp-health__value {
-  max-width: 16ch;
+.mp-health__heading h3 {
   margin: 0;
-  color: var(--mp-ink);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1.22;
-  text-wrap: pretty;
-  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
-.mp-health__card[data-card="delivery"] .mp-health__value {
-  max-width: 18ch;
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+.mp-health__header > p {
+  margin: 0;
+  color: var(--color-ink-muted, #475569);
+  font-size: 0.78125rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.mp-health__preview {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  height: 14.5rem;
+  width: 100%;
+}
+
+.mp-health__frame {
+  position: absolute;
+  z-index: 1;
+  right: -1.35rem;
+  bottom: 1.5rem;
+  left: 1.75rem;
+  border: 1px solid color-mix(in srgb, #fff 80%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, #fff 45%, transparent);
+  padding: 0.25rem;
+  box-shadow: 0 12px 28px -10px var(--health-shadow);
 }
 
 .mp-health__sheet {
   display: grid;
   align-content: start;
   gap: 0.65rem;
-  margin: 0.5rem;
-  border-radius: 1rem;
-  background: var(--mp-surface);
-  padding: 1.15rem 1.15rem 1.2rem;
+  border: 1px solid var(--color-line-subtle, #e2e8f0);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #fff 95%, transparent);
+  padding: 1rem 1rem 1.05rem;
+  color: var(--color-ink, #0f172a);
 }
 
-.mp-health__sheet p {
+.mp-health__caption {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0;
-  color: var(--mp-muted);
-  font-size: 0.875rem;
-  line-height: 1.55;
+  color: var(--health-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
-.mp-health__sheet .mp-health__note {
-  color: var(--mp-ink);
+.mp-health__caption svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+}
+
+.mp-health__value {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--color-ink, #0f172a);
+  font-size: 1.35rem;
   font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-health__card[data-card="delivery"] .mp-health__value {
+  max-width: 20ch;
+  font-size: 1.1rem;
+}
+
+.mp-health__note {
+  margin: 0;
+  color: var(--color-ink-subtle, #64748b);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .mp-health__meter {
   height: 0.45rem;
   overflow: hidden;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--health-accent) 16%, var(--mp-muted-bg));
+  background: color-mix(in srgb, var(--health-accent) 14%, #e2e8f0);
 }
 
 .mp-health__meter > span {
@@ -385,6 +432,59 @@
   }
 }
 
+.dark .mp-health__card {
+  border-color: color-mix(in srgb, #27272a 90%, transparent);
+  background-color: #1a1624;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--health-accent-dark) 18%, #231b2e),
+    color-mix(in srgb, var(--health-accent-dark) 10%, #1d1726),
+    #181320
+  );
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  color: #fafafa;
+}
+
+.dark .mp-health__heading svg {
+  color: #e4e4e7;
+}
+
+.dark .mp-health__header > p {
+  color: #a1a1aa;
+}
+
+.dark .mp-health__frame {
+  border-color: color-mix(in srgb, #3f3f46 60%, transparent);
+  background: color-mix(in srgb, #27272a 40%, transparent);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+}
+
+.dark .mp-health__sheet {
+  border-color: #27272a;
+  background: color-mix(in srgb, #18181b 95%, transparent);
+  color: #fafafa;
+}
+
+.dark .mp-health__caption {
+  color: var(--health-accent-dark);
+}
+
+.dark .mp-health__value {
+  color: #fafafa;
+}
+
+.dark .mp-health__note {
+  color: #a1a1aa;
+}
+
+.dark .mp-health__meter {
+  background: color-mix(in srgb, var(--health-accent-dark) 18%, #27272a);
+}
+
+.dark .mp-health__meter > span {
+  background: var(--health-accent-dark);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mp-panel__tab {
     transition: none;
@@ -393,104 +493,159 @@
 
 .mp-rich {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: stretch;
 }
 
 .mp-rich__card {
   --rich-accent: #6366f1;
-  --rich-wash: color-mix(in srgb, var(--rich-accent) 14%, #f7f8fc);
+  --rich-accent-dark: #818cf8;
+  --rich-shadow: color-mix(in srgb, #312e81 22%, transparent);
+  --rich-from: color-mix(in srgb, var(--rich-accent) 12%, white);
+  --rich-via: color-mix(in srgb, var(--rich-accent) 18%, white);
+  --rich-to: color-mix(in srgb, var(--rich-accent) 28%, white);
+  --rich-mesh: color-mix(in srgb, var(--rich-accent) 22%, transparent);
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 32rem;
+  height: 23rem;
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 1.4rem;
-  background: var(--rich-wash);
-  box-shadow: 0 18px 45px -35px #101d34a8;
+  border: 3px solid #fff;
+  border-radius: 1.25rem;
+  background-color: var(--rich-from);
+  background-image: linear-gradient(to bottom, var(--rich-from), var(--rich-via), var(--rich-to));
+  box-shadow: 0 10px 28px -10px var(--rich-shadow);
+  color: var(--color-ink, #0f172a);
 }
 
 .mp-rich__card[data-mode="catalog"] {
   --rich-accent: #8b5cf6;
+  --rich-accent-dark: #a78bfa;
+  --rich-shadow: color-mix(in srgb, #4c1d95 22%, transparent);
 }
 
 .mp-rich__card[data-mode="location"] {
   --rich-accent: #0284c7;
+  --rich-accent-dark: #38bdf8;
+  --rich-shadow: color-mix(in srgb, #0c4a6e 22%, transparent);
 }
 
-.mp-rich__field {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-height: 18.5rem;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 4.4rem 1.25rem 0.85rem;
-}
-
-.mp-rich__field::before {
-  content: "";
+.mp-rich__mesh {
   position: absolute;
-  z-index: 0;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--rich-accent) 28%, transparent), transparent 58%),
-    repeating-radial-gradient(
-      circle at 102% 120%,
-      transparent 0 14px,
-      color-mix(in srgb, var(--rich-accent) 22%, transparent) 15px 16px,
-      transparent 17px 24px
-    );
-  mask-image: linear-gradient(160deg, black, transparent 78%);
+  z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 8%, var(--rich-mesh), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 88% 92%, color-mix(in srgb, var(--rich-accent) 14%, transparent), transparent 58%);
+  opacity: 0.9;
 }
 
-.mp-rich__caption,
-.mp-rich__quote,
-.mp-rich__art {
+.mp-rich__header {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.mp-rich__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mp-rich__heading svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--rich-accent) 72%, #1e1b4b);
+}
+
+.mp-rich__heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--color-ink, #0f172a);
+}
+
+.mp-rich__header > p {
+  margin: 0;
+  color: var(--color-ink-muted, #475569);
+  font-size: 0.78125rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.mp-rich__preview {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  height: 14.5rem;
+  width: 100%;
+}
+
+.mp-rich__frame {
+  position: absolute;
+  z-index: 1;
+  right: -1.35rem;
+  bottom: 1.5rem;
+  left: 1.75rem;
+  border: 1px solid color-mix(in srgb, #fff 80%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, #fff 45%, transparent);
+  padding: 0.25rem;
+  box-shadow: 0 12px 28px -10px var(--rich-shadow);
+}
+
+.mp-rich__sheet {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  border: 1px solid var(--color-line-subtle, #e2e8f0);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #fff 95%, transparent);
+  padding: 1rem 1rem 1.05rem;
+  color: var(--color-ink, #0f172a);
 }
 
 .mp-rich__caption {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin: 0;
   color: var(--rich-accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.055em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
 .mp-rich__caption svg {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 0.9rem;
+  height: 0.9rem;
   flex-shrink: 0;
 }
 
 .mp-rich__quote {
-  max-width: 14ch;
+  max-width: 16ch;
   margin: 0;
-  color: var(--color-ink, #172332);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1.22;
+  color: var(--color-ink, #0f172a);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
   text-wrap: pretty;
 }
 
 .mp-rich__art {
-  margin-top: auto;
-  height: 8.5rem;
+  height: 5rem;
 }
 
 .mp-rich__art svg {
@@ -499,40 +654,30 @@
   height: 100%;
 }
 
-.mp-rich__sheet {
-  display: grid;
-  align-content: start;
-  gap: 0.65rem;
-  margin: 0.5rem;
-  border-radius: 1rem;
-  background: var(--color-surface, #fff);
-  padding: 1.15rem 1.15rem 1.2rem;
-  color: var(--color-ink, #172332);
+.mp-rich__sheet .mp-panel__actions {
+  gap: 0.35rem;
 }
 
-.mp-rich__sheet h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-}
-
-.mp-rich__sheet p {
-  margin: 0;
-  color: var(--color-ink-subtle, #64748b);
-  font-size: 0.875rem;
-  line-height: 1.55;
+.mp-rich__sheet .mp-panel__chip {
+  background: color-mix(in srgb, var(--rich-accent) 8%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rich-accent) 28%, var(--color-line, #e2e8f0));
+  color: color-mix(in srgb, var(--rich-accent) 70%, #1e1b4b);
+  font-size: 0.75rem;
+  padding: 0.28rem 0.65rem;
 }
 
 .mp-rich__meta {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  margin: 0;
+  color: var(--color-ink-subtle, #64748b);
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
 
 .mp-rich__meta strong {
-  color: var(--color-ink, #172332);
+  color: var(--color-ink, #0f172a);
   font-weight: 650;
 }
 
@@ -545,6 +690,69 @@
   .mp-rich {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.dark .mp-rich__card {
+  border-color: color-mix(in srgb, #27272a 90%, transparent);
+  background-color: #1a1624;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--rich-accent-dark) 18%, #231b2e),
+    color-mix(in srgb, var(--rich-accent-dark) 10%, #1d1726),
+    #181320
+  );
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  color: #fafafa;
+}
+
+.dark .mp-rich__heading svg {
+  color: #e4e4e7;
+}
+
+.dark .mp-rich__heading h3 {
+  color: #fafafa;
+}
+
+.dark .mp-rich__header > p {
+  color: #a1a1aa;
+}
+
+.dark .mp-rich__frame {
+  border-color: color-mix(in srgb, #3f3f46 60%, transparent);
+  background: color-mix(in srgb, #27272a 40%, transparent);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+}
+
+.dark .mp-rich__sheet {
+  border-color: #27272a;
+  background: color-mix(in srgb, #18181b 95%, transparent);
+  color: #fafafa;
+}
+
+.dark .mp-rich__caption {
+  color: var(--rich-accent-dark);
+}
+
+.dark .mp-rich__quote {
+  color: #fafafa;
+}
+
+.dark .mp-rich__sheet .mp-panel__chip {
+  background: color-mix(in srgb, var(--rich-accent-dark) 16%, #18181b);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rich-accent-dark) 35%, #3f3f46);
+  color: #e4e4e7;
+}
+
+.dark .mp-rich__meta {
+  color: #a1a1aa;
+}
+
+.dark .mp-rich__meta strong {
+  color: #fafafa;
+}
+
+.dark .mp-rich__meta svg {
+  color: var(--rich-accent-dark);
 }
 
 .mp-campaigns__intro {
@@ -578,99 +786,168 @@
 
 .mp-campaigns__types {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: stretch;
 }
 
 .mp-campaigns__card {
-  --campaign-accent: var(--mp-primary);
-  --campaign-wash: color-mix(in srgb, var(--mp-primary) 14%, var(--mp-muted-bg));
+  --campaign-accent: #6366f1;
+  --campaign-accent-dark: #818cf8;
+  --campaign-shadow: color-mix(in srgb, #312e81 22%, transparent);
+  --campaign-from: color-mix(in srgb, var(--campaign-accent) 12%, white);
+  --campaign-via: color-mix(in srgb, var(--campaign-accent) 18%, white);
+  --campaign-to: color-mix(in srgb, var(--campaign-accent) 28%, white);
+  --campaign-mesh: color-mix(in srgb, var(--campaign-accent) 22%, transparent);
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 32rem;
+  height: 23rem;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1.4rem;
-  background: var(--campaign-wash);
-}
-
-.mp-campaigns__card[data-mode="sms"] {
-  --campaign-accent: var(--mp-deep);
-  --campaign-wash: color-mix(in srgb, var(--mp-deep) 12%, var(--mp-muted-bg));
-}
-
-.mp-campaigns__field {
-  position: relative;
   isolation: isolate;
-  display: flex;
-  min-height: 18.5rem;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 4.4rem 1.25rem 0.85rem;
+  border: 3px solid #fff;
+  border-radius: 1.25rem;
+  background-color: var(--campaign-from);
+  background-image: linear-gradient(
+    to bottom,
+    var(--campaign-from),
+    var(--campaign-via),
+    var(--campaign-to)
+  );
+  box-shadow: 0 10px 28px -10px var(--campaign-shadow);
+  color: var(--color-ink, #0f172a);
 }
 
-.mp-campaigns__field::before {
-  content: "";
+.mp-campaigns__card[data-mode="recurring"] {
+  --campaign-accent: #8b5cf6;
+  --campaign-accent-dark: #a78bfa;
+  --campaign-shadow: color-mix(in srgb, #4c1d95 22%, transparent);
+}
+
+.mp-campaigns__card[data-mode="scheduled"] {
+  --campaign-accent: #0284c7;
+  --campaign-accent-dark: #38bdf8;
+  --campaign-shadow: color-mix(in srgb, #0c4a6e 22%, transparent);
+}
+
+.mp-campaigns__mesh {
   position: absolute;
-  z-index: 0;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--campaign-accent) 26%, transparent), transparent 58%),
-    repeating-radial-gradient(
-      circle at 102% 120%,
-      transparent 0 14px,
-      color-mix(in srgb, var(--campaign-accent) 22%, transparent) 15px 16px,
-      transparent 17px 24px
-    );
-  mask-image: linear-gradient(160deg, black, transparent 78%);
+  z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 8%, var(--campaign-mesh), transparent 62%),
+    radial-gradient(
+      ellipse 55% 45% at 88% 92%,
+      color-mix(in srgb, var(--campaign-accent) 14%, transparent),
+      transparent 58%
+    );
+  opacity: 0.9;
 }
 
-.mp-campaigns__caption,
-.mp-campaigns__quote,
-.mp-campaigns__art {
+.mp-campaigns__header {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.mp-campaigns__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mp-campaigns__heading svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--campaign-accent) 72%, #1e1b4b);
+}
+
+.mp-campaigns__heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--color-ink, #0f172a);
+}
+
+.mp-campaigns__header > p {
+  margin: 0;
+  color: var(--color-ink-muted, #475569);
+  font-size: 0.78125rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.mp-campaigns__preview {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  height: 14.5rem;
+  width: 100%;
+}
+
+.mp-campaigns__frame {
+  position: absolute;
+  z-index: 1;
+  right: -1.35rem;
+  bottom: 1.5rem;
+  left: 1.75rem;
+  border: 1px solid color-mix(in srgb, #fff 80%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, #fff 45%, transparent);
+  padding: 0.25rem;
+  box-shadow: 0 12px 28px -10px var(--campaign-shadow);
+}
+
+.mp-campaigns__sheet {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  border: 1px solid var(--color-line-subtle, #e2e8f0);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #fff 95%, transparent);
+  padding: 1rem 1rem 1.05rem;
+  color: var(--color-ink, #0f172a);
 }
 
 .mp-campaigns__caption {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin: 0;
   color: var(--campaign-accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.055em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
 .mp-campaigns__caption svg {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 0.9rem;
+  height: 0.9rem;
   flex-shrink: 0;
 }
 
 .mp-campaigns__quote {
-  max-width: 16ch;
+  max-width: 18ch;
   margin: 0;
-  color: var(--mp-ink);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1.22;
+  color: var(--color-ink, #0f172a);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
   text-wrap: pretty;
 }
 
 .mp-campaigns__art {
-  margin-top: auto;
-  height: 8.75rem;
+  height: 4.75rem;
 }
 
 .mp-campaigns__art svg {
@@ -679,26 +956,61 @@
   height: 100%;
 }
 
-.mp-campaigns__sheet {
-  display: grid;
-  align-content: start;
-  gap: 0.7rem;
-  margin: 0.5rem;
-  border-radius: 1rem;
-  background: var(--mp-surface);
-  padding: 1.15rem 1.15rem 1.2rem;
-}
-
-.mp-campaigns__sheet p {
+.mp-campaigns__meta {
   margin: 0;
-  color: var(--mp-muted);
-  font-size: 0.875rem;
-  line-height: 1.55;
+  color: var(--color-ink-subtle, #64748b);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.mp-campaigns__sheet .mp-campaigns__meta {
-  color: var(--mp-ink);
-  font-weight: 650;
+.dark .mp-campaigns__card {
+  border-color: color-mix(in srgb, #27272a 90%, transparent);
+  background-color: #1a1624;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--campaign-accent-dark) 18%, #231b2e),
+    color-mix(in srgb, var(--campaign-accent-dark) 10%, #1d1726),
+    #181320
+  );
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  color: #fafafa;
+}
+
+.dark .mp-campaigns__heading svg {
+  color: #e4e4e7;
+}
+
+.dark .mp-campaigns__heading h3 {
+  color: #fafafa;
+}
+
+.dark .mp-campaigns__header > p {
+  color: #a1a1aa;
+}
+
+.dark .mp-campaigns__frame {
+  border-color: color-mix(in srgb, #3f3f46 60%, transparent);
+  background: color-mix(in srgb, #27272a 40%, transparent);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+}
+
+.dark .mp-campaigns__sheet {
+  border-color: #27272a;
+  background: color-mix(in srgb, #18181b 95%, transparent);
+  color: #fafafa;
+}
+
+.dark .mp-campaigns__caption {
+  color: var(--campaign-accent-dark);
+}
+
+.dark .mp-campaigns__quote {
+  color: #fafafa;
+}
+
+.dark .mp-campaigns__meta {
+  color: #a1a1aa;
 }
 
 .mp-campaigns__split {
@@ -938,7 +1250,7 @@
 
 @media (min-width: 800px) {
   .mp-campaigns__types {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .mp-campaigns__metrics {

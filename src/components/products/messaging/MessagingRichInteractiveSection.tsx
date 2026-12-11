@@ -40,42 +40,54 @@ export async function MessagingRichInteractiveSection() {
         <div className="mp-rich">
           {MODES.map(({ id, Icon }) => (
             <article key={id} className="mp-rich__card" data-mode={id}>
-              <div className="mp-rich__field">
-                <p className="mp-rich__caption">
+              <div className="mp-rich__mesh" aria-hidden="true" />
+              <header className="mp-rich__header">
+                <div className="mp-rich__heading">
                   <Icon aria-hidden="true" />
-                  {t(`modes.${id}`)}
-                </p>
-                <p className="mp-rich__quote">
-                  {id === "replies" ? t("replies.prompt") : null}
-                  {id === "catalog" ? t("catalog.product") : null}
-                  {id === "location" ? t("location.place") : null}
-                </p>
-                <div className="mp-rich__art">
-                  <MessageKindArt id={id} />
+                  <h3>{t(`${id}.title`)}</h3>
                 </div>
-              </div>
-              <div className="mp-rich__sheet">
-                <h3>{t(`${id}.title`)}</h3>
                 <p>{t(`${id}.body`)}</p>
-                {id === "replies" ? (
-                  <div className="mp-panel__actions">
-                    <span className="mp-panel__chip text-sm">{t("replies.one")}</span>
-                    <span className="mp-panel__chip text-sm">{t("replies.two")}</span>
-                    <span className="mp-panel__chip text-sm">{t("replies.three")}</span>
+              </header>
+
+              <div className="mp-rich__preview">
+                <div className="mp-rich__frame">
+                  <div className="mp-rich__sheet">
+                    <p className="mp-rich__caption">
+                      <Icon aria-hidden="true" />
+                      {t(`modes.${id}`)}
+                    </p>
+                    <p className="mp-rich__quote">
+                      {id === "replies" ? t("replies.prompt") : null}
+                      {id === "catalog" ? t("catalog.product") : null}
+                      {id === "location" ? t("location.place") : null}
+                    </p>
+                    {id === "replies" ? (
+                      <div className="mp-panel__actions">
+                        <span className="mp-panel__chip text-sm">{t("replies.one")}</span>
+                        <span className="mp-panel__chip text-sm">{t("replies.two")}</span>
+                        <span className="mp-panel__chip text-sm">{t("replies.three")}</span>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="mp-rich__art">
+                          <MessageKindArt id={id} />
+                        </div>
+                        {id === "catalog" ? (
+                          <p className="mp-rich__meta">
+                            <strong className="tabular-nums">{t("catalog.price")}</strong>
+                            <span>{t("catalog.note")}</span>
+                          </p>
+                        ) : null}
+                        {id === "location" ? (
+                          <p className="mp-rich__meta">
+                            <MapPinIcon size={15} aria-hidden="true" />
+                            <span>{t("location.note")}</span>
+                          </p>
+                        ) : null}
+                      </>
+                    )}
                   </div>
-                ) : null}
-                {id === "catalog" ? (
-                  <p className="mp-rich__meta">
-                    <strong className="tabular-nums">{t("catalog.price")}</strong>
-                    <span>{t("catalog.note")}</span>
-                  </p>
-                ) : null}
-                {id === "location" ? (
-                  <p className="mp-rich__meta">
-                    <MapPinIcon size={15} aria-hidden="true" />
-                    <span>{t("location.note")}</span>
-                  </p>
-                ) : null}
+                </div>
               </div>
             </article>
           ))}

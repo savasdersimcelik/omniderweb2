@@ -2765,19 +2765,28 @@
     "campaign": {
       "eyebrow": "Campaigns",
       "title": "Bulk messaging",
-      "subtitle": "Send approved WhatsApp Business templates or high-volume SMS campaigns to customer segments, and track opens, delivery, and replies from one screen.",
+      "subtitle": "Send once, on a schedule, or on a recurring cadence — WhatsApp templates and SMS stay in one place with delivery and read tracking.",
       "modes": {
-        "template": {
-          "tag": "WhatsApp template",
-          "title": "An approved template",
-          "body": "A Meta-approved template goes to the segment once. The name and order number fill in, and the buttons stay on the message.",
-          "meta": "Customers who ordered this week · Tomorrow, 10:00"
+        "once": {
+          "tag": "One-time",
+          "title": "Send once",
+          "body": "Approve the audience and fire the campaign now. Template variables fill in, buttons stay on the message, and results start updating as soon as delivery begins.",
+          "quote": "Ship the notice now",
+          "meta": "Today 10:30 · 4,820 contacts"
         },
-        "sms": {
-          "tag": "SMS",
-          "title": "High-volume SMS",
-          "body": "The same kind of send can leave as a text through Netgsm, İleti Merkezi, Verimor, Twilio, or Infobip.",
-          "meta": "1,240 delivered · 3 failed"
+        "recurring": {
+          "tag": "Recurring",
+          "title": "Repeat on a schedule",
+          "body": "Run the same send every week or month without rebuilding it. The audience stays linked, and the next run queues itself.",
+          "quote": "Every Monday at 10:00",
+          "meta": "Weekly · same audience · auto next run"
+        },
+        "scheduled": {
+          "tag": "Scheduled",
+          "title": "Send at a set time",
+          "body": "Queue the campaign for a future slot in the customer’s timezone. It waits until then, then sends like a one-time run.",
+          "quote": "Tomorrow at 14:00",
+          "meta": "Queued · Europe/Istanbul"
         }
       },
       "analytics": {

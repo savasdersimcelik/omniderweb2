@@ -2765,19 +2765,28 @@
     "campaign": {
       "eyebrow": "Kampanyalar",
       "title": "Toplu mesaj gönderimi",
-      "subtitle": "Müşteri segmentlerinize WhatsApp Business onaylı şablonları veya yüksek hızlı SMS kampanyaları gönderin; açılma, teslimat ve geri dönüşleri tek ekrandan takip edin.",
+      "subtitle": "Bir kez, planlı veya tekrarlı gönder — WhatsApp şablonları ve SMS tek yerde, teslim ve okuma takibiyle.",
       "modes": {
-        "template": {
-          "tag": "WhatsApp şablonu",
-          "title": "Onaylı bir şablon",
-          "body": "Meta onaylı şablon segmente bir kez gider. Ad ve sipariş numarası dolar, butonlar mesajın üzerinde kalır.",
-          "meta": "Bu hafta sipariş veren müşteriler · Yarın, 10:00"
+        "once": {
+          "tag": "Tek seferlik",
+          "title": "Bir kez gönder",
+          "body": "Kitleyi onayla ve kampanyayı şimdi gönder. Şablon değişkenleri dolar, butonlar mesajda kalır; teslim başlar başlamaz sonuçlar güncellenir.",
+          "quote": "Bildirimi şimdi gönder",
+          "meta": "Bugün 10:30 · 4.820 kişi"
         },
-        "sms": {
-          "tag": "SMS",
-          "title": "Yüksek hacimli SMS",
-          "body": "Aynı tür gönderim Netgsm, İleti Merkezi, Verimor, Twilio veya Infobip üzerinden metin olarak çıkabilir.",
-          "meta": "1.240 teslim · 3 hata"
+        "recurring": {
+          "tag": "Tekrarlı",
+          "title": "Takvime göre tekrarla",
+          "body": "Aynı gönderimi her hafta veya ay yeniden kurmadan çalıştır. Kitle bağlı kalır, sonraki tur kendini kuyruğa alır.",
+          "quote": "Her Pazartesi 10:00",
+          "meta": "Haftalık · aynı kitle · sonraki tur otomatik"
+        },
+        "scheduled": {
+          "tag": "Planlı",
+          "title": "Belirlenen saatte gönder",
+          "body": "Kampanyayı müşterinin saat diliminde gelecekteki bir slota koy. Saat gelene kadar bekler, sonra tek seferlik gibi çıkar.",
+          "quote": "Yarın 14:00",
+          "meta": "Kuyrukta · Europe/Istanbul"
         }
       },
       "analytics": {

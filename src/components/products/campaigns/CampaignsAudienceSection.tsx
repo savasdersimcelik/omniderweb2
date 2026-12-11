@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Image from "next/image";
+import { useMemo } from "react";
 import {
   FileSpreadsheetIcon,
   FilterIcon,
@@ -12,7 +11,6 @@ import { RegisterCtaLink } from "@/components/cta";
 import { DemoRequestButton } from "@/components/demo";
 import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/reui/badge";
-import { cn } from "@/lib/utils";
 
 import "./campaigns-sections.css";
 import "./campaigns-audience.css";
@@ -38,6 +36,10 @@ const MODE_ESTIMATE = {
   import: 320,
 } as const;
 
+const STATIC_PEOPLE = ["p1", "p2", "p3"] as const;
+const DYNAMIC_TAGS = ["vip", "active"] as const;
+const IMPORT_ROWS = ["r1", "r2"] as const;
+
 export function CampaignsAudienceSection() {
   const t = useTranslations("CampaignsProductPage.audience");
   const tHero = useTranslations("ProductHero");
@@ -47,9 +49,6 @@ export function CampaignsAudienceSection() {
     [locale],
   );
 
-  const [mode, setMode] = useState<ModeId>("dynamic");
-  const estimate = format.format(MODE_ESTIMATE[mode]);
-
   return (
     <section
       id="campaigns-audience"
@@ -57,27 +56,18 @@ export function CampaignsAudienceSection() {
       aria-labelledby="campaigns-audience-title"
     >
       <Container className="section">
-        <div className="cp-split">
-          <header className="section-intro cp-copy">
+        <header className="section-intro cp-aud__intro">
+          <div>
             <p className="wa-section-label">
               <UsersIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2 id="campaigns-audience-title" className="heading-section">
+            <h2 id="campaigns-audience-title" className="heading-section mt-3">
               {t("title")}
             </h2>
+          </div>
+          <div className="cp-aud__intro-side">
             <p className="text-body text-pretty">{t("subtitle")}</p>
-            <ul className="cp-aud-points">
-              {MODES.map((id) => (
-                <li key={id}>
-                  <span className="cp-aud-points__dot" aria-hidden="true" />
-                  <span>
-                    <strong>{t(`modes.${id}.title`)}</strong>
-                    <span>{t(`modes.${id}.blurb`)}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
             <div className="flex flex-wrap items-center gap-2">
               <DemoRequestButton
                 placement="campaigns-audience"
@@ -93,61 +83,121 @@ export function CampaignsAudienceSection() {
                 {tHero("ctaSecondary")}
               </RegisterCtaLink>
             </div>
-          </header>
+          </div>
+        </header>
 
-          <article
-            className="cp-widget cp-visual-frame"
-            aria-label={t("widgetLabel")}
-          >
-            <Image
-              src="/images/products/campaigns/audience-segments.jpg"
-              alt={t("widgetLabel")}
-              width={1200}
-              height={900}
-              className="w-full object-cover"
-            />
-            <div className="cp-visual-overlay">
-              <div
-                className="cp-aud-modes w-full"
-                role="tablist"
-                aria-label={t("modesLabel")}
-              >
-                {MODES.map((id) => {
-                  const Icon = MODE_ICON[id];
-                  const active = mode === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      className={cn("cp-aud-mode", active && "is-on")}
-                      onClick={() => setMode(id)}
-                    >
-                      <Icon aria-hidden="true" />
-                      <span>{t(`modes.${id}.tab`)}</span>
-                    </button>
-                  );
-                })}
-              </div>
+        <div className="cp-aud-grid">
+          {MODES.map((id) => {
+            const Icon = MODE_ICON[id];
+            const estimate = format.format(MODE_ESTIMATE[id]);
+            return (
+              <article key={id} className="cp-aud-card" data-mode={id}>
+                <div className="cp-aud-card__mesh" aria-hidden="true" />
+                <header className="cp-aud-card__header">
+                  <div className="cp-aud-card__heading">
+                    <Icon aria-hidden="true" />
+                    <h3>{t(`modes.${id}.title`)}</h3>
+                  </div>
+                  <p>{t(`modes.${id}.blurb`)}</p>
+                </header>
 
-              <div className="flex w-full flex-wrap items-center justify-between gap-2 pt-1">
-                <div className="min-w-0">
-                  <strong className="block text-sm font-semibold tabular-nums">
-                    {t(`${mode}.estimate`, { count: estimate })}
-                  </strong>
-                  <p className="m-0 text-xs text-(--cp-muted)">
-                    {t(`${mode}.ruleHint`)}
-                  </p>
+                <div className="cp-aud-card__preview">
+                  <div className="cp-aud-card__frame">
+                    <div className="cp-aud-card__sheet">
+                      <div className="cp-aud-card__sheet-top">
+                        <p className="cp-aud-card__caption">
+                          <Icon aria-hidden="true" />
+                          {t(`modes.${id}.tab`)}
+                        </p>
+                        <Badge variant={MODE_BADGE_VARIANT[id]} radius="full">
+                          {t(`${id}.badge`)}
+                        </Badge>
+                      </div>
+
+                      <AudiencePreview id={id} t={t} />
+
+                      <p className="cp-aud-card__meta">
+                        <strong className="tabular-nums">
+                          {t(`${id}.estimate`, { count: estimate })}
+                        </strong>
+                        <span>{t(`${id}.ruleHint`)}</span>
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <Badge variant={MODE_BADGE_VARIANT[mode]} radius="full">
-                  {t(`${mode}.badge`)}
-                </Badge>
-              </div>
-            </div>
-          </article>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </section>
+  );
+}
+
+function AudiencePreview({
+  id,
+  t,
+}: {
+  id: ModeId;
+  t: (key: string) => string;
+}) {
+  if (id === "static") {
+    return (
+      <ul className="cp-aud-card__people">
+        {STATIC_PEOPLE.map((key) => (
+          <li key={key}>
+            <span className="cp-aud-card__avatar" aria-hidden="true">
+              {t(`static.people.${key}.initials`)}
+            </span>
+            <span className="cp-aud-card__person">
+              <strong>{t(`static.people.${key}.name`)}</strong>
+              <span>{t(`static.people.${key}.detail`)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (id === "dynamic") {
+    return (
+      <div className="cp-aud-card__filters">
+        <p className="cp-aud-card__filter-label">{t("dynamic.includeLabel")}</p>
+        <div className="cp-aud-card__chips">
+          {DYNAMIC_TAGS.map((tag) => (
+            <span key={tag} className="cp-aud-card__chip is-on">
+              {t(`dynamic.tags.${tag}`)}
+            </span>
+          ))}
+          <span className="cp-aud-card__chip">{t("dynamic.operators.and")}</span>
+        </div>
+        <p className="cp-aud-card__filter-label">{t("dynamic.excludeLabel")}</p>
+        <div className="cp-aud-card__chips">
+          <span className="cp-aud-card__chip is-exclude">
+            {t("dynamic.tags.cancel")}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="cp-aud-card__import">
+      <div className="cp-aud-card__file">
+        <FileSpreadsheetIcon aria-hidden="true" />
+        <span className="min-w-0">
+          <strong>{t("import.fileName")}</strong>
+          <span>{t("import.fileMeta")}</span>
+        </span>
+      </div>
+      <ul className="cp-aud-card__rows">
+        {IMPORT_ROWS.map((key) => (
+          <li key={key}>
+            <strong>{t(`import.rows.${key}.name`)}</strong>
+            <span>{t(`import.rows.${key}.channel`)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
