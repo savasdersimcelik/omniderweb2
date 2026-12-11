@@ -48,6 +48,8 @@ const TEMPLATE = "65f1a2b3c4d5e6f7a8b9c0d4";
 const WABA = "65f1a2b3c4d5e6f7a8b9c0d5";
 const MESSAGE = "65f1a2b3c4d5e6f7a8b9c0d9";
 const LABEL = "65f1a2b3c4d5e6f7a8b9c0dc";
+const DEPARTMENT = "65f1a2b3c4d5e6f7a8b9c0dd";
+const AGENT = "65f1a2b3c4d5e6f7a8b9c0de";
 
 const envelope = (data: string, meta = "null", message = "null") =>
   `{
@@ -779,6 +781,86 @@ Authorization: Bearer <access_token>`,
     {
       "id": "${LABEL}",
       "name": "Web sitesi"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 500, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "departments-list": {
+    auth: "bearer",
+    description: copy(
+      "Atamada kullanılabilen aktif departmanlar. Sayfa başı 500 kayıt, isim sırası. Her kayıtta yalnızca id ve name vardır. Pasif veya başka tenant’a ait departman dönmez.",
+      "Active departments that can receive an assignment. 500 records per page, sorted by name. Each record has only id and name. Inactive departments and other tenants’ departments are omitted.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+    ],
+    samples: [
+      {
+        title: copy("Liste", "List"),
+        request: `GET /departments?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${DEPARTMENT}",
+      "name": "Satış"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 500, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "agents-list": {
+    auth: "bearer",
+    description: copy(
+      "Atamada kullanılabilen aktif çalışanlar. id, name ve department döner. E-posta dönmez. department_id yokken departmanı olmayan çalışan da listede yer alır. department_id verilirse yalnızca o departmandaki çalışanlar döner. Geçersiz department_id 400 INVALID_ID döner.",
+      "Active employees that can receive an assignment. Returns id, name, and department. Email is omitted. Without department_id, an employee who has no department is included. With department_id, only employees in that department are returned. An invalid department_id is 400 INVALID_ID.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1. Sayfa başı 500.", "Page number. Defaults to 1. 500 per page."),
+      param("department_id", "query", "string", false, "Verilirse yalnızca bu departmandaki çalışanlar döner.", "When set, only employees in this department are returned."),
+    ],
+    samples: [
+      {
+        title: copy("Tüm çalışanlar", "All employees"),
+        request: `GET /agents?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${AGENT}",
+      "name": "Deniz Kaya",
+      "department": null
+    },
+    {
+      "id": "65f1a2b3c4d5e6f7a8b9c0df",
+      "name": "Ayşe Yılmaz",
+      "department": {
+        "id": "${DEPARTMENT}",
+        "name": "Satış"
+      }
+    }
+  ]`,
+          `{ "total": 2, "page": 1, "limit": 500, "pages": 1 }`,
+        ),
+      },
+      {
+        title: copy("Departmana göre", "By department"),
+        request: `GET /agents?page=1&department_id=${DEPARTMENT}
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "65f1a2b3c4d5e6f7a8b9c0df",
+      "name": "Ayşe Yılmaz",
+      "department": {
+        "id": "${DEPARTMENT}",
+        "name": "Satış"
+      }
     }
   ]`,
           `{ "total": 1, "page": 1, "limit": 500, "pages": 1 }`,

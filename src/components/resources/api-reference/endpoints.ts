@@ -231,6 +231,40 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
     ],
   },
   {
+    id: "departments",
+    title: { tr: "Departmanlar", en: "Departments" },
+    endpoints: [
+      {
+        id: "departments-list",
+        method: "GET",
+        path: "/departments",
+        scope: "departments:list",
+        name: { tr: "Departman listesi", en: "List departments" },
+        summary: {
+          tr: "Atamada kullanılabilen aktif departmanlar. Sayfa başı 500. Yalnızca id ve name.",
+          en: "Active departments that can receive an assignment. 500 per page. Only id and name.",
+        },
+      },
+    ],
+  },
+  {
+    id: "employees",
+    title: { tr: "Çalışanlar", en: "Employees" },
+    endpoints: [
+      {
+        id: "agents-list",
+        method: "GET",
+        path: "/agents",
+        scope: "agents:list",
+        name: { tr: "Çalışan listesi", en: "List employees" },
+        summary: {
+          tr: "Atamada kullanılabilen aktif çalışanlar. department_id ile süzülür. E-posta dönmez.",
+          en: "Active employees that can receive an assignment. Filter with department_id. Email is omitted.",
+        },
+      },
+    ],
+  },
+  {
     id: "channels",
     title: { tr: "Kanallar", en: "Channels" },
     endpoints: [
