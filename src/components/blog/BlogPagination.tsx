@@ -6,15 +6,21 @@ import { Link } from "@/i18n/navigation";
 type Props = {
   page: number;
   totalPages: number;
+  /** Base path without page query — `/blog` or `/blog/category/slug` */
+  basePath?: string;
 };
 
-export async function BlogPagination({ page, totalPages }: Props) {
+export async function BlogPagination({
+  page,
+  totalPages,
+  basePath = "/blog",
+}: Props) {
   const t = await getTranslations("BlogPage");
 
   if (totalPages <= 1) return null;
 
-  const prevHref = page <= 2 ? "/blog" : `/blog?page=${page - 1}`;
-  const nextHref = `/blog?page=${page + 1}`;
+  const prevHref = page <= 2 ? basePath : `${basePath}?page=${page - 1}`;
+  const nextHref = `${basePath}?page=${page + 1}`;
 
   return (
     <nav

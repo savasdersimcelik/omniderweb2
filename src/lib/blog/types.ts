@@ -34,3 +34,24 @@ export type BlogListResult = {
   perPage: number;
   totalPages: number;
 };
+
+export type BlogSitemapPost = {
+  publishedAt: string | null;
+  /** Locale → slug for published translations */
+  slugs: Partial<Record<"tr" | "en", string>>;
+};
+
+export type BlogCategoryNavItem = {
+  id: string;
+  name: string;
+  slug: string;
+};
+
+export type BlogCategoryDetail = BlogCategoryNavItem & {
+  description: string | null;
+};
+
+export type BlogSitemapCategory = {
+  /** Locale → category slug */
+  slugs: Partial<Record<"tr" | "en", string>>;
+};

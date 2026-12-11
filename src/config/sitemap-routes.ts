@@ -13,6 +13,7 @@ export type SitemapRoute = {
 /**
  * Central list of public URLs for sitemap.xml.
  * Add routes here as pages are created — pages do not need to exist yet.
+ * Changelog month URLs stay out until the archive goes public.
  */
 export const sitemapRoutes: SitemapRoute[] = [
   { href: "/", changeFrequency: "weekly", priority: 1 },
@@ -33,4 +34,6 @@ export const sitemapRoutes: SitemapRoute[] = [
   { href: "/marketplace", changeFrequency: "weekly", priority: 0.8 },
   { href: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { href: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { href: "/changelog", changeFrequency: "weekly", priority: 0.75 },
 ];
+

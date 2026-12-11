@@ -57,18 +57,17 @@ export async function BlogPostCard({ post, featured = false }: Props) {
           />
           <div className="blog-card__media-fade" aria-hidden />
 
-          <div className="blog-card__media-tags">
-            {post.categoryName ? (
-              <Badge variant="primary-light" radius="full">
-                {post.categoryName}
-              </Badge>
-            ) : null}
-            {featured ? (
-              <Badge variant="default" radius="full">
+          {featured ? (
+            <div className="blog-card__media-tags">
+              <Badge variant="default" size="lg" radius="full">
                 {t("featuredEyebrow")}
               </Badge>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
+
+          {post.categoryName ? (
+            <span className="blog-card__category-badge">{post.categoryName}</span>
+          ) : null}
         </div>
 
         <CardContent className="blog-card__body px-0">

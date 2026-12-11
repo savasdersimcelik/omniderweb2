@@ -83,6 +83,10 @@
     "blog": {
       "title": "Blog — Omnider",
       "description": "Omnichannel CX, yapay zekâ ve ürün güncellemeleri üzerine Omnider blog yazıları."
+    },
+    "changelog": {
+      "title": "Changelog — Omnider",
+      "description": "Omnider Changelog yakında. Ürün güncellemeleri aylık notlar halinde burada olacak."
     }
   },
   "ProductHero": {
@@ -251,7 +255,7 @@
       "blog": "Blog",
       "blogDesc": "Ürün güncellemeleri, ipuçları ve CX hikayeleri",
       "changelog": "Changelog",
-      "changelogDesc": "Her ay ne çıktığını görün",
+      "changelogDesc": "Yakında — aylık ürün notları",
       "status": "Durum sayfası",
       "statusDesc": "Uptime ve olay bildirimleri",
       "helpCenter": "Yardım merkezi",
@@ -17467,6 +17471,14 @@
     "featuredTitle": "Bu haftanın seçtikleri",
     "gridEyebrow": "Tüm yazılar",
     "gridTitle": "Keşfetmeye devam edin",
+    "categoryEyebrow": "Kategori",
+    "categoryMetaTitle": "{name} | Omnider Blog",
+    "categoryMetaDescription": "{name} kategorisindeki Omnider blog yazıları.",
+    "categories": {
+      "title": "Kategoriler",
+      "subtitle": "Konuya göre filtreleyin",
+      "all": "Tümü"
+    },
     "postsCount": "{count} yazı",
     "readMore": "Devamını oku",
     "minRead": "{minutes} dk okuma",
@@ -17480,5 +17492,12 @@
   "BlogPostPage": {
     "back": "Bloga dön",
     "minRead": "{minutes} dk okuma"
+  },
+  "ChangelogPage": {
+    "soonBadge": "Yakında",
+    "soonTitle": "Changelog yakında burada",
+    "soonDescription": "Her ay çıkan özellikleri, iyileştirmeleri ve düzeltmeleri tek yerden takip edebileceksiniz. Arşivi hazırlıyoruz — kısa süre içinde yayında.",
+    "soonPrimaryCta": "Bloga göz at",
+    "soonSecondaryCta": "Ana sayfaya dön"
   }
 }

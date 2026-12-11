@@ -3,11 +3,16 @@ import { connection } from "next/server";
 import { getBlogDb } from "@/lib/db/mongodb";
 import { renderBlogContent } from "./content";
 import { resolveFeaturedImage } from "./images";
+import { routing, type Locale } from "@/i18n/routing";
 import type {
+  BlogCategoryDetail,
+  BlogCategoryNavItem,
   BlogListResult,
   BlogPostCard,
   BlogPostDetail,
   BlogPostSeo,
+  BlogSitemapCategory,
+  BlogSitemapPost,
 } from "./types";
 
 /** Blog queries use request-time `Date` for published_at; opt out of static prerender. */
@@ -48,11 +53,18 @@ type TranslationDoc = {
   seo?: BlogPostSeo | null;
 };
 
+type CategoryDoc = {
+  is_active?: boolean;
+  sort_order?: number;
+  deletedAt?: unknown;
+};
+
 type CategoryTranslationDoc = {
   category_id?: ObjectId | string;
   language_id?: ObjectId | string;
   name?: string;
   slug?: string;
+  description?: string | null;
 };
 
 function idString(value: unknown): string {
@@ -214,10 +226,136 @@ async function hydrateCards(
   return cards;
 }
 
+/** Category IDs that have ≥1 published post translated for this language. */
+async function categoryIdsWithPublishedPosts(
+  languageId: ObjectId,
+): Promise<ObjectId[]> {
+  const db = await getBlogDb();
+  const translatedPostIds = await db
+    .collection<TranslationDoc>("blogposttranslations")
+    .distinct("post_id", { language_id: languageId });
+
+  const postIds = translatedPostIds
+    .map((id) => toObjectId(id))
+    .filter((id): id is ObjectId => id !== null);
+
+  if (postIds.length === 0) return [];
+
+  const used = await db.collection<PostDoc>("blogposts").distinct("category_id", {
+    ...publishedFilter(),
+    _id: { $in: postIds },
+    category_id: { $ne: null },
+  });
+
+  return used
+    .map((id) => toObjectId(id))
+    .filter((id): id is ObjectId => id !== null);
+}
+
+export async function listCategories(
+  locale: string,
+): Promise<BlogCategoryNavItem[]> {
+  await ensureDynamic();
+  const languageId = await languageIdForLocale(locale);
+  if (!languageId) return [];
+
+  const db = await getBlogDb();
+  const usedCategoryIds = await categoryIdsWithPublishedPosts(languageId);
+  if (usedCategoryIds.length === 0) return [];
+
+  const categories = (await db
+    .collection<CategoryDoc>("blogcategories")
+    .find({
+      _id: { $in: usedCategoryIds },
+      is_active: true,
+      ...notDeletedFilter(),
+    })
+    .sort({ sort_order: 1 })
+    .project({ _id: 1, sort_order: 1 })
+    .toArray()) as WithId<CategoryDoc>[];
+
+  if (categories.length === 0) return [];
+
+  const categoryIds = categories.map((category) => category._id);
+  const translations = await db
+    .collection<CategoryTranslationDoc>("blogcategorytranslations")
+    .find({
+      language_id: languageId,
+      category_id: { $in: categoryIds },
+    })
+    .project({ category_id: 1, name: 1, slug: 1 })
+    .toArray();
+
+  const translationByCategory = new Map<string, CategoryTranslationDoc>();
+  for (const translation of translations) {
+    translationByCategory.set(idString(translation.category_id), translation);
+  }
+
+  const items: BlogCategoryNavItem[] = [];
+  for (const category of categories) {
+    const translation = translationByCategory.get(idString(category._id));
+    const name = translation?.name?.trim();
+    const slug = translation?.slug?.trim();
+    if (!name || !slug) continue;
+    items.push({
+      id: idString(category._id),
+      name,
+      slug,
+    });
+  }
+
+  return items;
+}
+
+export async function getCategoryBySlug(
+  locale: string,
+  slug: string,
+): Promise<BlogCategoryDetail | null> {
+  await ensureDynamic();
+  const languageId = await languageIdForLocale(locale);
+  if (!languageId || !slug) return null;
+
+  const db = await getBlogDb();
+  const translation = await db
+    .collection<CategoryTranslationDoc>("blogcategorytranslations")
+    .findOne({ language_id: languageId, slug });
+
+  if (!translation) return null;
+
+  const categoryId = toObjectId(translation.category_id);
+  if (!categoryId) return null;
+
+  const category = await db.collection<CategoryDoc>("blogcategories").findOne({
+    _id: categoryId,
+    is_active: true,
+    ...notDeletedFilter(),
+  });
+
+  if (!category) return null;
+
+  const usedIds = await categoryIdsWithPublishedPosts(languageId);
+  if (!usedIds.some((id) => id.equals(categoryId))) return null;
+
+  const name = translation.name?.trim();
+  const categorySlug = translation.slug?.trim();
+  if (!name || !categorySlug) return null;
+
+  return {
+    id: categoryId.toHexString(),
+    name,
+    slug: categorySlug,
+    description:
+      typeof translation.description === "string" && translation.description.trim()
+        ? translation.description.trim()
+        : null,
+  };
+}
+
 export async function listPosts(
   locale: string,
   page = 1,
   perPage = DEFAULT_PER_PAGE,
+  options?: { categoryId?: string | null },
 ): Promise<BlogListResult> {
   await ensureDynamic();
   const languageId = await languageIdForLocale(locale);
@@ -235,6 +373,10 @@ export async function listPosts(
     };
   }
 
+  const categoryObjectId = options?.categoryId
+    ? toObjectId(options.categoryId)
+    : null;
+
   const db = await getBlogDb();
   const translatedPostIds = await db
     .collection<TranslationDoc>("blogposttranslations")
@@ -247,6 +389,7 @@ export async function listPosts(
   const filter: Document = {
     ...publishedFilter(),
     _id: { $in: objectIds },
+    ...(categoryObjectId ? { category_id: categoryObjectId } : {}),
   };
 
   const total = await db.collection("blogposts").countDocuments(filter);
@@ -361,4 +504,161 @@ export async function getPostBySlug(
     contentFormat: translation.content_format ?? "html",
     seo,
   };
+}
+
+/** All published posts with per-locale slugs for sitemap.xml */
+export async function listPublishedPostsForSitemap(): Promise<BlogSitemapPost[]> {
+  await ensureDynamic();
+
+  const db = await getBlogDb();
+  const languages = await db
+    .collection<LanguageDoc>("languages")
+    .find({
+      code: { $in: [...routing.locales] },
+      is_active: true,
+      ...notDeletedFilter(),
+    })
+    .project({ _id: 1, code: 1 })
+    .toArray();
+
+  const localeByLanguageId = new Map<string, Locale>();
+  for (const language of languages) {
+    const code = language.code;
+    if (code === "tr" || code === "en") {
+      localeByLanguageId.set(idString(language._id), code);
+    }
+  }
+
+  if (localeByLanguageId.size === 0) return [];
+
+  const languageIds = [...localeByLanguageId.keys()]
+    .map((id) => toObjectId(id))
+    .filter((id): id is ObjectId => id !== null);
+
+  const posts = (await db
+    .collection<PostDoc>("blogposts")
+    .find(publishedFilter())
+    .project({ _id: 1, published_at: 1 })
+    .toArray()) as WithId<Pick<PostDoc, "published_at">>[];
+
+  if (posts.length === 0) return [];
+
+  const postIds = posts.map((post) => post._id);
+  const translations = await db
+    .collection<TranslationDoc>("blogposttranslations")
+    .find({
+      post_id: { $in: postIds },
+      language_id: { $in: languageIds },
+    })
+    .project({ post_id: 1, language_id: 1, slug: 1 })
+    .toArray();
+
+  const slugsByPost = new Map<string, Partial<Record<Locale, string>>>();
+  for (const translation of translations) {
+    const slug = translation.slug?.trim();
+    if (!slug) continue;
+    const locale = localeByLanguageId.get(idString(translation.language_id));
+    if (!locale) continue;
+    const postKey = idString(translation.post_id);
+    const current = slugsByPost.get(postKey) ?? {};
+    current[locale] = slug;
+    slugsByPost.set(postKey, current);
+  }
+
+  const entries: BlogSitemapPost[] = [];
+  for (const post of posts) {
+    const slugs = slugsByPost.get(idString(post._id));
+    if (!slugs || Object.keys(slugs).length === 0) continue;
+    entries.push({
+      publishedAt: toIsoDate(post.published_at),
+      slugs,
+    });
+  }
+
+  return entries;
+}
+
+/** Active categories with per-locale slugs for sitemap.xml */
+export async function listPublishedCategoriesForSitemap(): Promise<
+  BlogSitemapCategory[]
+> {
+  await ensureDynamic();
+
+  const db = await getBlogDb();
+  const languages = await db
+    .collection<LanguageDoc>("languages")
+    .find({
+      code: { $in: [...routing.locales] },
+      is_active: true,
+      ...notDeletedFilter(),
+    })
+    .project({ _id: 1, code: 1 })
+    .toArray();
+
+  const localeByLanguageId = new Map<string, Locale>();
+  for (const language of languages) {
+    const code = language.code;
+    if (code === "tr" || code === "en") {
+      localeByLanguageId.set(idString(language._id), code);
+    }
+  }
+
+  if (localeByLanguageId.size === 0) return [];
+
+  const languageIds = [...localeByLanguageId.keys()]
+    .map((id) => toObjectId(id))
+    .filter((id): id is ObjectId => id !== null);
+
+  const usedByLanguage = new Map<string, Set<string>>();
+  for (const languageId of languageIds) {
+    const used = await categoryIdsWithPublishedPosts(languageId);
+    usedByLanguage.set(
+      languageId.toHexString(),
+      new Set(used.map((id) => id.toHexString())),
+    );
+  }
+
+  const categories = (await db
+    .collection<CategoryDoc>("blogcategories")
+    .find({
+      is_active: true,
+      ...notDeletedFilter(),
+    })
+    .project({ _id: 1 })
+    .toArray()) as WithId<Pick<CategoryDoc, never>>[];
+
+  if (categories.length === 0) return [];
+
+  const categoryIds = categories.map((category) => category._id);
+  const translations = await db
+    .collection<CategoryTranslationDoc>("blogcategorytranslations")
+    .find({
+      category_id: { $in: categoryIds },
+      language_id: { $in: languageIds },
+    })
+    .project({ category_id: 1, language_id: 1, slug: 1 })
+    .toArray();
+
+  const slugsByCategory = new Map<string, Partial<Record<Locale, string>>>();
+  for (const translation of translations) {
+    const slug = translation.slug?.trim();
+    if (!slug) continue;
+    const languageKey = idString(translation.language_id);
+    const locale = localeByLanguageId.get(languageKey);
+    if (!locale) continue;
+    const categoryKey = idString(translation.category_id);
+    if (!usedByLanguage.get(languageKey)?.has(categoryKey)) continue;
+    const current = slugsByCategory.get(categoryKey) ?? {};
+    current[locale] = slug;
+    slugsByCategory.set(categoryKey, current);
+  }
+
+  const entries: BlogSitemapCategory[] = [];
+  for (const category of categories) {
+    const slugs = slugsByCategory.get(idString(category._id));
+    if (!slugs || Object.keys(slugs).length === 0) continue;
+    entries.push({ slugs });
+  }
+
+  return entries;
 }

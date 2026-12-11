@@ -394,6 +394,7 @@ export const navigation: NavEntry[] = [
             key: "changelog",
             descriptionKey: "changelogDesc",
             icon: "sparkles",
+            href: "/changelog",
           },
           {
             key: "status",

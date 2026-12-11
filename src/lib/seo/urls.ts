@@ -22,3 +22,32 @@ export function languageAlternates(href: string) {
 
   return languages;
 }
+
+/** Per-locale hrefs (e.g. blog posts with different slugs). */
+export function languageAlternatesForLocales(
+  hrefByLocale: Partial<Record<Locale, string>>,
+) {
+  const languages: Record<string, string> = {};
+
+  for (const locale of routing.locales) {
+    const href = hrefByLocale[locale];
+    if (href) {
+      languages[locale] = absoluteUrl(locale, href);
+    }
+  }
+
+  const defaultHref = hrefByLocale[routing.defaultLocale];
+  if (defaultHref) {
+    languages["x-default"] = absoluteUrl(routing.defaultLocale, defaultHref);
+  } else {
+    const fallbackLocale = routing.locales.find((locale) => hrefByLocale[locale]);
+    if (fallbackLocale && hrefByLocale[fallbackLocale]) {
+      languages["x-default"] = absoluteUrl(
+        fallbackLocale,
+        hrefByLocale[fallbackLocale],
+      );
+    }
+  }
+
+  return languages;
+}

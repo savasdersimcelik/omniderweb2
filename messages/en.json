@@ -83,6 +83,10 @@
     "blog": {
       "title": "Blog — Omnider",
       "description": "Omnider articles on omnichannel CX, AI, and product updates."
+    },
+    "changelog": {
+      "title": "Changelog — Omnider",
+      "description": "Omnider Changelog is coming soon. Monthly product notes will live here."
     }
   },
   "ProductHero": {
@@ -251,7 +255,7 @@
       "blog": "Blog",
       "blogDesc": "Product updates, tips, and CX stories",
       "changelog": "Changelog",
-      "changelogDesc": "See what shipped every month",
+      "changelogDesc": "Coming soon — monthly product notes",
       "status": "Status",
       "statusDesc": "Uptime and incident updates",
       "helpCenter": "Help center",
@@ -17467,6 +17471,14 @@
     "featuredTitle": "Hand-picked for you",
     "gridEyebrow": "All posts",
     "gridTitle": "Keep exploring",
+    "categoryEyebrow": "Category",
+    "categoryMetaTitle": "{name} | Omnider Blog",
+    "categoryMetaDescription": "Omnider blog posts in the {name} category.",
+    "categories": {
+      "title": "Categories",
+      "subtitle": "Filter by topic",
+      "all": "All"
+    },
     "postsCount": "{count} posts",
     "readMore": "Read more",
     "minRead": "{minutes} min read",
@@ -17480,5 +17492,12 @@
   "BlogPostPage": {
     "back": "Back to blog",
     "minRead": "{minutes} min read"
+  },
+  "ChangelogPage": {
+    "soonBadge": "Coming soon",
+    "soonTitle": "Changelog is on the way",
+    "soonDescription": "You’ll soon track every feature, improvement, and fix in one place. We’re finishing the archive — it will be live shortly.",
+    "soonPrimaryCta": "Browse the blog",
+    "soonSecondaryCta": "Back to home"
   }
 }

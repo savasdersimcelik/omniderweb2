@@ -26,20 +26,41 @@ function CardSkeleton({ featured = false }: { featured?: boolean }) {
   );
 }
 
+function SidebarSkeleton() {
+  return (
+    <div className="flex flex-col gap-3 border border-border/40 bg-white p-5">
+      <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+      <div className="h-4 w-40 animate-pulse rounded bg-muted" />
+      <div className="mt-2 flex flex-col gap-2">
+        <div className="h-9 w-full animate-pulse rounded bg-muted" />
+        <div className="h-9 w-full animate-pulse rounded bg-muted" />
+        <div className="h-9 w-full animate-pulse rounded bg-muted" />
+      </div>
+    </div>
+  );
+}
+
 export function BlogListSkeleton() {
   return (
     <section className="blog-section bg-linear-to-b from-white via-slate-50/40 to-white">
       <Container>
-        <div className="blog-section__head">
-          <div className="flex flex-col gap-2">
-            <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-            <div className="h-6 w-48 animate-pulse rounded bg-muted" />
+        <div className="blog-layout">
+          <aside className="blog-layout__aside">
+            <SidebarSkeleton />
+          </aside>
+          <div className="blog-layout__main">
+            <div className="blog-section__head">
+              <div className="flex flex-col gap-2">
+                <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+                <div className="h-6 w-48 animate-pulse rounded bg-muted" />
+              </div>
+            </div>
+            <div className="blog-grid">
+              <CardSkeleton />
+              <CardSkeleton />
+              <CardSkeleton />
+            </div>
           </div>
-        </div>
-        <div className="blog-grid">
-          <CardSkeleton />
-          <CardSkeleton />
-          <CardSkeleton />
         </div>
       </Container>
     </section>
