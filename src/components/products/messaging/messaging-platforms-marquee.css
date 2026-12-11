@@ -1,3 +1,7 @@
+.messaging-platforms-marquee {
+  background: #ffffff;
+}
+
 /**
  * Title and description each stay on one centered line.
  * section-intro clamps headings to 2 lines and copy to 3; override that here.

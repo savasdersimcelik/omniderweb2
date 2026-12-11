@@ -2,6 +2,7 @@
    platform rest-api stylesheet is left alone. */
 
 .pd-rest {
+  background: #ffffff;
   --pd-rest-accent: var(--color-brand-600);
   --pd-rest-tint: color-mix(in srgb, var(--pd-rest-accent) 8%, var(--color-surface));
 }

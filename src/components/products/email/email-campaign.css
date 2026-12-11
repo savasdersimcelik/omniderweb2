@@ -15,6 +15,7 @@
   --ec-domain: var(--ec-primary);
   --ec-smtp: #475569;
   color: var(--ec-ink);
+  background: #ffffff;
 }
 
 .ep-campaign__header {

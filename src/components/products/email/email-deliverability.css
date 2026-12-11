@@ -12,6 +12,7 @@
   --ed-wash: color-mix(in srgb, var(--ed-soft) 55%, #f8fafc);
   --ed-success: #16a34a;
   color: var(--ed-ink);
+  background: #ffffff;
 }
 
 .ep-deliver__stage {

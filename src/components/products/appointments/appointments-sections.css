@@ -9,6 +9,7 @@
   --ap-soft: #f8fafc;
   --ap-primary: #4f46e5;
   --ap-indigo: #6366f1;
+  background: #ffffff;
   color: var(--ap-ink);
 }
 
@@ -18,6 +19,7 @@
   --ap-line: color-mix(in srgb, #6366f1 28%, #1e293b);
   --ap-surface: #0f172a;
   --ap-soft: #1e293b;
+  background: #0f172a;
 }
 
 .ap-section .wa-section-label {
@@ -30,14 +32,14 @@
   --ap-indigo: #8b5cf6;
   --ap-line: color-mix(in srgb, #8b5cf6 22%, #e2e8f0);
   --ap-soft: color-mix(in srgb, #f5f3ff 72%, #ffffff);
-  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  background: #ffffff;
 }
 
 .dark .ap-section--ai {
   --ap-primary: #a78bfa;
   --ap-indigo: #8b5cf6;
   --ap-line: color-mix(in srgb, #8b5cf6 26%, #1e293b);
-  background: color-mix(in srgb, #7c3aed 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ap-section--flow {
@@ -45,16 +47,14 @@
   --ap-indigo: #0ea5e9;
   --ap-line: color-mix(in srgb, #0ea5e9 22%, #e2e8f0);
   --ap-soft: color-mix(in srgb, #f0f9ff 78%, #ffffff);
-  background:
-    radial-gradient(50% 55% at 85% 15%, color-mix(in srgb, #0ea5e9 11%, transparent), transparent 70%),
-    linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+  background: #ffffff;
 }
 
 .dark .ap-section--flow {
   --ap-primary: #38bdf8;
   --ap-indigo: #0ea5e9;
   --ap-line: color-mix(in srgb, #0ea5e9 26%, #1e293b);
-  background: color-mix(in srgb, #0284c7 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ap-section--slots {
@@ -62,14 +62,14 @@
   --ap-indigo: #f59e0b;
   --ap-line: color-mix(in srgb, #f59e0b 25%, #e2e8f0);
   --ap-soft: color-mix(in srgb, #fffbeb 82%, #ffffff);
-  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 52%, #ffffff 100%);
+  background: #ffffff;
 }
 
 .dark .ap-section--slots {
   --ap-primary: #fbbf24;
   --ap-indigo: #f59e0b;
   --ap-line: color-mix(in srgb, #f59e0b 26%, #1e293b);
-  background: color-mix(in srgb, #d97706 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ap-section--conflict {
@@ -77,17 +77,14 @@
   --ap-indigo: #fb7185;
   --ap-line: color-mix(in srgb, #fb7185 24%, #e2e8f0);
   --ap-soft: color-mix(in srgb, #fff1f2 72%, #ffffff);
-  background:
-    radial-gradient(48% 55% at 15% 25%, color-mix(in srgb, #fb7185 10%, transparent), transparent 72%),
-    radial-gradient(45% 50% at 88% 80%, color-mix(in srgb, #6366f1 7%, transparent), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .dark .ap-section--conflict {
   --ap-primary: #fda4af;
   --ap-indigo: #fb7185;
   --ap-line: color-mix(in srgb, #fb7185 26%, #1e293b);
-  background: color-mix(in srgb, #e11d48 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ap-section--ops {
@@ -95,14 +92,14 @@
   --ap-indigo: #10b981;
   --ap-line: color-mix(in srgb, #10b981 24%, #e2e8f0);
   --ap-soft: color-mix(in srgb, #f0fdf4 76%, #ffffff);
-  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+  background: #ffffff;
 }
 
 .dark .ap-section--ops {
   --ap-primary: #34d399;
   --ap-indigo: #10b981;
   --ap-line: color-mix(in srgb, #10b981 26%, #1e293b);
-  background: color-mix(in srgb, #059669 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ap-section--sync {
@@ -110,14 +107,14 @@
   --ap-indigo: #06b6d4;
   --ap-line: color-mix(in srgb, #06b6d4 24%, #e2e8f0);
   --ap-soft: color-mix(in srgb, #ecfeff 78%, #ffffff);
-  background: linear-gradient(180deg, #ecfeff 0%, #f8fafc 100%);
+  background: #ffffff;
 }
 
 .dark .ap-section--sync {
   --ap-primary: #22d3ee;
   --ap-indigo: #06b6d4;
   --ap-line: color-mix(in srgb, #06b6d4 26%, #1e293b);
-  background: color-mix(in srgb, #0891b2 8%, #0f172a);
+  background: #0f172a;
 }
 
 /* Editorial visual showcase frame for artwork & scene mockups */

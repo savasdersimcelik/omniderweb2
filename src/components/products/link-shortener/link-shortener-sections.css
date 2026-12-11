@@ -9,6 +9,7 @@
   --ls-soft: #f8fafc;
   --ls-primary: #4f46e5;
   --ls-indigo: #6366f1;
+  background: #ffffff;
   color: var(--ls-ink);
 }
 
@@ -18,6 +19,7 @@
   --ls-line: color-mix(in srgb, #6366f1 28%, #1e293b);
   --ls-surface: #0f172a;
   --ls-soft: #1e293b;
+  background: #0f172a;
 }
 
 /* Section-level color rhythm */
@@ -25,71 +27,65 @@
   --ls-primary: #0284c7;
   --ls-indigo: #0ea5e9;
   --ls-line: color-mix(in srgb, #0ea5e9 22%, #e2e8f0);
-  background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+  background: #ffffff;
 }
 
 .dark .ls-section--auto {
   --ls-primary: #38bdf8;
   --ls-line: color-mix(in srgb, #0ea5e9 26%, #1e293b);
-  background: color-mix(in srgb, #0284c7 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ls-section--contacts {
   --ls-primary: #7c3aed;
   --ls-indigo: #8b5cf6;
   --ls-line: color-mix(in srgb, #8b5cf6 22%, #e2e8f0);
-  background:
-    radial-gradient(50% 50% at 85% 20%, color-mix(in srgb, #8b5cf6 10%, transparent), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .dark .ls-section--contacts {
   --ls-primary: #a78bfa;
   --ls-line: color-mix(in srgb, #8b5cf6 26%, #1e293b);
-  background:
-    radial-gradient(50% 50% at 85% 20%, color-mix(in srgb, #8b5cf6 14%, transparent), transparent 70%),
-    #0f172a;
+  background: #0f172a;
 }
 
 .ls-section--pixel {
   --ls-primary: #d97706;
   --ls-indigo: #f59e0b;
   --ls-line: color-mix(in srgb, #f59e0b 25%, #e2e8f0);
-  background: linear-gradient(180deg, #fffbeb 0%, #fff7ed 100%);
+  background: #ffffff;
 }
 
 .dark .ls-section--pixel {
   --ls-primary: #fbbf24;
   --ls-line: color-mix(in srgb, #f59e0b 26%, #1e293b);
-  background: color-mix(in srgb, #d97706 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ls-section--feedback {
   --ls-primary: #059669;
   --ls-indigo: #10b981;
   --ls-line: color-mix(in srgb, #10b981 24%, #e2e8f0);
-  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  background: #ffffff;
 }
 
 .dark .ls-section--feedback {
   --ls-primary: #34d399;
   --ls-line: color-mix(in srgb, #10b981 26%, #1e293b);
-  background: color-mix(in srgb, #059669 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ls-section--sso {
   --ls-primary: #4f46e5;
   --ls-indigo: #6366f1;
   --ls-line: color-mix(in srgb, #6366f1 22%, #e2e8f0);
-  background:
-    radial-gradient(50% 50% at 80% 20%, color-mix(in srgb, #6366f1 10%, transparent), transparent 70%),
-    linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+  background: #ffffff;
 }
 
 .dark .ls-section--sso {
   --ls-primary: #818cf8;
   --ls-line: color-mix(in srgb, #6366f1 26%, #1e293b);
-  background: color-mix(in srgb, #6366f1 8%, #0f172a);
+  background: #0f172a;
 }
 
 /* Editorial visual showcase frame */

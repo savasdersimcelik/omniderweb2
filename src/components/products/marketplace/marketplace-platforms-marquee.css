@@ -1,10 +1,10 @@
 /**
- * Soft wash + white chips (marketplace tokens). Inner marquee stays transparent
- * so bg-background / bg-secondary do not fight the section.
+ * White section surface; chips keep marketplace tokens.
+ * Inner marquee stays transparent so nested bg utilities do not fight the section.
  * Title and description each stay on one centered line.
  */
 .marketplace-platforms-marquee {
-  background: var(--mp-soft);
+  background: #ffffff;
 }
 
 .marketplace-platforms-marquee .marquee-logo-scroller {

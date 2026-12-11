@@ -3,6 +3,7 @@
  * Brand-led --cf-* so the shared showcase follows Omnider, not a single channel.
  */
 .messaging-ai-handoff {
+  background: #ffffff;
   --cf-primary: var(--color-brand-600, #4f46e5);
   --cf-secondary: var(--color-brand-700, #4338ca);
   --cf-tertiary: color-mix(in srgb, var(--color-brand-600, #4f46e5) 55%, #64748b);

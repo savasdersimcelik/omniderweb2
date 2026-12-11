@@ -19,6 +19,7 @@
   --ef-people: #7c3aed;
   --ef-inbox: #64748b;
   color: var(--ef-ink);
+  background: #ffffff;
 }
 
 .ep-folders__header {

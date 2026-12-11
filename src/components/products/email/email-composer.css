@@ -16,6 +16,7 @@
   --ec-domain: var(--ec-primary);
   --ec-active: #22c55e;
   color: var(--ec-ink);
+  background: #ffffff;
 }
 
 .ep-compose__header {

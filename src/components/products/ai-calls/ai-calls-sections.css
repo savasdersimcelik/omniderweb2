@@ -9,6 +9,7 @@
   --ac-soft: #f8fafc;
   --ac-primary: #4f46e5;
   --ac-indigo: #6366f1;
+  background: #ffffff;
   color: var(--ac-ink);
 }
 
@@ -18,6 +19,7 @@
   --ac-line: color-mix(in srgb, #6366f1 28%, #1e293b);
   --ac-surface: #0f172a;
   --ac-soft: #1e293b;
+  background: #0f172a;
 }
 
 /* Section-level color rhythm */
@@ -25,51 +27,45 @@
   --ac-primary: #0284c7;
   --ac-indigo: #0ea5e9;
   --ac-line: color-mix(in srgb, #0ea5e9 22%, #e2e8f0);
-  background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+  background: #ffffff;
 }
 
 .dark .ac-section--inbox {
   --ac-primary: #38bdf8;
   --ac-line: color-mix(in srgb, #0ea5e9 26%, #1e293b);
-  background: color-mix(in srgb, #0284c7 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ac-section--voice {
   --ac-primary: #7c3aed;
   --ac-indigo: #8b5cf6;
   --ac-line: color-mix(in srgb, #8b5cf6 22%, #e2e8f0);
-  background:
-    radial-gradient(50% 50% at 85% 20%, color-mix(in srgb, #8b5cf6 10%, transparent), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .dark .ac-section--voice {
   --ac-primary: #a78bfa;
   --ac-line: color-mix(in srgb, #8b5cf6 26%, #1e293b);
-  background:
-    radial-gradient(50% 50% at 85% 20%, color-mix(in srgb, #8b5cf6 14%, transparent), transparent 70%),
-    #0f172a;
+  background: #0f172a;
 }
 
 .ac-section--booking {
   --ac-primary: #d97706;
   --ac-indigo: #f59e0b;
   --ac-line: color-mix(in srgb, #f59e0b 26%, #e2e8f0);
-  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  background: #ffffff;
 }
 
 .dark .ac-section--booking {
   --ac-primary: #fbbf24;
   --ac-line: color-mix(in srgb, #f59e0b 26%, #1e293b);
-  background: color-mix(in srgb, #d97706 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ac-section--keypad {
   --ac-primary: #4f46e5;
   --ac-indigo: #6366f1;
-  background:
-    radial-gradient(45% 45% at 15% 25%, color-mix(in srgb, #6366f1 8%, transparent), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .dark .ac-section--keypad {
@@ -81,41 +77,39 @@
   --ac-primary: #0891b2;
   --ac-indigo: #06b6d4;
   --ac-line: color-mix(in srgb, #06b6d4 24%, #e2e8f0);
-  background: linear-gradient(180deg, #ecfeff 0%, #f8fafc 100%);
+  background: #ffffff;
 }
 
 .dark .ac-section--tools {
   --ac-primary: #22d3ee;
   --ac-line: color-mix(in srgb, #06b6d4 26%, #1e293b);
-  background: color-mix(in srgb, #0891b2 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ac-section--transcript {
   --ac-primary: #4f46e5;
   --ac-indigo: #6366f1;
   --ac-line: color-mix(in srgb, #6366f1 22%, #e2e8f0);
-  background:
-    radial-gradient(50% 50% at 80% 20%, color-mix(in srgb, #6366f1 10%, transparent), transparent 70%),
-    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 100%);
+  background: #ffffff;
 }
 
 .dark .ac-section--transcript {
   --ac-primary: #818cf8;
   --ac-line: color-mix(in srgb, #6366f1 26%, #1e293b);
-  background: color-mix(in srgb, #6366f1 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ac-section--quota {
   --ac-primary: #059669;
   --ac-indigo: #10b981;
   --ac-line: color-mix(in srgb, #10b981 24%, #e2e8f0);
-  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  background: #ffffff;
 }
 
 .dark .ac-section--quota {
   --ac-primary: #34d399;
   --ac-line: color-mix(in srgb, #10b981 26%, #1e293b);
-  background: color-mix(in srgb, #059669 8%, #0f172a);
+  background: #0f172a;
 }
 
 .ac-visual-frame {

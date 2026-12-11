@@ -11,6 +11,7 @@
   --mce-surface: var(--color-surface, #ffffff);
   --mce-surface-muted: var(--color-surface-muted, #f8fafc);
   color: var(--mce-ink);
+  background: #ffffff;
 }
 
 .messaging-crm-export__header {

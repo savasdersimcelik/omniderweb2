@@ -8,6 +8,7 @@
   --cm-line: var(--color-line, #e2e8f0);
   --cm-surface: #ffffff;
   --cm-muted-bg: #f8fafc;
+  background: #ffffff;
   color: var(--cm-ink);
 }
 
@@ -17,6 +18,7 @@
   --cm-line: color-mix(in srgb, #6366f1 28%, #1e293b);
   --cm-surface: #0f172a;
   --cm-muted-bg: #1e293b;
+  background: #0f172a;
 }
 
 /* Section-level color rhythm (Chatwoot / Brevo style) */
@@ -24,68 +26,63 @@
   --cm-primary: #0284c7;
   --cm-indigo: #0ea5e9;
   --cm-line: color-mix(in srgb, #0ea5e9 22%, #e2e8f0);
-  background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+  background: #ffffff;
 }
 
 .dark .cm-section--inbox {
   --cm-primary: #38bdf8;
   --cm-line: color-mix(in srgb, #0ea5e9 26%, #1e293b);
-  background: color-mix(in srgb, #0284c7 8%, #0f172a);
+  background: #0f172a;
 }
 
 .cm-section--connect {
   --cm-primary: #4f46e5;
   --cm-indigo: #06b6d4;
-  background:
-    radial-gradient(48% 55% at 88% 25%, color-mix(in srgb, #06b6d4 8%, transparent), transparent 72%),
-    radial-gradient(45% 50% at 15% 80%, color-mix(in srgb, #4f46e5 6%, transparent), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .dark .cm-section--connect {
   --cm-primary: #818cf8;
-  background:
-    radial-gradient(48% 55% at 88% 25%, color-mix(in srgb, #06b6d4 12%, transparent), transparent 72%),
-    #0f172a;
+  background: #0f172a;
 }
 
 .cm-section--ai {
   --cm-primary: #0891b2;
   --cm-indigo: #06b6d4;
   --cm-line: color-mix(in srgb, #06b6d4 24%, #e2e8f0);
-  background: linear-gradient(180deg, #ecfeff 0%, #f8fafc 100%);
+  background: #ffffff;
 }
 
 .dark .cm-section--ai {
   --cm-primary: #22d3ee;
   --cm-line: color-mix(in srgb, #06b6d4 26%, #1e293b);
-  background: color-mix(in srgb, #0891b2 8%, #0f172a);
+  background: #0f172a;
 }
 
 .cm-section--moderation {
   --cm-primary: #d97706;
   --cm-indigo: #f59e0b;
   --cm-line: color-mix(in srgb, #f59e0b 26%, #e2e8f0);
-  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  background: #ffffff;
 }
 
 .dark .cm-section--moderation {
   --cm-primary: #fbbf24;
   --cm-line: color-mix(in srgb, #f59e0b 26%, #1e293b);
-  background: color-mix(in srgb, #d97706 8%, #0f172a);
+  background: #0f172a;
 }
 
 .cm-section--context {
   --cm-primary: #7c3aed;
   --cm-indigo: #8b5cf6;
   --cm-line: color-mix(in srgb, #8b5cf6 22%, #e2e8f0);
-  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  background: #ffffff;
 }
 
 .dark .cm-section--context {
   --cm-primary: #a78bfa;
   --cm-line: color-mix(in srgb, #8b5cf6 26%, #1e293b);
-  background: color-mix(in srgb, #7c3aed 8%, #0f172a);
+  background: #0f172a;
 }
 
 /* Split layout & editorial visual showcase frame */

@@ -1,6 +1,7 @@
 /* Product email reputation / rate guardrails. Scoped under .ep-rep. */
 
 .ep-rep {
+  background: #ffffff;
   --ep-active: #881337;
   --ep-accent: #e11d48;
   --ep-panel: #fff;
@@ -14,6 +15,7 @@
   --ep-panel: #1c1917;
   --ep-muted: #292524;
   --ep-wash: color-mix(in srgb, var(--ep-accent) 18%, var(--ep-panel));
+  background: #0f172a;
 }
 
 .ep-rep__header {

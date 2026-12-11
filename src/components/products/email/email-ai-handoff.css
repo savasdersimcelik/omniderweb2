@@ -1,6 +1,7 @@
 /* Product email AI handoff. Scoped under .ep-handoff. */
 
 .ep-handoff {
+  background: #ffffff;
   --ep-active: #312e81;
   --ep-accent: #4f46e5;
   --ep-panel: #fff;
@@ -16,6 +17,7 @@
   --ep-muted: #292524;
   --ep-paper: #292524;
   --ep-wash: color-mix(in srgb, var(--ep-accent) 16%, var(--ep-panel));
+  background: #0f172a;
 }
 
 .ep-handoff__header {

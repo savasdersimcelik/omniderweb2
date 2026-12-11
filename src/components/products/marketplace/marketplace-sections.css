@@ -10,6 +10,7 @@
   --mp-primary: #4f46e5;
   --mp-indigo: #6366f1;
   --mp-accent: #f59e0b;
+  background: #ffffff;
   color: var(--mp-ink);
 }
 
@@ -19,62 +20,58 @@
   --mp-line: color-mix(in srgb, #6366f1 28%, #1e293b);
   --mp-surface: #0f172a;
   --mp-soft: #1e293b;
+  background: #0f172a;
 }
 
 /* Section-level color identity (Chatwoot/Brevo style rhythm) */
 .mp-section--stock {
-  background:
-    radial-gradient(48% 55% at 88% 25%, color-mix(in srgb, #f59e0b 9%, transparent), transparent 72%),
-    radial-gradient(45% 50% at 15% 80%, color-mix(in srgb, #4f46e5 6%, transparent), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .dark .mp-section--stock {
-  background:
-    radial-gradient(48% 55% at 88% 25%, color-mix(in srgb, #f59e0b 10%, transparent), transparent 72%),
-    #0f172a;
+  background: #0f172a;
 }
 
 .mp-section--notify {
   --mp-primary: #059669;
   --mp-indigo: #10b981;
   --mp-line: color-mix(in srgb, #10b981 24%, #e2e8f0);
-  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+  background: #ffffff;
 }
 
 .dark .mp-section--notify {
   --mp-primary: #34d399;
   --mp-indigo: #10b981;
   --mp-line: color-mix(in srgb, #10b981 26%, #1e293b);
-  background: color-mix(in srgb, #10b981 8%, #0f172a);
+  background: #0f172a;
 }
 
 .mp-section--chat {
   --mp-primary: #7c3aed;
   --mp-indigo: #8b5cf6;
   --mp-line: color-mix(in srgb, #8b5cf6 22%, #e2e8f0);
-  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  background: #ffffff;
 }
 
 .dark .mp-section--chat {
   --mp-primary: #a78bfa;
   --mp-indigo: #8b5cf6;
   --mp-line: color-mix(in srgb, #8b5cf6 26%, #1e293b);
-  background: color-mix(in srgb, #7c3aed 8%, #0f172a);
+  background: #0f172a;
 }
 
 .mp-section--orders {
   --mp-primary: #0284c7;
   --mp-indigo: #0ea5e9;
   --mp-line: color-mix(in srgb, #0ea5e9 24%, #e2e8f0);
-  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: #ffffff;
 }
 
 .dark .mp-section--orders {
   --mp-primary: #38bdf8;
   --mp-indigo: #0ea5e9;
   --mp-line: color-mix(in srgb, #0ea5e9 26%, #1e293b);
-  background: color-mix(in srgb, #0284c7 9%, #0f172a);
+  background: #0f172a;
 }
 
 /* Editorial visual showcase frame for generated artwork & mockups */

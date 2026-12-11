@@ -11,6 +11,7 @@
   --mma-surface: var(--color-surface, #ffffff);
   --mma-surface-muted: var(--color-surface-muted, #f8fafc);
   color: var(--mma-ink);
+  background: #ffffff;
 }
 
 .messaging-media-ai__header {

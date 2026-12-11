@@ -2,6 +2,7 @@
    Categorical mailbox colors; .dark pairs sit on darkened panels. */
 
 .em-product-connect {
+  background: #ffffff;
   --wa-green: #e11d48;
   --wa-teal: #be123c;
   --wa-deep: #881337;
@@ -50,6 +51,7 @@
   --ep-smtp-ink: #ede9fe;
   --ep-panel: #1c1917;
   --ep-visual: #292524;
+  background: #0f172a;
 }
 
 .em-product-connect .wa-connect__toggle {

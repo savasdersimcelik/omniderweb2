@@ -13,6 +13,7 @@
   --ma-surface: var(--color-surface, #ffffff);
   --ma-surface-muted: var(--color-surface-muted, #f8fafc);
   color: var(--ma-ink);
+  background: #ffffff;
 }
 
 .messaging-ads__header {

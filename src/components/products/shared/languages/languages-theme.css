@@ -7,6 +7,7 @@
   --pd-lang-muted: var(--color-ink-muted, #64748b);
   --pd-lang-surface: var(--color-surface, #ffffff);
   color: var(--pd-lang-ink);
+  background: #ffffff;
 }
 
 .pd-lang__shell {

@@ -13,12 +13,14 @@
   --mp-surface: var(--color-surface, #ffffff);
   --mp-muted-bg: var(--color-surface-muted, #f8fafc);
   color: var(--mp-ink);
+  background: #ffffff;
 }
 
 .dark .mp-panel {
   --mp-soft: color-mix(in srgb, var(--mp-primary) 22%, #1c1917);
   --mp-surface: #1c1917;
   --mp-muted-bg: #292524;
+  background: #0f172a;
 }
 
 .mp-panel .wa-section-label {

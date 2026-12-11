@@ -14,6 +14,7 @@
   --el-bad: #dc2626;
   --el-accent: var(--el-good);
   color: var(--el-ink);
+  background: #ffffff;
 }
 
 .ep-life.is-issue {
