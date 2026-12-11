@@ -247,6 +247,151 @@ Authorization: Bearer <access_token>`,
       },
     ],
   },
+  "conversations-assign-department": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Görüşmeyi department_id ile seçilen aktif departmana devreder. Temsilci ataması temizlenir, assignee agent olur. Başka tenant’ın görüşmesi veya departmanı 404 döner. Geçersiz kimlik 400 INVALID_ID döner. Atama değişince kayıt actor_type api ve isteği yapan API token kimliğiyle yazılır. Aynı departmana tekrar istek görüşmeyi yeniden yazmaz ve ikinci bildirim üretmez.",
+      "Assigns the conversation to an active department by department_id. The agent assignment is cleared and assignee becomes agent. Another tenant’s conversation or department is 404. An invalid id is 400 INVALID_ID. A change is stored with actor_type api and the calling API token id. Repeating the same department does not write again and does not send a second notification.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+      param("department_id", "body", "string", true, "GET /departments ile alınan departman kimliği. agent_id ile birlikte gönderilmez.", "Department id from GET /departments. Do not send it with agent_id."),
+    ],
+    samples: [
+      {
+        title: copy("Departmana devret", "Assign to department"),
+        request: `PATCH /conversations/${CONVERSATION}/assign
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "department_id": "${DEPARTMENT}"
+}`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "assignee": "agent",
+    "agent_id": null,
+    "department_id": "${DEPARTMENT}",
+    "agent": null,
+    "department": {
+      "id": "${DEPARTMENT}",
+      "name": "Satış"
+    }
+  }`,
+          "null",
+          `"Konuşma departmana devredildi."`,
+        ),
+      },
+    ],
+  },
+  "conversations-assign-agent": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Görüşmeyi agent_id ile seçilen aktif temsilciye devreder. Departman ataması temizlenir. Temsilci yanıtta id ve name ile görünür; e-posta dönmez. agent_id ve department_id aynı istekte 400 ASSIGNMENT_TARGET_CONFLICT döner. Pasif, silinmiş veya başka tenant’ın temsilcisi 404 AGENT_NOT_FOUND döner.",
+      "Assigns the conversation to an active agent by agent_id. The department assignment is cleared. The response shows the agent id and name, and omits email. agent_id and department_id in one request return 400 ASSIGNMENT_TARGET_CONFLICT. An inactive, missing, or other-tenant agent is 404 AGENT_NOT_FOUND.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+      param("agent_id", "body", "string", true, "GET /agents ile alınan temsilci kimliği. department_id ile birlikte gönderilmez.", "Agent id from GET /agents. Do not send it with department_id."),
+    ],
+    samples: [
+      {
+        title: copy("Temsilciye devret", "Assign to agent"),
+        request: `PATCH /conversations/${CONVERSATION}/assign
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "agent_id": "${AGENT}"
+}`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "assignee": "agent",
+    "agent_id": "${AGENT}",
+    "department_id": null,
+    "agent": {
+      "id": "${AGENT}",
+      "name": "Deniz Kaya"
+    },
+    "department": null
+  }`,
+          "null",
+          `"Konuşma temsilciye devredildi."`,
+        ),
+      },
+      {
+        title: copy("Çelişen hedefler", "Conflicting targets"),
+        request: `PATCH /conversations/${CONVERSATION}/assign
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "agent_id": "${AGENT}",
+  "department_id": "${DEPARTMENT}"
+}`,
+        response: `{
+  "success": false,
+  "message": "agent_id, department_id değeri geçersiz.",
+  "code": "ASSIGNMENT_TARGET_CONFLICT"
+}`,
+      },
+    ],
+  },
+  "conversations-assign-bot": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Görüşmeyi bota devreder. Kanalda chatbot akışı veya AI modeli varsa önceki temsilci ve departman temizlenir, assignee bot olur. Kanalda bot yoksa 400 BOT_NOT_AVAILABLE döner ve atama değişmez. Messenger veya Instagram insan destek penceresinde (24 saat–7 gün) 400 BOT_ASSIGN_FORBIDDEN döner ve atama korunur.",
+      "Assigns the conversation to the bot. When the channel has a chatbot flow or an AI model, the previous agent and department are cleared and assignee becomes bot. A channel without a bot returns 400 BOT_NOT_AVAILABLE and the assignment stays. During the Messenger or Instagram human-support window (24 hours–7 days) the response is 400 BOT_ASSIGN_FORBIDDEN and the assignment stays.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+      param("assignee", "body", "string", true, "Yalnızca bot. agent_id veya department_id ile birlikte gönderilmez.", "bot only. Do not send it with agent_id or department_id."),
+    ],
+    samples: [
+      {
+        title: copy("Bota devret", "Assign to bot"),
+        request: `PATCH /conversations/${CONVERSATION}/assign
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "assignee": "bot"
+}`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "assignee": "bot",
+    "agent_id": null,
+    "department_id": null,
+    "agent": null,
+    "department": null
+  }`,
+          "null",
+          `"Konuşma bota devredildi."`,
+        ),
+      },
+      {
+        title: copy("Botu olmayan kanal", "Channel without a bot"),
+        request: `PATCH /conversations/${CONVERSATION}/assign
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "assignee": "bot"
+}`,
+        response: `{
+  "success": false,
+  "message": "Bu kanalda bot tanımlı değil. Konuşmayı bota devretmek için kanala bir chatbot akışı veya AI modeli atanmalıdır.",
+  "code": "BOT_NOT_AVAILABLE"
+}`,
+      },
+    ],
+  },
   "conversations-send": {
     auth: "bearer",
     contentType: "application/json",

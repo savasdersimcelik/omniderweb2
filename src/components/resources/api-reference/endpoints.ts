@@ -1,4 +1,4 @@
-export type HttpMethod = "GET" | "POST" | "PUT";
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH";
 
 export type ApiEndpoint = {
   id: string;
@@ -76,6 +76,39 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         summary: {
           tr: "Konuşmadaki mesajları sayfalar. E-posta kanalında e-posta kayıtları gelir.",
           en: "Pages messages in a conversation. Email channels return email records.",
+        },
+      },
+      {
+        id: "conversations-assign-department",
+        method: "PATCH",
+        path: "/conversations/:id/assign",
+        scope: "conversations:assign",
+        name: { tr: "Departmana devret", en: "Assign to department" },
+        summary: {
+          tr: "department_id ile görüşmeyi departmana devreder. Aynı atamanın tekrarı ikinci bildirim üretmez.",
+          en: "Assigns the conversation to a department with department_id. Repeating the same assignment does not send a second notification.",
+        },
+      },
+      {
+        id: "conversations-assign-agent",
+        method: "PATCH",
+        path: "/conversations/:id/assign",
+        scope: "conversations:assign",
+        name: { tr: "Temsilciye devret", en: "Assign to agent" },
+        summary: {
+          tr: "agent_id ile görüşmeyi temsilciye devreder. Temsilci ve departman birlikte gönderilirse reddedilir.",
+          en: "Assigns the conversation to an agent with agent_id. Agent and department together are rejected.",
+        },
+      },
+      {
+        id: "conversations-assign-bot",
+        method: "PATCH",
+        path: "/conversations/:id/assign",
+        scope: "conversations:assign",
+        name: { tr: "Bota devret", en: "Assign to bot" },
+        summary: {
+          tr: "Uygun kanalda insan atamasını temizler. Uygun olmayan kanalda mevcut atama kalır.",
+          en: "Clears the human assignment on a suitable channel. An unsuitable channel keeps the current assignment.",
         },
       },
     ],

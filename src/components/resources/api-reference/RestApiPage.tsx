@@ -30,6 +30,7 @@ const METHOD_BADGE = {
   GET: "success-light",
   POST: "info-light",
   PUT: "warning-light",
+  PATCH: "warning-light",
 } as const;
 
 function findEndpoint(id: string | undefined): {
