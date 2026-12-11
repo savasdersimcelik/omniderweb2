@@ -79,6 +79,10 @@
     "marketplace": {
       "title": "Marketplace — Omnider",
       "description": "Manage Trendyol, Hepsiburada, and other marketplace messages in Omnider."
+    },
+    "blog": {
+      "title": "Blog — Omnider",
+      "description": "Omnider articles on omnichannel CX, AI, and product updates."
     }
   },
   "ProductHero": {
@@ -17453,5 +17457,28 @@
         }
       }
     }
+  },
+  "BlogPage": {
+    "eyebrow": "Blog",
+    "titleLead": "Insights,",
+    "titleAccent": "tips, and product stories",
+    "description": "Practical writing on omnichannel CX, AI, and team productivity.",
+    "featuredEyebrow": "Featured",
+    "featuredTitle": "Hand-picked for you",
+    "gridEyebrow": "All posts",
+    "gridTitle": "Keep exploring",
+    "postsCount": "{count} posts",
+    "readMore": "Read more",
+    "minRead": "{minutes} min read",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Fresh content is on the way. Meanwhile, explore the product or get in touch.",
+    "emptyCta": "Contact us",
+    "prev": "Previous",
+    "next": "Next",
+    "pageLabel": "Page {page} / {total}"
+  },
+  "BlogPostPage": {
+    "back": "Back to blog",
+    "minRead": "{minutes} min read"
   }
 }

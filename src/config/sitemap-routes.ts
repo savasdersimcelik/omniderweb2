@@ -32,4 +32,5 @@ export const sitemapRoutes: SitemapRoute[] = [
   { href: "/analytics", changeFrequency: "weekly", priority: 0.8 },
   { href: "/marketplace", changeFrequency: "weekly", priority: 0.8 },
   { href: "/contact", changeFrequency: "monthly", priority: 0.7 },
+  { href: "/blog", changeFrequency: "weekly", priority: 0.8 },
 ];

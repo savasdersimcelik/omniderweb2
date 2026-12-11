@@ -664,33 +664,53 @@ function ResourcesLayout({ entry, t }: { entry: NavMega; t: TNav }) {
             <div key={group.key}>
               <p className="mega-label pb-2.5">{t(`groups.${group.key}`)}</p>
               <div className="space-y-1">
-                {group.items.map((item) => (
-                  <div
-                    key={item.key}
-                    className="group/item flex cursor-default items-start gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-subtle"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-100">
-                      <NavIcon name={item.icon} className="h-4 w-4" />
-                    </span>
-                    <span className="min-w-0 pt-0.5">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-ink transition group-hover/item:text-brand-700">
-                          {t(`items.${item.key}`)}
+                {group.items.map((item) => {
+                  const content = (
+                    <>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+                        <NavIcon name={item.icon} className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0 pt-0.5">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-semibold text-ink transition group-hover/item:text-brand-700">
+                            {t(`items.${item.key}`)}
+                          </span>
+                          {item.badgeKey ? (
+                            <span className="text-[10px] font-bold tracking-wide text-brand-600 uppercase">
+                              {t(item.badgeKey)}
+                            </span>
+                          ) : null}
                         </span>
-                        {item.badgeKey ? (
-                          <span className="text-[10px] font-bold tracking-wide text-brand-600 uppercase">
-                            {t(item.badgeKey)}
+                        {item.descriptionKey ? (
+                          <span className="mt-0.5 block text-xs leading-5 text-ink-subtle">
+                            {t(`items.${item.descriptionKey}`)}
                           </span>
                         ) : null}
                       </span>
-                      {item.descriptionKey ? (
-                        <span className="mt-0.5 block text-xs leading-5 text-ink-subtle">
-                          {t(`items.${item.descriptionKey}`)}
-                        </span>
-                      ) : null}
-                    </span>
-                  </div>
-                ))}
+                    </>
+                  );
+
+                  if (item.href) {
+                    return (
+                      <Link
+                        key={item.key}
+                        href={item.href}
+                        className="group/item flex items-start gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-surface-subtle"
+                      >
+                        {content}
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={item.key}
+                      className="group/item flex cursor-default items-start gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-surface-subtle"
+                    >
+                      {content}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ))}

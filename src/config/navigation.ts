@@ -388,6 +388,7 @@ export const navigation: NavEntry[] = [
             key: "blog",
             descriptionKey: "blogDesc",
             icon: "newspaper",
+            href: "/blog",
           },
           {
             key: "changelog",

@@ -112,7 +112,9 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <DemoModalProvider>
-            <NavigationProgress />
+            <Suspense fallback={null}>
+              <NavigationProgress />
+            </Suspense>
             <Suspense fallback={null}>
               <AttributionCapture />
             </Suspense>

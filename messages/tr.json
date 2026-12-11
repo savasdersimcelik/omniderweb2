@@ -79,6 +79,10 @@
     "marketplace": {
       "title": "Pazaryeri — Omnider",
       "description": "Trendyol, Hepsiburada ve diğer pazaryeri mesajlarını Omnider’da yönetin."
+    },
+    "blog": {
+      "title": "Blog — Omnider",
+      "description": "Omnichannel CX, yapay zekâ ve ürün güncellemeleri üzerine Omnider blog yazıları."
     }
   },
   "ProductHero": {
@@ -17453,5 +17457,28 @@
         }
       }
     }
+  },
+  "BlogPage": {
+    "eyebrow": "Blog",
+    "titleLead": "İçgörüler,",
+    "titleAccent": "ipuçları ve ürün hikâyeleri",
+    "description": "Omnichannel müşteri deneyimi, yapay zekâ ve ekip verimliliği üzerine pratik yazılar.",
+    "featuredEyebrow": "Öne çıkan",
+    "featuredTitle": "Bu haftanın seçtikleri",
+    "gridEyebrow": "Tüm yazılar",
+    "gridTitle": "Keşfetmeye devam edin",
+    "postsCount": "{count} yazı",
+    "readMore": "Devamını oku",
+    "minRead": "{minutes} dk okuma",
+    "emptyTitle": "Henüz yazı yok",
+    "emptyDescription": "Yeni içerikler yakında burada olacak. Bu sırada ürünleri keşfedebilir veya bizimle iletişime geçebilirsiniz.",
+    "emptyCta": "İletişime geç",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "pageLabel": "Sayfa {page} / {total}"
+  },
+  "BlogPostPage": {
+    "back": "Bloga dön",
+    "minRead": "{minutes} dk okuma"
   }
 }

@@ -40,3 +40,11 @@ export async function getDb(): Promise<Db> {
   const client = await getMongoClient();
   return client.db(database);
 }
+
+/** Blog CMS collections (may live in a different DB than leads). */
+export async function getBlogDb(): Promise<Db> {
+  const { database } = getMongoConfig();
+  const blogDatabase = process.env.MONGO_BLOG_DATABASE || database;
+  const client = await getMongoClient();
+  return client.db(blogDatabase);
+}
