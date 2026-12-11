@@ -17634,6 +17634,81 @@
       }
     }
   },
+  "ApiRateLimits": {
+    "title": "Rate limits",
+    "lead": "These ceilings are the same for every API key. Each authenticated request counts against that key’s class bucket, plus a shared tenant bucket and a shared IP bucket. A one-second cap stops a client from spending the whole minute at once.",
+    "columns": {
+      "scope": "Scope",
+      "minute": "Per minute",
+      "burst": "Per second",
+      "concurrent": "In flight"
+    },
+    "rows": {
+      "read": {
+        "label": "Reads",
+        "hint": "GET and HEAD",
+        "minute": "300",
+        "burst": "10",
+        "concurrent": "15"
+      },
+      "write": {
+        "label": "Writes",
+        "hint": "Send, update, assign",
+        "minute": "60",
+        "burst": "5",
+        "concurrent": "5"
+      },
+      "dial": {
+        "label": "Calls",
+        "hint": "POST /calls/dial",
+        "minute": "20",
+        "burst": "2",
+        "concurrent": "5"
+      },
+      "tenant": {
+        "label": "Tenant",
+        "hint": "All keys, all classes",
+        "minute": "1,000",
+        "burst": "—",
+        "concurrent": "—"
+      },
+      "ip": {
+        "label": "IP address",
+        "hint": "Authenticated traffic from one address",
+        "minute": "1,000",
+        "burst": "—",
+        "concurrent": "—"
+      },
+      "oauth": {
+        "label": "OAuth",
+        "hint": "/oauth/authorize and /oauth/token",
+        "minute": "30",
+        "burst": "5",
+        "concurrent": "—"
+      }
+    },
+    "caption": "Token rows are per API key. Tenant and IP rows are shared across keys. A dash means that row has no separate cap of that kind.",
+    "classesTitle": "How a request is classified",
+    "classes": {
+      "read": "List and detail calls use the read bucket: conversations, messages, contacts, channels, templates, labels, agents, departments, and status checks.",
+      "write": "Sending a message or email, creating or updating a contact, and assigning a conversation use the write bucket.",
+      "dial": "POST /calls/dial uses the call bucket. It does not spend the write quota."
+    },
+    "sharedTitle": "Shared caps",
+    "shared": {
+      "separate": "Read, write, and call counters are independent. Listing the inbox does not reduce how many messages you can send.",
+      "tenant": "The tenant cap is 1,000 requests per minute across every key and every class on that account.",
+      "ip": "The IP cap is 1,000 authenticated requests per minute from one address. One key cannot reach it on its own. Several keys on the same server can.",
+      "concurrency": "In flight means requests that are still running. Each key may have 15 at once. Writes and calls also stop at 5 at once, so a burst of dials cannot fill the general pool.",
+      "oauth": "Authorize and token exchange are limited by IP, before a key exists. The discovery document at /.well-known/oauth-authorization-server is not limited."
+    },
+    "responseTitle": "When a limit is hit",
+    "responseBody": "The API responds with HTTP 429. The scope field names the counter that filled: token, tenant, ip, or concurrency. When the token bucket filled, profile names the class: read, write, or dial.",
+    "responseExampleLabel": "429 response",
+    "retryAfter": "The Retry-After header is a whole number of seconds. Wait at least that long before retrying the same request. remainingMs in the body is the same wait, in milliseconds.",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
   "StatusPage": {
     "eyebrow": "Status",
     "title": "System status",

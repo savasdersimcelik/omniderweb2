@@ -17634,6 +17634,81 @@
       }
     }
   },
+  "ApiRateLimits": {
+    "title": "İstek sınırları",
+    "lead": "Bu tavanlar her API anahtarı için aynıdır. Kimliği doğrulanmış her istek, anahtarın sınıf sayacına ek olarak paylaşılan tenant ve IP sayaçlarına da yazılır. Saniyelik tavan, dakikalık kotanın tek seferde bitmesini keser.",
+    "columns": {
+      "scope": "Kapsam",
+      "minute": "Dakikada",
+      "burst": "Saniyede",
+      "concurrent": "Aynı anda"
+    },
+    "rows": {
+      "read": {
+        "label": "Okuma",
+        "hint": "GET ve HEAD",
+        "minute": "300",
+        "burst": "10",
+        "concurrent": "15"
+      },
+      "write": {
+        "label": "Yazma",
+        "hint": "Gönder, güncelle, ata",
+        "minute": "60",
+        "burst": "5",
+        "concurrent": "5"
+      },
+      "dial": {
+        "label": "Arama",
+        "hint": "POST /calls/dial",
+        "minute": "20",
+        "burst": "2",
+        "concurrent": "5"
+      },
+      "tenant": {
+        "label": "Tenant",
+        "hint": "Tüm anahtarlar, tüm sınıflar",
+        "minute": "1.000",
+        "burst": "—",
+        "concurrent": "—"
+      },
+      "ip": {
+        "label": "IP adresi",
+        "hint": "Aynı adresten gelen doğrulanmış trafik",
+        "minute": "1.000",
+        "burst": "—",
+        "concurrent": "—"
+      },
+      "oauth": {
+        "label": "OAuth",
+        "hint": "/oauth/authorize ve /oauth/token",
+        "minute": "30",
+        "burst": "5",
+        "concurrent": "—"
+      }
+    },
+    "caption": "Token satırları her API anahtarı için ayrıdır. Tenant ve IP satırları anahtarlar arasında ortaktır. Tire, o satırda bu tür ayrı bir tavan olmadığı anlamına gelir.",
+    "classesTitle": "İstek nasıl sınıflanır",
+    "classes": {
+      "read": "Liste ve detay çağrıları okuma sayacına düşer: konuşma, mesaj, kişi, kanal, şablon, etiket, temsilci, departman ve durum sorguları.",
+      "write": "Mesaj veya e-posta göndermek, kişi oluşturmak ya da güncellemek ve konuşma atamak yazma sayacına düşer.",
+      "dial": "POST /calls/dial arama sayacını kullanır. Yazma kotasından düşmez."
+    },
+    "sharedTitle": "Ortak tavanlar",
+    "shared": {
+      "separate": "Okuma, yazma ve arama sayaçları birbirinden bağımsızdır. Gelen kutusunu listelemek, gönderebileceğin mesaj sayısını azaltmaz.",
+      "tenant": "Tenant tavanı, hesaptaki tüm anahtarlar ve tüm sınıflar için dakikada 1.000 istektir.",
+      "ip": "IP tavanı, aynı adresten gelen doğrulanmış trafik için dakikada 1.000 istektir. Tek anahtar buna kendi tavanından önce ulaşamaz. Aynı sunucudaki birkaç anahtar ulaşabilir.",
+      "concurrency": "Aynı anda, henüz bitmemiş istek demektir. Her anahtar için üst sınır 15’tir. Yazma ve arama ayrıca 5’te durur; peş peşe aramalar genel havuzu dolduramaz.",
+      "oauth": "Yetkilendirme ve token değişimi, anahtar oluşmadan önce IP ile sınırlanır. /.well-known/oauth-authorization-server keşif belgesi sınır dışıdır."
+    },
+    "responseTitle": "Sınır dolunca",
+    "responseBody": "API HTTP 429 döner. scope alanı dolan sayacı söyler: token, tenant, ip veya concurrency. Token sayacı dolduysa profile sınıfı belirtir: read, write veya dial.",
+    "responseExampleLabel": "429 yanıtı",
+    "retryAfter": "Retry-After başlığı, saniye cinsinden tam sayıdır. Aynı isteği tekrarlamadan önce en az bu kadar bekle. Gövdedeki remainingMs aynı süreyi milisaniye olarak verir.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
   "StatusPage": {
     "eyebrow": "Durum",
     "title": "Sistem durumu",

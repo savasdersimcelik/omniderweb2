@@ -24,17 +24,17 @@
 
 .dev-hero__title {
   max-width: 18ch;
-  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
   line-height: 1.12;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 750;
+  letter-spacing: -0.035em;
   color: var(--color-ink, #0f172a);
   text-wrap: balance;
 }
 
 .dev-hero__desc {
-  max-width: 36rem;
-  font-size: 0.95rem;
+  max-width: 38rem;
+  font-size: 1.05rem;
   line-height: 1.65;
   color: var(--color-ink-subtle, #64748b);
   text-wrap: pretty;
@@ -59,9 +59,9 @@
 }
 
 .dev-kicker {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-brand-700, #4338ca);
 }
@@ -82,23 +82,23 @@
 }
 
 .dev-step__index {
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--color-brand-700, #4338ca);
 }
 
 .dev-step__title {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--color-ink, #0f172a);
 }
 
 .dev-step__body {
-  margin-top: 0.2rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
   color: var(--color-ink-subtle, #64748b);
   text-wrap: pretty;
 }
@@ -145,12 +145,12 @@
 }
 
 .dev-sdk__name {
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
 .dev-sdk__hint {
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   color: var(--color-ink-subtle, #64748b);
 }
 

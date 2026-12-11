@@ -6,7 +6,9 @@ import { RestApiGuide } from "@/components/resources/api-reference/RestApiGuide"
 import { RestApiSamples } from "@/components/resources/api-reference/RestApiSamples";
 import {
   API_ENDPOINT_GROUPS,
+  sectionHasEndpoint,
   type ApiEndpoint,
+  type ApiSection,
 } from "@/components/resources/api-reference/endpoints";
 import { Container } from "@/components/layout/Container";
 import {
@@ -34,6 +36,16 @@ const METHOD_BADGE = {
   PATCH: "warning-light",
 } as const;
 
+function findInSections(sections: ApiSection[] | undefined, id: string): ApiEndpoint | undefined {
+  for (const section of sections ?? []) {
+    const match = section.endpoints.find((endpoint) => endpoint.id === id);
+    if (match) return match;
+    const nested = findInSections(section.sections, id);
+    if (nested) return nested;
+  }
+  return undefined;
+}
+
 function findEndpoint(id: string | undefined): {
   endpoint: ApiEndpoint;
   groupId: string;
@@ -44,10 +56,69 @@ function findEndpoint(id: string | undefined): {
   };
   if (!id) return fallback;
   for (const group of API_ENDPOINT_GROUPS) {
-    const match = group.endpoints.find((endpoint) => endpoint.id === id);
+    const match =
+      group.endpoints.find((endpoint) => endpoint.id === id) ??
+      findInSections(group.sections, id);
     if (match) return { endpoint: match, groupId: group.id };
   }
   return fallback;
+}
+
+function RailItems({
+  endpoints,
+  sections,
+  locale,
+  selectedId,
+  groupId,
+}: {
+  endpoints: ApiEndpoint[];
+  sections?: ApiSection[];
+  locale: Locale;
+  selectedId: string;
+  groupId: string;
+}) {
+  return (
+    <>
+      {endpoints.map((endpoint) => {
+        const current = endpoint.id === selectedId;
+        return (
+          <li key={endpoint.id}>
+            <Link
+              href={`/api-reference/rest?endpoint=${endpoint.id}&group=${groupId}`}
+              scroll={false}
+              className="api-ref-endpoint"
+              aria-current={current ? "location" : undefined}
+            >
+              <span className="api-ref-endpoint__method">{endpoint.method}</span>
+              <span className="api-ref-endpoint__name">{endpoint.name[locale]}</span>
+            </Link>
+          </li>
+        );
+      })}
+      {(sections ?? []).map((section) => (
+        <li key={section.id}>
+          <details
+            className="api-ref-rail__nested"
+            open={sectionHasEndpoint(section, selectedId)}
+          >
+            <summary className="api-ref-rail__subtoggle">
+              <span>{section.title[locale]}</span>
+              <ChevronDown className="api-ref-rail__chevron" aria-hidden />
+            </summary>
+            <ul className="api-ref-rail__list">
+              <RailItems
+                endpoints={section.endpoints}
+                sections={section.sections}
+                locale={locale}
+                selectedId={selectedId}
+                groupId={groupId}
+              />
+            </ul>
+          </details>
+        </li>
+      ))}
+    </>
+  );
 }
 
 export async function RestApiPage({
@@ -109,26 +180,13 @@ export async function RestApiPage({
                 </ul>
               </details>
               <ul className="api-ref-rail__list">
-                {activeGroup.endpoints.map((endpoint) => {
-                  const current = endpoint.id === selected.id;
-                  return (
-                    <li key={endpoint.id}>
-                      <Link
-                        href={`/api-reference/rest?endpoint=${endpoint.id}&group=${activeGroup.id}`}
-                        scroll={false}
-                        className="api-ref-endpoint"
-                        aria-current={current ? "location" : undefined}
-                      >
-                        <span className="api-ref-endpoint__method">
-                          {endpoint.method}
-                        </span>
-                        <span className="api-ref-endpoint__name">
-                          {endpoint.name[locale]}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                <RailItems
+                  endpoints={activeGroup.endpoints}
+                  sections={activeGroup.sections}
+                  locale={locale}
+                  selectedId={selected.id}
+                  groupId={activeGroup.id}
+                />
               </ul>
             </div>
             <nav className="api-ref-rail" aria-label={t("restTitle")}>
@@ -144,26 +202,13 @@ export async function RestApiPage({
                     <ChevronDown className="api-ref-rail__chevron" aria-hidden />
                   </summary>
                   <ul id={`rest-group-${group.id}`} className="api-ref-rail__list">
-                    {group.endpoints.map((endpoint) => {
-                      const current = endpoint.id === selected.id;
-                      return (
-                        <li key={endpoint.id}>
-                          <Link
-                            href={`/api-reference/rest?endpoint=${endpoint.id}`}
-                            scroll={false}
-                            className="api-ref-endpoint"
-                            aria-current={current ? "location" : undefined}
-                          >
-                            <span className="api-ref-endpoint__method">
-                              {endpoint.method}
-                            </span>
-                            <span className="api-ref-endpoint__name">
-                              {endpoint.name[locale]}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
+                    <RailItems
+                      endpoints={group.endpoints}
+                      sections={group.sections}
+                      locale={locale}
+                      selectedId={selected.id}
+                      groupId={group.id}
+                    />
                   </ul>
                 </details>
               ))}

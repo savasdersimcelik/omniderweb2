@@ -9,11 +9,26 @@ export type ApiEndpoint = {
   summary: { tr: string; en: string };
 };
 
+export type ApiSection = {
+  id: string;
+  title: { tr: string; en: string };
+  endpoints: ApiEndpoint[];
+  sections?: ApiSection[];
+};
+
 export type ApiEndpointGroup = {
   id: string;
   title: { tr: string; en: string };
   endpoints: ApiEndpoint[];
+  sections?: ApiSection[];
 };
+
+export function sectionHasEndpoint(section: ApiSection, endpointId: string): boolean {
+  return (
+    section.endpoints.some((endpoint) => endpoint.id === endpointId) ||
+    (section.sections ?? []).some((child) => sectionHasEndpoint(child, endpointId))
+  );
+}
 
 export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
   {
@@ -114,52 +129,79 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
     ],
   },
   {
-    id: "send",
-    title: { tr: "Mesaj gönder", en: "Send a message" },
+    id: "messages",
+    title: { tr: "Mesaj", en: "Messages" },
     endpoints: [
       {
-        id: "conversations-send-sms",
-        method: "POST",
-        path: "/conversations/send",
-        scope: "messages:send",
-        name: { tr: "SMS", en: "SMS" },
+        id: "messages-status",
+        method: "GET",
+        path: "/messages/:id/status",
+        scope: "messages:detail",
+        name: { tr: "Mesaj durumu", en: "Message status" },
         summary: {
-          tr: "SMS gönderir. Metin veya tenant şablonu. WhatsApp şablonu ve medya kullanılmaz.",
-          en: "Sends an SMS. Text or a tenant template. WhatsApp templates and media are not used.",
+          tr: "Gönderilen mesajın durumunu döner.",
+          en: "Returns the status of a sent message.",
         },
       },
+    ],
+    sections: [
       {
-        id: "conversations-send-personal",
-        method: "POST",
-        path: "/conversations/send",
-        scope: "messages:send",
-        name: { tr: "WhatsApp Personal", en: "WhatsApp Personal" },
-        summary: {
-          tr: "Personal kanaldan metin, tenant şablonu veya medya gönderir. Meta şablonu ve 24 saat oturumu yoktur.",
-          en: "Sends text, a tenant template, or media on a Personal channel. There is no Meta template and no 24-hour session.",
-        },
-      },
-      {
-        id: "conversations-send",
-        method: "POST",
-        path: "/conversations/send",
-        scope: "messages:send",
-        name: { tr: "WhatsApp Business açık oturum", en: "WhatsApp Business open session" },
-        summary: {
-          tr: "24 saatlik oturum açıkken metin veya medya gönderir. Meta şablonu gerekmez.",
-          en: "Sends text or media while the 24-hour session is open. A Meta template is not required.",
-        },
-      },
-      {
-        id: "conversations-send-closed",
-        method: "POST",
-        path: "/conversations/send",
-        scope: "messages:send",
-        name: { tr: "WhatsApp Business kapalı oturum", en: "WhatsApp Business closed session" },
-        summary: {
-          tr: "Oturum kapalıyken veya konuşma yokken Meta şablonuyla gönderir.",
-          en: "Sends a Meta template when the session is closed or there is no conversation.",
-        },
+        id: "send",
+        title: { tr: "Mesaj gönder", en: "Send a message" },
+        endpoints: [
+          {
+            id: "conversations-send-sms",
+            method: "POST",
+            path: "/conversations/send",
+            scope: "messages:send",
+            name: { tr: "SMS", en: "SMS" },
+            summary: {
+              tr: "SMS gönderir. Metin veya tenant şablonu. WhatsApp şablonu ve medya kullanılmaz.",
+              en: "Sends an SMS. Text or a tenant template. WhatsApp templates and media are not used.",
+            },
+          },
+          {
+            id: "conversations-send-personal",
+            method: "POST",
+            path: "/conversations/send",
+            scope: "messages:send",
+            name: { tr: "WhatsApp Personal", en: "WhatsApp Personal" },
+            summary: {
+              tr: "Personal kanaldan metin, tenant şablonu veya medya gönderir. Meta şablonu ve 24 saat oturumu yoktur.",
+              en: "Sends text, a tenant template, or media on a Personal channel. There is no Meta template and no 24-hour session.",
+            },
+          },
+        ],
+        sections: [
+          {
+            id: "send-business",
+            title: { tr: "WhatsApp Business", en: "WhatsApp Business" },
+            endpoints: [
+              {
+                id: "conversations-send",
+                method: "POST",
+                path: "/conversations/send",
+                scope: "messages:send",
+                name: { tr: "Açık oturum", en: "Open session" },
+                summary: {
+                  tr: "24 saatlik oturum açıkken metin veya medya gönderir. Meta şablonu gerekmez.",
+                  en: "Sends text or media while the 24-hour session is open. A Meta template is not required.",
+                },
+              },
+              {
+                id: "conversations-send-closed",
+                method: "POST",
+                path: "/conversations/send",
+                scope: "messages:send",
+                name: { tr: "Kapalı oturum", en: "Closed session" },
+                summary: {
+                  tr: "Oturum kapalıyken veya konuşma yokken Meta şablonuyla gönderir.",
+                  en: "Sends a Meta template when the session is closed or there is no conversation.",
+                },
+              },
+            ],
+          },
+        ],
       },
     ],
   },
@@ -427,23 +469,6 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         summary: {
           tr: "Tek giden arama. phone veya contact_id. Kişi yoksa telefon kanalında oluşturulur. Birden fazla hat varsa channel_id gerekir.",
           en: "One outbound call. phone or contact_id. A missing contact is created on the phone channel. channel_id is required when several lines are active.",
-        },
-      },
-    ],
-  },
-  {
-    id: "messages",
-    title: { tr: "Mesaj durumu", en: "Message status" },
-    endpoints: [
-      {
-        id: "messages-status",
-        method: "GET",
-        path: "/messages/:id/status",
-        scope: "messages:detail",
-        name: { tr: "Mesaj durumu", en: "Message status" },
-        summary: {
-          tr: "Gönderilen mesajın durumunu döner.",
-          en: "Returns the status of a sent message.",
         },
       },
     ],

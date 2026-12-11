@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/reui/badge";
+import { ApiRateLimitsSection } from "@/components/resources/api-reference/ApiRateLimitsSection";
 import { API_SDKS } from "@/components/resources/api-reference/sdks";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
@@ -78,6 +79,8 @@ export async function DevelopersPage() {
           </div>
         </Container>
       </section>
+
+      <ApiRateLimitsSection sectionClassName="dev-section" />
     </>
   );
 }

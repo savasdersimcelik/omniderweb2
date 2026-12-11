@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/reui/badge";
+import { ApiRateLimitsSection } from "@/components/resources/api-reference/ApiRateLimitsSection";
 import { API_SDKS } from "@/components/resources/api-reference/sdks";
 import { Container } from "@/components/layout/Container";
 import {
@@ -55,7 +56,7 @@ export async function ApiReferencePage() {
                     />
                   </div>
                 </CardHeader>
-                <CardFooter className="text-sm font-medium text-foreground">
+                <CardFooter className="text-base font-medium text-foreground">
                   {t("restCard.open")}
                 </CardFooter>
               </Card>
@@ -85,7 +86,7 @@ export async function ApiReferencePage() {
                       {t(`sdks.${sdk.id}.description`)}
                     </CardDescription>
                   </CardHeader>
-                  <CardFooter className="text-sm font-medium text-foreground">
+                  <CardFooter className="text-base font-medium text-foreground">
                     {t("open")}
                   </CardFooter>
                 </Card>
@@ -94,6 +95,8 @@ export async function ApiReferencePage() {
           </div>
         </Container>
       </section>
+
+      <ApiRateLimitsSection sectionClassName="api-ref-section" />
     </>
   );
 }
