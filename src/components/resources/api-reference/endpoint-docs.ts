@@ -206,11 +206,51 @@ Content-Type: application/json
       },
     ],
   },
+  "conversations-list": {
+    auth: "bearer",
+    description: copy(
+      "Sohbet konuşmalarını sayfalar. Sayfa başı 100 kayıt. E-posta konuşmaları dönmez; onlar GET /emails ile listelenir. Sıra son mesaj zamanına göredir. channel_id, contact_id, platform, status ve unread filtreleri opsiyoneldir. platform=email 400 PLATFORM_UNSUPPORTED döner. Geçersiz kimlik 400 INVALID_ID döner.",
+      "Pages chat conversations, 100 per page. Email conversations are omitted; list those with GET /emails. Order is by the last message time. channel_id, contact_id, platform, status, and unread are optional. platform=email is 400 PLATFORM_UNSUPPORTED. An invalid id is 400 INVALID_ID.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+      param("channel_id", "query", "string", false, "Yalnızca bu kanaldaki konuşmalar.", "Only conversations on this channel."),
+      param("contact_id", "query", "string", false, "Yalnızca bu kişinin konuşmaları.", "Only this contact’s conversations."),
+      param("platform", "query", "string", false, "Kanal türü. email kabul edilmez.", "Channel type. email is not accepted."),
+      param("status", "query", "string", false, "open veya closed.", "open or closed."),
+      param("unread", "query", "string", false, "true yalnızca okunmamışları, false okunmuşları döner.", "true returns unread conversations, false returns read ones."),
+      param("search", "query", "string", false, "Konu veya son mesaj içinde arar.", "Matches the subject or the last message."),
+    ],
+    samples: [
+      {
+        title: copy("Açık konuşmalar", "Open conversations"),
+        request: `GET /conversations?status=open&page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "platform": "whatsappbusiness",
+      "status": "open",
+      "subject": null,
+      "last_message": "Merhaba, siparişiniz hazır.",
+      "last_message_direction": "outgoing",
+      "last_time": "2026-12-12T08:00:00.000Z",
+      "unread_count": 0
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
   "conversations-find": {
     auth: "bearer",
     description: copy(
-      "Bir kişinin konuşmalarını döner. contact_id zorunludur. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner.",
-      "Returns a contact’s conversations. contact_id is required. channel_id limits the result to that channel. No rows returns an empty array.",
+      "Bir kişinin sohbet konuşmalarını döner. E-posta konuşmaları bu uçta yoktur. contact_id zorunludur. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner.",
+      "Returns a contact’s chat conversations. Email conversations are not included. contact_id is required. channel_id limits the result to that channel. No rows returns an empty array.",
     ),
     params: [
       param("contact_id", "query", "string", true, "Kişi kimliği. 24 karakterlik ObjectId.", "Contact id. A 24-character ObjectId."),
@@ -227,10 +267,12 @@ Authorization: Bearer <access_token>`,
       "channel_id": "${ID}",
       "contact_id": "${CONTACT}",
       "platform": "whatsappbusiness",
+      "status": "open",
       "subject": null,
       "last_message": "Merhaba, siparişiniz hazır.",
       "last_message_direction": "outgoing",
-      "last_time": "2026-12-12T08:00:00.000Z"
+      "last_time": "2026-12-12T08:00:00.000Z",
+      "unread_count": 0
     }
   ]`),
       },
@@ -239,8 +281,8 @@ Authorization: Bearer <access_token>`,
   "conversation-messages": {
     auth: "bearer",
     description: copy(
-      "Konuşmadaki iletileri sayfalar. Sayfa başı 100 kayıt. E-posta kanalında e-posta kayıtları, diğer kanallarda mesaj kayıtları döner. Sıra eskiden yeniye doğrudur.",
-      "Pages messages in a conversation, 100 per page. Email channels return email records; other channels return message records. Order is oldest first.",
+      "Sohbet konuşmasındaki mesajları sayfalar. Sayfa başı 100 kayıt. E-posta kayıtları dönmez. E-posta konuşması 404 CONVERSATION_NOT_FOUND döner; o iletiler GET /emails/:id/messages ile okunur. Sıra eskiden yeniye doğrudur.",
+      "Pages messages in a chat conversation, 100 per page. Email records are not returned. An email conversation is 404 CONVERSATION_NOT_FOUND; those emails are read with GET /emails/:id/messages. Order is oldest first.",
     ),
     params: [
       param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
@@ -426,6 +468,60 @@ Content-Type: application/json
       },
     ],
   },
+  "conversations-close": {
+    auth: "bearer",
+    description: copy(
+      "Açık görüşmeyi kapatır. Gövde yoktur. conversations:status scope’u gerekir; yoksa 403 döner. Görüşme kapalı görünür ve closed_at yazılır. API aktörü çalışan olmadığı için closed_by boş kalır. Aynı kapalı görüşmeye tekrar istek ilk closed_at değerini değiştirmez. Başka tenant’ın görüşmesi 404 CONVERSATION_NOT_FOUND döner. Geçersiz kimlik 400 INVALID_ID döner.",
+      "Closes an open conversation. There is no body. Requires the conversations:status scope; otherwise the response is 403. The conversation appears closed and closed_at is stored. closed_by stays empty because the API actor is not an employee. Repeating the request on the same closed conversation does not change the first closed_at. Another tenant’s conversation is 404 CONVERSATION_NOT_FOUND. An invalid id is 400 INVALID_ID.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+    ],
+    samples: [
+      {
+        title: copy("Görüşmeyi kapat", "Close conversation"),
+        request: `PATCH /conversations/${CONVERSATION}/close
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "status": "closed",
+    "closed_at": "2026-12-12T09:00:00.000Z",
+    "closed_by": null
+  }`,
+          "null",
+          `"Konuşma kapatıldı."`,
+        ),
+      },
+    ],
+  },
+  "conversations-reopen": {
+    auth: "bearer",
+    description: copy(
+      "Kapalı görüşmeyi yeniden açar. Gövde yoktur. conversations:status scope’u gerekir. Görüşme açık görünür. Önceki closed_at ve closed_by temizlenir. Başka tenant’ın görüşmesi 404 CONVERSATION_NOT_FOUND döner.",
+      "Reopens a closed conversation. There is no body. Requires the conversations:status scope. The conversation appears open. The previous closed_at and closed_by are cleared. Another tenant’s conversation is 404 CONVERSATION_NOT_FOUND.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+    ],
+    samples: [
+      {
+        title: copy("Görüşmeyi yeniden aç", "Reopen conversation"),
+        request: `PATCH /conversations/${CONVERSATION}/reopen
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "status": "open",
+    "closed_at": null,
+    "closed_by": null
+  }`,
+          "null",
+          `"Konuşma yeniden açıldı."`,
+        ),
+      },
+    ],
+  },
   "conversations-send": {
     auth: "bearer",
     contentType: "application/json",
@@ -436,7 +532,7 @@ Content-Type: application/json
     params: [
       param("channel_id", "body", "string", true, "WhatsApp Business kanalı. ObjectId.", "WhatsApp Business channel. ObjectId."),
       param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
-      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 15125550148. A missing contact is created."),
       param("message", "body", "string", false, "Serbest metin. Medyada açıklama olarak gider. Şablon varken gönderilirse şablon metnini ezer.", "Free text. With media it is a caption. When a template is set, message replaces the template text."),
       param("template_id", "body", "string", false, "Tenant şablonu.", "Tenant template."),
       param("template_variables", "body", "object", false, "Tenant şablonundaki değişkenler. Anahtar şablondaki ad, değer metindir.", "Variables for the tenant template. Keys are template names, values are strings."),
@@ -457,7 +553,7 @@ Content-Type: application/json
 
 {
   "channel_id": "${ID}",
-  "contact_id": "${CONTACT}",
+  "phone": "905551112233",
   "message": "Merhaba, siparişiniz hazır."
 }`,
         response: envelope(
@@ -484,7 +580,7 @@ Content-Type: application/json
     params: [
       param("channel_id", "body", "string", true, "WhatsApp Business kanalı. ObjectId.", "WhatsApp Business channel. ObjectId."),
       param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
-      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 15125550148. A missing contact is created."),
       param("whatsapp_template_id", "body", "string", true, "Meta WhatsApp şablonu.", "Meta WhatsApp template."),
       param("whatsapp_template_parameters", "body", "object", false, "header, body ve buttons. Şablonda değişken yoksa boş nesne yeter.", "header, body, and buttons. An empty object is enough when the template has no variables."),
       param("message", "body", "string", false, "Doluysa şablon metnini ezer.", "Replaces the template text when present."),
@@ -534,7 +630,7 @@ Content-Type: application/json
     params: [
       param("channel_id", "body", "string", true, "SMS kanalı. ObjectId.", "SMS channel. ObjectId."),
       param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
-      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 15125550148. A missing contact is created."),
       param("message", "body", "string", false, "SMS metni. Şablon varken gönderilirse şablon metnini ezer.", "SMS text. When a template is set, message replaces the template text."),
       param("template_id", "body", "string", false, "Tenant şablonu.", "Tenant template."),
       param("template_variables", "body", "object", false, "Tenant şablonundaki değişkenler. Anahtar şablondaki ad, değer metindir.", "Variables for the tenant template. Keys are template names, values are strings."),
@@ -579,7 +675,7 @@ Content-Type: application/json
     params: [
       param("channel_id", "body", "string", true, "WhatsApp Personal kanalı. ObjectId.", "WhatsApp Personal channel. ObjectId."),
       param("contact_id", "body", "string", false, "Var olan kişi. phone ile birlikte gönderilmez.", "Existing contact. Do not send it together with phone."),
-      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 905551112233. A missing contact is created."),
+      param("phone", "body", "string", false, "Ülke kodlu numara, örneğin 905551112233. Kişi yoksa oluşturulur.", "Number with country code, for example 15125550148. A missing contact is created."),
       param("message", "body", "string", false, "Serbest metin. Medyada açıklama olarak gider. Şablon varken gönderilirse şablon metnini ezer.", "Free text. With media it is a caption. When a template is set, message replaces the template text."),
       param("template_id", "body", "string", false, "Tenant şablonu.", "Tenant template."),
       param("template_variables", "body", "object", false, "Tenant şablonundaki değişkenler. Anahtar şablondaki ad, değer metindir.", "Variables for the tenant template. Keys are template names, values are strings."),
@@ -1223,6 +1319,122 @@ Authorization: Bearer <access_token>`,
     "meta_status": "APPROVED",
     "local_status": "SUBMITTED"
   }`),
+      },
+    ],
+  },
+  "emails-find": {
+    auth: "bearer",
+    description: copy(
+      "Bir kişinin e-posta konuşmalarını döner. Sohbet konuşmaları bu uçta yoktur. contact_id zorunludur. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner. Çöp kutusundaki konuşmalar dönmez. emails:find gerekir.",
+      "Returns a contact’s email conversations. Chat conversations are not included. contact_id is required. channel_id limits the result to that channel. No rows returns an empty array. Trashed conversations are omitted. Requires emails:find.",
+    ),
+    params: [
+      param("contact_id", "query", "string", true, "Kişi kimliği. 24 karakterlik ObjectId.", "Contact id. A 24-character ObjectId."),
+      param("channel_id", "query", "string", false, "Verilirse yalnızca bu kanaldaki e-posta konuşmaları döner.", "When set, only email conversations on this channel are returned."),
+    ],
+    samples: [
+      {
+        title: copy("Kişinin e-postaları", "A contact’s emails"),
+        request: `GET /emails/find?contact_id=${CONTACT}
+Authorization: Bearer <access_token>`,
+        response: envelope(`[
+    {
+      "id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "platform": "email",
+      "status": "open",
+      "subject": "Siparişiniz hazır",
+      "last_message": "Merhaba, siparişiniz hazır.",
+      "last_message_direction": "outgoing",
+      "last_time": "2026-12-12T08:00:00.000Z",
+      "unread_count": 1
+    }
+  ]`),
+      },
+    ],
+  },
+  "emails-list": {
+    auth: "bearer",
+    description: copy(
+      "E-posta konuşmalarını sayfalar. Sayfa başı 100 kayıt. Sohbet konuşmaları dönmez. Çöp kutusundaki konuşmalar dönmez. Sıra son mesaj zamanına göredir. emails:list gerekir.",
+      "Pages email conversations, 100 per page. Chat conversations are omitted. Trashed conversations are omitted. Order is by the last message time. Requires emails:list.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+      param("channel_id", "query", "string", false, "Yalnızca bu e-posta kanalı.", "Only this email channel."),
+      param("contact_id", "query", "string", false, "Yalnızca bu kişinin konuşmaları.", "Only this contact’s conversations."),
+      param("status", "query", "string", false, "open veya closed.", "open or closed."),
+      param("unread", "query", "string", false, "true yalnızca okunmamışları döner.", "true returns only unread conversations."),
+      param("search", "query", "string", false, "Konu veya son mesaj içinde arar.", "Matches the subject or the last message."),
+    ],
+    samples: [
+      {
+        title: copy("Gelen kutusu", "Inbox"),
+        request: `GET /emails?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "platform": "email",
+      "status": "open",
+      "subject": "Siparişiniz hazır",
+      "last_message": "Merhaba, siparişiniz hazır.",
+      "last_message_direction": "outgoing",
+      "last_time": "2026-12-12T08:00:00.000Z",
+      "unread_count": 1
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "emails-messages": {
+    auth: "bearer",
+    description: copy(
+      "Bir e-posta konuşmasındaki iletileri sayfalar. Sayfa başı 100 kayıt. Sıra eskiden yeniye doğrudur. Konuşma e-posta değilse veya başka tenant’a aitse 404 EMAIL_CONVERSATION_NOT_FOUND döner. Geçersiz kimlik 400 INVALID_ID döner. Çöp kutusundaki iletiler dönmez.",
+      "Pages the emails inside one email conversation, 100 per page. Order is oldest first. A conversation that is not email, or belongs to another tenant, is 404 EMAIL_CONVERSATION_NOT_FOUND. An invalid id is 400 INVALID_ID. Trashed emails are omitted.",
+    ),
+    params: [
+      param("id", "path", "string", true, "E-posta konuşmasının kimliği.", "Email conversation id."),
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+    ],
+    samples: [
+      {
+        title: copy("Konuşmadaki e-postalar", "Emails in the conversation"),
+        request: `GET /emails/${CONVERSATION}/messages?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${MESSAGE}",
+      "conversation_id": "${CONVERSATION}",
+      "channel_id": "${ID}",
+      "contact_id": "${CONTACT}",
+      "direction": "outgoing",
+      "message_type": "email",
+      "body": "<p>Merhaba, siparişiniz hazır.</p>",
+      "send_status": "sent",
+      "send_error": null,
+      "sent_at": "2026-12-12T08:00:00.000Z",
+      "is_delivered": true,
+      "delivered_at": "2026-12-12T08:00:02.000Z",
+      "is_read": false,
+      "read_at": null,
+      "to": ["ada@example.com"],
+      "cc": [],
+      "bcc": [],
+      "images": [],
+      "documents": [],
+      "createdAt": "2026-12-12T08:00:00.000Z"
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 100, "pages": 1 }`,
+        ),
       },
     ],
   },

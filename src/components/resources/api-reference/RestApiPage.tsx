@@ -36,6 +36,18 @@ const METHOD_BADGE = {
   PATCH: "warning-light",
 } as const;
 
+const SAMPLE_PHONE = {
+  tr: "905551112233",
+  en: "15125550148",
+} as const;
+
+function localizeSample(source: string, locale: Locale) {
+  if (locale === "tr") return source;
+  return source
+    .replaceAll(`+${SAMPLE_PHONE.tr}`, `+${SAMPLE_PHONE.en}`)
+    .replaceAll(SAMPLE_PHONE.tr, SAMPLE_PHONE.en);
+}
+
 function findInSections(sections: ApiSection[] | undefined, id: string): ApiEndpoint | undefined {
   for (const section of sections ?? []) {
     const match = section.endpoints.find((endpoint) => endpoint.id === id);
@@ -321,8 +333,8 @@ export async function RestApiPage({
                   <RestApiSamples
                     samples={doc.samples.map((sample) => ({
                       title: sample.title[locale],
-                      request: sample.request,
-                      response: sample.response,
+                      request: localizeSample(sample.request, locale),
+                      response: localizeSample(sample.response, locale),
                     }))}
                     requestLabel={t("requestLabel")}
                     responseLabel={t("responseLabel")}

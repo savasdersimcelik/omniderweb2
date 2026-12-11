@@ -69,8 +69,19 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
   },
   {
     id: "conversations",
-    title: { tr: "Konuşmalar", en: "Conversations" },
+    title: { tr: "Mesajlaşma", en: "Messaging" },
     endpoints: [
+      {
+        id: "conversations-list",
+        method: "GET",
+        path: "/conversations",
+        scope: "conversations:list",
+        name: { tr: "Konuşmaları listele", en: "List conversations" },
+        summary: {
+          tr: "Sohbet konuşmalarını sayfalar. E-posta konuşmaları bu listede yoktur.",
+          en: "Pages chat conversations. Email conversations are not included.",
+        },
+      },
       {
         id: "conversations-find",
         method: "GET",
@@ -78,19 +89,8 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         scope: "conversations:find",
         name: { tr: "Konuşma bul", en: "Find conversation" },
         summary: {
-          tr: "contact_id zorunlu. Kişinin konuşmalarını döner; channel_id ile tek kanala iner.",
-          en: "contact_id is required. Returns that contact’s conversations, optionally limited by channel_id.",
-        },
-      },
-      {
-        id: "conversation-messages",
-        method: "GET",
-        path: "/conversations/:id/messages",
-        scope: "messages:list",
-        name: { tr: "Mesajları listele", en: "List messages" },
-        summary: {
-          tr: "Konuşmadaki mesajları sayfalar. E-posta kanalında e-posta kayıtları gelir.",
-          en: "Pages messages in a conversation. Email channels return email records.",
+          tr: "contact_id zorunlu. Kişinin sohbet konuşmalarını döner. E-posta konuşmaları dönmez.",
+          en: "contact_id is required. Returns that contact’s chat conversations. Email conversations are not included.",
         },
       },
       {
@@ -126,12 +126,39 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
           en: "Clears the human assignment on a suitable channel. An unsuitable channel keeps the current assignment.",
         },
       },
-    ],
-  },
-  {
-    id: "messages",
-    title: { tr: "Mesaj", en: "Messages" },
-    endpoints: [
+      {
+        id: "conversations-close",
+        method: "PATCH",
+        path: "/conversations/:id/close",
+        scope: "conversations:status",
+        name: { tr: "Görüşmeyi kapat", en: "Close conversation" },
+        summary: {
+          tr: "Açık görüşmeyi kapatır. Gövde gerekmez. Tekrar istek ilk kapanış zamanını değiştirmez.",
+          en: "Closes an open conversation. No body. A repeat request keeps the first close time.",
+        },
+      },
+      {
+        id: "conversations-reopen",
+        method: "PATCH",
+        path: "/conversations/:id/reopen",
+        scope: "conversations:status",
+        name: { tr: "Görüşmeyi yeniden aç", en: "Reopen conversation" },
+        summary: {
+          tr: "Kapalı görüşmeyi açar. Gövde gerekmez. Kapanış zamanı ve kapatan kişi temizlenir.",
+          en: "Reopens a closed conversation. No body. Close time and closer are cleared.",
+        },
+      },
+      {
+        id: "conversation-messages",
+        method: "GET",
+        path: "/conversations/:id/messages",
+        scope: "messages:list",
+        name: { tr: "Mesajları listele", en: "List messages" },
+        summary: {
+          tr: "Sohbet konuşmasındaki mesajları sayfalar. E-posta konuşması bu uçta yoktur.",
+          en: "Pages messages in a chat conversation. Email conversations are not included.",
+        },
+      },
       {
         id: "messages-status",
         method: "GET",
@@ -202,6 +229,95 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
             ],
           },
         ],
+      },
+    ],
+  },
+  {
+    id: "emails",
+    title: { tr: "E-posta", en: "Email" },
+    endpoints: [
+      {
+        id: "emails-list",
+        method: "GET",
+        path: "/emails",
+        scope: "emails:list",
+        name: { tr: "E-postaları listele", en: "List emails" },
+        summary: {
+          tr: "E-posta konuşmalarını sayfalar. Kanal, kişi, durum ve okunmamış filtresi vardır.",
+          en: "Pages email conversations. Filter by channel, contact, status, or unread.",
+        },
+      },
+      {
+        id: "emails-find",
+        method: "GET",
+        path: "/emails/find",
+        scope: "emails:find",
+        name: { tr: "E-posta bul", en: "Find email" },
+        summary: {
+          tr: "contact_id zorunlu. Kişinin e-posta konuşmalarını döner. Sohbet konuşmaları dönmez.",
+          en: "contact_id is required. Returns that contact’s email conversations. Chat conversations are not included.",
+        },
+      },
+      {
+        id: "emails-messages",
+        method: "GET",
+        path: "/emails/:id/messages",
+        scope: "emails:list",
+        name: { tr: "Konuşmadaki e-postalar", en: "Emails in a conversation" },
+        summary: {
+          tr: "Bir e-posta konuşmasındaki iletileri eskiden yeniye sayfalar.",
+          en: "Pages the emails inside one email conversation, oldest first.",
+        },
+      },
+      {
+        id: "emails-send",
+        method: "POST",
+        path: "/emails/send",
+        scope: "emails:send",
+        name: { tr: "E-posta gönder", en: "Send email" },
+        summary: {
+          tr: "Yeni bir e-posta başlatır. to veya contact_id, subject ve HTML message zorunlu. Aynı request_id ikinci kez gelirse mevcut kayıt döner.",
+          en: "Starts an email. to or contact_id, subject, and an HTML message are required. A repeated request_id returns the existing record.",
+        },
+      },
+      {
+        id: "emails-reply",
+        method: "POST",
+        path: "/emails/:conversationId/reply",
+        scope: "emails:reply",
+        name: { tr: "E-posta yanıtla", en: "Reply to email" },
+        summary: {
+          tr: "Konuşmaya HTML yanıt yazar. mode reply veya reply_all olabilir.",
+          en: "Replies in a thread with HTML. mode can be reply or reply_all.",
+        },
+      },
+      {
+        id: "emails-status",
+        method: "GET",
+        path: "/emails/:id/status",
+        scope: "emails:detail",
+        name: { tr: "E-posta durumu", en: "Email status" },
+        summary: {
+          tr: "Yalnızca gönderim durumu. İçerik dönmez.",
+          en: "Delivery status only. The body is not included.",
+        },
+      },
+    ],
+  },
+  {
+    id: "calls",
+    title: { tr: "Aramalar", en: "Calls" },
+    endpoints: [
+      {
+        id: "calls-dial",
+        method: "POST",
+        path: "/calls/dial",
+        scope: "calls:dial",
+        name: { tr: "Arama başlat", en: "Dial" },
+        summary: {
+          tr: "Tek giden arama. phone veya contact_id. Kişi yoksa telefon kanalında oluşturulur. Birden fazla hat varsa channel_id gerekir.",
+          en: "One outbound call. phone or contact_id. A missing contact is created on the phone channel. channel_id is required when several lines are active.",
+        },
       },
     ],
   },
@@ -413,62 +529,6 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         summary: {
           tr: "Tek WhatsApp şablonu.",
           en: "One WhatsApp template.",
-        },
-      },
-    ],
-  },
-  {
-    id: "emails",
-    title: { tr: "E-posta", en: "Email" },
-    endpoints: [
-      {
-        id: "emails-send",
-        method: "POST",
-        path: "/emails/send",
-        scope: "emails:send",
-        name: { tr: "E-posta gönder", en: "Send email" },
-        summary: {
-          tr: "Yeni bir e-posta başlatır. to veya contact_id, subject ve HTML message zorunlu. Aynı request_id ikinci kez gelirse mevcut kayıt döner.",
-          en: "Starts an email. to or contact_id, subject, and an HTML message are required. A repeated request_id returns the existing record.",
-        },
-      },
-      {
-        id: "emails-reply",
-        method: "POST",
-        path: "/emails/:conversationId/reply",
-        scope: "emails:reply",
-        name: { tr: "E-posta yanıtla", en: "Reply to email" },
-        summary: {
-          tr: "Konuşmaya HTML yanıt yazar. mode reply veya reply_all olabilir.",
-          en: "Replies in a thread with HTML. mode can be reply or reply_all.",
-        },
-      },
-      {
-        id: "emails-status",
-        method: "GET",
-        path: "/emails/:id/status",
-        scope: "emails:detail",
-        name: { tr: "E-posta durumu", en: "Email status" },
-        summary: {
-          tr: "Yalnızca gönderim durumu. İçerik dönmez.",
-          en: "Delivery status only. The body is not included.",
-        },
-      },
-    ],
-  },
-  {
-    id: "calls",
-    title: { tr: "Aramalar", en: "Calls" },
-    endpoints: [
-      {
-        id: "calls-dial",
-        method: "POST",
-        path: "/calls/dial",
-        scope: "calls:dial",
-        name: { tr: "Arama başlat", en: "Dial" },
-        summary: {
-          tr: "Tek giden arama. phone veya contact_id. Kişi yoksa telefon kanalında oluşturulur. Birden fazla hat varsa channel_id gerekir.",
-          en: "One outbound call. phone or contact_id. A missing contact is created on the phone channel. channel_id is required when several lines are active.",
         },
       },
     ],
