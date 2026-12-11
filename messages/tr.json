@@ -84,10 +84,6 @@
       "title": "Blog — Omnider",
       "description": "Omnichannel CX, yapay zekâ ve ürün güncellemeleri üzerine Omnider blog yazıları."
     },
-    "changelog": {
-      "title": "Changelog — Omnider",
-      "description": "Omnider Changelog yakında. Ürün güncellemeleri aylık notlar halinde burada olacak."
-    },
     "status": {
       "title": "Durum — Omnider",
       "description": "Omnider hizmetlerinin anlık durumu, uptime ve olaylar."
@@ -252,14 +248,8 @@
       "docsDesc": "Kurulum, ürün rehberleri ve en iyi uygulamalar",
       "api": "API referansı",
       "apiDesc": "REST API, webhook ve SDK’larla entegre olun",
-      "developers": "Geliştiriciler",
-      "developersDesc": "Sandbox, örnekler ve entegrasyon notları",
-      "security": "Güvenlik",
-      "securityDesc": "Gizlilik, uyumluluk ve erişim kontrolleri",
       "blog": "Blog",
       "blogDesc": "Ürün güncellemeleri, ipuçları ve CX hikayeleri",
-      "changelog": "Changelog",
-      "changelogDesc": "Yakında — aylık ürün notları",
       "status": "Durum sayfası",
       "statusDesc": "Anlık uptime ve olaylar",
       "helpCenter": "Yardım merkezi",
@@ -17496,13 +17486,6 @@
   "BlogPostPage": {
     "back": "Bloga dön",
     "minRead": "{minutes} dk okuma"
-  },
-  "ChangelogPage": {
-    "soonBadge": "Yakında",
-    "soonTitle": "Changelog yakında burada",
-    "soonDescription": "Her ay çıkan özellikleri, iyileştirmeleri ve düzeltmeleri tek yerden takip edebileceksiniz. Arşivi hazırlıyoruz — kısa süre içinde yayında.",
-    "soonPrimaryCta": "Bloga göz at",
-    "soonSecondaryCta": "Ana sayfaya dön"
   },
   "StatusPage": {
     "eyebrow": "Durum",

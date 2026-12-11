@@ -369,16 +369,6 @@ export const navigation: NavEntry[] = [
             icon: "code-2",
             badgeKey: "badgeDev",
           },
-          {
-            key: "developers",
-            descriptionKey: "developersDesc",
-            icon: "terminal",
-          },
-          {
-            key: "security",
-            descriptionKey: "securityDesc",
-            icon: "shield",
-          },
         ],
       },
       {
@@ -389,12 +379,6 @@ export const navigation: NavEntry[] = [
             descriptionKey: "blogDesc",
             icon: "newspaper",
             href: "/blog",
-          },
-          {
-            key: "changelog",
-            descriptionKey: "changelogDesc",
-            icon: "sparkles",
-            href: "/changelog",
           },
           {
             key: "status",

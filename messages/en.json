@@ -84,10 +84,6 @@
       "title": "Blog — Omnider",
       "description": "Omnider articles on omnichannel CX, AI, and product updates."
     },
-    "changelog": {
-      "title": "Changelog — Omnider",
-      "description": "Omnider Changelog is coming soon. Monthly product notes will live here."
-    },
     "status": {
       "title": "Status — Omnider",
       "description": "Live Omnider service status, uptime, and incidents."
@@ -252,14 +248,8 @@
       "docsDesc": "Setup guides, product docs, and best practices",
       "api": "API reference",
       "apiDesc": "Integrate with REST APIs, webhooks, and SDKs",
-      "developers": "Developers",
-      "developersDesc": "Sandbox, examples, and integration notes",
-      "security": "Security",
-      "securityDesc": "Privacy, compliance, and access controls",
       "blog": "Blog",
       "blogDesc": "Product updates, tips, and CX stories",
-      "changelog": "Changelog",
-      "changelogDesc": "Coming soon — monthly product notes",
       "status": "Status",
       "statusDesc": "Live uptime and incidents",
       "helpCenter": "Help center",
@@ -17496,13 +17486,6 @@
   "BlogPostPage": {
     "back": "Back to blog",
     "minRead": "{minutes} min read"
-  },
-  "ChangelogPage": {
-    "soonBadge": "Coming soon",
-    "soonTitle": "Changelog is on the way",
-    "soonDescription": "You’ll soon track every feature, improvement, and fix in one place. We’re finishing the archive — it will be live shortly.",
-    "soonPrimaryCta": "Browse the blog",
-    "soonSecondaryCta": "Back to home"
   },
   "StatusPage": {
     "eyebrow": "Status",
