@@ -419,8 +419,9 @@ Content-Type: application/json
 
 {
   "channel_id": "${PERSONAL}",
-  "contact_id": "${CONTACT}",
-  "message": "Merhaba, siparişiniz hazır."
+  "phone": "905551112233",
+  "message": "Merhaba, siparişiniz hazır.",
+  "name": "Ayşe Yılmaz"
 }`,
         response: envelope(
           `{
