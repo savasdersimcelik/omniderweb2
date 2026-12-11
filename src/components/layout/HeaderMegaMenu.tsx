@@ -648,12 +648,15 @@ function ResourcesLayout({ entry, t }: { entry: NavMega; t: TNav }) {
                 <p className="mt-1.5 max-w-xs text-sm leading-5 text-ink-subtle">
                   {t(`items.${entry.featured.descriptionKey}`)}
                 </p>
-                <span className="mt-4 inline-flex w-fit cursor-default items-center gap-1.5 rounded-full bg-brand-600 px-3.5 py-2 text-xs font-bold text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.95)]">
+                <Link
+                  href="/docs"
+                  className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-600 px-3.5 py-2 text-xs font-bold text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.95)] transition-colors hover:bg-brand-700"
+                >
                   {entry.featured.ctaKey
                     ? t(entry.featured.ctaKey)
                     : t("openDocs")}
                   <ArrowRightIcon className="h-3.5 w-3.5" />
-                </span>
+                </Link>
               </div>
             </div>
           </div>

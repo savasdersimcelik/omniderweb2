@@ -9,8 +9,8 @@ import {
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/reui/badge";
 import { MonitorRow } from "./MonitorRow";
-import { HeartbeatBars } from "@/components/status/HeartbeatBars";
-import { StatusOverallBanner } from "@/components/status/StatusOverallBanner";
+import { HeartbeatBars } from "@/components/resources/status/HeartbeatBars";
+import { StatusOverallBanner } from "@/components/resources/status/StatusOverallBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/layout/Container";

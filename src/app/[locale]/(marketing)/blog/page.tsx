@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { getLocale } from "next-intl/server";
-import { BlogHero } from "@/components/blog/BlogHero";
-import { BlogIndexFeed } from "@/components/blog/BlogIndexFeed";
-import { BlogListSkeleton } from "@/components/blog/BlogListSkeleton";
-import "@/components/blog/blog.css";
+import { BlogHero } from "@/components/resources/blog/BlogHero";
+import { BlogIndexFeed } from "@/components/resources/blog/BlogIndexFeed";
+import { BlogListSkeleton } from "@/components/resources/blog/BlogListSkeleton";
+import "@/components/resources/blog/blog.css";
 import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 

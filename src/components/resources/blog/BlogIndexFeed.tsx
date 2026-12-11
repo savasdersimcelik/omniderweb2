@@ -1,8 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BlogCategoryNav } from "@/components/blog/BlogCategoryNav";
-import { BlogEmpty } from "@/components/blog/BlogEmpty";
-import { BlogPagination } from "@/components/blog/BlogPagination";
-import { BlogPostCard } from "@/components/blog/BlogPostCard";
+import { BlogCategoryNav } from "@/components/resources/blog/BlogCategoryNav";
+import { BlogEmpty } from "@/components/resources/blog/BlogEmpty";
+import { BlogPagination } from "@/components/resources/blog/BlogPagination";
+import { BlogPostCard } from "@/components/resources/blog/BlogPostCard";
 import { Container } from "@/components/layout/Container";
 import type { Locale } from "@/i18n/routing";
 import {

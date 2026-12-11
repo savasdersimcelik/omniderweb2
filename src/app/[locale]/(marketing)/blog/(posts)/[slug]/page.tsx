@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { getLocale } from "next-intl/server";
-import { BlogPostSkeleton } from "@/components/blog/BlogListSkeleton";
-import { BlogPostView } from "@/components/blog/BlogPostView";
-import "@/components/blog/blog.css";
+import { BlogPostSkeleton } from "@/components/resources/blog/BlogListSkeleton";
+import { BlogPostView } from "@/components/resources/blog/BlogPostView";
+import "@/components/resources/blog/blog.css";
 import type { Locale } from "@/i18n/routing";
 import { getPostBySlug } from "@/lib/blog/queries";
 import { buildPageMetadata } from "@/lib/seo/metadata";

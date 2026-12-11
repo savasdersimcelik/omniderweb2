@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { getLocale } from "next-intl/server";
-import { StatusPageView } from "@/components/status/StatusPageView";
-import { StatusPageSkeleton } from "@/components/status/StatusPageSkeleton";
-import "@/components/status/status.css";
+import { StatusPageView } from "@/components/resources/status/StatusPageView";
+import { StatusPageSkeleton } from "@/components/resources/status/StatusPageSkeleton";
+import "@/components/resources/status/status.css";
 import type { Locale } from "@/i18n/routing";
 import { getStatusPageView } from "@/lib/status/uptime-kuma";
 import { buildPageMetadata } from "@/lib/seo/metadata";

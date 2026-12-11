@@ -87,6 +87,22 @@
     "status": {
       "title": "Durum — Omnider",
       "description": "Omnider hizmetlerinin anlık durumu, uptime ve olaylar."
+    },
+    "docs": {
+      "title": "Dokümantasyon — Omnider",
+      "description": "Kurulum, ürün rehberleri ve en iyi uygulamalar çok yakında."
+    },
+    "apiReference": {
+      "title": "API referansı — Omnider",
+      "description": "REST API, webhook ve SDK notları çok yakında."
+    },
+    "developers": {
+      "title": "Geliştiriciler — Omnider",
+      "description": "Sandbox, örnekler ve entegrasyon notları çok yakında."
+    },
+    "help": {
+      "title": "Yardım merkezi — Omnider",
+      "description": "Sık sorulan sorular ve destek makaleleri çok yakında."
     }
   },
   "ProductHero": {
@@ -248,6 +264,8 @@
       "docsDesc": "Kurulum, ürün rehberleri ve en iyi uygulamalar",
       "api": "API referansı",
       "apiDesc": "REST API, webhook ve SDK’larla entegre olun",
+      "developers": "Geliştiriciler",
+      "developersDesc": "Sandbox, örnekler ve entegrasyon notları",
       "blog": "Blog",
       "blogDesc": "Ürün güncellemeleri, ipuçları ve CX hikayeleri",
       "status": "Durum sayfası",
@@ -17486,6 +17504,27 @@
   "BlogPostPage": {
     "back": "Bloga dön",
     "minRead": "{minutes} dk okuma"
+  },
+  "ResourceSoon": {
+    "badge": "Çok yakında",
+    "primaryCta": "İletişime geç",
+    "secondaryCta": "Bloga göz at",
+    "docs": {
+      "title": "Dokümantasyon",
+      "description": "Kurulum adımları, ürün rehberleri ve en iyi uygulamalar bu sayfada toplanacak. Arşivi hazırlıyoruz."
+    },
+    "api": {
+      "title": "API referansı",
+      "description": "REST uçları, webhook’lar ve SDK notları tek referansta duracak. Sayfayı tamamlıyoruz."
+    },
+    "developers": {
+      "title": "Geliştiriciler",
+      "description": "Sandbox, örnek projeler ve entegrasyon notları burada olacak. Başlangıç rehberini yazıyoruz."
+    },
+    "help": {
+      "title": "Yardım merkezi",
+      "description": "Sık sorulan sorular ve destek makaleleri bu adreste toplanacak. İçeriği derliyoruz."
+    }
   },
   "StatusPage": {
     "eyebrow": "Durum",

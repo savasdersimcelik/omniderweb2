@@ -87,6 +87,22 @@
     "status": {
       "title": "Status — Omnider",
       "description": "Live Omnider service status, uptime, and incidents."
+    },
+    "docs": {
+      "title": "Documentation — Omnider",
+      "description": "Setup guides, product walkthroughs, and best practices are on the way."
+    },
+    "apiReference": {
+      "title": "API reference — Omnider",
+      "description": "REST API, webhook, and SDK notes are on the way."
+    },
+    "developers": {
+      "title": "Developers — Omnider",
+      "description": "Sandbox, examples, and integration notes are on the way."
+    },
+    "help": {
+      "title": "Help center — Omnider",
+      "description": "FAQs and support articles are on the way."
     }
   },
   "ProductHero": {
@@ -248,6 +264,8 @@
       "docsDesc": "Setup guides, product docs, and best practices",
       "api": "API reference",
       "apiDesc": "Integrate with REST APIs, webhooks, and SDKs",
+      "developers": "Developers",
+      "developersDesc": "Sandbox, examples, and integration notes",
       "blog": "Blog",
       "blogDesc": "Product updates, tips, and CX stories",
       "status": "Status",
@@ -17486,6 +17504,27 @@
   "BlogPostPage": {
     "back": "Back to blog",
     "minRead": "{minutes} min read"
+  },
+  "ResourceSoon": {
+    "badge": "Very soon",
+    "primaryCta": "Contact us",
+    "secondaryCta": "Browse the blog",
+    "docs": {
+      "title": "Documentation",
+      "description": "Setup steps, product guides, and best practices will live here. We’re finishing the library."
+    },
+    "api": {
+      "title": "API reference",
+      "description": "REST endpoints, webhooks, and SDK notes will sit in one reference. We’re completing the page."
+    },
+    "developers": {
+      "title": "Developers",
+      "description": "Sandbox, sample projects, and integration notes will land here. We’re writing the quickstart."
+    },
+    "help": {
+      "title": "Help center",
+      "description": "FAQs and support articles will collect at this address. We’re gathering them now."
+    }
   },
   "StatusPage": {
     "eyebrow": "Status",
