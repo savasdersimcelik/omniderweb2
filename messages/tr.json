@@ -87,6 +87,10 @@
     "changelog": {
       "title": "Changelog — Omnider",
       "description": "Omnider Changelog yakında. Ürün güncellemeleri aylık notlar halinde burada olacak."
+    },
+    "status": {
+      "title": "Durum — Omnider",
+      "description": "Omnider hizmetlerinin anlık durumu, uptime ve olaylar."
     }
   },
   "ProductHero": {
@@ -257,7 +261,7 @@
       "changelog": "Changelog",
       "changelogDesc": "Yakında — aylık ürün notları",
       "status": "Durum sayfası",
-      "statusDesc": "Uptime ve olay bildirimleri",
+      "statusDesc": "Anlık uptime ve olaylar",
       "helpCenter": "Yardım merkezi",
       "helpCenterDesc": "Sık sorulan sorular ve destek makaleleri",
       "dentalClinics": "Diş klinikleri",
@@ -17499,5 +17503,72 @@
     "soonDescription": "Her ay çıkan özellikleri, iyileştirmeleri ve düzeltmeleri tek yerden takip edebileceksiniz. Arşivi hazırlıyoruz — kısa süre içinde yayında.",
     "soonPrimaryCta": "Bloga göz at",
     "soonSecondaryCta": "Ana sayfaya dön"
+  },
+  "StatusPage": {
+    "eyebrow": "Durum",
+    "title": "Sistem durumu",
+    "description": "Omnider hizmetlerinin anlık sağlığı — Uptime Kuma üzerinden canlı.",
+    "incident": "Olay",
+    "incidentsTitle": "Olaylar",
+    "incidentStyle": {
+      "danger": "Kritik",
+      "warning": "Uyarı",
+      "info": "Bilgi",
+      "primary": "Duyuru",
+      "default": "Olay"
+    },
+    "emptyTitle": "Henüz servis yok",
+    "emptyDescription": "Durum sayfasına Kuma’da grup ve monitör ekleyince burada görünür.",
+    "errorTitle": "Durum alınamadı",
+    "errorDescription": "İzleme kaynağına ulaşılamadı. Biraz sonra yeniden dene.",
+    "retry": "Yeniden dene",
+    "uptime24": "24s {value}",
+    "ping": "Ping {value}",
+    "barOlder": "Daha eski",
+    "barNow": "Şimdi",
+    "updatedAt": "Son güncelleme: {time}",
+    "sourceLink": "Kaynak izleme sayfası",
+    "overall": {
+      "operational": "Tüm sistemler çalışıyor",
+      "degraded": "Kısmi kesinti",
+      "major": "Ciddi kesinti",
+      "maintenance": "Bakım",
+      "unknown": "Durum bilinmiyor"
+    },
+    "monitor": {
+      "up": "Çalışıyor",
+      "down": "Kapalı",
+      "pending": "Beklemede",
+      "maintenance": "Bakım",
+      "unknown": "Bilinmiyor"
+    },
+    "updatedUnknown": "Bilinmiyor",
+    "barHint": "Bir noktanın üzerine gel — zaman ve ping",
+    "noIncidents": "Şu an açık bir olay yok.",
+    "overallDetail": {
+      "operational": "İzlenen tüm hizmetler yanıt veriyor.",
+      "degraded": "Bazı hizmetlerde kesinti veya yavaşlık var.",
+      "major": "Kritik hizmetler şu an erişilemiyor.",
+      "maintenance": "Planlı bakım sürüyor.",
+      "unknown": "Durum bilgisi henüz net değil."
+    },
+    "services": {
+      "web": "Web sitesi",
+      "app": "Müşteri paneli",
+      "api": "Müşteri paneli API",
+      "rest": "REST API",
+      "realtime": "Canlı veri akışı",
+      "campaign": "Kampanyalar",
+      "ai": "Yapay zeka",
+      "sync": "Senkronizasyon",
+      "integrations": "Entegrasyonlar",
+      "data": "Veri işlemleri",
+      "utility": "Araçlar",
+      "cron": "Zamanlanmış görevler",
+      "partnerApi": "Partner API",
+      "partner": "Partner",
+      "coolify": "Coolify",
+      "uptime": "Uptime"
+    }
   }
 }

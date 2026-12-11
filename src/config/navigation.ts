@@ -400,6 +400,7 @@ export const navigation: NavEntry[] = [
             key: "status",
             descriptionKey: "statusDesc",
             icon: "activity",
+            href: "/status",
           },
           {
             key: "helpCenter",

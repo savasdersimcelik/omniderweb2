@@ -87,6 +87,10 @@
     "changelog": {
       "title": "Changelog — Omnider",
       "description": "Omnider Changelog is coming soon. Monthly product notes will live here."
+    },
+    "status": {
+      "title": "Status — Omnider",
+      "description": "Live Omnider service status, uptime, and incidents."
     }
   },
   "ProductHero": {
@@ -257,7 +261,7 @@
       "changelog": "Changelog",
       "changelogDesc": "Coming soon — monthly product notes",
       "status": "Status",
-      "statusDesc": "Uptime and incident updates",
+      "statusDesc": "Live uptime and incidents",
       "helpCenter": "Help center",
       "helpCenterDesc": "FAQs and support articles",
       "dentalClinics": "Dental clinics",
@@ -17499,5 +17503,72 @@
     "soonDescription": "You’ll soon track every feature, improvement, and fix in one place. We’re finishing the archive — it will be live shortly.",
     "soonPrimaryCta": "Browse the blog",
     "soonSecondaryCta": "Back to home"
+  },
+  "StatusPage": {
+    "eyebrow": "Status",
+    "title": "System status",
+    "description": "Live health of Omnider services — powered by Uptime Kuma.",
+    "incident": "Incident",
+    "incidentsTitle": "Incidents",
+    "incidentStyle": {
+      "danger": "Critical",
+      "warning": "Warning",
+      "info": "Info",
+      "primary": "Notice",
+      "default": "Incident"
+    },
+    "emptyTitle": "No services yet",
+    "emptyDescription": "Add groups and monitors on the Kuma status page to show them here.",
+    "errorTitle": "Couldn’t load status",
+    "errorDescription": "We couldn’t reach the monitoring source. Try again in a moment.",
+    "retry": "Retry",
+    "uptime24": "24h {value}",
+    "ping": "Ping {value}",
+    "barOlder": "Older",
+    "barNow": "Now",
+    "updatedAt": "Last updated: {time}",
+    "sourceLink": "Source status page",
+    "overall": {
+      "operational": "All systems operational",
+      "degraded": "Partial outage",
+      "major": "Major outage",
+      "maintenance": "Maintenance",
+      "unknown": "Status unknown"
+    },
+    "monitor": {
+      "up": "Operational",
+      "down": "Down",
+      "pending": "Pending",
+      "maintenance": "Maintenance",
+      "unknown": "Unknown"
+    },
+    "updatedUnknown": "Unknown",
+    "barHint": "Hover a tick — time and ping",
+    "noIncidents": "No active incidents right now.",
+    "overallDetail": {
+      "operational": "Every monitored service is responding.",
+      "degraded": "Some services are down or degraded.",
+      "major": "Critical services are currently unreachable.",
+      "maintenance": "Scheduled maintenance is in progress.",
+      "unknown": "Status isn’t clear yet."
+    },
+    "services": {
+      "web": "Website",
+      "app": "Dashboard",
+      "api": "Dashboard API",
+      "rest": "REST API",
+      "realtime": "Realtime messaging",
+      "campaign": "Campaigns",
+      "ai": "Artificial intelligence",
+      "sync": "Synchronization",
+      "integrations": "Integrations",
+      "data": "Data processing",
+      "utility": "Utilities",
+      "cron": "Scheduled jobs",
+      "partnerApi": "Partner API",
+      "partner": "Partner",
+      "coolify": "Coolify",
+      "uptime": "Uptime"
+    }
   }
 }
