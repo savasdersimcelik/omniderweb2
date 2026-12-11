@@ -593,108 +593,159 @@ body:has(.ms-page) :is(
 
 .ms-page .ms-formats__grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: stretch;
-  width: 100%;
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 .ms-page .ms-formats__card {
-  --ms-card-accent: #0066cc;
-  --ms-card-wash: color-mix(in srgb, var(--ms-primary, #0084ff) 16%, #f4f8fc);
+  --pf-accent: #0066cc;
+  --pf-accent-dark: color-mix(in srgb, #0066cc 70%, white);
+  --pf-shadow: color-mix(in srgb, #0066cc 28%, transparent);
+  --pf-from: color-mix(in srgb, var(--pf-accent) 12%, white);
+  --pf-via: color-mix(in srgb, var(--pf-accent) 18%, white);
+  --pf-to: color-mix(in srgb, var(--pf-accent) 28%, white);
+  --pf-mesh: color-mix(in srgb, var(--pf-accent) 22%, transparent);
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 32rem;
+  height: 23rem;
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 1.4rem;
-  background: var(--ms-card-wash);
-  box-shadow: 0 18px 45px -35px #101d34a8;
+  border: 3px solid #fff;
+  border-radius: 1.25rem;
+  background-color: var(--pf-from);
+  background-image: linear-gradient(to bottom, var(--pf-from), var(--pf-via), var(--pf-to));
+  box-shadow: 0 10px 28px -10px var(--pf-shadow);
+  color: var(--color-ink, #0f172a);
 }
 
 .ms-page .ms-formats__card[data-format="quick"] {
-  --ms-card-accent: #4338ca;
-  --ms-card-wash: color-mix(in srgb, #5b6cff 16%, #f6f7fc);
+  --pf-accent: #4338ca;
+  --pf-accent-dark: #818cf8;
+  --pf-shadow: color-mix(in srgb, #312e81 22%, transparent);
 }
 
 .ms-page .ms-formats__card[data-format="actions"] {
-  --ms-card-accent: #7c3aed;
-  --ms-card-wash: color-mix(in srgb, var(--ms-purple, #a033ff) 16%, #f7f4fc);
+  --pf-accent: #7c3aed;
+  --pf-accent-dark: #c084fc;
+  --pf-shadow: color-mix(in srgb, #4c1d95 22%, transparent);
 }
 
-.ms-page .ms-formats__field {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-height: 18.5rem;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 4.4rem 1.25rem 0.85rem;
-}
-
-.ms-page .ms-formats__field::before {
-  content: "";
+.ms-page .ms-formats__mesh {
   position: absolute;
-  z-index: 0;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--ms-card-accent) 26%, transparent), transparent 58%),
-    repeating-radial-gradient(
-      circle at 102% 120%,
-      transparent 0 14px,
-      color-mix(in srgb, var(--ms-card-accent) 22%, transparent) 15px 16px,
-      transparent 17px 24px
-    );
-  mask-image: linear-gradient(160deg, black, transparent 78%);
+  z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 8%, var(--pf-mesh), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 88% 92%, color-mix(in srgb, var(--pf-accent) 14%, transparent), transparent 58%);
+  opacity: 0.9;
 }
 
-.ms-page .ms-formats__caption,
-.ms-page .ms-formats__quote,
-.ms-page .ms-formats__art {
+.ms-page .ms-formats__header {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.ms-page .ms-formats__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ms-page .ms-formats__heading svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--pf-accent) 72%, #1e1b4b);
+}
+
+.ms-page .ms-formats__heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ms-page .ms-formats__header > p {
+  margin: 0;
+  color: var(--color-ink-muted, #475569);
+  font-size: 0.78125rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.ms-page .ms-formats__preview {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  height: 14.5rem;
+  width: 100%;
+}
+
+.ms-page .ms-formats__frame {
+  position: absolute;
+  z-index: 1;
+  right: -1.35rem;
+  bottom: 1.5rem;
+  left: 1.75rem;
+  border: 1px solid color-mix(in srgb, #fff 80%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, #fff 45%, transparent);
+  padding: 0.25rem;
+  box-shadow: 0 12px 28px -10px var(--pf-shadow);
+}
+
+.ms-page .ms-formats__sheet {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  border: 1px solid var(--color-line-subtle, #e2e8f0);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #fff 95%, transparent);
+  padding: 1rem 1rem 1.05rem;
+  color: var(--color-ink, #0f172a);
 }
 
 .ms-page .ms-formats__caption {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin: 0;
-  color: var(--ms-card-accent);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.055em;
+  color: var(--pf-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
 .ms-page .ms-formats__caption svg {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 0.9rem;
+  height: 0.9rem;
   flex-shrink: 0;
 }
 
 .ms-page .ms-formats__quote {
-  max-width: 16ch;
+  max-width: 18ch;
   margin: 0;
-  color: var(--color-ink, #172332);
-  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1.22;
+  color: var(--color-ink, #0f172a);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
   text-wrap: pretty;
 }
 
 .ms-page .ms-formats__art {
-  margin-top: auto;
-  height: 8.75rem;
+  height: 4.5rem;
 }
 
 .ms-page .ms-formats__art svg {
@@ -703,26 +754,54 @@ body:has(.ms-page) :is(
   height: 100%;
 }
 
-.ms-page .ms-formats__sheet {
-  display: grid;
-  align-content: start;
-  gap: 0.7rem;
-  margin: 0.5rem;
-  border-radius: 1rem;
-  background: var(--color-surface, #fff);
-  padding: 1.15rem 1.15rem 1.2rem;
-}
-
-.ms-page .ms-formats__sheet > p {
+.ms-page .ms-formats__sheet .ms-formats__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
   color: var(--color-ink-subtle, #64748b);
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ms-page .ms-formats__meta strong {
+  color: var(--color-ink, #0f172a);
+  font-weight: 650;
+}
+
+.ms-page .ms-formats__meta span {
+  color: var(--color-ink-subtle, #64748b);
+  font-weight: 500;
+}
+
+.ms-page .ms-formats__meta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  color: var(--pf-accent);
+}
+
+.ms-page .ms-formats__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ms-page .ms-formats__chip {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pf-accent) 8%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pf-accent) 28%, var(--color-line, #e2e8f0));
+  padding: 0.28rem 0.65rem;
+  color: color-mix(in srgb, var(--pf-accent) 70%, #1e1b4b);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.3;
 }
 
 .ms-page .ms-formats__prices {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -733,12 +812,8 @@ body:has(.ms-page) :is(
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
-  color: var(--color-ink, #172332);
-  font-size: 0.8125rem;
-}
-
-.ms-page .ms-formats__prices span {
-  min-width: 0;
+  color: var(--color-ink, #0f172a);
+  font-size: 0.75rem;
 }
 
 .ms-page .ms-formats__prices strong {
@@ -747,43 +822,10 @@ body:has(.ms-page) :is(
   font-weight: 650;
 }
 
-.ms-page .ms-formats__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.ms-page .ms-formats__chip {
-  border: 1px solid color-mix(in srgb, var(--ms-card-accent) 28%, var(--color-line, #e2e8f0));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ms-card-accent) 8%, white);
-  padding: 0.28rem 0.7rem;
-  color: var(--color-ink, #172332);
-  font-size: 0.8125rem;
-  font-weight: 550;
-  line-height: 1.3;
-}
-
-.ms-page .ms-formats__sheet .ms-formats__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0;
-  color: var(--ms-card-accent);
-  font-size: 0.8125rem;
-  font-weight: 650;
-}
-
-.ms-page .ms-formats__meta svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-}
-
 .ms-page .ms-formats__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.85rem;
+  gap: 0.4rem 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -793,14 +835,14 @@ body:has(.ms-page) :is(
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--ms-card-accent);
-  font-size: 0.8125rem;
+  color: var(--pf-accent);
+  font-size: 0.75rem;
   font-weight: 650;
 }
 
 .ms-page .ms-formats__actions svg {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 0.9rem;
+  height: 0.9rem;
   flex-shrink: 0;
 }
 
@@ -809,3 +851,43 @@ body:has(.ms-page) :is(
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.dark .ms-page .ms-formats__card {
+  border-color: color-mix(in srgb, #27272a 90%, transparent);
+  background-color: #1a1624;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--pf-accent-dark) 18%, #231b2e),
+    color-mix(in srgb, var(--pf-accent-dark) 10%, #1d1726),
+    #181320
+  );
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  color: #fafafa;
+}
+
+.dark .ms-page .ms-formats__heading svg { color: #e4e4e7; }
+.dark .ms-page .ms-formats__header > p { color: #a1a1aa; }
+.dark .ms-page .ms-formats__frame {
+  border-color: color-mix(in srgb, #3f3f46 60%, transparent);
+  background: color-mix(in srgb, #27272a 40%, transparent);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+}
+.dark .ms-page .ms-formats__sheet {
+  border-color: #27272a;
+  background: color-mix(in srgb, #18181b 95%, transparent);
+  color: #fafafa;
+}
+.dark .ms-page .ms-formats__caption { color: var(--pf-accent-dark); }
+.dark .ms-page .ms-formats__quote { color: #fafafa; }
+.dark .ms-page .ms-formats__sheet .ms-formats__meta,
+.dark .ms-page .ms-formats__meta span { color: #a1a1aa; }
+.dark .ms-page .ms-formats__meta strong { color: #fafafa; }
+.dark .ms-page .ms-formats__chip {
+  background: color-mix(in srgb, var(--pf-accent-dark) 16%, #18181b);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pf-accent-dark) 35%, #3f3f46);
+  color: #e4e4e7;
+}
+.dark .ms-page .ms-formats__prices li,
+.dark .ms-page .ms-formats__actions li { color: #e4e4e7; }
+.dark .ms-page .ms-formats__actions li { color: var(--pf-accent-dark); }
+

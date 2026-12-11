@@ -10,6 +10,8 @@ import {
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 
+import "./line-feature-cards.css";
+
 const FEATURES = [
   { id: "quick", icon: MessageCircleIcon },
   { id: "template", icon: LayoutTemplateIcon },
@@ -17,7 +19,6 @@ const FEATURES = [
 ] as const;
 
 const OPTIONS = [0, 1, 2] as const;
-
 const CARD_IMAGE = "/images/hero/products/aura.jpg";
 
 type TemplateRow = {
@@ -43,10 +44,7 @@ export async function InteractiveSection() {
               <MessageCircleIcon aria-hidden="true" />
               {t("eyebrow")}
             </p>
-            <h2
-              id="ln-interactive-title"
-              className="heading-section mt-3 text-balance"
-            >
+            <h2 id="ln-interactive-title" className="heading-section mt-3 text-balance">
               {t("title")}
             </h2>
           </div>
@@ -55,112 +53,94 @@ export async function InteractiveSection() {
           </div>
         </header>
 
-        <div className="wa-interactive__grid ln-interactive__grid">
+        <div className="ln-feat__grid">
           {FEATURES.map(({ id, icon: Icon }) => (
-            <article key={id} className="wa-interactive__card">
-              <header className="wa-interactive__card-header">
-                <span className="wa-interactive__icon" aria-hidden="true">
-                  <Icon />
-                </span>
-                <div>
+            <article key={id} className="ln-feat__card" data-feat={id}>
+              <div className="ln-feat__mesh" aria-hidden="true" />
+              <header className="ln-feat__header">
+                <div className="ln-feat__heading">
+                  <Icon aria-hidden="true" />
                   <h3>{t(`tabs.${id}`)}</h3>
-                  <p>{t(`cards.${id}`)}</p>
                 </div>
+                <p>{t(`cards.${id}`)}</p>
               </header>
 
-              <div className="wa-interactive__preview">
-                <p className="wa-interactive__preview-label">{t("preview")}</p>
+              <div className="ln-feat__preview">
+                <div className="ln-feat__frame">
+                  <div className="ln-feat__sheet">
+                    <p className="ln-feat__caption">
+                      <Icon aria-hidden="true" />
+                      {t("preview")}
+                    </p>
 
-                {id === "quick" && (
-                  <>
-                    <p className="wa-interactive__message">
-                      {t("quick.prompt")}
-                    </p>
-                    <ul className="wa-interactive__choices">
-                      {OPTIONS.map((option) => (
-                        <li
-                          key={option}
-                          data-selected={option === 0 || undefined}
-                        >
-                          {t(`quick.options.${option}`)}
-                          {option === 0 && <CheckIcon aria-hidden="true" />}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="wa-interactive__result">
-                      {t("quick.follow")}
-                    </p>
-                  </>
-                )}
+                    {id === "quick" ? (
+                      <>
+                        <p className="wa-interactive__message">{t("quick.prompt")}</p>
+                        <ul className="wa-interactive__choices">
+                          {OPTIONS.map((option) => (
+                            <li key={option} data-selected={option === 0 || undefined}>
+                              {t(`quick.options.${option}`)}
+                              {option === 0 ? <CheckIcon aria-hidden="true" /> : null}
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="wa-interactive__result">{t("quick.follow")}</p>
+                      </>
+                    ) : null}
 
-                {id === "template" && (
-                  <>
-                    <p className="wa-interactive__message">
-                      {t("template.intro")}
-                    </p>
-                    <ul className="wa-interactive__products">
-                      {templateRows.map((row) => (
-                        <li
-                          key={row.title}
-                          data-selected={row.picked || undefined}
-                        >
-                          <span className="wa-interactive__product-name">
-                            {row.picked && <CheckIcon aria-hidden="true" />}
-                            {row.title}
+                    {id === "template" ? (
+                      <>
+                        <p className="wa-interactive__message">{t("template.intro")}</p>
+                        <ul className="wa-interactive__products">
+                          {templateRows.map((row) => (
+                            <li key={row.title} data-selected={row.picked || undefined}>
+                              <span className="wa-interactive__product-name">
+                                {row.picked ? <CheckIcon aria-hidden="true" /> : null}
+                                {row.title}
+                              </span>
+                              <span>{row.description}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+
+                    {id === "card" ? (
+                      <div className="wa-interactive__tracking">
+                        <div className="ln-interactive__card-shot relative">
+                          <Image
+                            src={CARD_IMAGE}
+                            alt=""
+                            fill
+                            className="object-cover"
+                            sizes="280px"
+                            unoptimized
+                          />
+                        </div>
+                        <p className="wa-interactive__message">{t("card.title")}</p>
+                        <p className="ln-interactive__card-price">{t("card.subtitle")}</p>
+                        <div className="wa-interactive__destination">
+                          <span className="wa-interactive__target-icon" aria-hidden="true">
+                            <ExternalLinkIcon />
                           </span>
-                          <span>{row.description}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-
-                {id === "card" && (
-                  <div className="wa-interactive__tracking">
-                    <div className="ln-interactive__card-shot relative">
-                      <Image
-                        src={CARD_IMAGE}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        sizes="280px"
-                        unoptimized
-                      />
-                    </div>
-                    <p className="wa-interactive__message">{t("card.title")}</p>
-                    <p className="ln-interactive__card-price">
-                      {t("card.subtitle")}
-                    </p>
-                    <div className="wa-interactive__destination">
-                      <span
-                        className="wa-interactive__target-icon"
-                        aria-hidden="true"
-                      >
-                        <ExternalLinkIcon />
-                      </span>
-                      <div>
-                        <p>{t("card.previewTitle")}</p>
-                        <p>{t("card.previewUrl")}</p>
+                          <div>
+                            <p>{t("card.previewTitle")}</p>
+                            <p>{t("card.previewUrl")}</p>
+                          </div>
+                          <ArrowUpRightIcon aria-hidden="true" />
+                        </div>
+                        <ul className="wa-interactive__choices">
+                          {(t.raw("card.buttons") as string[]).map((label, index) => (
+                            <li key={label} data-selected={index === 0 || undefined}>
+                              {index === 0 ? <ExternalLinkIcon aria-hidden="true" /> : null}
+                              {label}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ArrowUpRightIcon aria-hidden="true" />
-                    </div>
-                    <ul className="wa-interactive__choices">
-                      {(t.raw("card.buttons") as string[]).map(
-                        (label, index) => (
-                          <li
-                            key={label}
-                            data-selected={index === 0 || undefined}
-                          >
-                            {index === 0 && (
-                              <ExternalLinkIcon aria-hidden="true" />
-                            )}
-                            {label}
-                          </li>
-                        ),
-                      )}
-                    </ul>
+                    ) : null}
                   </div>
-                )}
+                </div>
               </div>
             </article>
           ))}
