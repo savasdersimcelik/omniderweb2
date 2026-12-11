@@ -1,3 +1,5 @@
+import { PKCE_SNIPPETS } from "@/components/resources/api-reference/pkce-snippets";
+
 export type ApiCopy = { tr: string; en: string };
 
 export type ApiParam = {
@@ -14,12 +16,26 @@ export type ApiSample = {
   response: string;
 };
 
+export type ApiGuideSnippet = {
+  id: string;
+  label: string;
+  language: string;
+  code: string;
+};
+
+export type ApiGuide = {
+  title: ApiCopy;
+  paragraphs: ApiCopy[];
+  snippets: ApiGuideSnippet[];
+};
+
 export type ApiDoc = {
   auth: "none" | "bearer";
   contentType?: string;
   description: ApiCopy;
   params: ApiParam[];
   samples: ApiSample[];
+  guide?: ApiGuide;
 };
 
 const copy = (tr: string, en: string): ApiCopy => ({ tr, en });
@@ -115,6 +131,24 @@ Giriş ve onay sayfası. Başarıda tarayıcı şu adrese gider:
 https://app.example.com/oauth/callback?code=<authorization_code>&state=demo-state`,
       },
     ],
+    guide: {
+      title: copy("code_challenge nasıl üretilir", "How code_challenge is produced"),
+      paragraphs: [
+        copy(
+          "code_challenge_method her zaman S256 yazılır. Bu değer hesaplanmaz.",
+          "code_challenge_method is always the literal S256. It is not calculated.",
+        ),
+        copy(
+          "code_verifier istemcide üretilir ve saklanır. 43 ile 128 karakterdir. Harf, rakam, tire, nokta, alt çizgi ve tilde kullanılabilir. Yetkilendirme adresine gitmez. Onaydan dönen kodu token’a çevirirken POST /oauth/token gövdesinde gönderilir.",
+          "code_verifier is created and stored by the client. It is 43 to 128 characters from letters, digits, hyphen, dot, underscore, and tilde. It is not sent on the authorize URL. Send it in the POST /oauth/token body when exchanging the returned code.",
+        ),
+        copy(
+          "code_challenge, verifier’ın ASCII baytlarının SHA-256 özetidir. Özet base64url yapılır: + yerine -, / yerine _ yazılır ve sondaki = işaretleri silinir. RFC 7636 örneği: verifier dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk, challenge E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM.",
+          "code_challenge is the SHA-256 digest of the verifier’s ASCII bytes, encoded as base64url: + becomes -, / becomes _, and trailing = signs are removed. The RFC 7636 example is verifier dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk and challenge E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM.",
+        ),
+      ],
+      snippets: PKCE_SNIPPETS,
+    },
   },
   "oauth-token": {
     auth: "none",

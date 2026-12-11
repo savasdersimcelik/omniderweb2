@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/reui/badge";
 import { API_DOCS } from "@/components/resources/api-reference/endpoint-docs";
+import { RestApiGuide } from "@/components/resources/api-reference/RestApiGuide";
 import { RestApiSamples } from "@/components/resources/api-reference/RestApiSamples";
 import {
   API_ENDPOINT_GROUPS,
@@ -287,6 +288,18 @@ export async function RestApiPage({
                     showLess={t("showLess")}
                   />
                 </div>
+
+                {doc.guide ? (
+                  <div className="api-ref-block">
+                    <h3 className="api-ref-block__title">{doc.guide.title[locale]}</h3>
+                    <RestApiGuide
+                      paragraphs={doc.guide.paragraphs.map((item) => item[locale])}
+                      snippets={doc.guide.snippets}
+                      copy={t("copy")}
+                      copied={t("copied")}
+                    />
+                  </div>
+                ) : null}
               </div>
             </Card>
           </div>
