@@ -34,6 +34,7 @@ const METHOD_BADGE = {
   POST: "info-light",
   PUT: "warning-light",
   PATCH: "warning-light",
+  DELETE: "destructive-light",
 } as const;
 
 const SAMPLE_PHONE = {

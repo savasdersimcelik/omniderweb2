@@ -1,4 +1,4 @@
-export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH";
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export type ApiEndpoint = {
   id: string;
@@ -146,6 +146,28 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         summary: {
           tr: "Kapalı görüşmeyi açar. Gövde gerekmez. Kapanış zamanı ve kapatan kişi temizlenir.",
           en: "Reopens a closed conversation. No body. Close time and closer are cleared.",
+        },
+      },
+      {
+        id: "conversations-add-label",
+        method: "PUT",
+        path: "/conversations/:id/labels/:labelId",
+        scope: "conversations:label",
+        name: { tr: "Görüşmeye etiket ekle", en: "Add conversation label" },
+        summary: {
+          tr: "Katalogdaki etiketi görüşmeye uygular. Aynı etiket ikinci istekte yeniden eklenmez.",
+          en: "Applies a catalog label to the conversation. The same label is not added again on a second request.",
+        },
+      },
+      {
+        id: "conversations-remove-label",
+        method: "DELETE",
+        path: "/conversations/:id/labels/:labelId",
+        scope: "conversations:label",
+        name: { tr: "Görüşmeden etiket çıkar", en: "Remove conversation label" },
+        summary: {
+          tr: "Seçilen etiketin görüşmeyle ilişkisini kaldırır. Diğer etiketler yanıtta kalır.",
+          en: "Removes the selected label from the conversation. The other labels stay in the response.",
         },
       },
       {
@@ -309,6 +331,28 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
     title: { tr: "Aramalar", en: "Calls" },
     endpoints: [
       {
+        id: "calls-list",
+        method: "GET",
+        path: "/calls",
+        scope: "calls:list",
+        name: { tr: "Aramaları listele", en: "List calls" },
+        summary: {
+          tr: "Arama geçmişini kanal ve tarih aralığına göre sayfalar. Yalnızca takip alanları döner.",
+          en: "Pages call history by channel and date range. Only tracking fields are returned.",
+        },
+      },
+      {
+        id: "calls-detail",
+        method: "GET",
+        path: "/calls/:id",
+        scope: "calls:detail",
+        name: { tr: "Arama detayı", en: "Call detail" },
+        summary: {
+          tr: "Durum, yön, zaman ve varsa süreyi döner. Devam eden aramada bitiş zamanı boş olabilir.",
+          en: "Returns status, direction, times, and duration when present. An in-progress call may have an empty end time.",
+        },
+      },
+      {
         id: "calls-dial",
         method: "POST",
         path: "/calls/dial",
@@ -317,6 +361,73 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         summary: {
           tr: "Tek giden arama. phone veya contact_id. Kişi yoksa telefon kanalında oluşturulur. Birden fazla hat varsa channel_id gerekir.",
           en: "One outbound call. phone or contact_id. A missing contact is created on the phone channel. channel_id is required when several lines are active.",
+        },
+      },
+    ],
+  },
+  {
+    id: "appointments",
+    title: { tr: "Randevu", en: "Appointments" },
+    endpoints: [
+      {
+        id: "appointments-availability",
+        method: "GET",
+        path: "/appointments/availability",
+        scope: "appointments:list",
+        name: { tr: "Uygun saatleri listele", en: "List available times" },
+        summary: {
+          tr: "Seçilen günün müsait saatlerini tenant saat dilimiyle döner. Dolu saat listede yoktur.",
+          en: "Returns open times for the selected day with the tenant timezone. A full time is omitted.",
+        },
+      },
+      {
+        id: "appointments-create",
+        method: "POST",
+        path: "/appointments",
+        scope: "appointments:write",
+        name: { tr: "Randevu oluştur", en: "Create appointment" },
+        summary: {
+          tr: "Seçilen saati kapasite kilidiyle ayırır. Aynı isteğin tekrarı ikinci randevu açmaz.",
+          en: "Reserves the selected time under the capacity lock. Repeating the request does not create a second appointment.",
+        },
+      },
+      {
+        id: "appointments-detail",
+        method: "GET",
+        path: "/appointments/:id",
+        scope: "appointments:detail",
+        name: { tr: "Randevu detayı", en: "Appointment detail" },
+        summary: {
+          tr: "Durum, başlangıç, bitiş, saat dilimi ve kişi kimliğini döner.",
+          en: "Returns status, start, end, timezone, and the contact id.",
+        },
+      },
+      {
+        id: "appointments-cancel",
+        method: "PATCH",
+        path: "/appointments/:id",
+        scope: "appointments:cancel",
+        name: { tr: "Randevuyu iptal et", en: "Cancel appointment" },
+        summary: {
+          tr: "İptal edilebilir randevuyu cancelled yapar. Tekrar istek kapasiteyi ikinci kez açmaz.",
+          en: "Cancels an appointment that can be cancelled. A repeat request does not free the capacity again.",
+        },
+      },
+    ],
+  },
+  {
+    id: "campaigns",
+    title: { tr: "Kampanyalar", en: "Campaigns" },
+    endpoints: [
+      {
+        id: "campaigns-list",
+        method: "GET",
+        path: "/campaigns",
+        scope: "campaigns:list",
+        name: { tr: "Kampanyaları listele", en: "List campaigns" },
+        summary: {
+          tr: "Kampanyaları kimlik ve özetle sayfalar. Aynı tenant’ın kampanyaları ayrı kimliklerle döner.",
+          en: "Pages campaigns with an id and a summary. Campaigns of the same tenant keep separate ids.",
         },
       },
     ],

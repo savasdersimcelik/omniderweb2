@@ -59,13 +59,18 @@ const ID = "65f1a2b3c4d5e6f7a8b9c0d1";
 const PERSONAL = "65f1a2b3c4d5e6f7a8b9c0d6";
 const SMS = "65f1a2b3c4d5e6f7a8b9c0d7";
 const CONTACT = "65f1a2b3c4d5e6f7a8b9c0d2";
+const APPOINTMENT = "65f1a2b3c4d5e6f7a8b9c0df";
+const CAMPAIGN = "65f1a2b3c4d5e6f7a8b9c0e1";
+const CAMPAIGN_NEXT = "65f1a2b3c4d5e6f7a8b9c0e2";
 const CONVERSATION = "65f1a2b3c4d5e6f7a8b9c0d3";
 const TEMPLATE = "65f1a2b3c4d5e6f7a8b9c0d4";
 const WABA = "65f1a2b3c4d5e6f7a8b9c0d5";
 const MESSAGE = "65f1a2b3c4d5e6f7a8b9c0d9";
 const LABEL = "65f1a2b3c4d5e6f7a8b9c0dc";
+const LABEL_KEEP = "65f1a2b3c4d5e6f7a8b9c0da";
 const DEPARTMENT = "65f1a2b3c4d5e6f7a8b9c0dd";
 const AGENT = "65f1a2b3c4d5e6f7a8b9c0de";
+const CALL = "65f1a2b3c4d5e6f7a8b9c0dc";
 
 const envelope = (data: string, meta = "null", message = "null") =>
   `{
@@ -538,6 +543,72 @@ Authorization: Bearer <access_token>`,
   }`,
           "null",
           `"Konuşma yeniden açıldı."`,
+        ),
+      },
+    ],
+  },
+  "conversations-add-label": {
+    auth: "bearer",
+    description: copy(
+      "Mevcut etiket kataloğundan seçilen etiketi görüşmeye uygular. Gövde yoktur. conversations:label scope’u gerekir; yoksa 403 döner. labelId, GET /labels içindeki id olmalıdır. Aynı etiket ikinci istekte bir kez durur ve mesaj “Etiket zaten mevcut.” olur. Silinmiş veya başka tenant’a ait etiket 404 LABEL_NOT_FOUND döner. Başka tenant’ın görüşmesi 404 CONVERSATION_NOT_FOUND döner. Geçersiz kimlik 400 INVALID_ID döner. Görüşmede 20 etiket varken yeni etiket 400 MAX_LABELS döner. Yanıt görüşmenin etiket listesidir; her kayıtta id ve name vardır.",
+      "Applies a label from the existing catalog to the conversation. There is no body. Requires the conversations:label scope; otherwise the response is 403. labelId must be an id from GET /labels. The same label is stored once on a second request, and the message is “Etiket zaten mevcut.” A deleted label or a label from another tenant is 404 LABEL_NOT_FOUND. Another tenant’s conversation is 404 CONVERSATION_NOT_FOUND. An invalid id is 400 INVALID_ID. A new label when the conversation already has 20 is 400 MAX_LABELS. The response is the conversation’s label list. Each record has id and name.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+      param("labelId", "path", "string", true, "Eklenecek etiket. GET /labels içindeki id.", "Label to add. An id from GET /labels."),
+    ],
+    samples: [
+      {
+        title: copy("Etiket ekle", "Add label"),
+        request: `PUT /conversations/${CONVERSATION}/labels/${LABEL}
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "labels": [
+      {
+        "id": "${LABEL_KEEP}",
+        "name": "Web sitesi"
+      },
+      {
+        "id": "${LABEL}",
+        "name": "VIP"
+      }
+    ]
+  }`,
+          "null",
+          `"Etiket eklendi."`,
+        ),
+      },
+    ],
+  },
+  "conversations-remove-label": {
+    auth: "bearer",
+    description: copy(
+      "Seçilen etiketin görüşmeyle ilişkisini kaldırır. Gövde yoktur. conversations:label scope’u gerekir. Yanıtta diğer etiketler kalır. Aynı çıkarma tekrarlanırsa liste değişmez ve mesaj “Etiket bulunamadı.” olur. Başka tenant’ın görüşmesi 404 CONVERSATION_NOT_FOUND döner. Geçersiz kimlik 400 INVALID_ID döner.",
+      "Removes the selected label from the conversation. There is no body. Requires the conversations:label scope. The other labels stay in the response. Repeating the removal leaves the list unchanged and the message is “Etiket bulunamadı.” Another tenant’s conversation is 404 CONVERSATION_NOT_FOUND. An invalid id is 400 INVALID_ID.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Konuşma kimliği.", "Conversation id."),
+      param("labelId", "path", "string", true, "Çıkarılacak etiket.", "Label to remove."),
+    ],
+    samples: [
+      {
+        title: copy("Etiket çıkar", "Remove label"),
+        request: `DELETE /conversations/${CONVERSATION}/labels/${LABEL}
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `{
+    "id": "${CONVERSATION}",
+    "labels": [
+      {
+        "id": "${LABEL_KEEP}",
+        "name": "Web sitesi"
+      }
+    ]
+  }`,
+          "null",
+          `"Etiket kaldırıldı."`,
         ),
       },
     ],
@@ -1593,6 +1664,96 @@ Authorization: Bearer <access_token>`,
       },
     ],
   },
+  "calls-list": {
+    auth: "bearer",
+    description: copy(
+      "Arama geçmişini sayfalar. calls:list scope’u gerekir. Varsayılan limit 25, en fazla 100. Yeniden eskiye. Her kayıtta id, channel_id, direction, status, outcome, from_phone, to_phone, started_at, ended_at ve duration_seconds vardır. Kayıt, özet ve transcript dönmez. channel_id, direction, status, from ve to ile süzülür. from ve to started_at üzerinedir. Geçersiz channel_id 400 INVALID_ID, geçersiz tarih 400 DATE_INVALID döner. Başka tenant’ın araması dönmez.",
+      "Pages call history. Requires the calls:list scope. Default limit 25, at most 100. Newest first. Each record has id, channel_id, direction, status, outcome, from_phone, to_phone, started_at, ended_at, and duration_seconds. Note, summary, and transcript are omitted. Filter with channel_id, direction, status, from, and to. from and to apply to started_at. An invalid channel_id is 400 INVALID_ID. An invalid date is 400 DATE_INVALID. Another tenant’s call is omitted.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+      param("limit", "query", "number", false, "Sayfa boyutu. Varsayılan 25, en fazla 100.", "Page size. Defaults to 25, at most 100."),
+      param("channel_id", "query", "string", false, "Kanala göre süzer.", "Filters by channel."),
+      param("direction", "query", "string", false, "inbound veya outbound.", "inbound or outbound."),
+      param("status", "query", "string", false, "Örnek: dialing, ringing, completed, missed.", "Example: dialing, ringing, completed, missed."),
+      param("from", "query", "string", false, "started_at alt sınırı (ISO).", "Lower bound for started_at (ISO)."),
+      param("to", "query", "string", false, "started_at üst sınırı (ISO).", "Upper bound for started_at (ISO)."),
+    ],
+    samples: [
+      {
+        title: copy("Liste", "List"),
+        request: `GET /calls?page=1&limit=25&channel_id=${ID}&from=2026-12-01T00:00:00.000Z&to=2026-12-31T23:59:59.999Z
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${CALL}",
+      "channel_id": "${ID}",
+      "direction": "outbound",
+      "status": "completed",
+      "outcome": "answered",
+      "from_phone": "+908501112233",
+      "to_phone": "+905551112233",
+      "started_at": "2026-12-12T10:00:00.000Z",
+      "ended_at": "2026-12-12T10:01:30.000Z",
+      "duration_seconds": 90
+    }
+  ]`,
+          `{ "total": 1, "page": 1, "limit": 25, "pages": 1 }`,
+        ),
+      },
+    ],
+  },
+  "calls-detail": {
+    auth: "bearer",
+    description: copy(
+      "Arama başlatma yanıtındaki call_id ile durum, yön, zaman ve varsa süreyi döner. calls:detail scope’u gerekir. Devam eden aramada ended_at ve duration_seconds boş olabilir. Aynı id arama sürerken ve bittikten sonra okunabilir. Başka tenant’ın araması 404 CALL_NOT_FOUND döner. Geçersiz id 400 INVALID_ID döner. Kayıt, özet, transcript ve kayıt URL’si dönmez.",
+      "Returns status, direction, times, and duration when present for the call_id from dial. Requires the calls:detail scope. An in-progress call may have empty ended_at and duration_seconds. The same id is readable while the call is open and after it ends. Another tenant’s call is 404 CALL_NOT_FOUND. An invalid id is 400 INVALID_ID. Note, summary, transcript, and recording URL are omitted.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Arama kimliği. Dial yanıtındaki call_id.", "Call id. The call_id from dial."),
+    ],
+    samples: [
+      {
+        title: copy("Devam eden", "In progress"),
+        request: `GET /calls/${CALL}
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `{
+    "id": "${CALL}",
+    "channel_id": "${ID}",
+    "direction": "outbound",
+    "status": "dialing",
+    "outcome": null,
+    "from_phone": "+908501112233",
+    "to_phone": "+905551112233",
+    "started_at": "2026-12-12T10:00:00.000Z",
+    "ended_at": null,
+    "duration_seconds": null
+  }`,
+        ),
+      },
+      {
+        title: copy("Biten", "Finished"),
+        request: `GET /calls/${CALL}
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `{
+    "id": "${CALL}",
+    "channel_id": "${ID}",
+    "direction": "outbound",
+    "status": "completed",
+    "outcome": "answered",
+    "from_phone": "+908501112233",
+    "to_phone": "+905551112233",
+    "started_at": "2026-12-12T10:00:00.000Z",
+    "ended_at": "2026-12-12T10:01:30.000Z",
+    "duration_seconds": 90
+  }`,
+        ),
+      },
+    ],
+  },
   "calls-dial": {
     auth: "bearer",
     contentType: "application/json",
@@ -1624,7 +1785,7 @@ Content-Type: application/json
 }`,
         response: envelope(
           `{
-    "call_id": "65f1a2b3c4d5e6f7a8b9c0dc",
+    "call_id": "${CALL}",
     "channel_id": "${ID}",
     "contact_id": "${CONTACT}",
     "contact_created": true,
@@ -1633,6 +1794,182 @@ Content-Type: application/json
   }`,
           "null",
           '"Arama kuyruğa alındı"',
+        ),
+      },
+    ],
+  },
+  "appointments-availability": {
+    auth: "bearer",
+    description: copy(
+      "Seçilen takvim günü için müsait saatleri slot ayarı ve kapasite kurallarından hesaplar. appointments:list scope’u gerekir. date YYYY-MM-DD olmalıdır; geçersizse 400 DATE_INVALID döner. Yanıtta timezone tenant’ın randevu saat dilimidir. Kapasitesi dolu veya geçmiş saat dönmez. starts_at ve ends_at UTC anıdır.",
+      "Calculates open times for the selected calendar day from the slot settings and capacity rules. Requires the appointments:list scope. date must be YYYY-MM-DD; an invalid value is 400 DATE_INVALID. timezone is the tenant’s appointment timezone. A full or past time is omitted. starts_at and ends_at are UTC instants.",
+    ),
+    params: [
+      param("date", "query", "string", true, "Takvim günü. YYYY-MM-DD.", "Calendar day. YYYY-MM-DD."),
+    ],
+    samples: [
+      {
+        title: copy("Müsait saatler", "Open times"),
+        request: `GET /appointments/availability?date=2026-12-14
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "date": "2026-12-14",
+    "timezone": "Europe/Istanbul",
+    "duration_minutes": 30,
+    "slots": [
+      {
+        "label": "09:00",
+        "starts_at": "2026-12-14T06:00:00.000Z",
+        "ends_at": "2026-12-14T06:30:00.000Z"
+      }
+    ]
+  }`),
+      },
+    ],
+  },
+  "appointments-create": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "Seçilen saat için kapasiteyi yazım anında doğrular ve randevuyu oluşturur. appointments:write scope’u gerekir. starts_at, müsait saat yanıtındaki UTC andır. Kişi aynı tenant’ta olmalıdır; yoksa 404 CONTACT_NOT_FOUND döner. Saat ızgarada değilse veya geçmişse 400 SLOT_UNAVAILABLE döner. Son kontenjana eşzamanlı iki talepte biri 409 SLOT_BUSY alır. Aynı kişi o takvim gününde başka saatte randevuluyse 409 CONTACT_ALREADY_BOOKED döner. Aynı request_id veya aynı kişi ve aynı başlangıç ikinci kez gelirse mevcut randevu döner, ikinci kayıt ve ikinci bildirim oluşmaz. Oluşan kayıt entegrasyon olayını ve mevcut Sesera kuralını çalıştırır.",
+      "Checks capacity at write time and creates the appointment. Requires the appointments:write scope. starts_at is a UTC instant from the availability response. The contact must belong to the same tenant; otherwise the response is 404 CONTACT_NOT_FOUND. A time off the grid or in the past is 400 SLOT_UNAVAILABLE. Of two concurrent requests for the last seat, one receives 409 SLOT_BUSY. A contact who already has another time that calendar day receives 409 CONTACT_ALREADY_BOOKED. The same request_id, or the same contact and start, returns the existing appointment and does not create a second record or a second notification. The created record runs the integration event and the existing Sesera rule.",
+    ),
+    params: [
+      param("contact_id", "body", "string", true, "Randevunun kişisi.", "Contact for the appointment."),
+      param("starts_at", "body", "string", true, "UTC başlangıç. Müsait saat yanıtındaki starts_at.", "UTC start. starts_at from the availability response."),
+      param("request_id", "body", "string", false, "Aynı değer ikinci kez gelirse mevcut randevu döner.", "The same value a second time returns the existing appointment."),
+      param("title", "body", "string", false, "Görünen başlık.", "Display title."),
+      param("description", "body", "string", false, "Kısa açıklama.", "Short description."),
+      param("location", "body", "string", false, "Adres veya online. Boşsa online.", "Address or online. Defaults to online."),
+    ],
+    samples: [
+      {
+        title: copy("Randevu oluştur", "Create appointment"),
+        request: `POST /appointments
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "contact_id": "${CONTACT}",
+  "starts_at": "2026-12-14T06:00:00.000Z",
+  "request_id": "appt-demo-1"
+}`,
+        response: envelope(
+          `{
+    "id": "${APPOINTMENT}",
+    "status": "pending",
+    "starts_at": "2026-12-14T06:00:00.000Z",
+    "ends_at": "2026-12-14T06:30:00.000Z",
+    "timezone": "Europe/Istanbul",
+    "contact_id": "${CONTACT}"
+  }`,
+          "null",
+          `"Randevu oluşturuldu."`,
+        ),
+      },
+    ],
+  },
+  "appointments-detail": {
+    auth: "bearer",
+    description: copy(
+      "Bilinen randevunun durumunu, başlangıç ve bitiş zamanını, saat dilimini ve kişi kimliğini döner. appointments:detail scope’u gerekir. Başka tenant’ın randevusu 404 APPOINTMENT_NOT_FOUND döner. Geçersiz kimlik 400 INVALID_ID döner.",
+      "Returns the status, start and end, timezone, and contact id of a known appointment. Requires the appointments:detail scope. Another tenant’s appointment is 404 APPOINTMENT_NOT_FOUND. An invalid id is 400 INVALID_ID.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Randevu kimliği.", "Appointment id."),
+    ],
+    samples: [
+      {
+        title: copy("Detay", "Detail"),
+        request: `GET /appointments/${APPOINTMENT}
+Authorization: Bearer <access_token>`,
+        response: envelope(`{
+    "id": "${APPOINTMENT}",
+    "status": "pending",
+    "starts_at": "2026-12-14T06:00:00.000Z",
+    "ends_at": "2026-12-14T06:30:00.000Z",
+    "timezone": "Europe/Istanbul",
+    "contact_id": "${CONTACT}"
+  }`),
+      },
+    ],
+  },
+  "appointments-cancel": {
+    auth: "bearer",
+    contentType: "application/json",
+    description: copy(
+      "İptal edilebilir randevuda status değerini cancelled yapar. appointments:cancel scope’u gerekir. Gövde yalnız status=cancelled kabul eder; başka değer 400 STATUS_INVALID döner. pending ve confirmed iptal edilir. completed ve no_show 400 APPOINTMENT_NOT_CANCELLABLE döner. İptal kapasiteyi bir kez açar, bildirim ve takvim kuralını bir kez çalıştırır. Aynı iptal tekrarlanırsa durum cancelled kalır ve kapasite ikinci kez artmaz. Başka tenant’ın randevusu 404 APPOINTMENT_NOT_FOUND döner.",
+      "Sets status to cancelled on an appointment that can be cancelled. Requires the appointments:cancel scope. The body accepts only status=cancelled; any other value is 400 STATUS_INVALID. pending and confirmed can be cancelled. completed and no_show are 400 APPOINTMENT_NOT_CANCELLABLE. Cancellation frees the capacity once and runs the notification and calendar rule once. Repeating the same cancellation leaves the status cancelled and does not free the capacity again. Another tenant’s appointment is 404 APPOINTMENT_NOT_FOUND.",
+    ),
+    params: [
+      param("id", "path", "string", true, "Randevu kimliği.", "Appointment id."),
+      param("status", "body", "string", true, "Yalnızca cancelled.", "cancelled only."),
+    ],
+    samples: [
+      {
+        title: copy("İptal", "Cancel"),
+        request: `PATCH /appointments/${APPOINTMENT}
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "status": "cancelled"
+}`,
+        response: envelope(
+          `{
+    "id": "${APPOINTMENT}",
+    "status": "cancelled",
+    "starts_at": "2026-12-14T06:00:00.000Z",
+    "ends_at": "2026-12-14T06:30:00.000Z",
+    "timezone": "Europe/Istanbul",
+    "contact_id": "${CONTACT}"
+  }`,
+          "null",
+          `"Randevu iptal edildi."`,
+        ),
+      },
+    ],
+  },
+  "campaigns-list": {
+    auth: "bearer",
+    description: copy(
+      "CRM’in kampanya seçebilmesi için kimlik ve özeti sayfalar. campaigns:list scope’u gerekir. Sayfa başı 500 kayıt, yeniden eskiye. Her kayıtta id, name, status, campaign_type, channel_id, is_active ve scheduled_at vardır. Mesaj gövdesi dönmez. Aynı tenant’ın iki kampanyası ayrı id ile listelenir. Başka tenant’ın kampanyası dönmez. Silinmiş kampanya dönmez. status draft, scheduled, running, paused, completed, partially_completed, cancelled veya failed olabilir; bilinmeyen değer 400 STATUS_INVALID döner. channel_id geçersizse 400 INVALID_ID döner.",
+      "Pages an id and a summary so a CRM can select a campaign. Requires the campaigns:list scope. 500 records per page, newest first. Each record has id, name, status, campaign_type, channel_id, is_active, and scheduled_at. The message body is omitted. Two campaigns of the same tenant are listed with separate ids. Another tenant’s campaign is omitted. A deleted campaign is omitted. status can be draft, scheduled, running, paused, completed, partially_completed, cancelled, or failed; an unknown value is 400 STATUS_INVALID. An invalid channel_id is 400 INVALID_ID.",
+    ),
+    params: [
+      param("page", "query", "number", false, "Sayfa numarası. Varsayılan 1.", "Page number. Defaults to 1."),
+      param("search", "query", "string", false, "Kampanya adında arar.", "Matches the campaign name."),
+      param("channel_id", "query", "string", false, "Kanala göre süzer.", "Filters by channel."),
+      param("status", "query", "string", false, "draft, scheduled, running, paused, completed, partially_completed, cancelled veya failed.", "draft, scheduled, running, paused, completed, partially_completed, cancelled, or failed."),
+      param("is_active", "query", "boolean", false, "true yalnız aktifleri, false yalnız pasifleri döner.", "true returns only active campaigns. false returns only inactive ones."),
+    ],
+    samples: [
+      {
+        title: copy("Liste", "List"),
+        request: `GET /campaigns?page=1
+Authorization: Bearer <access_token>`,
+        response: envelope(
+          `[
+    {
+      "id": "${CAMPAIGN}",
+      "name": "Yaz indirimi",
+      "status": "draft",
+      "campaign_type": "one_time",
+      "channel_id": "${ID}",
+      "is_active": true,
+      "scheduled_at": null
+    },
+    {
+      "id": "${CAMPAIGN_NEXT}",
+      "name": "Hatırlatma",
+      "status": "scheduled",
+      "campaign_type": "recurring",
+      "channel_id": "${ID}",
+      "is_active": true,
+      "scheduled_at": "2026-12-20T09:00:00.000Z"
+    }
+  ]`,
+          `{ "total": 2, "page": 1, "limit": 500, "pages": 1 }`,
         ),
       },
     ],
