@@ -337,14 +337,14 @@ export const API_ENDPOINT_GROUPS: ApiEndpointGroup[] = [
         },
       },
       {
-        id: "contacts-match",
+        id: "contacts-find",
         method: "GET",
-        path: "/contacts/match",
+        path: "/contacts/find",
         scope: "contacts:list",
-        name: { tr: "Kişileri eşle", en: "Match contacts" },
+        name: { tr: "Kişi bul", en: "Find contact" },
         summary: {
-          tr: "phone, whatsapp veya email ile eşleşen kişileri döner. Kayıt açmaz.",
-          en: "Returns contacts matching phone, whatsapp, or email. Does not create a record.",
+          tr: "phone, whatsapp veya email ile kişiyi bulur. Kayıt açmaz.",
+          en: "Finds a contact by phone, whatsapp, or email. Does not create a record.",
         },
       },
       {

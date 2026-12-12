@@ -771,11 +771,11 @@ Authorization: Bearer <access_token>`,
       },
     ],
   },
-  "contacts-match": {
+  "contacts-find": {
     auth: "bearer",
     description: copy(
-      "Telefon, WhatsApp veya e-posta ile eşleşen kişileri döner. phone, whatsapp ve email sorgu alanlarından en az biri zorunludur; alanlar tekrarlanabilir. Telefon kişi platformunda, WhatsApp hem business hem personal, e-posta email platformunda aranır. Kayıt oluşturulmaz. Yanıtta yalnızca id, name, company_name, phone, email ve platform vardır.",
-      "Returns contacts that match a phone, WhatsApp number, or email. At least one of phone, whatsapp, and email is required, and each may be repeated. A phone is matched on the phone platform, WhatsApp on both business and personal, and an email on the email platform. Nothing is created. The response includes only id, name, company_name, phone, email, and platform.",
+      "Telefon, WhatsApp veya e-posta ile kişiyi bulur. phone, whatsapp ve email sorgu alanlarından en az biri zorunludur; alanlar tekrarlanabilir. Telefon kişi platformunda, WhatsApp hem business hem personal, e-posta email platformunda aranır. Kayıt oluşturulmaz. Yanıtta yalnızca id, name, company_name, phone, email ve platform vardır.",
+      "Finds a contact by phone, WhatsApp number, or email. At least one of phone, whatsapp, and email is required, and each may be repeated. A phone is looked up on the phone platform, WhatsApp on both business and personal, and an email on the email platform. Nothing is created. The response includes only id, name, company_name, phone, email, and platform.",
     ),
     params: [
       param("phone", "query", "string", false, "Kişi platformundaki numara. Ülke kodlu, 8–15 hane. Tekrarlanabilir.", "Number on the phone platform. Country code, 8–15 digits. Repeatable."),
@@ -784,8 +784,8 @@ Authorization: Bearer <access_token>`,
     ],
     samples: [
       {
-        title: copy("Eşleşme", "Match"),
-        request: `GET /contacts/match?phone=905551112233&whatsapp=905551112233&email=ayse@example.com
+        title: copy("Kişi bul", "Find contact"),
+        request: `GET /contacts/find?phone=905551112233&whatsapp=905551112233&email=ayse@example.com
 Authorization: Bearer <access_token>`,
         response: envelope(`[
     {
@@ -1345,8 +1345,8 @@ Authorization: Bearer <access_token>`,
   "emails-find": {
     auth: "bearer",
     description: copy(
-      "E-posta konuşmalarını kişi kimliği veya e-posta adresi ile bulur. Sohbet konuşmaları bu uçta yoktur. contact_id veya email zorunludur. Öncelik contact_id, sonra email. contact_id doluysa adres yok sayılır. Adres birden fazla kişiye denk gelirse hepsinin e-posta konuşmaları döner. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner. Çöp kutusundaki konuşmalar dönmez. Kimlik yoksa 400 IDENTITY_FILTER_REQUIRED. Geçersiz contact_id 400 INVALID_ID. Geçersiz e-posta 400 EMAIL_INVALID. emails:find gerekir.",
-      "Finds email conversations by contact id or email address. Chat conversations are not included. contact_id or email is required. Priority is contact_id, then email. A contact_id ignores the address. When an address matches several contacts, every matching email conversation is returned. channel_id limits the result to that channel. No rows returns an empty array. Trashed conversations are omitted. A missing identity is 400 IDENTITY_FILTER_REQUIRED. An invalid contact_id is 400 INVALID_ID. An invalid email is 400 EMAIL_INVALID. Requires emails:find.",
+      "E-posta konuşmalarını kişi kimliği veya e-posta adresi ile bulur. Adres yalnızca e-posta kanalındaki kişide aranır. contact_id veya email zorunludur. Öncelik contact_id, sonra email. contact_id doluysa adres yok sayılır. Adres birden fazla e-posta kişisine denk gelirse hepsinin konuşmaları döner. channel_id verilirse sonuç o kanalla sınırlanır. Kayıt yoksa boş dizi döner. Çöp kutusundaki konuşmalar dönmez. Kimlik yoksa 400 IDENTITY_FILTER_REQUIRED. Geçersiz contact_id 400 INVALID_ID. Geçersiz e-posta 400 EMAIL_INVALID. emails:find gerekir.",
+      "Finds email conversations by contact id or email address. The address is matched only on an email-channel contact. contact_id or email is required. Priority is contact_id, then email. A contact_id ignores the address. When an address matches several email contacts, every matching conversation is returned. channel_id limits the result to that channel. No rows returns an empty array. Trashed conversations are omitted. A missing identity is 400 IDENTITY_FILTER_REQUIRED. An invalid contact_id is 400 INVALID_ID. An invalid email is 400 EMAIL_INVALID. Requires emails:find.",
     ),
     params: [
       param("contact_id", "query", "string", false, "Kişi kimliği. Doluysa e-posta yok sayılır.", "Contact id. When set, email is ignored."),
